@@ -1,0 +1,19 @@
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vitest/config'
+
+/* A fixed port so the crew always finds the dev server (sbm uses 3300).
+ * `strictPort` fails instead of moving to another port when it is taken. */
+const LOCAL = { port: 3400, strictPort: true }
+
+export default defineConfig({
+  plugins: [react()],
+  server: LOCAL,
+  preview: LOCAL,
+  test: {
+    environment: 'jsdom',
+    include: ['src/**/*.test.{ts,tsx}'],
+    setupFiles: ['./src/test/setup.ts'],
+    // The Colours page reads src/theme/colors.css as text (?raw); Vitest blanks CSS unless it is included.
+    css: { include: [/colors\.css/] },
+  },
+})

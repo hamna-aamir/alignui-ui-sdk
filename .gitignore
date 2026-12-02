@@ -1,0 +1,14 @@
+project-management/nova/spikes/
+project-management/nova/log/
+project-management/nova/HALT
+
+# App
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+.DS_Store
+
+# time tracking - the evidence cache is scratch
+project-management/tracking/cache/
