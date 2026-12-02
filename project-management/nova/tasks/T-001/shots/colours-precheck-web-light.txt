@@ -1,0 +1,8 @@
+T-001 · job 3/3 pre-check · dev :3400/design-system/colours in Orca · 2026-12-02
+Mock deleted: src/screens/design-preview/T-001/ (grep of src, index.html, configs: no import of it; T-005 imports src/screens/design-system/colours and src/theme/colors.css). T-005 mock still loads after the delete (Overview, "AlignUI design system").
+Defaults (no data-* on html): primary-base #335CFF (Blue), 162 token rows, 189 palette steps, 5 flag links, #FB3748 and #3FDEC9 (teal/400 slip) shown.
+html set to dark/slate/purple: primary-base #8C71F6 (theme-purple-base Dark = purple-400), bg-white-0 #0E121B, page bg rgb(14,18,27), Primary lede names Purple.
+Used twice: pushState to / and back without reload → 162 rows. Copy by real click: red-500 → "Copied var(--red-500)", bg-white-0 → status replaced, empty after 2 s, same token again → "Copied" again; focus stays on the button.
+Hostile URLs: colours/// → page; ./colours → page; ?x=<b>1</b>#token-red-500 → page, markup not rendered; colours%2F, colours.html, COLOURS → home (no page, no error).
+Widths 390 (mobile), 721, 741, 900, 1024, 1440: overflow none, 0 steps/copy buttons/flag links under 24 px, 0 hex overflowing.
+faults: none

@@ -1,0 +1,39 @@
+# T-001 · Feel pass and back test · light · 2026-12-02T09:32:30Z
+URL: http://localhost:3400/design-system/colours · Orca browser
+
+## Flag links (real clicks), where each row lands, 1440 then 390 (spec: 24 px under the shell's header; --docs-header-offset unset here, so 24 px from the top)
+1440 · --theme-orange-alpha-10 → url #token-theme-orange-alpha-10 · row top 24 px
+1440 · --state-white-dark → url #token-state-white-dark · row top 24 px
+1440 · --shadow-gray-shadow-8 → url #token-shadow-gray-shadow-8 · row top 24 px
+1440 · --state-success-light → url #token-state-success-light · row top 24 px
+1440 · --state-success-lighter → url #token-state-success-lighter · row top 24 px
+390 · --theme-orange-alpha-10 → url #token-theme-orange-alpha-10 · row top 24 px
+390 · --state-white-dark → url #token-state-white-dark · row top 24 px
+390 · --shadow-gray-shadow-8 → url #token-shadow-gray-shadow-8 · row top 24 px
+390 · --state-success-light → url #token-state-success-light · row top 24 px
+390 · --state-success-lighter → url #token-state-success-lighter · row top 24 px
+
+## Back test: browser back after the flag links (hash history)
+/design-system/colours#token-state-success-light · page still rendered: true
+
+## Keyboard: orca keypress Tab from the top of the page, first 8 stops
+BUTTON "Copy var(--neutral-slate-0)" in #base-palette · outline solid 2px rgb(23, 23, 23) offset 2px
+BUTTON "Copy var(--neutral-slate-50)" in #base-palette · outline solid 2px rgb(23, 23, 23) offset 2px
+BUTTON "Copy var(--neutral-slate-100)" in #base-palette · outline solid 2px rgb(23, 23, 23) offset 2px
+BUTTON "Copy var(--neutral-slate-200)" in #base-palette · outline solid 2px rgb(23, 23, 23) offset 2px
+BUTTON "Copy var(--neutral-slate-300)" in #base-palette · outline solid 2px rgb(23, 23, 23) offset 2px
+BUTTON "Copy var(--neutral-slate-400)" in #base-palette · outline solid 2px rgb(23, 23, 23) offset 2px
+BUTTON "Copy var(--neutral-slate-500)" in #base-palette · outline solid 2px rgb(23, 23, 23) offset 2px
+BUTTON "Copy var(--neutral-slate-600)" in #base-palette · outline solid 2px rgb(23, 23, 23) offset 2px
+(Tab order: no shell yet, so the first stops are the base palette steps in reading order (the first ramp in Figma's order is neutral-slate); How colour works takes no focus. The focus ring showed on each stop: 2px solid --stroke-strong-950 #171717, offset 2px.)
+
+## Inside the shell's content area: page in a 1040 px column at 1440 (the T-005 stand-in's width), layout read
+{"article":1040,"basePaletteColumns":12,"alphaRampsPerRow":3,"stepWidthMin":"58.7","stepWidthMax":"79.3","hexOverflowing":0,"horizontalScroll":false}
+Approved hand-off at 1440 in the stand-in: 12 base columns, 3 alpha ramps a row, steps 79.3 / 58.7 px.
+
+## Lists scroll to the last row
+last Primary row bottom 936 ≤ viewport 1024: true · nothing fixed at the bottom except the empty status line (0x0)
+
+## UI SDK bridge
+window.__uiAgent.snapshot() on /design-system/colours: []
+The page uses plain elements only (spec: no UI SDK component on the page), so the bridge lists none of it; behaviour is proved by real clicks and DOM reads above and in colours-copied/-copy-failed.

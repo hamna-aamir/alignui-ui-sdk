@@ -1,0 +1,19 @@
+T-001 · rework B-O1 · dev :3400/design-system/colours in Orca · 2026-12-02T10:30Z
+Method: orca viewport at each width; text 200% = html font-size 200% (as Build QA did). docW = documentElement.scrollWidth, cw = clientWidth (overflow when docW > cw). spill = step hexes wider than their step. secs = section width / ramp columns. trCols = columns of a stacked table row (only meaningful where theadHidden).
+{"fs":"","vw":320,"docW":305,"spill":0,"minStep":51,"small":0,"secs":["base-palette:289px/4c","alpha:289px/5c"],"theadHidden":true,"trCols":2,"cw":305}
+{"fs":"200%","vw":320,"docW":315,"spill":0,"minStep":137,"small":0,"secs":["base-palette:289px/2c","alpha:289px/2c"],"theadHidden":true,"trCols":1,"cw":305}
+{"fs":"","vw":390,"docW":375,"spill":0,"minStep":53,"small":0,"secs":["base-palette:359px/6c","alpha:359px/5c"],"theadHidden":true,"trCols":2,"cw":375}
+{"fs":"200%","vw":390,"docW":375,"spill":0,"minStep":109,"small":0,"secs":["base-palette:359px/3c","alpha:359px/3c"],"theadHidden":true,"trCols":1,"cw":375}
+{"fs":"","vw":721,"docW":706,"spill":0,"minStep":59,"small":0,"secs":["base-palette:690px/6c","alpha:690px/5c"],"theadHidden":false,"trCols":1,"cw":706}
+{"fs":"200%","vw":721,"docW":717,"spill":0,"minStep":102,"small":0,"secs":["base-palette:690px/6c","alpha:690px/5c"],"theadHidden":false,"trCols":1,"cw":706}
+{"fs":"","vw":741,"docW":726,"spill":0,"minStep":61,"small":0,"secs":["base-palette:710px/6c","alpha:710px/5c"],"theadHidden":false,"trCols":1,"cw":726}
+{"fs":"200%","vw":741,"docW":731,"spill":0,"minStep":105,"small":0,"secs":["base-palette:710px/6c","alpha:710px/5c"],"theadHidden":false,"trCols":1,"cw":726}
+{"fs":"","vw":900,"docW":885,"spill":0,"minStep":65,"small":0,"secs":["base-palette:869px/12c","alpha:869px/5c"],"theadHidden":false,"trCols":1,"cw":885}
+{"fs":"200%","vw":900,"docW":885,"spill":0,"minStep":132,"small":0,"secs":["base-palette:869px/6c","alpha:869px/5c"],"theadHidden":false,"trCols":1,"cw":885}
+{"fs":"","vw":1024,"docW":1009,"spill":0,"minStep":56,"small":0,"secs":["base-palette:993px/12c","alpha:993px/5c"],"theadHidden":false,"trCols":1,"cw":1009}
+{"fs":"200%","vw":1024,"docW":1009,"spill":0,"minStep":152,"small":0,"secs":["base-palette:993px/6c","alpha:993px/5c"],"theadHidden":false,"trCols":1,"cw":1009}
+{"fs":"","vw":1440,"docW":1425,"spill":0,"minStep":59,"small":0,"secs":["base-palette:1409px/12c","alpha:1409px/5c"],"theadHidden":false,"trCols":1,"cw":1425}
+{"fs":"200%","vw":1440,"docW":1425,"spill":0,"minStep":122,"small":0,"secs":["base-palette:1409px/6c","alpha:1409px/5c"],"theadHidden":false,"trCols":1,"cw":1425}
+Result: 390 at 200%: docW 375 = cw 375 (was 584), 0 hexes spill (was 123), base 3 cols, alpha 3 a row, table cells one a line. At 100% every width keeps its columns from the earlier proof (320 4c min 51, 390 6c min 53, 721/741 6c, 900/1024/1440 12c, alpha 5 steps), thead hidden at 320/390 only: no visible change.
+Known, outside B-O1: 721 and 741 at html 200% overflow 11 and 5 px (the unstacked table's cells); the stacking media query is now 45em, which a real browser text-size setting triggers but an html font-size cannot (media em = browser default). 320 at 200%: 10 px, a flagged alpha row's value cell (#FA7319 16% + marker) is 308 px in a 289 px section.
+Faults in scope: none.

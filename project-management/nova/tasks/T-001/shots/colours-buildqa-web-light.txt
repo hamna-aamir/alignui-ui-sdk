@@ -1,0 +1,34 @@
+Check · T-001 · Build QA FULL · 2026-12-02 · Orca tab on http://localhost:3400/design-system/colours (innerWidth read back each time)
+
+Figma (figwright 0.8.1, file "Align UI ✦ Design System [2.0] (Copy) UISDK", get_variable_defs, read only):
+- colors.css vs Figma: 351 COLOR variables = 351 code tokens, 0 missing, 0 extra; 539 declared values (aliases as var(), raw as hex / rgb(r g b / a 2dp)): 0 mismatches
+- page vs Figma resolved: 513 cells (189 steps + 162 rows × 2 columns) at Dark/Slate/Purple and at Light/Gray/Blue: 0 mismatches
+
+Values follow the site attributes (513 probes, displayed hex vs computed now):
+- light gray blue: stale 0 · primary-base #335CFF · page bg rgb(255,255,255) · caption Blue
+- dark slate purple: stale 0 · #7D52F4 · rgb(14,18,27) · Slate · Purple
+- light slate orange: stale 0 · #FA7319 · Slate · Orange
+- dark gray green: stale 0 · #1DAF61 · rgb(23,23,23) · Green
+- attributes removed: stale 0 · Blue
+- data-theme=pink, data-mode=sepia → caption Blue, #335CFF, bg white (fallback)
+
+Faults read (page wider, clipped text, targets < 24 px, hex spilling its step):
+- 1440: none · 12 base cols · 4 alpha a row (no shell: article 1425 wide) · min step 59.3
+- 1024: none · 12 · 3 · 55.5
+- 900: none · 12 · 2 · 65.1
+- 721: none · 6 · 2 · 59.4
+- 390 light: none · 6 · 1 · 53.2 · thead hidden
+- 390 dark: none · 55.7
+- 320: none · 4 base cols · 51.4
+- text 200% (html font-size), 1440: none
+- text 200%, 390: page wider 584 · 123 step hexes spill (#FFFFFF 101 px in a 47 px step, neutral/slate)  → B-O1
+
+Behaviour (real clicks and keys):
+- click "Copy var(--bg-white-0)" → status "Copied var(--bg-white-0)", hint "Copied" rgb(11,70,39), focus stays on the button; status line bottom 1000 of 1024, centred
+- after 2 s → status "", region 0 × 0, transparent, display flex (still in the tree)
+- clipboard made to reject, click "Copy var(--red-500)" → "Couldn't copy. It's selected below: press ⌘C or Ctrl+C.", field var(--red-500), focused, selection 0–14; still there after 2.5 s; Escape → field gone, focus on "Copy var(--red-500)"
+- flag link --state-white-dark → URL #token-state-white-dark, row top 24 px; browser back → /design-system/colours, h1 Colours, 162 rows
+- Tab ×3 from the top → "Copy var(--neutral-slate-100)", :focus-visible true, outline 2px solid rgb(23,23,23)
+- focus order: 356 stops; steps 0–188, Neutral 189, flag links 201–205, Semantic from 206; no tabindex on the page
+
+Bridge: window.__uiAgent present in dev (object); snapshot [] (no UI SDK component on this page). dist from Build's job: 0 files with __uiAgent/createAgent (my own pnpm build stopped in T-005's DocsToc.tsx:87 while it was being edited; typecheck green again afterwards).

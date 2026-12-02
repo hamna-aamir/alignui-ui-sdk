@@ -1,0 +1,132 @@
+# T-001 · Semantic with Slate + Purple · 1440 light
+URL: http://localhost:3400/design-system/colours · Orca browser · viewport 1440x1024 · <html> data-mode=light data-neutral=slate data-theme=purple (what T-005's shell controls set) · 2026-12-02T09:30:45Z
+
+## Values, layout and faults (orca eval, scrolled to #semantic)
+{
+ "viewport": "1440x1024",
+ "site": "mode=light neutral=slate theme=purple",
+ "pageBg": "rgb(255, 255, 255) text rgb(14, 18, 27)",
+ "structure": {
+  "h1": "Colours",
+  "sections": [
+   "#how-colour-works \"How colour works\"",
+   "#base-palette \"Base palette\"",
+   "#alpha \"Alpha colours\"",
+   "#neutral \"Neutral\"",
+   "#semantic \"Semantic tokens\"",
+   "#primary \"Primary\""
+  ],
+  "layerCards": 4,
+  "ramps": 29,
+  "steps": 189,
+  "tables": 30,
+  "tokenRows": 162,
+  "copyButtons": 162,
+  "calloutLinks": [
+   "--theme-orange-alpha-10",
+   "--state-white-dark",
+   "--shadow-gray-shadow-8",
+   "--state-success-light",
+   "--state-success-lighter"
+  ],
+  "flagNotes": 5,
+  "cellMarkers": 5,
+  "tableHeaderShown": 30,
+  "status": "(empty)"
+ },
+ "ledes": [
+  "Every AlignUI colour, 351 tokens taken from the AlignUI Figma variables, live from the code. Components use the semantic tokens; the base pa",
+  "Four layers, each a Figma variable collection. Each layer points at the one before it, so a change to the base palette reaches every compone",
+  "Each hue from lightest to darkest. Components never use these directly: they use a semantic token that points here.",
+  "Hues at 10, 16 and 24% opacity for tints in dark mode, and the faint shadow colours. Shown over a checkerboard so the opacity reads.",
+  "The semantic tokens use these steps, so switching Neutral re-tints every surface, text and stroke. The site is in Slate; both are below.",
+  "What components use, in light and dark side by side. Values follow the site's Slate neutral and Purple theme.",
+  "The brand colour components use for primary actions and focus. The site is in the Purple theme; switch Theme in the site's controls to see t"
+ ],
+ "primaryCaption": "Primary tokens in the Purple theme, light and dark",
+ "layout": {
+  "basePaletteColumns": 12,
+  "alphaRampsPerRow": 4,
+  "alphaStepColumns": 5,
+  "layerCardColumns": 4,
+  "stepWidthMin": 59.3,
+  "stepWidthMax": 110.1,
+  "stepsUnder24": 0,
+  "hexOverflowing": 0,
+  "copyOrFlagUnder24": 0
+ },
+ "values": [
+  "h1: color rgb(14, 18, 27) · bg rgba(0, 0, 0, 0) · font 32.5px/37.375px w600 · pad 0px · gap normal · radius 0px · border 0px none rgb(14, 18, 27) / bottom 0px rgb(14, 18, 27) · box 1409x37.4",
+  "page lede: color rgb(82, 88, 102) · bg rgba(0, 0, 0, 0) · font 14.95px/22.425px w400 · pad 0px · gap normal · radius 0px · border 0px none rgb(82, 88, 102) / bottom 0px rgb(82, 88, 102) · box 640.3x67.3",
+  "h2: color rgb(14, 18, 27) · bg rgba(0, 0, 0, 0) · font 22.1px/27.625px w600 · pad 0px · gap normal · radius 0px · border 0px none rgb(14, 18, 27) / bottom 0px rgb(14, 18, 27) · box 1409x27.6",
+  "layer card: color rgb(14, 18, 27) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 12px 0px 0px · gap 6px · radius 0px · border 2px solid rgb(14, 18, 27) / bottom 0px rgb(14, 18, 27) · box 340.3x102.9",
+  "prose code chip: color rgb(82, 88, 102) · bg rgb(245, 247, 250) · font 11.96px/17.94px w400 · pad 1px 4px · gap normal · radius 0px · border 0px none rgb(82, 88, 102) / bottom 0px rgb(82, 88, 102) · box 15.2x16",
+  "ramp step: color rgb(14, 18, 27) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · gap 4px · radius 0px · border 0px none rgb(14, 18, 27) / bottom 0px rgb(14, 18, 27) · box 110.1x93.4",
+  "ramp swatch: color rgb(14, 18, 27) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border 0px none rgb(14, 18, 27) / bottom 0px rgb(14, 18, 27) · box 110.1x48",
+  "alpha step: color rgb(14, 18, 27) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · gap 4px · radius 0px · border 0px none rgb(14, 18, 27) / bottom 0px rgb(14, 18, 27) · box 59.3x111.4",
+  "table header cell: color rgb(82, 88, 102) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w500 · pad 8px 16px 8px 0px · gap normal · radius 0px · border 0px none rgb(82, 88, 102) / bottom 1px rgb(234, 236, 240) · box 495.1x36",
+  "token cell: color rgb(14, 18, 27) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w700 · pad 10px 16px 10px 0px · gap normal · radius 0px · border 0px none rgb(14, 18, 27) / bottom 1px rgb(234, 236, 240) · box 495.1x66",
+  "copy button: color rgb(14, 18, 27) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · gap 8px · radius 0px · border 0px none rgb(14, 18, 27) / bottom 0px rgb(14, 18, 27) · box 190.6x24",
+  "token code (bare): color rgb(14, 18, 27) · bg rgba(0, 0, 0, 0) · font 11.96px/17.94px w400 · pad 0px · gap normal · radius 0px · border 0px none rgb(14, 18, 27) / bottom 0px rgb(14, 18, 27) · box 151.2x17.9",
+  "Light cell: color rgb(14, 18, 27) · bg rgb(255, 255, 255) · font 13px/19.5px w400 · pad 10px 16px · gap normal · radius 0px · border 0px none rgb(14, 18, 27) / bottom 1px rgb(234, 236, 240) · box 457x66",
+  "Dark cell: color rgb(255, 255, 255) · bg rgb(14, 18, 27) · font 13px/19.5px w400 · pad 10px 16px · gap normal · radius 0px · border 0px none rgb(255, 255, 255) / bottom 1px rgb(34, 37, 48) · box 457x66",
+  "table swatch: color rgb(14, 18, 27) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border 0px none rgb(14, 18, 27) / bottom 0px rgb(14, 18, 27) · box 32x32",
+  "callout: color rgb(14, 18, 27) · bg rgb(245, 247, 250) · font 13px/19.5px w400 · pad 16px · gap 8px · radius 0px · border 0px none rgb(14, 18, 27) / bottom 0px rgb(14, 18, 27) · box 689.1x199",
+  "flag link: color rgb(14, 18, 27) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · gap normal · radius 0px · border 0px none rgb(14, 18, 27) / bottom 0px rgb(14, 18, 27) · box 165.6x24",
+  "flag note: color rgb(82, 88, 102) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px 0px 0px 12px · gap 2px · radius 0px · border 0px none rgb(82, 88, 102) / bottom 0px rgb(82, 88, 102) · box 479.1x60.9",
+  "cell marker: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w500 · pad 0px · gap 6px · radius 0px · border 0px none rgb(255, 255, 255) / bottom 0px rgb(255, 255, 255) · box 160.4x19.5",
+  "status line: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px w400 · pad 0px · gap 8px · radius 0px · border 0px none rgb(255, 255, 255) / bottom 0px rgb(255, 255, 255) · box 0x0",
+  "status field: missing",
+  "status Close: missing"
+ ],
+ "samples": {
+  "bg-white-0 Light/Dark": "#FFFFFF / #0E121B",
+  "text-strong-950 Light/Dark": "#0E121B / #FFFFFF",
+  "primary-base Light/Dark": "#7D52F4 / #8C71F6",
+  "neutral-950 Gray/Slate": "#171717 / #0E121B",
+  "red-500 step": "#FB3748"
+ },
+ "faults": "none",
+ "focused": "BODY "
+}
+
+## Structure (orca snapshot --selector '#semantic .cp-group' --compact, first 70 lines)
+page: 8fbf6881-0f8b-4c6f-8432-7f3dd1d09a94
+AlignUI — http://localhost:3400/design-system/colours
+- heading "static" [level=3, ref=e3058]
+- table "static tokens in light and dark"
+  - caption
+    - StaticText "static tokens in light and dark"
+  - rowgroup
+    - row
+      - columnheader "Token" [ref=e3787]
+      - columnheader "Light" [ref=e3788]
+      - columnheader "Dark" [ref=e3789]
+  - row
+    - rowheader "Copy var(--static-static-white) static/static-white" [ref=e3322]
+      - button "Copy var(--static-static-white)" [ref=e3790]
+        - code
+          - StaticText "--static-static-white"
+      - StaticText "static/static-white"
+    - cell "neutral-0 #FFFFFF" [ref=e3323]
+      - code
+        - StaticText "neutral-0"
+      - StaticText "#FFFFFF"
+    - cell "neutral-0 #FFFFFF" [ref=e3324]
+      - code
+        - StaticText "neutral-0"
+      - StaticText "#FFFFFF"
+  - row
+    - rowheader "Copy var(--static-static-black) static/static-black" [ref=e3325]
+      - button "Copy var(--static-static-black)" [ref=e3791]
+        - code
+          - StaticText "--static-static-black"
+      - StaticText "static/static-black"
+    - cell "neutral-950 #0E121B" [ref=e3326]
+      - code
+        - StaticText "neutral-950"
+      - StaticText "#0E121B"
+    - cell "neutral-950 #0E121B" [ref=e3327]
+      - code
+        - StaticText "neutral-950"
+      - StaticText "#0E121B"

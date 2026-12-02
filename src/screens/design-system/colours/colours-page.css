@@ -1,0 +1,568 @@
+/*
+ * Colours docs page, content area only (the shell is T-005's).
+ * Colours: AlignUI tokens from src/theme/colors.css. Spacing, type and radius: UI SDK's defaults
+ * (--ui-spacing, --ui-font-size, --ui-font-sans/-mono) until T-002 and T-003 bring AlignUI's.
+ */
+
+.cp-page {
+  --cp-s: var(--ui-spacing);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cp-s) * 16);
+  padding-block: calc(var(--cp-s) * 10) calc(var(--cp-s) * 20);
+  background: var(--bg-white-0);
+  color: var(--text-strong-950);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size);
+  line-height: var(--ui-line-height);
+}
+
+.cp-page code,
+.cp-hex {
+  font-family: var(--ui-font-mono);
+  font-size: calc(var(--ui-font-size) * 0.92);
+}
+
+/*
+ * UI SDK paints every <code> with --ui-muted, a grey outside AlignUI's tokens. Here a token name sits bare
+ * (its mono face sets it apart); only code inside running prose gets a chip, from the page's own neutral.
+ */
+.cp-page code {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+
+.cp-page-head p code,
+.cp-layers span code,
+.cp-note code,
+.cp-flag code {
+  padding: 1px var(--cp-s);
+  border-radius: calc(var(--ui-radius) / 2);
+  background: var(--bg-weak-50);
+}
+
+.cp-page-head {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cp-s) * 3);
+  margin-block-end: calc(var(--cp-s) * -10);
+}
+
+.cp-page-head h1 {
+  margin: 0;
+  font-size: calc(var(--ui-font-size) * 2.5);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.cp-page-head p,
+.cp-section-head p {
+  margin: 0;
+  max-inline-size: 68ch;
+  color: var(--text-sub-600);
+  font-size: calc(var(--ui-font-size) * 1.15);
+}
+
+.cp-section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cp-s) * 6);
+  scroll-margin-block-start: calc(var(--docs-header-offset, 0px) + var(--cp-s) * 6);
+  /* Ramps size to the section, not the viewport, so the docs shell's side rail can't squeeze them. */
+  container-type: inline-size;
+}
+
+.cp-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cp-s) * 2);
+}
+
+.cp-section-head h2 {
+  margin: 0;
+  font-size: calc(var(--ui-font-size) * 1.7);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.cp-layers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--cp-s) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-layers li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cp-s) * 1.5);
+  padding-block-start: calc(var(--cp-s) * 3);
+  border-block-start: 2px solid var(--stroke-strong-950);
+}
+
+.cp-layers li span {
+  color: var(--text-sub-600);
+}
+
+.cp-layers li > code {
+  margin-block-start: auto;
+  color: var(--text-sub-600);
+}
+
+.cp-note {
+  margin: 0;
+  max-inline-size: 80ch;
+  color: var(--text-sub-600);
+}
+
+/* Ramps share one 12-column grid, so a step sits in the same place on every hue. */
+.cp-ramp {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cp-s) * 2);
+}
+
+.cp-ramp-name,
+.cp-group h3 {
+  margin: 0;
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-font-size);
+  font-weight: 600;
+}
+
+.cp-ramp-steps {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: calc(var(--cp-s) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-step {
+  display: flex;
+  inline-size: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--cp-s) * 1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cp-step .cp-swatch {
+  block-size: calc(var(--cp-s) * 12);
+  inline-size: 100%;
+}
+
+.cp-step-label {
+  font-weight: 600;
+}
+
+.cp-step[data-copied] .cp-step-label {
+  color: var(--state-success-dark);
+}
+
+.cp-step .cp-hex {
+  color: var(--text-sub-600);
+}
+
+/* A hue without a 0 step leaves the first column empty, so 500 sits under 500 on every ramp. */
+.cp-ramp > .cp-ramp-steps[data-starts-at='50'] > li:first-child {
+  grid-column-start: 2;
+}
+
+/*
+ * Short ramps (alpha, shadow), five steps each, sit as many to a row as fit with every step at least
+ * 288 px / 5 wide (its hex fits): three at 1440, one on a phone. min(100%) keeps one ramp inside a narrow
+ * section when text is enlarged.
+ */
+.cp-ramp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cp-s) * 72)), 1fr));
+  gap: calc(var(--cp-s) * 6) calc(var(--cp-s) * 8);
+}
+
+.cp-ramp-grid .cp-ramp-steps {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.cp-swatch {
+  position: relative;
+  display: block;
+  flex: none;
+  inline-size: calc(var(--cp-s) * 8);
+  block-size: calc(var(--cp-s) * 8);
+  background: conic-gradient(var(--bg-soft-200) 25%, var(--bg-white-0) 0 50%, var(--bg-soft-200) 0 75%, var(--bg-white-0) 0) 0 0 /
+    calc(var(--cp-s) * 2) calc(var(--cp-s) * 2);
+}
+
+.cp-swatch > span {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px var(--stroke-soft-200);
+}
+
+.cp-probe {
+  display: none;
+}
+
+.cp-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cp-s) * 3);
+}
+
+.cp-group + .cp-group {
+  margin-block-start: calc(var(--cp-s) * 4);
+}
+
+.cp-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.cp-table caption {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cp-table th,
+.cp-table td {
+  padding: calc(var(--cp-s) * 2.5) calc(var(--cp-s) * 4);
+  border-block-end: 1px solid var(--stroke-soft-200);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.cp-table thead th {
+  padding-block: calc(var(--cp-s) * 2);
+  color: var(--text-sub-600);
+  font-weight: 500;
+}
+
+.cp-table th:first-child {
+  inline-size: 34%;
+  padding-inline-start: 0;
+}
+
+/* Each mode column is painted in its own mode, so light and dark read side by side. */
+.cp-table [data-mode] {
+  background: var(--bg-white-0);
+  color: var(--text-strong-950);
+}
+
+.cp-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--cp-s) * 0.5);
+  min-inline-size: 0;
+  font-weight: 400;
+}
+
+.cp-copy {
+  display: inline-flex;
+  max-inline-size: 100%;
+  min-block-size: calc(var(--cp-s) * 6); /* 24 px: the web's minimum target (WCAG 2.2 2.5.8) */
+  align-items: center;
+  gap: calc(var(--cp-s) * 2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cp-copy code {
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.cp-copy-hint {
+  color: var(--text-sub-600);
+  opacity: 0;
+}
+
+.cp-copy:hover .cp-copy-hint,
+.cp-copy:focus-visible .cp-copy-hint,
+.cp-copy[data-copied] .cp-copy-hint {
+  opacity: 1;
+}
+
+.cp-copy[data-copied] .cp-copy-hint {
+  color: var(--state-success-dark);
+}
+
+.cp-figma {
+  color: var(--text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+.cp-value {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cp-s) * 3);
+  min-inline-size: 0;
+}
+
+.cp-value-text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cp-alias {
+  overflow-wrap: anywhere;
+}
+
+.cp-value .cp-hex {
+  color: var(--text-sub-600);
+}
+
+.cp-copy:focus-visible,
+.cp-step:focus-visible {
+  outline: 2px solid var(--stroke-strong-950);
+  outline-offset: 2px;
+}
+
+/* Tabbing or a link to a row never leaves a token under the shell's sticky header. */
+.cp-copy,
+.cp-step,
+.cp-table th[id] {
+  scroll-margin-block: calc(var(--docs-header-offset, 0px) + var(--cp-s) * 6);
+}
+
+/* Figma values that break their group's pattern: a list above the tables, a note in the row, a marker in the mode's cell. */
+.cp-callout {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cp-s) * 2);
+  max-inline-size: 80ch;
+  padding: calc(var(--cp-s) * 4);
+  border-inline-start: 2px solid var(--state-warning-base);
+  background: var(--bg-weak-50);
+}
+
+.cp-callout p,
+.cp-callout ul {
+  margin: 0;
+}
+
+.cp-callout ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-sub-600);
+}
+
+.cp-callout a {
+  display: inline-flex;
+  min-block-size: calc(var(--cp-s) * 6); /* 24 px target */
+  align-items: center;
+  color: var(--text-strong-950);
+  text-underline-offset: 0.2em;
+}
+
+.cp-callout a:focus-visible {
+  outline: 2px solid var(--stroke-strong-950);
+  outline-offset: 2px;
+}
+
+.cp-flag {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cp-s) * 0.5);
+  margin: calc(var(--cp-s) * 1.5) 0 0;
+  padding-inline-start: calc(var(--cp-s) * 3);
+  border-inline-start: 2px solid var(--state-warning-base);
+  color: var(--text-sub-600);
+}
+
+.cp-flag b {
+  color: var(--text-strong-950);
+  font-weight: 600;
+}
+
+.cp-differs {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cp-s) * 1.5);
+  margin-block-start: calc(var(--cp-s) * 0.5);
+  color: var(--text-strong-950);
+  font-weight: 500;
+}
+
+.cp-differs::before {
+  content: '';
+  flex: none;
+  inline-size: calc(var(--cp-s) * 2);
+  block-size: calc(var(--cp-s) * 2);
+  background: var(--state-warning-base);
+}
+
+.cp-live {
+  position: fixed;
+  inset-block-end: calc(var(--cp-s) * 6);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--cp-s) * 2);
+  max-inline-size: calc(100vw - var(--cp-s) * 8);
+  padding: calc(var(--cp-s) * 2) calc(var(--cp-s) * 4);
+  background: var(--bg-strong-950);
+  color: var(--text-white-0);
+  text-align: center;
+}
+
+/* Nothing to say: the region keeps its place in the accessibility tree, so its first message is announced; only its look goes. */
+.cp-live:has(> p:empty) {
+  padding: 0;
+  background: none;
+}
+
+.cp-live p {
+  margin: 0;
+}
+
+/* Copy failed: the var() sits selected in a field, so ⌘C / Ctrl+C copies it; it stays until closed. */
+.cp-live-fix {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--cp-s) * 2);
+}
+
+.cp-live-fix input {
+  min-block-size: calc(var(--cp-s) * 6);
+  inline-size: 32ch;
+  max-inline-size: 100%;
+  padding: 0 calc(var(--cp-s) * 2);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  color: var(--text-strong-950);
+  font-family: var(--ui-font-mono);
+  font-size: calc(var(--ui-font-size) * 0.92);
+}
+
+.cp-live-fix button {
+  min-block-size: calc(var(--cp-s) * 6);
+  padding: 0 calc(var(--cp-s) * 3);
+  border: 1px solid var(--stroke-white-0);
+  background: none;
+  color: var(--text-white-0);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cp-live-fix input:focus-visible,
+.cp-live-fix button:focus-visible {
+  outline: 2px solid var(--stroke-white-0);
+  outline-offset: 2px;
+}
+
+/*
+ * A ramp step stays wide enough for its hex (about 53 px, so far above the 24 px target): 12 to a row
+ * from a 724 px section, 6 below that, 4 below 340 px. By the section's width, not the viewport's.
+ * One class, so the alpha ramps' five columns (.cp-ramp-grid .cp-ramp-steps) still win.
+ * In rem (16 px each at 100%), since the hex grows with the text: at 200% the columns drop as it does.
+ * The 3 and 2 column steps (below 240 and 176 px at 100%) only ever show with enlarged text.
+ */
+@container (width < 45.25rem) {
+  .cp-ramp-steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .cp-ramp > .cp-ramp-steps[data-starts-at='50'] > li:first-child {
+    grid-column-start: auto;
+  }
+}
+
+@container (width < 21.25rem) {
+  .cp-ramp-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* An alpha ramp narrower than its 288 px minimum (enlarged text) drops from five steps a row to three. */
+@container (width < 18rem) {
+  .cp-ramp-grid .cp-ramp-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (width < 15rem) {
+  .cp-ramp-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (width < 11rem) {
+  .cp-ramp-steps,
+  .cp-ramp-grid .cp-ramp-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* em, so enlarged browser text moves the table to its stacked layout too; 45em = 720 px at 100%. */
+@media (max-width: 45em) {
+  .cp-layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cp-table thead {
+    display: none;
+  }
+
+  .cp-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-block-end: 1px solid var(--stroke-soft-200);
+  }
+
+  .cp-table th:first-child {
+    grid-column: 1 / -1;
+    inline-size: auto;
+    border: 0;
+    padding-inline: 0;
+  }
+
+  .cp-table td {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--cp-s) * 1.5);
+    border: 0;
+    padding-inline: calc(var(--cp-s) * 3);
+  }
+
+  .cp-table td::before {
+    content: attr(data-label);
+    color: var(--text-sub-600);
+  }
+}
+
+/* A stacked row's two value cells (swatch, hex) need about 15rem side by side; below that, enlarged text only, one a line. */
+@container (width < 15rem) {
+  .cp-table tr {
+    grid-template-columns: 1fr;
+  }
+}
