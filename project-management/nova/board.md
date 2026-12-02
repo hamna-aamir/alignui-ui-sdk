@@ -1,0 +1,40 @@
+# Board
+
+Written by `board.mjs build` from the task files and PRDs at 2026-12-02 14:29 UTC. Don't edit it by hand.
+
+## Backlog
+
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-002 | Typography tokens, text styles and fonts | Hamna Amir | feature | R-001 | 2026-12-02 | Type tokens and text styles waiting to start |
+| T-003 | Spacing, radius, shadow and other tokens | Hamna Amir | feature | R-001 | 2026-12-02 | Spacing, radius and shadow tokens waiting to start |
+| T-004 | UI SDK themed with the AlignUI foundations | Hamna Amir | feature | R-001 | 2026-12-02 | UI SDK theming waiting to start |
+
+## In progress
+
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-005 | Docs shell, component page template, DESIGN.md and coverage test | Hamna Amir | feature | R-002 | 2026-12-02 | Paused mid-fix: 11 of 13 review fixes made, not yet re-checked |
+
+## In review
+
+_Nothing here._
+
+## Client approval
+
+_Nothing here._
+
+## Done
+
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-001 | Colour tokens, light and dark | Hamna Amir | feature | R-001 | 2026-12-02 | Colour tokens and the Colours page are live, light and dark |
+| T-006 | Project README | Hamna Amir | chore | - | 2026-12-02 | README added |
+
+## PRDs
+
+| id | title | stage | requested by | module | updated | cards |
+|---|---|---|---|---|---|---|
+| R-001 | AlignUI tokens and text styles in code | Approved (building) | Hamna Amir | foundations | 2026-12-02 | T-001, T-002, T-003, T-004 |
+| R-002 | AlignUI design system documentation site | Approved (building) | Hamna Amir | foundations | 2026-12-02 | T-005, T-001, T-004 |
+

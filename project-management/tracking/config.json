@@ -1,0 +1,24 @@
+{
+  "timeZone": "Asia/Karachi",
+  "trackFrom": "2026-12-02",
+  "idleGapMinutes": 20,
+  "hoursMultiplier": 1.5,
+  "subagentMultiplier": 1.2,
+  "multiplierHistory": [
+    { "from": "2026-12-02", "hoursMultiplier": 1.5, "subagentMultiplier": 1.2 }
+  ],
+  "monthlyHours": 120,
+  "dailyHours": null,
+  "workdays": [0, 1, 2, 3, 4, 5, 6],
+  "sentinel": "TIME-TRACKER-AUTOMATION",
+  "categories": [
+    "Design",
+    "Development",
+    "Research",
+    "Content",
+    "QA/Testing",
+    "Meetings",
+    "Project management",
+    "Other"
+  ]
+}

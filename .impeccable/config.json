@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "project-management/tracking/cache/2026-11-30.week.html"
+        ],
+        "createdAt": "2026-12-02T14:11:26.878Z",
+        "reason": "Nova: generated, gitignored time-tracker PDF source written by the tracker engine (report.mjs), not product UI; the engine must not be hand-edited"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "project-management/tracking/cache/2026-11-30.week.html"
+        ],
+        "createdAt": "2026-12-02T14:11:26.891Z",
+        "reason": "Nova: generated, gitignored time-tracker PDF source written by the tracker engine (report.mjs), not product UI; the engine must not be hand-edited"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "project-management/tracking/cache/2026-11-30.week.html"
+        ],
+        "createdAt": "2026-12-02T14:11:26.903Z",
+        "reason": "Nova: generated, gitignored time-tracker PDF source written by the tracker engine (report.mjs), not product UI; the engine must not be hand-edited"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "project-management/tracking/cache/2026-12.month.html"
+        ],
+        "createdAt": "2026-12-02T14:11:26.915Z",
+        "reason": "Nova: generated, gitignored time-tracker PDF source written by the tracker engine (report.mjs), not product UI; the engine must not be hand-edited"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "project-management/tracking/cache/2026-12.month.html"
+        ],
+        "createdAt": "2026-12-02T14:11:26.927Z",
+        "reason": "Nova: generated, gitignored time-tracker PDF source written by the tracker engine (report.mjs), not product UI; the engine must not be hand-edited"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "project-management/tracking/cache/2026-12.month.html"
+        ],
+        "createdAt": "2026-12-02T14:11:26.939Z",
+        "reason": "Nova: generated, gitignored time-tracker PDF source written by the tracker engine (report.mjs), not product UI; the engine must not be hand-edited"
+      }
+    ]
+  }
+}

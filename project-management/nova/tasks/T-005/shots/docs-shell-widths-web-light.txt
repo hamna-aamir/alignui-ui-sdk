@@ -1,0 +1,76 @@
+Design QA 2026-12-02 · faults read (orca eval) per page and width, text at 100%. cols = [left, width, top, height]
+== 1440 overview
+w 1440 hscroll False small [] clip [] off []
+ cols {'header': [0, 1425, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 817, 57, 1196], 'toc': [1185, 208, 57, 192], 'tocbar': None, 'search': [320, 320, 10, 36], 'appearance': [887, 506, 11, 34], 'menu': None, 'h1': [320, 817, 97, 37]}
+== 1440 colours
+w 1440 hscroll False small [] clip [] off []
+ cols {'header': [0, 1425, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 817, 57, 19266], 'toc': [1185, 208, 57, 276], 'tocbar': None, 'search': [320, 320, 10, 36], 'appearance': [887, 506, 11, 34], 'menu': None, 'h1': [320, 817, 97, 37]}
+== 1440 component-page-template
+w 1440 hscroll False small [] clip [] off []
+ cols {'header': [0, 1425, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 817, 57, 3119], 'toc': [1185, 208, 57, 388], 'tocbar': None, 'search': [320, 320, 10, 36], 'appearance': [887, 506, 11, 34], 'menu': None, 'h1': [320, 817, 97, 37]}
+== 1440 typography
+w 1440 hscroll False small [{'n': 'Colours', 'cls': '', 'w': 47, 'h': 15}] clip [] off []
+ cols {'header': [0, 1440, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 832, 57, 358], 'toc': [1200, 208, 57, 80], 'tocbar': None, 'search': [320, 320, 10, 36], 'appearance': [902, 506, 11, 34], 'menu': None, 'h1': [320, 832, 97, 37]}
+== 1440 nope
+w 1440 hscroll False small [] clip [] off []
+ cols {'header': [0, 1440, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 832, 57, 367], 'toc': [1200, 208, 57, 80], 'tocbar': None, 'search': [320, 320, 10, 36], 'appearance': [902, 506, 11, 34], 'menu': None, 'h1': [320, 832, 97, 37]}
+== 1281 overview
+w 1281 hscroll False small [] clip [] off []
+ cols {'header': [0, 1266, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 658, 57, 1214], 'toc': [1026, 208, 57, 192], 'tocbar': None, 'search': [320, 320, 10, 36], 'appearance': [728, 506, 11, 34], 'menu': None, 'h1': [320, 658, 97, 37]}
+== 1281 colours
+w 1281 hscroll False small [] clip [] off []
+ cols {'header': [0, 1266, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 658, 57, 21227], 'toc': [1026, 208, 57, 276], 'tocbar': None, 'search': [320, 320, 10, 36], 'appearance': [728, 506, 11, 34], 'menu': None, 'h1': [320, 658, 97, 37]}
+== 1281 component-page-template
+w 1281 hscroll False small [] clip [] off []
+ cols {'header': [0, 1266, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 658, 57, 3291], 'toc': [1026, 208, 57, 388], 'tocbar': None, 'search': [320, 320, 10, 36], 'appearance': [728, 506, 11, 34], 'menu': None, 'h1': [320, 658, 97, 37]}
+== 1281 typography
+w 1281 hscroll False small [{'n': 'Colours', 'cls': '', 'w': 47, 'h': 15}] clip [] off []
+ cols {'header': [0, 1281, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 673, 57, 358], 'toc': [1041, 208, 57, 80], 'tocbar': None, 'search': [320, 320, 10, 36], 'appearance': [743, 506, 11, 34], 'menu': None, 'h1': [320, 673, 97, 37]}
+== 1281 nope
+w 1281 hscroll False small [] clip [] off []
+ cols {'header': [0, 1281, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 673, 57, 367], 'toc': [1041, 208, 57, 80], 'tocbar': None, 'search': [320, 320, 10, 36], 'appearance': [743, 506, 11, 34], 'menu': None, 'h1': [320, 673, 97, 37]}
+== 1279 overview
+w 1279 hscroll False small [] clip [] off []
+ cols {'header': [0, 1264, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 912, 57, 1241], 'toc': None, 'tocbar': [320, 912, 57, 45], 'search': [320, 73, 10, 36], 'appearance': [726, 506, 11, 34], 'menu': None, 'h1': [320, 912, 142, 37]}
+== 1279 colours
+w 1279 hscroll False small [] clip [] off []
+ cols {'header': [0, 1264, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 912, 57, 18922], 'toc': None, 'tocbar': [320, 912, 57, 45], 'search': [320, 73, 10, 36], 'appearance': [726, 506, 11, 34], 'menu': None, 'h1': [320, 912, 142, 37]}
+== 1279 component-page-template
+w 1279 hscroll False small [] clip [] off []
+ cols {'header': [0, 1264, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 912, 57, 3105], 'toc': None, 'tocbar': [320, 912, 57, 45], 'search': [320, 73, 10, 36], 'appearance': [726, 506, 11, 34], 'menu': None, 'h1': [320, 912, 142, 37]}
+== 1279 typography
+w 1279 hscroll False small [{'n': 'Colours', 'cls': '', 'w': 47, 'h': 15}] clip [] off []
+ cols {'header': [0, 1279, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 927, 57, 358], 'toc': None, 'tocbar': None, 'search': [320, 73, 10, 36], 'appearance': [741, 506, 11, 34], 'menu': None, 'h1': [320, 927, 97, 37]}
+== 1279 nope
+w 1279 hscroll False small [] clip [] off []
+ cols {'header': [0, 1279, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 927, 57, 367], 'toc': None, 'tocbar': None, 'search': [320, 73, 10, 36], 'appearance': [741, 506, 11, 34], 'menu': None, 'h1': [320, 927, 97, 37]}
+== 1025 overview
+w 1025 hscroll False small [] clip [] off []
+ cols {'header': [0, 1010, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 658, 57, 1259], 'toc': None, 'tocbar': [320, 658, 57, 45], 'search': [320, 73, 10, 36], 'appearance': [472, 506, 11, 34], 'menu': None, 'h1': [320, 658, 142, 37]}
+== 1025 colours
+w 1025 hscroll False small [] clip [] off []
+ cols {'header': [0, 1010, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 658, 57, 21272], 'toc': None, 'tocbar': [320, 658, 57, 45], 'search': [320, 73, 10, 36], 'appearance': [472, 506, 11, 34], 'menu': None, 'h1': [320, 658, 142, 37]}
+== 1025 component-page-template
+w 1025 hscroll False small [] clip [] off []
+ cols {'header': [0, 1010, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 658, 57, 3336], 'toc': None, 'tocbar': [320, 658, 57, 45], 'search': [320, 73, 10, 36], 'appearance': [472, 506, 11, 34], 'menu': None, 'h1': [320, 658, 142, 37]}
+== 1025 typography
+w 1025 hscroll False small [{'n': 'Colours', 'cls': '', 'w': 47, 'h': 15}] clip [] off []
+ cols {'header': [0, 1025, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 673, 57, 358], 'toc': None, 'tocbar': None, 'search': [320, 73, 10, 36], 'appearance': [487, 506, 11, 34], 'menu': None, 'h1': [320, 673, 97, 37]}
+== 1025 nope
+w 1025 hscroll False small [] clip [] off []
+ cols {'header': [0, 1025, 0, 57], 'rail': [20, 252, 57, 499], 'main': [320, 673, 57, 367], 'toc': None, 'tocbar': None, 'search': [320, 73, 10, 36], 'appearance': [487, 506, 11, 34], 'menu': None, 'h1': [320, 673, 97, 37]}
+== 1023 overview
+w 1023 hscroll False small [] clip [] off []
+ cols {'header': [0, 1008, 0, 57], 'rail': None, 'main': [16, 976, 57, 1241], 'toc': None, 'tocbar': [0, 1008, 57, 45], 'search': [960, 40, 8, 40], 'appearance': None, 'menu': [8, 40, 8, 40], 'h1': [16, 976, 142, 37]}
+== 1023 colours
+w 1023 hscroll False small [] clip [] off []
+ cols {'header': [0, 1008, 0, 57], 'rail': None, 'main': [16, 976, 57, 18673], 'toc': None, 'tocbar': [0, 1008, 57, 45], 'search': [960, 40, 8, 40], 'appearance': None, 'menu': [8, 40, 8, 40], 'h1': [16, 976, 142, 37]}
+== 1023 component-page-template
+w 1023 hscroll False small [] clip [] off []
+ cols {'header': [0, 1008, 0, 57], 'rail': None, 'main': [16, 976, 57, 3125], 'toc': None, 'tocbar': [0, 1008, 57, 45], 'search': [960, 40, 8, 40], 'appearance': None, 'menu': [8, 40, 8, 40], 'h1': [16, 976, 142, 37]}
+== 1023 typography
+w 1023 hscroll False small [{'n': 'Colours', 'cls': '', 'w': 47, 'h': 15}] clip [] off []
+ cols {'header': [0, 1023, 0, 57], 'rail': None, 'main': [16, 991, 57, 358], 'toc': None, 'tocbar': None, 'search': [975, 40, 8, 40], 'appearance': None, 'menu': [8, 40, 8, 40], 'h1': [16, 991, 97, 37]}
+== 1023 nope
+w 1023 hscroll False small [] clip [] off []
+ cols {'header': [0, 1023, 0, 57], 'rail': None, 'main': [16, 991, 57, 367], 'toc': None, 'tocbar': None, 'search': [975, 40, 8, 40], 'appearance': None, 'menu': [8, 40, 8, 40], 'h1': [16, 991, 97, 37]}

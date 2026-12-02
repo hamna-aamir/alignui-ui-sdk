@@ -1,0 +1,504 @@
+{
+  "version": 1,
+  "nova": "2.1.0",
+  "generatedAt": "2026-12-02T14:29:45.128Z",
+  "project": {
+    "name": "alignui-ui-sdk",
+    "noRequester": "Alignui-ui-sdk",
+    "owner": "Hamna Amir",
+    "team": [
+      "Hamna Amir"
+    ],
+    "client": ""
+  },
+  "columns": [
+    {
+      "id": "backlog",
+      "title": "Backlog"
+    },
+    {
+      "id": "in-progress",
+      "title": "In progress"
+    },
+    {
+      "id": "in-review",
+      "title": "In review"
+    },
+    {
+      "id": "client",
+      "title": "Client approval"
+    },
+    {
+      "id": "done",
+      "title": "Done"
+    }
+  ],
+  "prdStages": [
+    {
+      "id": "draft",
+      "title": "Draft"
+    },
+    {
+      "id": "team",
+      "title": "Team review"
+    },
+    {
+      "id": "client",
+      "title": "Client"
+    },
+    {
+      "id": "approved",
+      "title": "Approved"
+    }
+  ],
+  "people": [
+    "Hamna Amir"
+  ],
+  "cards": [
+    {
+      "id": "T-001",
+      "title": "Colour tokens, light and dark",
+      "type": "feature",
+      "lane": "FULL",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-001",
+      "opened": "2026-12-02",
+      "updated": "2026-12-02",
+      "note": "Colour tokens and the Colours page are live, light and dark",
+      "summary": "Requirement 1 of R-001. Every colour variable of the AlignUI Figma file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK) in code, base palette and semantic layer, in light and dark mode (answered 2026-12-02), semantic tokens pointing at base ones as in Figma. Adds its Colours page to the /design-system docs site (R-002, shell from T-005). The Figma file is a read-only reference; design work stays in code.",
+      "brief": "Requirement 1 of R-001. Every colour variable of the AlignUI Figma file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK) in code, base palette and semantic layer, in light and dark mode (answered 2026-12-02), semantic tokens pointing at base ones as in Figma. Adds its Colours page to the /design-system docs site (R-002, shell from T-005). The Figma file is a read-only reference; design work stays in code.",
+      "acceptance": [
+        {
+          "text": "Each colour variable in the Figma file has a code token with the same name (code naming form, one written rule) and the same value, in light and dark.",
+          "done": false
+        },
+        {
+          "text": "Semantic tokens reference base tokens, not raw values, as in Figma.",
+          "done": false
+        },
+        {
+          "text": "No colour value in the code outside the token definitions.",
+          "done": false
+        },
+        {
+          "text": "The Colours docs page on /design-system shows every colour token, live, with name and value, in light and dark.",
+          "done": false
+        },
+        {
+          "text": "The 4 Figma values that look like slips are kept exactly as in Figma and flagged on the Colours page (token, mode, what Figma has, why it looks off), answered 2026-12-02 by Hamna Amir: \"do as we have in figma and like flag there\".",
+          "done": false
+        },
+        {
+          "text": "Default neutral and theme are Gray + Blue; the neutral/theme preview follows the site-wide control from T-005 (answered 2026-12-02).",
+          "done": false
+        },
+        {
+          "text": "A Figma value from a library the file has not imported is listed in the task file, not guessed.",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [
+        {
+          "kind": "design",
+          "date": "2026-12-02",
+          "name": "Hamna Amir",
+          "notes": "Approve"
+        },
+        {
+          "kind": "team",
+          "date": "2026-12-02",
+          "name": "Hamna Amir, done: \"Approve, done\" (sole teammate; CLAUDE.md lets her approve her own work)",
+          "notes": ""
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "stage": "team",
+          "text": "Hamna Amir chose \"Fix with T-005\" for the 200% text overflow at 721, 741 and 320 px (5–11 px); carried into T-005"
+        }
+      ],
+      "file": "project-management/nova/tasks/done/T-001.md",
+      "shots": [],
+      "prdTitle": "AlignUI tokens and text styles in code",
+      "moves": [
+        {
+          "date": "2026-12-02",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-02",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-02",
+          "to": "in-review"
+        },
+        {
+          "date": "2026-12-02",
+          "to": "done"
+        }
+      ],
+      "doneAt": "2026-12-02"
+    },
+    {
+      "id": "T-002",
+      "title": "Typography tokens, text styles and fonts",
+      "type": "feature",
+      "lane": "FULL",
+      "status": "INTAKE",
+      "column": "backlog",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-001",
+      "opened": "2026-12-02",
+      "updated": "2026-12-02",
+      "note": "Type tokens and text styles waiting to start",
+      "summary": "Requirement 2 of R-001. Font families, sizes, weights, line heights and letter spacing as tokens, every Figma text style of the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK) as a named style built from them, and AlignUI's fonts loading with a fallback. Adds its page to the /design-system docs site (R-002, shell from T-005).",
+      "brief": "Requirement 2 of R-001. Font families, sizes, weights, line heights and letter spacing as tokens, every Figma text style of the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK) as a named style built from them, and AlignUI's fonts loading with a fallback. Adds its page to the /design-system docs site (R-002, shell from T-005).",
+      "acceptance": [
+        {
+          "text": "Every text style in the Figma file exists in code under its name and renders with the same family, size, weight, line height and letter spacing.",
+          "done": false
+        },
+        {
+          "text": "The fonts AlignUI uses load in the app, with a fallback.",
+          "done": false
+        },
+        {
+          "text": "Its /design-system docs page shows every text style, rendered, with its values.",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-002.md",
+      "shots": [],
+      "prdTitle": "AlignUI tokens and text styles in code",
+      "moves": [
+        {
+          "date": "2026-12-02",
+          "to": "backlog"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-003",
+      "title": "Spacing, radius, shadow and other tokens",
+      "type": "feature",
+      "lane": "FULL",
+      "status": "INTAKE",
+      "column": "backlog",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-001",
+      "opened": "2026-12-02",
+      "updated": "2026-12-02",
+      "note": "Spacing, radius and shadow tokens waiting to start",
+      "summary": "Requirement 3 of R-001. Every remaining variable collection or style in the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK): spacing, radius, shadows/effects, borders and any others, as tokens, in light and dark where they differ. Adds its page to the /design-system docs site (R-002, shell from T-005).",
+      "brief": "Requirement 3 of R-001. Every remaining variable collection or style in the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK): spacing, radius, shadows/effects, borders and any others, as tokens, in light and dark where they differ. Adds its page to the /design-system docs site (R-002, shell from T-005).",
+      "acceptance": [
+        {
+          "text": "Each of these Figma variables or styles has a matching code token with the same value.",
+          "done": false
+        },
+        {
+          "text": "Shadows match the Figma effect styles layer for layer, in light and dark.",
+          "done": false
+        },
+        {
+          "text": "Its /design-system docs page shows every one of these tokens with name and value.",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-003.md",
+      "shots": [],
+      "prdTitle": "AlignUI tokens and text styles in code",
+      "moves": [
+        {
+          "date": "2026-12-02",
+          "to": "backlog"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-004",
+      "title": "UI SDK themed with the AlignUI foundations",
+      "type": "feature",
+      "lane": "FULL",
+      "status": "INTAKE",
+      "column": "backlog",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-001",
+      "opened": "2026-12-02",
+      "updated": "2026-12-02",
+      "note": "UI SDK theming waiting to start",
+      "summary": "Requirement 4 of R-001. Replace UI SDK's default styles with the AlignUI tokens from T-001 to T-003 through UI SDK's own theming (see AGENTS.md and the ui-sdk skill), without forking or patching UI SDK, in light and dark. Adds its page to the /design-system docs site (R-002, shell from T-005).",
+      "brief": "Requirement 4 of R-001. Replace UI SDK's default styles with the AlignUI tokens from T-001 to T-003 through UI SDK's own theming (see AGENTS.md and the ui-sdk skill), without forking or patching UI SDK, in light and dark. Adds its page to the /design-system docs site (R-002, shell from T-005).",
+      "acceptance": [
+        {
+          "text": "A plain UI SDK component on a page shows AlignUI colour, type, radius and focus ring, not UI SDK's defaults, in light and dark.",
+          "done": false
+        },
+        {
+          "text": "UI SDK stays at its pinned version (0.1.0-beta.23), unpatched.",
+          "done": false
+        },
+        {
+          "text": "lint, typecheck and test pass.",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-004.md",
+      "shots": [],
+      "prdTitle": "AlignUI tokens and text styles in code",
+      "moves": [
+        {
+          "date": "2026-12-02",
+          "to": "backlog"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-005",
+      "title": "Docs shell, component page template, DESIGN.md and coverage test",
+      "type": "feature",
+      "lane": "FULL",
+      "status": "DESIGN",
+      "column": "in-progress",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-002",
+      "opened": "2026-12-02",
+      "updated": "2026-12-02",
+      "note": "Paused mid-fix: 11 of 13 review fixes made, not yet re-checked",
+      "summary": "R-002. The public /design-system documentation site, modelled on the Girudo project's docs (~/Projects/armazelabs/girudo: src/app/(docs)/ and DESIGN.md, structure only, not its look), built with the AlignUI tokens and UI SDK: side rail of every page, search, an On this page list that follows scrolling, a remembered light/dark toggle, shipped in the production build. Also the component page template (live examples per variant and state, usage, do and don't), the project's DESIGN.md, and a test that fails when a component in src/components/ui has no docs page. The foundations pages' content comes from T-001 to T-004.",
+      "brief": "R-002. The public /design-system documentation site, modelled on the Girudo project's docs (~/Projects/armazelabs/girudo: src/app/(docs)/ and DESIGN.md, structure only, not its look), built with the AlignUI tokens and UI SDK: side rail of every page, search, an On this page list that follows scrolling, a remembered light/dark toggle, shipped in the production build. Also the component page template (live examples per variant and state, usage, do and don't), the project's DESIGN.md, and a test that fails when a component in src/components/ui has no docs page. The foundations pages' content comes from T-001 to T-004.",
+      "acceptance": [
+        {
+          "text": "/design-system opens in the production build with a side rail listing every docs page.",
+          "done": false
+        },
+        {
+          "text": "Search finds a page or section by name; no results says so.",
+          "done": false
+        },
+        {
+          "text": "Each page has an On this page list of its sections that follows scrolling; a direct link opens at its section.",
+          "done": false
+        },
+        {
+          "text": "A light/dark toggle switches the whole site and its live examples, and is remembered.",
+          "done": false
+        },
+        {
+          "text": "Neutral (Gray, Slate) and theme (Blue, Purple, Orange, Green) controls sit next to it, switch the whole site, and are remembered; the default is Gray + Blue (answered 2026-12-02).",
+          "done": false
+        },
+        {
+          "text": "Works at 1440 and 390, keyboard only included.",
+          "done": false
+        },
+        {
+          "text": "A documented component page template exists: live examples per variant and state, usage, do and don't.",
+          "done": false
+        },
+        {
+          "text": "At 200% text, the Colours page inside the shell doesn't scroll sideways at 721, 741 or 320 px (carried from T-001, Hamna Amir 2026-12-02: \"Fix with T-005\").",
+          "done": false
+        },
+        {
+          "text": "DESIGN.md exists and covers how tokens, text styles and components are used.",
+          "done": false
+        },
+        {
+          "text": "A test fails when a component in src/components/ui has no docs page.",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-005.md",
+      "shots": [],
+      "prdTitle": "AlignUI design system documentation site",
+      "moves": [
+        {
+          "date": "2026-12-02",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-02",
+          "to": "in-progress"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-006",
+      "title": "Project README",
+      "type": "chore",
+      "lane": "QUICK",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-02",
+      "updated": "2026-12-02",
+      "note": "README added",
+      "summary": "\"I think you haven't added readme md for this project yet please do it\"",
+      "brief": "\"I think you haven't added readme md for this project yet please do it\"",
+      "acceptance": [
+        {
+          "text": "README.md exists at the project root and says what the project is (the AlignUI design system built on UI SDK), with the AlignUI Figma file as its source of truth.",
+          "done": false
+        },
+        {
+          "text": "It lists the stack and the commands (pnpm dev on 3400, lint, typecheck, test, build) and the folders (src/theme, src/components/ui, src/screens, project-management/), each linked.",
+          "done": false
+        },
+        {
+          "text": "It points to the docs site (/design-system, being built under R-002), DESIGN.md (to come), the PRDs register, CLAUDE.md, AGENTS.md and rules/, and says in one line how work runs (PRD, design, review, build), with no crew member or agent names.",
+          "done": false
+        },
+        {
+          "text": "Every link in it resolves; nothing in it is invented (facts from CLAUDE.md, AGENTS.md, package.json, the profile and the PRDs).",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/done/T-006.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-02",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-02",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-02",
+          "to": "done"
+        }
+      ],
+      "doneAt": "2026-12-02"
+    }
+  ],
+  "prds": [
+    {
+      "id": "R-001",
+      "title": "AlignUI tokens and text styles in code",
+      "module": "foundations",
+      "status": "building",
+      "stage": "approved",
+      "requestedBy": "Hamna Amir",
+      "summary": "Every AlignUI foundation (colours, type, spacing, radius, shadows) exists in code as tokens and text styles, and UI SDK components use them instead of their default look.",
+      "source": "chat 2026-12-02 (\"I want to code/build Align UI design system in this project but on top of or using ui sdk\"); reference: AlignUI Figma file https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK",
+      "opened": "2026-12-02",
+      "updated": "2026-12-02",
+      "cards": [
+        "T-001",
+        "T-002",
+        "T-003",
+        "T-004"
+      ],
+      "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-02",
+          "name": "Hamna Amir: \"Approve\" (may approve her own until a second teammate joins; client: none)",
+          "notes": ""
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "stage": "",
+          "text": "drafted from chat for Hamna Amir"
+        },
+        {
+          "date": "2026-12-02",
+          "stage": "team",
+          "text": "Hamna Amir asked for proper design system docs: requirement 5 now points to the R-002 docs site instead of a dev-only page; approved with R-002"
+        }
+      ],
+      "body": "# AlignUI tokens and text styles in code\n\n- **Id:** R-001\n- **Status:** building\n- **Summary:** Every AlignUI foundation (colours, type, spacing, radius, shadows) exists in code as tokens and text styles, and UI SDK components use them instead of their default look.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-02 (\"I want to code/build Align UI design system in this project but on top of or using ui sdk\"); reference: AlignUI Figma file https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK\n- **Module:** foundations\n- **Opened:** 2026-12-02\n- **Updated:** 2026-12-02\n\n## Problem\nThe project has UI SDK installed with its default styles and nothing of AlignUI yet. Before any AlignUI component can be built, its foundations must exist in code, taken exactly from the AlignUI Figma file, so components never carry raw values or one-off styles.\n\n## Users\nWhoever builds AlignUI components and screens in this project, and the people using them, who expect them to look exactly like AlignUI.\n\n## Scope\n- The AlignUI Figma file is the single source of truth for every value. It is read as a reference; design work in this project stays in code (mock-ups on the project's own components).\n- Tokens: colours (base palette and the semantic layer the file defines), typography (families, sizes, weights, line heights, letter spacing), spacing, radius, shadows, and any other variable collection in the file (for example borders, blur, sizes).\n- Text styles: every text style in the file, as a named style in code.\n- Wiring: UI SDK's default styles are replaced by the AlignUI tokens, so a UI SDK component drops onto a page already in the AlignUI look.\n- Each foundation shown on its own page of the design system docs site (R-002), so the team can compare it with Figma side by side.\n\n## Out of scope\n- AlignUI components (Button, Input and the rest): later PRDs, built on these foundations.\n- Icons and illustrations.\n- Publishing the system as a package.\n\n## Requirements\n### 1. Colour tokens\nEvery colour variable in the AlignUI file exists in code with the same name and value, base palette and semantic layer alike, and semantic tokens point at the base ones the way they do in Figma.\nAcceptance:\n- [ ] Each colour variable in the Figma file has a code token with the same name (in code naming form) and the same value.\n- [ ] Semantic tokens reference base tokens, not raw values, as in Figma.\n- [ ] No colour value appears in the code outside the token definitions.\n\n### 2. Typography tokens and text styles\nFont families, sizes, weights, line heights and letter spacing as tokens, and every Figma text style as a named style built from them.\nAcceptance:\n- [ ] Every text style in the Figma file exists in code under its name and renders with the same family, size, weight, line height and letter spacing.\n- [ ] The fonts AlignUI uses load in the app, with a fallback.\n\n### 3. Spacing, radius, shadow and other tokens\nEvery remaining variable collection or style in the file (spacing, radius, shadows/effects, borders, and any others) exists as tokens.\nAcceptance:\n- [ ] Each of these Figma variables or styles has a matching code token with the same value.\n- [ ] Shadows match the Figma effect styles layer for layer.\n\n### 4. UI SDK uses the AlignUI foundations\nUI SDK's default styles are replaced by the AlignUI tokens through UI SDK's own theming, without forking or patching UI SDK.\nAcceptance:\n- [ ] A plain UI SDK component on a page shows AlignUI colour, type, radius and focus ring, not UI SDK's defaults.\n- [ ] UI SDK stays at its pinned version, unpatched.\n\n### 5. Foundations docs pages\nEach foundation has its page on the docs site from R-002 (replaces the development-only page, decided 2026-12-02).\nAcceptance:\n- [ ] Every token and text style from requirements 1 to 3 is on its docs page, live, with name and value, in light and dark.\n\n## States\n- Light and dark mode: both, every token that differs has a value in each.\n\n## Edge cases\n- A Figma variable with no clear code name (spaces, emoji, slashes): converted by one written rule, the same for all.\n- A Figma value that refers to a library the file hasn't imported: listed, not guessed.\n\n## Success measures\n- Side by side, the foundations page and the Figma file show the same values for every token and text style.\n- The first component PRD needs no new raw values.\n\n## Open questions\n- Does the first version include dark mode (if the Figma file has a dark mode), or light only? (asked 2026-12-02) → Hamna Amir: \"Light and dark\"\n\n## Approvals\n- Team: approved 2026-12-02 by Hamna Amir: \"Approve\" (may approve her own until a second teammate joins; client: none)\n\n## Cards\n- T-001 · Colour tokens, light and dark\n- T-002 · Typography tokens, text styles and fonts\n- T-003 · Spacing, radius, shadow and other tokens\n- T-004 · UI SDK themed with the AlignUI foundations\n\n## History\n- 2026-12-02 · drafted from chat for Hamna Amir\n- 2026-12-02 · team · Hamna Amir asked for proper design system docs: requirement 5 now points to the R-002 docs site instead of a dev-only page; approved with R-002",
+      "file": "project-management/requirements/modules/foundations/features/R-001-alignui-tokens-and-text-styles.md",
+      "moves": [
+        {
+          "date": "2026-12-02",
+          "to": "draft"
+        },
+        {
+          "date": "2026-12-02",
+          "to": "approved"
+        }
+      ]
+    },
+    {
+      "id": "R-002",
+      "title": "AlignUI design system documentation site",
+      "module": "foundations",
+      "status": "building",
+      "stage": "approved",
+      "requestedBy": "Hamna Amir",
+      "summary": "A public documentation site at /design-system where anyone can browse every AlignUI foundation and component, see it live in light and dark, and read how to use it.",
+      "source": "chat 2026-12-02 (\"I want you to create proper design system documentation as well like we do in other projects\"); model: the Girudo project's /design-system docs and its DESIGN.md",
+      "opened": "2026-12-02",
+      "updated": "2026-12-02",
+      "cards": [
+        "T-005",
+        "T-001",
+        "T-004"
+      ],
+      "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-02",
+          "name": "Hamna Amir: \"Approve\" (may approve her own until a second teammate joins; client: none)",
+          "notes": ""
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "stage": "",
+          "text": "drafted from chat for Hamna Amir"
+        }
+      ],
+      "body": "# AlignUI design system documentation site\n\n- **Id:** R-002\n- **Status:** building\n- **Summary:** A public documentation site at /design-system where anyone can browse every AlignUI foundation and component, see it live in light and dark, and read how to use it.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-02 (\"I want you to create proper design system documentation as well like we do in other projects\"); model: the Girudo project's /design-system docs and its DESIGN.md\n- **Module:** foundations\n- **Opened:** 2026-12-02\n- **Updated:** 2026-12-02\n\n## Problem\nTokens and components in code are only useful if people can find them and know how to use them. Without docs, the next person rebuilds what already exists or uses it wrongly.\n\n## Users\nDesigners and developers using AlignUI on UI SDK, and anyone the team sends the link to.\n\n## Scope\n- A docs site at `/design-system`, shipped in the production build, structured like Girudo's: a side rail of every page, search, an \"On this page\" list for each page, and a light/dark toggle.\n- Docs pages for the foundations from R-001 (colours, typography, spacing, radius, shadows, UI SDK theming), each showing live tokens with names and values.\n- A page template for components, so each later component PRD adds its page: live examples of every variant and state, usage notes, do and don't.\n- `DESIGN.md` at the project root: the written rules for using the system, kept in step with the docs.\n- A rule and a test that every component in `src/components/ui` has a docs page in the same change.\n\n## Out of scope\n- The component pages themselves (each comes with its component's PRD).\n- Hosting and deployment.\n\n## Requirements\n### 1. Docs shell\nAcceptance:\n- [ ] `/design-system` opens in the production build with a side rail listing every docs page.\n- [ ] Search finds a page or section by name.\n- [ ] Each page has an \"On this page\" list of its sections that follows scrolling.\n- [ ] A light/dark toggle switches the whole site and the live examples, and is remembered.\n- [ ] Works at 1440 and 390, keyboard only included.\n\n### 2. Foundations pages\nAcceptance:\n- [ ] One page per foundation (colours, typography, spacing, radius, shadows, UI SDK theming) showing every R-001 token or text style, live, with name and value, in light and dark.\n\n### 3. Component page template\nAcceptance:\n- [ ] A documented template for component pages: live examples per variant and state, usage, do and don't.\n\n### 4. DESIGN.md and the coverage rule\nAcceptance:\n- [ ] `DESIGN.md` exists and covers how tokens, text styles and components are used.\n- [ ] A test fails when a component in `src/components/ui` has no docs page.\n\n## States\nLight and dark throughout; a search with no results says so.\n\n## Edge cases\nLong token names; many tokens in one group; a page reached by a direct link opens at its section.\n\n## Open questions\n- Model the docs on Girudo's /design-system? (asked 2026-12-02) → Hamna Amir: \"Yes, like Girudo\"\n- Public or dev only? (asked 2026-12-02) → Hamna Amir: \"Shipped, public route\"\n- Order with R-001? (asked 2026-12-02) → Hamna Amir: \"New PRD R-002, shell first\"\n\n## Approvals\n- Team: approved 2026-12-02 by Hamna Amir: \"Approve\" (may approve her own until a second teammate joins; client: none)\n\n## Cards\n- T-005 · Docs shell, component page template, DESIGN.md and coverage test\n- Foundations pages: carried by R-001's cards T-001 to T-004, one page each\n\n## History\n- 2026-12-02 · drafted from chat for Hamna Amir",
+      "file": "project-management/requirements/modules/foundations/features/R-002-design-system-documentation-site.md",
+      "moves": [
+        {
+          "date": "2026-12-02",
+          "to": "draft"
+        },
+        {
+          "date": "2026-12-02",
+          "to": "approved"
+        }
+      ]
+    }
+  ]
+}

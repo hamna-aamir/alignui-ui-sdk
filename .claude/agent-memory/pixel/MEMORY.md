@@ -1,0 +1,16 @@
+# Pixel lessons
+
+- Orca's viewport resets on every navigation (reload, ?query) → run `orca viewport` again after each one, before a shot (T-001)
+- Orca's `keypress Tab` does not trigger :focus-visible → prove the focus ring from the CSS and the focus order from document.activeElement, not from a shot (T-001)
+- Figma variables via figwright when no figwright MCP tools load → `node .claude/skills/nova/engine/figwright-run.mjs <script> --file "<name>"` with get_variable_defs; resolve aliases yourself and verify the page against them (T-001)
+- A component that writes document.documentElement.dataset fails lint (react-hooks/immutability) → do the write in a module-level helper the component calls (T-001)
+- pnpm 10 rejects `pnpm -s <script>` → run `pnpm lint`, `pnpm typecheck`, `pnpm test` plainly (T-001)
+- A container query on a wrapper that holds a position: fixed child (a toast) pins that child to the wrapper → put container-type on each section, never on the page root (T-001)
+- `orca snapshot --interactive` prints refs as `ref=e123` → pass them as `--element @e123` (T-001)
+- `orca viewport` closes an open popup (select, menu) → open it after sizing and shoot with `orca screenshot` alone (T-005)
+- A CSS var holding calc() reads back as the calc string, so parseFloat gives NaN → measure the element (getBoundingClientRect) instead (T-005)
+- After hot reload, scroll and resize listeners can be stale → reload the tab before trusting a scroll-tracking check (T-005)
+- An Orca shot taken while a Drawer or Popover opens, or right after a scroll, can come out half-scale → wait ≥1 s before the shot and look at each one; drop a shot that keeps shrinking rather than ship it (T-005)
+- A modal popup that closes after you navigate restores the old scroll → navigate in onOpenChangeComplete, and point finalFocus at the target heading (T-005)
+- A jump to a section on a page that fills values in after render lands low → measure the landing on every page, and scroll again on the next frame (T-005)
+- Testing larger text by setting <html> font-size leaves em/rem media queries at 16 px → use the mock's ?text=200 (or window.__docsTextSize), which rewrites them as the browser setting does (T-005)

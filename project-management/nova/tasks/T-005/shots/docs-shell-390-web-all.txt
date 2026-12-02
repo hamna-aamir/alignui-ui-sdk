@@ -1,0 +1,124 @@
+Design QA 2026-12-02 · 390 and 360 half of the FULL pass · Orca browser, --mobile viewport set after goto and innerWidth read back; text size = html font-size 100% / 200%. cols = [left, width, top, height]
+
+## Pages at 390 / 360, 100% and 200% text (layout faults probe; 'Search docs' clip = visually-hidden label, captions = sr-only, both ignored)
+== 390 100% overview
+{"w":390,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,390,0,57],"main":[16,358,57,1567],"tocbar":[0,390,57,45],"menu":[8,40,8,40],"search":[342,40,8,40],"h1":[16,358,142,37]}}
+== 390 100% colours
+{"w":390,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs","Neutral steps in Gray and Slat","static tokens in light and dar","bg tokens in light and dark","state/faded tokens in light an","state/error tokens in light an","text tokens in light and dark","stroke tokens in light and dar"],"off":[],"cols":{"header":[0,390,0,57],"main":[16,358,57,36332],"tocbar":[0,390,57,45],"menu":[8,40,8,40],"search":[342,40,8,40],"h1":[16,358,142,37]}}
+== 390 100% component-page-template
+{"w":390,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs","Button keyboard","Button props"],"off":[],"cols":{"header":[0,390,0,57],"main":[16,358,57,4318],"tocbar":[0,390,57,45],"menu":[8,40,8,40],"search":[342,40,8,40],"h1":[16,358,142,75]}}
+== 390 100% typography
+{"w":390,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,390,0,57],"main":[16,358,57,381],"tocbar":null,"menu":[8,40,8,40],"search":[342,40,8,40],"h1":[16,358,97,37]}}
+== 390 100% ui-sdk-theming
+{"w":390,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,390,0,57],"main":[16,358,57,381],"tocbar":null,"menu":[8,40,8,40],"search":[342,40,8,40],"h1":[16,358,97,37]}}
+== 390 100% nope
+{"w":390,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,390,0,57],"main":[16,358,57,458],"tocbar":null,"menu":[8,40,8,40],"search":[342,40,8,40],"h1":[16,358,97,37]}}
+== 390 200% overview
+{"w":390,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,390,0,113],"main":[32,326,113,4300],"tocbar":[0,390,113,89],"menu":[16,32,16,80],"search":[294,80,16,80],"h1":[32,326,282,224]}}
+== 390 200% colours
+{"w":390,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs","Neutral steps in Gray and Slat","static tokens in light and dar","bg tokens in light and dark","state/faded tokens in light an","state/error tokens in light an","text tokens in light and dark","stroke tokens in light and dar"],"off":[],"cols":{"header":[0,390,0,113],"main":[32,326,113,122405],"tocbar":[0,390,113,89],"menu":[16,32,16,80],"search":[294,80,16,80],"h1":[32,326,282,75]}}
+== 390 200% component-page-template
+{"w":512,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs","Button keyboard","Button props"],"off":[],"cols":{"header":[0,390,0,113],"main":[32,326,113,10977],"tocbar":[0,390,113,89],"menu":[16,32,16,80],"search":[294,80,16,80],"h1":[32,326,282,224]}}
+== 390 200% typography
+{"w":390,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,390,0,113],"main":[32,326,113,1046],"tocbar":null,"menu":[16,32,16,80],"search":[294,80,16,80],"h1":[32,326,193,75]}}
+== 390 200% ui-sdk-theming
+{"w":390,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,390,0,113],"main":[32,326,113,1121],"tocbar":null,"menu":[16,32,16,80],"search":[294,80,16,80],"h1":[32,326,193,150]}}
+== 390 200% nope
+{"w":390,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,390,0,113],"main":[32,326,113,1158],"tocbar":null,"menu":[16,32,16,80],"search":[294,80,16,80],"h1":[32,326,193,150]}}
+== 360 100% overview
+{"w":360,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,360,0,57],"main":[16,328,57,1606],"tocbar":[0,360,57,45],"menu":[8,40,8,40],"search":[312,40,8,40],"h1":[16,328,142,37]}}
+== 360 100% colours
+{"w":360,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs","Neutral steps in Gray and Slat","static tokens in light and dar","bg tokens in light and dark","state/faded tokens in light an","state/error tokens in light an","text tokens in light and dark","stroke tokens in light and dar"],"off":[],"cols":{"header":[0,360,0,57],"main":[16,328,57,37827],"tocbar":[0,360,57,45],"menu":[8,40,8,40],"search":[312,40,8,40],"h1":[16,328,142,37]}}
+== 360 100% component-page-template
+{"w":360,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs","Button keyboard","Button props"],"off":[],"cols":{"header":[0,360,0,57],"main":[16,328,57,4337],"tocbar":[0,360,57,45],"menu":[8,40,8,40],"search":[312,40,8,40],"h1":[16,328,142,75]}}
+== 360 100% typography
+{"w":360,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,360,0,57],"main":[16,328,57,400],"tocbar":null,"menu":[8,40,8,40],"search":[312,40,8,40],"h1":[16,328,97,37]}}
+== 360 100% ui-sdk-theming
+{"w":360,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,360,0,57],"main":[16,328,57,400],"tocbar":null,"menu":[8,40,8,40],"search":[312,40,8,40],"h1":[16,328,97,37]}}
+== 360 100% nope
+{"w":360,"fs":"16px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,360,0,57],"main":[16,328,57,458],"tocbar":null,"menu":[8,40,8,40],"search":[312,40,8,40],"h1":[16,328,97,37]}}
+== 360 200% overview
+{"w":360,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,360,0,113],"main":[32,296,113,4507],"tocbar":[0,360,113,89],"menu":[16,32,16,80],"search":[264,80,16,80],"h1":[32,296,282,224]}}
+== 360 200% colours
+{"w":360,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs","Neutral steps in Gray and Slat","static tokens in light and dar","bg tokens in light and dark","state/faded tokens in light an","state/error tokens in light an","text tokens in light and dark","stroke tokens in light and dar"],"off":[],"cols":{"header":[0,360,0,113],"main":[32,296,113,130034],"tocbar":[0,360,113,89],"menu":[16,32,16,80],"search":[264,80,16,80],"h1":[32,296,282,75]}}
+== 360 200% component-page-template
+{"w":512,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs","Button keyboard","Button props"],"off":[],"cols":{"header":[0,360,0,113],"main":[32,296,113,11195],"tocbar":[0,360,113,89],"menu":[16,32,16,80],"search":[264,80,16,80],"h1":[32,296,282,224]}}
+== 360 200% typography
+{"w":372,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,360,0,113],"main":[32,296,113,1091],"tocbar":null,"menu":[16,32,16,80],"search":[264,80,16,80],"h1":[32,296,193,75]}}
+== 360 200% ui-sdk-theming
+{"w":360,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,360,0,113],"main":[32,296,113,1121],"tocbar":null,"menu":[16,32,16,80],"search":[264,80,16,80],"h1":[32,296,193,150]}}
+== 360 200% nope
+{"w":360,"fs":"32px","hscroll":false,"small":[],"nsmall":0,"clip":["Search docs"],"off":[],"cols":{"header":[0,360,0,113],"main":[32,296,113,1203],"tocbar":null,"menu":[16,32,16,80],"search":[264,80,16,80],"h1":[32,296,193,150]}}
+
+## Text runs and boxes past the viewport at 200% (pre, table wrappers and sr-only text excluded); 320/721/741 = Acceptance item 8 on Colours
+== 390 200% overview {"cw":390,"sw":390,"text":[],"boxes":[]}
+== 390 200% colours {"cw":390,"sw":390,"text":["CAPTION r422 state/faded tokens in light an","CAPTION r410 state/error tokens in light an","CAPTION r447 state/warning tokens in light ","CAPTION r484 state/information tokens in li","CAPTION r450 state/success tokens in light ","CAPTION r416 state/away tokens in light and"],"boxes":[]}
+== 390 200% component-page-template {"cw":390,"sw":512,"text":["LI r491 Run an action on this page: sa","LI r399 Go to another page: use a link","LI r468 Turn a setting on or off: use ","P r470 Name the action, so the label ","P r488 Use a vague label. OK doesn't "],"boxes":["DIV r512","H3 r512","UL r512","LI r512","dp-stage r512","dp-verdict r512"]}
+== 390 200% typography {"cw":390,"sw":390,"text":[],"boxes":[]}
+== 390 200% shadows {"cw":390,"sw":390,"text":[],"boxes":[]}
+== 390 200% ui-sdk-theming {"cw":390,"sw":390,"text":[],"boxes":[]}
+== 390 200% nope {"cw":390,"sw":390,"text":[],"boxes":[]}
+== 360 200% overview {"cw":360,"sw":360,"text":[],"boxes":[]}
+== 360 200% colours {"cw":360,"sw":360,"text":["CAPTION r375 Neutral steps in Gray and Slat","CAPTION r422 state/faded tokens in light an","CAPTION r410 state/error tokens in light an","CAPTION r364 stroke tokens in light and dar","CAPTION r447 state/warning tokens in light ","CAPTION r484 state/information tokens in li"],"boxes":[]}
+== 360 200% component-page-template {"cw":360,"sw":512,"text":["H1 r369 Component page template","LI r491 Run an action on this page: sa","LI r399 Go to another page: use a link","LI r468 Turn a setting on or off: use ","P r470 Name the action, so the label ","P r488 Use a vague label. OK doesn't "],"boxes":["DIV r512","H3 r512","UL r512","LI r512","dp-stage r512","BUTTON r377"]}
+== 360 200% typography {"cw":360,"sw":372,"text":["H1 r371 Typography"],"boxes":[]}
+== 360 200% shadows {"cw":360,"sw":360,"text":[],"boxes":[]}
+== 360 200% ui-sdk-theming {"cw":360,"sw":360,"text":[],"boxes":[]}
+== 360 200% nope {"cw":360,"sw":360,"text":[],"boxes":[]}
+== 320 200% colours {"cw":320,"sw":353,"text":["SPAN r353 Design system","H3 r329 alpha/shadow/purple","H3 r329 alpha/shadow/orange","CAPTION r375 Neutral steps in Gray and Slat","CAPTION r356 static tokens in light and dar","CAPTION r324 bg tokens in light and dark"],"boxes":["ds-brand r353","SPAN r353","TH r325","cp-name r325","cp-copy r325","cp-copy-hint r325"]}
+== 721 200% colours {"cw":721,"sw":721,"text":[],"boxes":[]}
+== 741 200% colours {"cw":741,"sw":741,"text":[],"boxes":[]}
+
+## Header at 200% text (Colours): brand vs Search
+390 200: menu [16,32,16,80] (squeezed to 32 wide) · brand [64,289] ends 353 · Search [294,80] → brand runs under Search by 59 px
+360 200: brand ends 353 · Search starts 264 → 89 px under Search
+320 200: brand ends 353 · Search starts 224 · scrollWidth 353 (page scrolls sideways, Acceptance item 8)
+100% at 390/360/320: brand [56,152] ends 208, Search starts 342/312/272: fine
+
+## Template page at 200%: overflow sources (390 and 360, scrollWidth 512)
+usage: .dp-usage DIV/H3/UL r512 · do-and-dont: LI, .dp-stage, .dp-verdict r512 · (accessibility table r461 sits in .dp-table-wrap overflow-x auto: scrolls in its box, not a fault)
+text size steps at 390: 125% sw 390 · 150% sw 390 · 175% sw 448 (usage lists) · 200% sw 512
+
+## Menu (Drawer) at 200% text
+390: sheet 0–343, pickers Gray/Green 192–400 (min-inline-size 208 px), label column 160 px; 360: sheet 0–317, Dark segment 188–334, pickers 192–400, sheet scrollWidth 400 vs clientWidth 316 (scrolls sideways); picker text cut ("Greer")
+
+## Keyboard at 390 (100% text, light, Colours)
+Shift+Tab from h1: On this page bar → Search → brand → Menu → Skip to content (order ✓)
+Menu: Enter → open, focus Close; Tab: Overview, Colours, Typography…Component page template (44 px rows), Light (40), Gray (40), Blue (40), wraps to Close (trap ✓); Esc → closed, focus on Menu ✓; a page link closes it and lands focus on the new page's h1 ✓; Back → previous page ✓
+Menu wrap fault: after Tab past Blue the sheet keeps scrollTop 80, Close at top -68 (out of view), re-read after 1.2 s unchanged (780 px tall sheet, scrollHeight 872)
+Bar: Enter → list open, focus first row; Tab walks rows (40 px); Enter on Neutral → list closed, hash #neutral, bar reads Neutral, focus h2 Neutral at top 126 (= header 57 + bar 45 + 24 ✓); Enter, Tab, Esc → list closed, focus on bar ✓
+Bar list geometry: inset left 8 px, width 390 (= --anchor-width) → 8–398 at 390 (8–368 at 360): 8 px gap on the left, 8 px off the right edge; row text at 24, bar text at 16. Same in Pixel's on-this-page-open-at-390 shot.
+Search: Enter on Search → sheet [8,374,8,406], focus field, list 351 = 45vh, rows 44, Cancel 58×40, keys footer display none; "sem" + Enter → ?page=colours#semantic, focus h2 Semantic tokens at 126 ✓; "zzz" → "No page or section is called “zzz”. Search matches page and section names, like Colours or Semantic tokens." ✓; Esc #1 clears the query, Esc #2 closes, focus on Search ✓; Tab from field → Cancel, Enter → closed, focus on Search ✓
+Note: document.hasFocus() is false in the Orca tab, so :focus-visible rings could not be read live; the ring is the global `.ds-site :focus-visible` rule (docs-shell.css:32), and the Menu, bar list and search sheet render inside .ds-site (checked: .ds-menu closest .ds-site = true).
+
+## Under 720 stacking (template, overview, not-found)
+390 / 719: Copy 58×32 on a row above the code, spec table thead hidden, td ::before "Type" ✓ · 721: back to overlay + table ✓ · Overview li one column (name 445, summary 473) ✓ · not-found actions: Search docs then Go to the overview, 310×44 each, full width ✓
+
+## Contrast at 390 (canvas-parsed, chrome + bar list + Menu + search sheet with results)
+Light/Dark segment "fails" (1.07 light, 1.18–1.23 dark) are the same false positive as at 1440 (selected fill is the indicator span). Everything else passes: lowest 6.24 light Gray, 5.81 dark Slate (Light segment), 6.69 / 7.11 / 7.13 for sub text.
+== mode=light&neutral=gray&theme=blue chrome {"n":4,"fails":[],"lowest":[{"t":"Design system","k":6.69,"need":4.5},{"t":"On this page","k":6.69,"need":4.5},{"t":"AlignUI","k":17.93,"need":4.5},{"t":"Base palette","k":17.93,"need":4.5}]}
+== mode=light&neutral=gray&theme=blue barlist {"n":6,"fails":[],"lowest":[{"t":"How colour works","k":6.69,"need":4.5},{"t":"Alpha colours","k":6.69,"need":4.5},{"t":"Neutral","k":6.69,"need":4.5},{"t":"Semantic tokens","k":6.69,"need":4.5}]}
+== mode=light&neutral=gray&theme=blue menu {"n":25,"fails":[{"t":"Light","k":1.07,"need":4.5}],"lowest":[{"t":"Light","k":1.07,"need":4.5},{"t":"Dark","k":6.24,"need":4.5},{"t":"Overview","k":6.69,"need":4.5},{"t":"Foundations","k":6.69,"need":4.5}]}
+== mode=light&neutral=gray&theme=blue search {"n":5,"fails":[],"lowest":[{"t":"Sections","k":6.69,"need":4.5},{"t":"Cancel","k":17.93,"need":4.5},{"t":"Primary","k":17.93,"need":4.5},{"t":"Pri","k":17.93,"need":4.5}]}
+== mode=dark&neutral=gray&theme=blue chrome {"n":4,"fails":[],"lowest":[{"t":"Design system","k":7.11,"need":4.5},{"t":"On this page","k":7.11,"need":4.5},{"t":"AlignUI","k":17.93,"need":4.5},{"t":"Base palette","k":17.93,"need":4.5}]}
+== mode=dark&neutral=gray&theme=blue barlist {"n":6,"fails":[],"lowest":[{"t":"How colour works","k":7.11,"need":4.5},{"t":"Alpha colours","k":7.11,"need":4.5},{"t":"Neutral","k":7.11,"need":4.5},{"t":"Semantic tokens","k":7.11,"need":4.5}]}
+== mode=dark&neutral=gray&theme=blue menu {"n":25,"fails":[{"t":"Dark","k":1.18,"need":4.5}],"lowest":[{"t":"Dark","k":1.18,"need":4.5},{"t":"Light","k":6,"need":4.5},{"t":"Overview","k":7.11,"need":4.5},{"t":"Foundations","k":7.11,"need":4.5}]}
+== mode=dark&neutral=gray&theme=blue search {"n":5,"fails":[],"lowest":[{"t":"Sections","k":7.11,"need":4.5},{"t":"Cancel","k":17.93,"need":4.5},{"t":"Primary","k":17.93,"need":4.5},{"t":"Pri","k":17.93,"need":4.5}]}
+== mode=light&neutral=slate&theme=purple chrome {"n":4,"fails":[],"lowest":[{"t":"Design system","k":7.13,"need":4.5},{"t":"On this page","k":7.13,"need":4.5},{"t":"AlignUI","k":18.73,"need":4.5},{"t":"Base palette","k":18.73,"need":4.5}]}
+== mode=light&neutral=slate&theme=purple barlist {"n":6,"fails":[],"lowest":[{"t":"How colour works","k":7.13,"need":4.5},{"t":"Alpha colours","k":7.13,"need":4.5},{"t":"Neutral","k":7.13,"need":4.5},{"t":"Semantic tokens","k":7.13,"need":4.5}]}
+== mode=light&neutral=slate&theme=purple menu {"n":25,"fails":[{"t":"Light","k":1.07,"need":4.5}],"lowest":[{"t":"Light","k":1.07,"need":4.5},{"t":"Dark","k":6.64,"need":4.5},{"t":"Overview","k":7.13,"need":4.5},{"t":"Foundations","k":7.13,"need":4.5}]}
+== mode=light&neutral=slate&theme=purple search {"n":5,"fails":[],"lowest":[{"t":"Sections","k":7.13,"need":4.5},{"t":"Cancel","k":18.73,"need":4.5},{"t":"Primary","k":18.73,"need":4.5},{"t":"Pri","k":18.73,"need":4.5}]}
+== mode=dark&neutral=slate&theme=purple chrome {"n":4,"fails":[],"lowest":[{"t":"Design system","k":7.13,"need":4.5},{"t":"On this page","k":7.13,"need":4.5},{"t":"AlignUI","k":18.73,"need":4.5},{"t":"Base palette","k":18.73,"need":4.5}]}
+== mode=dark&neutral=slate&theme=purple barlist {"n":6,"fails":[],"lowest":[{"t":"How colour works","k":7.13,"need":4.5},{"t":"Alpha colours","k":7.13,"need":4.5},{"t":"Neutral","k":7.13,"need":4.5},{"t":"Semantic tokens","k":7.13,"need":4.5}]}
+== mode=dark&neutral=slate&theme=purple menu {"n":25,"fails":[{"t":"Dark","k":1.23,"need":4.5}],"lowest":[{"t":"Dark","k":1.23,"need":4.5},{"t":"Light","k":5.81,"need":4.5},{"t":"Overview","k":7.13,"need":4.5},{"t":"Foundations","k":7.13,"need":4.5}]}
+== mode=dark&neutral=slate&theme=purple search {"n":5,"fails":[],"lowest":[{"t":"Sections","k":7.13,"need":4.5},{"t":"Cancel","k":18.73,"need":4.5},{"t":"Primary","k":18.73,"need":4.5},{"t":"Pri","k":18.73,"need":4.5}]}
+== mode=dark&neutral=gray&theme=orange chrome {"n":3,"fails":[],"lowest":[{"t":"Design system","k":7.11,"need":4.5},{"t":"On this page","k":7.11,"need":4.5},{"t":"AlignUI","k":17.93,"need":4.5}]}
+== mode=dark&neutral=gray&theme=orange barlist {"n":6,"fails":[],"lowest":[{"t":"How colour works","k":7.11,"need":4.5},{"t":"Alpha colours","k":7.11,"need":4.5},{"t":"Neutral","k":7.11,"need":4.5},{"t":"Semantic tokens","k":7.11,"need":4.5}]}
+== mode=dark&neutral=gray&theme=orange menu {"n":25,"fails":[{"t":"Dark","k":1.18,"need":4.5}],"lowest":[{"t":"Dark","k":1.18,"need":4.5},{"t":"Light","k":6,"need":4.5},{"t":"Overview","k":7.11,"need":4.5},{"t":"Foundations","k":7.11,"need":4.5}]}
+== mode=dark&neutral=gray&theme=orange search {"n":5,"fails":[],"lowest":[{"t":"Sections","k":7.11,"need":4.5},{"t":"Cancel","k":17.93,"need":4.5},{"t":"Primary","k":17.93,"need":4.5},{"t":"Pri","k":17.93,"need":4.5}]}
+== mode=light&neutral=gray&theme=green chrome {"n":4,"fails":[],"lowest":[{"t":"Design system","k":6.69,"need":4.5},{"t":"On this page","k":6.69,"need":4.5},{"t":"AlignUI","k":17.93,"need":4.5},{"t":"Base palette","k":17.93,"need":4.5}]}
+== mode=light&neutral=gray&theme=green barlist {"n":6,"fails":[],"lowest":[{"t":"How colour works","k":6.69,"need":4.5},{"t":"Alpha colours","k":6.69,"need":4.5},{"t":"Neutral","k":6.69,"need":4.5},{"t":"Semantic tokens","k":6.69,"need":4.5}]}
+== mode=light&neutral=gray&theme=green menu {"n":25,"fails":[{"t":"Light","k":1.07,"need":4.5}],"lowest":[{"t":"Light","k":1.07,"need":4.5},{"t":"Dark","k":6.24,"need":4.5},{"t":"Overview","k":6.69,"need":4.5},{"t":"Foundations","k":6.69,"need":4.5}]}
+== mode=light&neutral=gray&theme=green search {"n":5,"fails":[],"lowest":[{"t":"Sections","k":6.69,"need":4.5},{"t":"Cancel","k":17.93,"need":4.5},{"t":"Primary","k":17.93,"need":4.5},{"t":"Pri","k":17.93,"need":4.5}]}
+
+## Mechanical: lint 0 · typecheck 0 · test 15/15

@@ -1,0 +1,65 @@
+Design QA 2026-12-02 · html font-size 200% (browser text size), same pages and widths. hscroll = document scrollWidth when wider than the viewport
+== 200% 1440 overview
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-pick:1720', 'DIV:1496', 'BUTTON:1720', 'ds-swatch:1557']
+ cols {'header': [0, 1425, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 209, 113, 6769], 'toc': [945, 416, 113, 383], 'tocbar': None, 'search': [640, 42, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 209, 193, 224]}
+== 200% 1440 colours
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-pick:1720', 'DIV:1496', 'BUTTON:1720', 'ds-swatch:1557']
+ cols {'header': [0, 1425, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 209, 113, 192348], 'toc': [945, 416, 113, 551], 'tocbar': None, 'search': [640, 42, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 209, 193, 75]}
+== 200% 1440 component-page-template
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-pick:1720', 'DIV:1496', 'BUTTON:1720', 'ds-swatch:1557']
+ cols {'header': [0, 1425, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 209, 113, 12273], 'toc': [945, 416, 113, 775], 'tocbar': None, 'search': [640, 42, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 209, 193, 224]}
+== 200% 1440 nope
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-pick:1720', 'DIV:1496', 'BUTTON:1720', 'ds-swatch:1557']
+ cols {'header': [0, 1425, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 209, 113, 1397], 'toc': [945, 416, 113, 160], 'tocbar': None, 'search': [640, 42, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 209, 193, 224]}
+== 200% 1281 overview
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-pick:1382', 'BUTTON:1382', 'SPAN:1289', 'ds-pick:1720']
+ cols {'header': [0, 1266, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 50, 113, 10020], 'toc': [786, 416, 113, 383], 'tocbar': None, 'search': [640, 42, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 50, 193, 224]}
+== 200% 1281 colours
+fs 32px hscroll 1720 small [{'n': 'Copy var(--neutral-slate-0)', 'cls': 'cp-step', 'w': 17, 'h': 187}, {'n': 'Copy var(--neutral-slate-50)', 'cls': 'cp-step', 'w': 17, 'h': 187}, {'n': 'Copy var(--neutral-slate-100)', 'cls': 'cp-step', 'w': 17, 'h': 187}, {'n': 'Copy var(--neutral-slate-200)', 'cls': 'cp-step', 'w': 17, 'h': 187}] clip [] off ['ds-appearance:1720', 'ds-pick:1382', 'BUTTON:1382', 'SPAN:1289', 'ds-pick:1720']
+ cols {'header': [0, 1266, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 50, 113, 271434], 'toc': [786, 416, 113, 551], 'tocbar': None, 'search': [640, 42, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 50, 193, 75]}
+== 200% 1281 component-page-template
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-pick:1382', 'BUTTON:1382', 'SPAN:1289', 'ds-pick:1720']
+ cols {'header': [0, 1266, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 50, 113, 17413], 'toc': [786, 416, 113, 775], 'tocbar': None, 'search': [640, 42, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 50, 193, 224]}
+== 200% 1281 nope
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-pick:1382', 'BUTTON:1382', 'SPAN:1289', 'ds-pick:1720']
+ cols {'header': [0, 1266, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 50, 113, 1846], 'toc': [786, 416, 113, 160], 'tocbar': None, 'search': [640, 42, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 50, 193, 224]}
+== 200% 1279 overview
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-pick:1382', 'BUTTON:1382', 'SPAN:1289', 'ds-pick:1720']
+ cols {'header': [0, 1264, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 560, 113, 4105], 'toc': None, 'tocbar': [640, 560, 113, 89], 'search': [640, 143, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 560, 282, 150]}
+== 200% 1279 colours
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-pick:1382', 'BUTTON:1382', 'SPAN:1289', 'ds-pick:1720']
+ cols {'header': [0, 1264, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 560, 113, 139397], 'toc': None, 'tocbar': [640, 560, 113, 89], 'search': [640, 143, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 560, 282, 75]}
+== 200% 1279 component-page-template
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-pick:1382', 'BUTTON:1382', 'SPAN:1289', 'ds-pick:1720']
+ cols {'header': [0, 1264, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 560, 113, 9683], 'toc': None, 'tocbar': [640, 560, 113, 89], 'search': [640, 143, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 560, 282, 150]}
+== 200% 1279 nope
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-pick:1382', 'BUTTON:1382', 'SPAN:1289', 'ds-pick:1720']
+ cols {'header': [0, 1264, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 560, 113, 951], 'toc': None, 'tocbar': None, 'search': [640, 143, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 560, 193, 75]}
+== 200% 1025 overview
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-mode:1041', 'BUTTON:1038', 'ds-pick:1382', 'DIV:1158']
+ cols {'header': [0, 1010, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 306, 113, 5947], 'toc': None, 'tocbar': [640, 306, 113, 89], 'search': [640, 143, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 306, 282, 224]}
+== 200% 1025 colours
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-mode:1041', 'BUTTON:1038', 'ds-pick:1382', 'DIV:1158']
+ cols {'header': [0, 1010, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 306, 113, 183904], 'toc': None, 'tocbar': [640, 306, 113, 89], 'search': [640, 143, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 306, 282, 75]}
+== 200% 1025 component-page-template
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-mode:1041', 'BUTTON:1038', 'ds-pick:1382', 'DIV:1158']
+ cols {'header': [0, 1010, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 306, 113, 10976], 'toc': None, 'tocbar': [640, 306, 113, 89], 'search': [640, 143, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 306, 282, 224]}
+== 200% 1025 nope
+fs 32px hscroll 1720 small [] clip [] off ['ds-appearance:1720', 'ds-mode:1041', 'BUTTON:1038', 'ds-pick:1382', 'DIV:1158']
+ cols {'header': [0, 1010, 0, 113], 'rail': [40, 504, 113, 787], 'main': [640, 306, 113, 1110], 'toc': None, 'tocbar': None, 'search': [640, 143, 20, 72], 'appearance': [736, 984, 24, 64], 'menu': None, 'h1': [640, 306, 193, 150]}
+== 200% 1023 overview
+fs 32px hscroll False small [] clip [] off []
+ cols {'header': [0, 1008, 0, 113], 'rail': None, 'main': [32, 944, 113, 2661], 'toc': None, 'tocbar': [0, 1008, 113, 89], 'search': [912, 80, 16, 80], 'appearance': None, 'menu': [16, 80, 16, 80], 'h1': [32, 944, 282, 75]}
+== 200% 1023 colours
+fs 32px hscroll False small [] clip [] off []
+ cols {'header': [0, 1008, 0, 113], 'rail': None, 'main': [32, 944, 113, 52744], 'toc': None, 'tocbar': [0, 1008, 113, 89], 'search': [912, 80, 16, 80], 'appearance': None, 'menu': [16, 80, 16, 80], 'h1': [32, 944, 282, 75]}
+== 200% 1023 component-page-template
+fs 32px hscroll False small [] clip [] off []
+ cols {'header': [0, 1008, 0, 113], 'rail': None, 'main': [32, 944, 113, 7477], 'toc': None, 'tocbar': [0, 1008, 113, 89], 'search': [912, 80, 16, 80], 'appearance': None, 'menu': [16, 80, 16, 80], 'h1': [32, 944, 282, 75]}
+== 200% 1023 nope
+fs 32px hscroll False small [] clip [] off []
+ cols {'header': [0, 1023, 0, 113], 'rail': None, 'main': [32, 959, 113, 779], 'toc': None, 'tocbar': None, 'search': [927, 80, 16, 80], 'appearance': None, 'menu': [16, 80, 16, 80], 'h1': [32, 959, 193, 75]}
+
+125% / 150% at 1440 1281 1279 1025 (overview):
+125%: 1025 hscroll 1086 (appearance controls end at 1086); 1440/1281/1279 ok, 1281 main 506 wide
+150%: 1281/1279/1025 hscroll 1297; 1281 main 354 wide, search button 32 px wide
