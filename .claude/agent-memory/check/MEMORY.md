@@ -19,3 +19,8 @@
 - Figma compare in an Orca Check job → figwright works through the runner even with no MCP tools in the tab: `node .claude/skills/nova/engine/figwright-run.mjs <script>`; get_styles + scan_text_nodes (textCase), get_node has no openTypeFeatures (T-002)
 - Fonts Loading state → in a same-origin iframe, patch HTMLHeadElement.prototype.append before the module runs to point the font CSS at a local server that never answers; Orca screenshots don't paint iframes, so record it as text (T-002)
 - Stacked table at 320@200 → walk every state (font failed too): a nowrap status word only overflowed in the failed state (T-002)
+- Fallback-face ruling → measure the pangram width per class with the fallback stack forced against the loaded font, then compare specimen heights loaded against ?fonts=fail across widths; a family sharing another's fallback shows up at once (T-002)
+- orca eval of window.__out → the JSON value comes back as the string "null" while pending, so a poll loop must test for "null" too, not only None (T-002)
+- Shadow/effect order question → export a focus-ring node with figwright save_screenshots at ×4 and read the ring pixels with a small zlib PNG decoder (no PIL here): an opaque inner ring proves Figma's last effect is on top (T-003)
+- Iframe walk in a visible Orca tab → reads after ~2 s can be moved by someone scrolling the tab; sample at 100 ms and over time before calling a direct link broken (T-003)
+- Holding or delaying fonts on a Vite dev page → also patch Element.prototype.insertAdjacentElement in the iframe: Vite adds later styles with it, appendChild alone replaces nothing (T-002)

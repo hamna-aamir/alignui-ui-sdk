@@ -1,0 +1,380 @@
+/*
+ * The Spacing, Radius, Shadows, Gradients and Layout grids pages (T-003 draft). Page and section metrics come from
+ * docs-page.css, like every docs page; page text uses the docs roles. Page spacing stays on --s (UI SDK's 4 px step),
+ * as on Colours and Typography; only the samples use the tokens they show.
+ */
+
+/* The token name: code name first (copies var(--name)), Figma name under it, as on Colours. */
+.fp-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--s) * 0.5);
+  min-inline-size: 0;
+  scroll-margin-block: calc(var(--docs-header-offset, 0px) + var(--s) * 6);
+}
+
+.fp-copy {
+  display: inline-flex;
+  max-inline-size: 100%;
+  min-block-size: calc(var(--s) * 6); /* 24 px: the web's minimum target (WCAG 2.2 2.5.8) */
+  align-items: center;
+  gap: calc(var(--s) * 2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-strong-950);
+  font: inherit;
+  cursor: pointer;
+  scroll-margin-block: calc(var(--docs-header-offset, 0px) + var(--s) * 6);
+}
+
+/* .fp-page: beats docs-page.css's `.dp-page li code` chip; a name is text, not a pill. */
+.fp-page .fp-copy code {
+  padding: 0;
+  background: none;
+  font-family: var(--ui-font-mono);
+  font-size: var(--docs-type-small);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.fp-copy-hint {
+  color: var(--text-sub-600);
+  font-size: var(--docs-type-small);
+  opacity: 0;
+}
+
+.fp-copy:focus-visible .fp-copy-hint,
+.fp-copy[data-copied] .fp-copy-hint {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .fp-copy:hover .fp-copy-hint {
+    opacity: 1;
+  }
+}
+
+.fp-copy[data-copied] .fp-copy-hint {
+  color: var(--state-success-dark);
+}
+
+.fp-figma {
+  color: var(--text-sub-600);
+  font-size: var(--docs-type-small);
+  overflow-wrap: anywhere;
+}
+
+/* A Figma value that breaks its group's pattern: the same flag as on Colours. */
+.fp-flag {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 0.5);
+  max-inline-size: 72ch;
+  margin: calc(var(--s) * 1.5) 0 0;
+  padding-inline-start: calc(var(--s) * 3);
+  border-inline-start: 2px solid var(--state-warning-base);
+  color: var(--text-sub-600);
+}
+
+.fp-flag b {
+  color: var(--text-strong-950);
+  font-weight: 500;
+}
+
+.fp-value {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fp-value span {
+  color: var(--text-sub-600);
+}
+
+.fp-differs {
+  margin: 0;
+  color: var(--state-error-dark);
+}
+
+.fp-small {
+  margin: 0;
+  color: var(--text-sub-600);
+  font-size: var(--docs-type-small);
+}
+
+/* Spacing: the bar is the token's length; zero is a hairline so the row isn't empty. */
+.fp-bar {
+  display: block;
+  block-size: calc(var(--s) * 4);
+  margin-block-start: calc(var(--s) * 1);
+  background: var(--primary-base);
+}
+
+.fp-bar[data-zero] {
+  inline-size: 1px !important;
+  background: var(--stroke-sub-300);
+}
+
+/* Radius: a 64 px box with the token on every corner; a square that shrinks to its cell (320 px at 200% text). */
+.fp-corner {
+  display: block;
+  inline-size: 4rem;
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 1px solid var(--stroke-sub-300);
+  background: var(--bg-weak-50);
+}
+
+/* Shadows and gradients: one item each, the sample in light and dark side by side. */
+.fp-items {
+  display: grid;
+  gap: calc(var(--s) * 10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Columns sized in rem, so larger text gives fewer columns instead of narrower ones. */
+.fp-items[data-cols='3'] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: calc(var(--s) * 8) calc(var(--s) * 6);
+}
+
+.fp-items[data-cols='4'] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: calc(var(--s) * 8) calc(var(--s) * 6);
+}
+
+.fp-item {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+  min-inline-size: 0;
+}
+
+/* In a grid of items, a name that wraps to two lines still leaves every sample on one line with its neighbours'. */
+.fp-items[data-cols] .fp-item {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+  row-gap: calc(var(--s) * 3);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: calc(var(--s) * 2);
+}
+
+/* data-mode on the surface re-resolves every colour token inside it in that mode. */
+.fp-surface {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the card shrinks with the surface at large text, never past it */
+  place-items: center;
+  padding: calc(var(--s) * 12) calc(var(--s) * 6);
+  overflow: clip;
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  color: var(--text-sub-600);
+}
+
+.fp-surface-label {
+  position: absolute;
+  inset-block-start: calc(var(--s) * 2);
+  inset-inline-start: calc(var(--s) * 3);
+  font-size: var(--docs-type-small);
+}
+
+.fp-card {
+  display: block;
+  inline-size: 10rem;
+  max-inline-size: 100%;
+  block-size: 5rem;
+  box-sizing: border-box;
+  /* Forced-colours mode drops box-shadow: the transparent border still draws an edge there. */
+  border: 1px solid transparent;
+  border-radius: var(--radius-12);
+  background: var(--bg-white-0);
+}
+
+.fp-items[data-cols] .fp-surface {
+  padding: calc(var(--s) * 8) calc(var(--s) * 3) calc(var(--s) * 4);
+}
+
+.fp-swatch {
+  display: block;
+  inline-size: 100%;
+  block-size: 3.5rem;
+  border-radius: var(--radius-10);
+}
+
+.fp-paints {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 1);
+  margin: 0;
+  font-size: var(--docs-type-small);
+}
+
+.fp-paints div {
+  display: flex;
+  gap: calc(var(--s) * 2);
+}
+
+.fp-paints dt {
+  flex: none;
+  min-inline-size: 4em;
+  color: var(--text-sub-600);
+}
+
+.fp-paints dd {
+  margin: 0;
+}
+
+.fp-paints code {
+  font-family: var(--ui-font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* A shadow's layers, top first. A hidden layer's row keeps full-contrast text (WCAG 1.4.3);
+   its "hidden in Figma, not drawn" label marks it. */
+.fp-layers {
+  font-size: var(--docs-type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.fp-layers :is(th, td) {
+  padding-block: calc(var(--s) * 1);
+}
+
+.fp-hidden {
+  white-space: normal;
+}
+
+.fp-layer-colour {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--s) * 2);
+}
+
+.fp-page :is(.fp-layer-colour, .fp-paints) code {
+  padding: 0;
+  background: none;
+}
+
+.fp-layer-colour code {
+  font-family: var(--ui-font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* The layer's colour at its real alpha over a fixed ground, white half and black half
+   (static tokens, the same in both modes), ringed, so a faint or dark layer shows in light and dark. */
+.fp-chip {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background:
+    linear-gradient(var(--chip), var(--chip)),
+    linear-gradient(to right, var(--static-static-white) 50%, var(--static-static-black) 50%);
+  box-shadow: 0 0 0 1px var(--stroke-sub-300);
+}
+
+.fp-flagged {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+  max-inline-size: 80ch;
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+  color: var(--text-sub-600);
+}
+
+/* Layout grids: the 1440 frame scaled to the column. */
+.fp-grid {
+  position: relative;
+  aspect-ratio: 1440 / 160;
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.fp-grid-region {
+  position: absolute;
+  inset-block: 0;
+  background: var(--bg-soft-200);
+}
+
+.fp-grid-col {
+  position: absolute;
+  inset-block: 0;
+  background: var(--alpha-primary-alpha-16);
+}
+
+/* Copied, or couldn't copy: a note at the foot of the screen, as on Typography. */
+.fp-copy-status:empty {
+  display: none;
+}
+
+.fp-copy-status {
+  position: fixed;
+  inset-block-end: calc(var(--s) * 6);
+  inset-inline: 0;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - var(--s) * 8);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: calc(var(--s) * 2) calc(var(--s) * 4);
+  background: var(--bg-strong-950);
+  color: var(--text-white-0);
+  text-align: center;
+}
+
+.fp-copy:focus-visible {
+  outline: var(--docs-focus);
+  outline-offset: 2px;
+}
+
+/* Under 45em (720 px at the default text size), the docs pages' break. */
+@media (width < 45em) {
+  .fp-value {
+    white-space: normal;
+  }
+
+  /*
+   * A shadow's layers: one wrapped line per layer (number, type, X, Y, blur, spread), its colour under it, instead of
+   * seven labelled rows each; 27 shadows of 1–9 layers would otherwise run to hundreds of rows on a phone.
+   */
+  .fp-page .fp-layers[data-stack] tr {
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: calc(var(--s) * 1) calc(var(--s) * 4);
+  }
+
+  .fp-page .fp-layers[data-stack] tbody th::before {
+    content: 'Layer ';
+  }
+
+  .fp-page .fp-layers[data-stack] td {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: calc(var(--s) * 1.5);
+  }
+
+  .fp-page .fp-layers[data-stack] td[data-label='Type'],
+  .fp-page .fp-layers[data-stack] td[data-label='Colour'] {
+    flex-basis: 100%;
+  }
+
+  .fp-page .fp-layers[data-stack] td[data-label='Type']::before {
+    content: none;
+  }
+}
+
+/* Links inside the flagged list keep a 24 px target (WCAG 2.2 2.5.8) without changing the line. */
+.fp-flagged a {
+  padding-block: 0.375em;
+  scroll-margin-block: calc(var(--docs-header-offset, 0px) + var(--s) * 6);
+}

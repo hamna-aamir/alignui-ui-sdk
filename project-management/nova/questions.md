@@ -5,12 +5,17 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 
 ## Open
 
+
 <!-- - <YYYY-MM-DD> · <id> · <question> · options: <a> / <b> -->
 
 
 
 ## Answered
 
+- 2026-12-03 · T-003, T-004 · Design gate for token cards? → Hamna Amir: "you can build tokens directly without me approving it"
+- 2026-12-03 · T-003 · Template/* image paint styles as tokens? → Hamna Amir: "Leave them out"
+- 2026-12-03 · T-003 · Layout grid styles? → Hamna Amir: "thier own page" (tokens, own Layout grids page)
+- 2026-12-03 · T-003 · Where do gradients show? → Hamna Amir: "Own Gradients page" (Foundations, after Shadows)
 - 2026-12-03 · T-002 · Approve the Typography design? → Hamna Amir: "Approve"
 - 2026-12-03 · T-005 · Approve the docs site design? → Hamna Amir: "Approve"
 <!-- - <YYYY-MM-DD> · <id> · <question> → <name>: "<their words>" -->

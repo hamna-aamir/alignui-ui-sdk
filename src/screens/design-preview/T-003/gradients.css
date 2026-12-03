@@ -1,0 +1,52 @@
+/*
+ * AlignUI gradient tokens (T-003 draft, goes to src/theme). Values are the AlignUI Figma file's, as they are;
+ * generated from the Figma read by project-management/nova/tasks/T-003/spikes/gen.mjs.
+ * One background-image per Figma paint style, top layer first (Figma lists the bottom first). A solid layer is
+ * written as a flat gradient so the value works as a background-image; paint opacity is multiplied into the stops.
+ */
+:root,
+[data-mode] {
+  --gradient-fancy-neutral-default:
+    linear-gradient(180deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0) 100%),
+    linear-gradient(var(--bg-strong-950), var(--bg-strong-950)); /* fancy/neutral/default */
+  --gradient-fancy-neutral-hover:
+    linear-gradient(180deg, rgb(255 255 255 / 0.24) 0%, rgb(255 255 255 / 0) 100%),
+    linear-gradient(var(--bg-strong-950), var(--bg-strong-950)); /* fancy/neutral/hover */
+  --gradient-fancy-neutral-focus:
+    linear-gradient(180deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.16) 100%),
+    linear-gradient(var(--bg-strong-950), var(--bg-strong-950)); /* fancy/neutral/focus */
+  --gradient-fancy-primary-default:
+    linear-gradient(180deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0) 100%),
+    linear-gradient(var(--primary-base), var(--primary-base)); /* fancy/primary/default */
+  --gradient-fancy-primary-hover:
+    linear-gradient(180deg, rgb(255 255 255 / 0.24) 0%, rgb(255 255 255 / 0) 100%),
+    linear-gradient(var(--primary-base), var(--primary-base)); /* fancy/primary/hover */
+  --gradient-fancy-primary-focus:
+    linear-gradient(180deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.16) 100%),
+    linear-gradient(var(--primary-base), var(--primary-base)); /* fancy/primary/focus */
+  --gradient-fancy-error-default:
+    linear-gradient(180deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0) 100%),
+    linear-gradient(var(--state-error-base), var(--state-error-base)); /* fancy/error/default */
+  --gradient-fancy-error-hover:
+    linear-gradient(180deg, rgb(255 255 255 / 0.24) 0%, rgb(255 255 255 / 0) 100%),
+    linear-gradient(var(--state-error-base), var(--state-error-base)); /* fancy/error/hover */
+  --gradient-fancy-error-focus:
+    linear-gradient(180deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.16) 100%),
+    linear-gradient(var(--state-error-base), var(--state-error-base)); /* fancy/error/focus */
+  --gradient-linear-12:
+    linear-gradient(180deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0) 100%); /* linear/12 */
+  --gradient-linear-24:
+    linear-gradient(180deg, rgb(255 255 255 / 0.24) 0%, rgb(255 255 255 / 0) 100%); /* linear/24 */
+  --gradient-linear-36:
+    linear-gradient(180deg, rgb(255 255 255 / 0.36) 0%, rgb(255 255 255 / 0) 100%); /* linear/36 */
+  --gradient-linear-48:
+    linear-gradient(180deg, rgb(255 255 255 / 0.48) 0%, rgb(255 255 255 / 0) 100%); /* linear/48 */
+  --gradient-linear-60:
+    linear-gradient(180deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0) 100%); /* linear/60 */
+  --gradient-linear-72:
+    linear-gradient(180deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0) 100%); /* linear/72 */
+  --gradient-linear-84:
+    linear-gradient(180deg, rgb(255 255 255 / 0.84) 0%, rgb(255 255 255 / 0) 100%); /* linear/84 */
+  --gradient-linear-96:
+    linear-gradient(180deg, rgb(255 255 255 / 0.96) 0%, rgb(255 255 255 / 0) 100%); /* linear/96 */
+}

@@ -1,0 +1,25 @@
+spacing 390 100%: 14 focusable, under pinned 1, off screen 0
+spacing 390 200%: 14 focusable, under pinned 1, off screen 0
+spacing 320 100%: 14 focusable, under pinned 1, off screen 0
+spacing 320 200%: 14 focusable, under pinned 1, off screen 0
+radius 390 100%: 13 focusable, under pinned 1, off screen 0
+radius 390 200%: 13 focusable, under pinned 1, off screen 0
+radius 320 100%: 13 focusable, under pinned 1, off screen 0
+radius 320 200%: 13 focusable, under pinned 1, off screen 0
+shadows 390 100%: 30 focusable, under pinned 1, off screen 0
+shadows 390 200%: 37 focusable, under pinned 1, off screen 0
+shadows 320 100%: 30 focusable, under pinned 1, off screen 0
+shadows 320 200%: 37 focusable, under pinned 1, off screen 0
+gradients 390 100%: 18 focusable, under pinned 1, off screen 0
+gradients 390 200%: 18 focusable, under pinned 1, off screen 0
+gradients 320 100%: 18 focusable, under pinned 1, off screen 0
+gradients 320 200%: 18 focusable, under pinned 1, off screen 0
+layout-grids 390 100%: 20 focusable, under pinned 1, off screen 0
+layout-grids 390 200%: 20 focusable, under pinned 1, off screen 0
+layout-grids 320 100%: 20 focusable, under pinned 1, off screen 0
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,json;print(json.load(sys.stdin)['result']['result'])
+                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'result'
+layout-grids 320 200%: 

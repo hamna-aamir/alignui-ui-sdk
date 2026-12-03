@@ -1,0 +1,1 @@
+- [Token design gate waived](feedback_token_design_gate.md) — token cards: Nova approves design after QA, no wait for Hamna

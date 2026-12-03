@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.1.0",
-  "generatedAt": "2026-12-03T11:33:47.468Z",
+  "generatedAt": "2026-12-03T13:36:18.067Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -150,14 +150,14 @@
       "title": "Typography tokens, text styles and fonts",
       "type": "feature",
       "lane": "FULL",
-      "status": "DESIGN",
-      "column": "in-progress",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-001",
       "opened": "2026-12-02",
       "updated": "2026-12-03",
-      "note": "Typography design passed review with 1 small fix left",
+      "note": "Typography tokens, the 34 text styles, the four AlignUI fonts and the Typography page are live",
       "summary": "Requirement 2 of R-001. Font families, sizes, weights, line heights and letter spacing as tokens, every Figma text style of the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK) as a named style built from them, and AlignUI's fonts loading with a fallback. Adds its page to the /design-system docs site (R-002, shell from T-005).",
       "brief": "Requirement 2 of R-001. Font families, sizes, weights, line heights and letter spacing as tokens, every Figma text style of the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK) as a named style built from them, and AlignUI's fonts loading with a fallback. Adds its page to the /design-system docs site (R-002, shell from T-005).\n\nFor the team and anyone building AlignUI screens, when they need the right text style. The Typography page sits in the T-005 docs shell like Colours: every style rendered with its name and values, in light and dark, at 1440 and 390, holding at 100–200% text. States: default, dark, a font that fails to load (the fallback shows and is named), a direct link to a section. The docs shell's own local type scale already maps to these styles (T-005 hand-off, D-Y1); swapping it is not part of this card.",
       "acceptance": [
@@ -174,12 +174,41 @@
           "done": false
         }
       ],
-      "whereToSee": [],
-      "approvals": [],
-      "history": [],
-      "file": "project-management/nova/tasks/T-002.md",
+      "whereToSee": [
+        {
+          "label": "Typography page (local dev)",
+          "url": "http://localhost:3400/design-system/typography"
+        },
+        {
+          "label": "Font failed state",
+          "url": "http://localhost:3400/design-system/typography?fonts=fail"
+        }
+      ],
+      "approvals": [
+        {
+          "kind": "design",
+          "date": "2026-12-03",
+          "name": "Hamna Amir",
+          "notes": "Approve"
+        },
+        {
+          "kind": "team",
+          "date": "2026-12-03",
+          "name": "Hamna Amir",
+          "notes": "Approve, done",
+          "route": "done"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-03",
+          "stage": "team",
+          "text": "Hamna Amir asked for changes: \"i want same font family align ui is using in figma\" / \"decide what you need to do but make sure in code we are using same fonts\" → the 6 Title styles use a real 'Inter Display' family in code (the Inter Display font files, with their own sized fallback), not Inter at opsz 32"
+        }
+      ],
+      "file": "project-management/nova/tasks/done/T-002.md",
       "shots": [
-        "project-management/nova/tasks/T-002/shots/dqa-fonts-table-sideways-at-320-text-200-font-failed-web-light.jpg"
+        "project-management/nova/tasks/done/T-002/shots/dqa-fonts-table-sideways-at-320-text-200-font-failed-web-light.jpg"
       ],
       "prdTitle": "AlignUI tokens and text styles in code",
       "moves": [
@@ -190,25 +219,33 @@
         {
           "date": "2026-12-03",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-03",
+          "to": "in-review"
+        },
+        {
+          "date": "2026-12-03",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-03"
     },
     {
       "id": "T-003",
       "title": "Spacing, radius, shadow and other tokens",
       "type": "feature",
       "lane": "FULL",
-      "status": "INTAKE",
-      "column": "backlog",
-      "badge": "",
+      "status": "DESIGN GATE",
+      "column": "in-progress",
+      "badge": "Waiting on team",
       "requestedBy": "Hamna Amir",
       "prd": "R-001",
       "opened": "2026-12-02",
-      "updated": "2026-12-02",
-      "note": "Spacing, radius and shadow tokens waiting to start",
+      "updated": "2026-12-03",
+      "note": "Design approved, hand-off written; build starts next session",
       "summary": "Requirement 3 of R-001. Every remaining variable collection or style in the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK): spacing, radius, shadows/effects, borders and any others, as tokens, in light and dark where they differ. Adds its page to the /design-system docs site (R-002, shell from T-005).",
-      "brief": "Requirement 3 of R-001. Every remaining variable collection or style in the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK): spacing, radius, shadows/effects, borders and any others, as tokens, in light and dark where they differ. Adds its page to the /design-system docs site (R-002, shell from T-005).",
+      "brief": "Requirement 3 of R-001. Every remaining variable collection or style in the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK): spacing, radius, shadows/effects, borders and any others, as tokens, in light and dark where they differ. Adds its page to the /design-system docs site (R-002, shell from T-005).\n\nIncludes the fancy/* and linear/* gradient paint styles (answered 2026-12-02, questions.md). For the team and anyone building AlignUI screens, when they need the right spacing, radius, shadow or gradient. Each group gets its page (or section) in the T-005 docs shell like Colours and Typography: every token shown with its name, value and a visual sample (a spacing bar, a radiused box, a shadowed card, a gradient swatch), copyable name first, in light and dark, at 1440 and 390, holding at 100–200% text with no sideways scroll. States: default, dark, a direct link to a section, copy done/refused. Values are Figma's as they are; a value that looks like a slip is copied and flagged, as in T-001. Wiring these tokens into UI SDK is T-004, not this card. Answered 2026-12-03 by Hamna Amir: the 20 Template/* image paints are left out (\"Leave them out\"); the 4 layout grid styles are tokens on their own Layout grids page (\"thier own page\"); gradients get their own Gradients page in Foundations after Shadows.",
       "acceptance": [
         {
           "text": "Each of these Figma variables or styles has a matching code token with the same value.",
@@ -225,14 +262,33 @@
       ],
       "whereToSee": [],
       "approvals": [],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-03",
+          "stage": "team",
+          "text": "Hamna Amir waived the design gate for token work: \"you can build tokens directly without me approving it\"  then \"the foundation tokens\", \"for now\" (Design QA still runs; Nova approves the design after its check)"
+        }
+      ],
       "file": "project-management/nova/tasks/T-003.md",
-      "shots": [],
+      "shots": [
+        "project-management/nova/tasks/T-003/shots/check-figma-130-556-primary-focus@4x.png",
+        "project-management/nova/tasks/T-003/shots/gradients-1440.jpg",
+        "project-management/nova/tasks/T-003/shots/layout-grids-1440.jpg",
+        "project-management/nova/tasks/T-003/shots/radius-320-200.jpg",
+        "project-management/nova/tasks/T-003/shots/radius-copied-1440.jpg",
+        "project-management/nova/tasks/T-003/shots/radius-copy-1440.jpg",
+        "project-management/nova/tasks/T-003/shots/radius-copy-refused-1440.jpg",
+        "project-management/nova/tasks/T-003/shots/shadows-card-390-200.jpg"
+      ],
       "prdTitle": "AlignUI tokens and text styles in code",
       "moves": [
         {
           "date": "2026-12-02",
           "to": "backlog"
+        },
+        {
+          "date": "2026-12-03",
+          "to": "in-progress"
         }
       ],
       "doneAt": ""
@@ -268,7 +324,13 @@
       ],
       "whereToSee": [],
       "approvals": [],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-03",
+          "stage": "team",
+          "text": "Hamna Amir waived the design gate for token work: \"you can build tokens directly without me approving it\"  then \"the foundation tokens\", \"for now\" (Design QA still runs; Nova approves the design after its check)"
+        }
+      ],
       "file": "project-management/nova/tasks/T-004.md",
       "shots": [],
       "prdTitle": "AlignUI tokens and text styles in code",

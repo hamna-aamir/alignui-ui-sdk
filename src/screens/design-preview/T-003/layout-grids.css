@@ -1,0 +1,30 @@
+/*
+ * AlignUI layout grid tokens (T-003 draft, goes to src/theme). Values are the AlignUI Figma file's, as they are;
+ * generated from the Figma read by project-management/nova/tasks/T-003/spikes/gen.mjs.
+ * One group per Figma grid style, all drawn at 1440; sizes in rem like spacing. Hidden Figma layers are not tokens.
+ */
+:root {
+  /* Sidebar Collapsed (1440) */
+  --grid-sidebar-collapsed-columns: 12;
+  --grid-sidebar-collapsed-gutter: 1.5rem;
+  --grid-sidebar-collapsed-column-width: 5.375rem;
+  --grid-sidebar-collapsed-offset: 7rem;
+  --grid-sidebar-collapsed-sidebar-width: 5rem;
+  /* Sidebar Expanded (1440) */
+  --grid-sidebar-expanded-columns: 12;
+  --grid-sidebar-expanded-gutter: 1.5rem;
+  --grid-sidebar-expanded-column-width: 4.375rem;
+  --grid-sidebar-expanded-offset: 19rem;
+  --grid-sidebar-expanded-sidebar-width: 17rem;
+  /* Sidebar & Submenu (1440) */
+  --grid-sidebar-and-submenu-columns: 12;
+  --grid-sidebar-and-submenu-gutter: 1.5rem;
+  --grid-sidebar-and-submenu-column-width: 4rem;
+  --grid-sidebar-and-submenu-offset: 23.5rem;
+  --grid-sidebar-and-submenu-sidebar-width: 21.5rem;
+  /* Topbar (1440) */
+  --grid-topbar-columns: 12;
+  --grid-topbar-gutter: 1.5rem;
+  --grid-topbar-column-width: 5rem;
+  --grid-topbar-margin: 2.75rem;
+}

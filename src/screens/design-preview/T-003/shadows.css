@@ -1,0 +1,153 @@
+/*
+ * AlignUI shadow tokens (T-003 draft, goes to src/theme). Values are the AlignUI Figma file's, as they are;
+ * generated from the Figma read by project-management/nova/tasks/T-003/spikes/gen.mjs.
+ * One box-shadow per Figma effect style, layer for layer, in px as Figma draws them. Figma lists the bottom layer
+ * first; CSS draws the first shadow on top, so each list is Figma's reversed. A layer bound to a colour token takes
+ * var(--token), so it changes in dark; the rest are Figma's raw colours in both modes. Hidden Figma layers are left out.
+ */
+:root,
+[data-mode] {
+  --box-shadow-regular-shadow-x-small:
+    0px 1px 2px 0px rgb(10 13 20 / 0.03); /* regular-shadow/x-small */
+  --box-shadow-regular-shadow-medium:
+    0px 16px 32px -12px rgb(14 18 27 / 0.1); /* regular-shadow/medium */
+  --box-shadow-card-shadow-large:
+    0px 20px 20px -10px var(--shadow-gray-shadow-4),
+    0px 10px 10px -5px var(--shadow-gray-shadow-4),
+    0px 6px 6px -3px var(--shadow-gray-shadow-4),
+    0px 3px 3px -1.5px var(--shadow-gray-shadow-4),
+    0px 1px 1px -0.5px var(--shadow-gray-shadow-4),
+    0px 0px 0px 1px var(--shadow-gray-shadow-8),
+    inset 0px -1px 1px -0.5px var(--shadow-gray-shadow-6); /* card-shadow/large */
+  --box-shadow-custom-shadows-large:
+    inset 0px -1px 1px -0.5px rgb(51 51 51 / 0.06),
+    0px 0px 0px 1px rgb(51 51 51 / 0.04),
+    0px 1px 1px 0.5px rgb(51 51 51 / 0.04),
+    0px 3px 3px -1.5px rgb(51 51 51 / 0.02),
+    0px 6px 6px -3px rgb(51 51 51 / 0.04),
+    0px 12px 12px -6px rgb(51 51 51 / 0.04),
+    0px 24px 24px -12px rgb(51 51 51 / 0.04),
+    0px 48px 48px -24px rgb(51 51 51 / 0.04),
+    0px 96px 96px -32px rgb(51 51 51 / 0.06); /* custom-shadows/large */
+  --box-shadow-custom-shadows-medium:
+    0px 1px 1px 0.5px rgb(51 51 51 / 0.04),
+    0px 3px 3px -1.5px rgb(51 51 51 / 0.02),
+    0px 6px 6px -3px rgb(51 51 51 / 0.04),
+    0px 12px 12px -6px rgb(51 51 51 / 0.04),
+    0px 24px 24px -12px rgb(51 51 51 / 0.04),
+    0px 48px 48px -24px rgb(51 51 51 / 0.04),
+    0px 0px 0px 1px var(--state-faded-lighter),
+    inset 0px -1px 1px -0.5px rgb(51 51 51 / 0.06); /* custom-shadows/medium */
+  --box-shadow-custom-shadows-x-small:
+    0px 4px 8px -2px rgb(51 51 51 / 0.06),
+    0px 2px 4px 0px rgb(51 51 51 / 0.04),
+    0px 1px 2px 0px rgb(51 51 51 / 0.04),
+    0px 0px 0px 1px var(--state-faded-lighter),
+    inset 0px -1px 1px -0.5px rgb(51 51 51 / 0.06); /* custom-shadows/x-small */
+  --box-shadow-custom-shadows-small:
+    inset 0px -0.5px 0.5px 0px rgb(51 51 51 / 0.08),
+    0px 0px 0px 1px rgb(51 51 51 / 0.04),
+    0px 16px 8px -8px rgb(51 51 51 / 0.01),
+    0px 12px 6px -6px rgb(51 51 51 / 0.02),
+    0px 5px 5px -2.5px rgb(51 51 51 / 0.08),
+    0px 1px 3px -1.5px rgb(51 51 51 / 0.16); /* custom-shadows/small */
+  --box-shadow-colored-shadows-gray:
+    0px 20px 20px -10px var(--shadow-gray-shadow-4),
+    0px 10px 10px -5px var(--shadow-gray-shadow-4),
+    0px 6px 6px -3px var(--shadow-gray-shadow-4),
+    0px 3px 3px -1.5px var(--shadow-gray-shadow-4),
+    0px 1px 1px -0.5px var(--shadow-gray-shadow-4),
+    0px 0px 0px 1px var(--shadow-gray-shadow-4); /* colored-shadows/gray */
+  --box-shadow-colored-shadows-blue:
+    0px 20px 20px -10px var(--shadow-primary-shadow-6),
+    0px 10px 10px -5px var(--shadow-primary-shadow-4),
+    0px 6px 6px -3px var(--shadow-blue-shadow-4),
+    0px 3px 3px -1.5px var(--shadow-blue-shadow-4),
+    0px 1px 1px -0.5px var(--shadow-blue-shadow-4),
+    0px 0px 0px 1px var(--shadow-blue-shadow-4),
+    inset 0px -1px 1px -0.5px var(--shadow-blue-shadow-4); /* colored-shadows/blue */
+  --box-shadow-colored-shadows-purple:
+    0px 20px 20px -10px var(--shadow-purple-shadow-4),
+    0px 10px 10px -5px var(--shadow-purple-shadow-4),
+    0px 6px 6px -3px var(--shadow-purple-shadow-4),
+    0px 3px 3px -1.5px var(--shadow-purple-shadow-4),
+    0px 1px 1px -0.5px var(--shadow-purple-shadow-4),
+    0px 0px 0px 1px var(--shadow-purple-shadow-4),
+    inset 0px -1px 1px -0.5px var(--shadow-purple-shadow-4); /* colored-shadows/purple */
+  --box-shadow-colored-shadows-orange:
+    0px 20px 20px -10px var(--shadow-orange-shadow-4),
+    0px 10px 10px -5px var(--shadow-orange-shadow-4),
+    0px 6px 6px -3px var(--shadow-orange-shadow-4),
+    0px 3px 3px -1.5px var(--shadow-orange-shadow-4),
+    0px 1px 1px -0.5px var(--shadow-orange-shadow-4),
+    0px 0px 0px 1px var(--shadow-orange-shadow-4),
+    inset 0px -1px 1px -0.5px var(--shadow-orange-shadow-4); /* colored-shadows/orange */
+  --box-shadow-colored-shadows-green:
+    0px 20px 20px -10px var(--shadow-green-shadow-4),
+    0px 10px 10px -5px var(--shadow-green-shadow-4),
+    0px 6px 6px -3px var(--shadow-green-shadow-4),
+    0px 3px 3px -1.5px var(--shadow-green-shadow-4),
+    0px 1px 1px -0.5px var(--shadow-green-shadow-4),
+    0px 0px 0px 1px var(--shadow-green-shadow-4),
+    inset 0px -1px 1px -0.5px var(--shadow-green-shadow-4); /* colored-shadows/green */
+  --box-shadow-colored-shadows-primary:
+    0px 20px 20px -10px var(--shadow-primary-shadow-4),
+    0px 10px 10px -5px var(--shadow-primary-shadow-4),
+    0px 6px 6px -3px var(--shadow-primary-shadow-4),
+    0px 3px 3px -1.5px var(--shadow-primary-shadow-4),
+    0px 1px 1px -0.5px var(--shadow-primary-shadow-4),
+    0px 0px 0px 1px var(--shadow-primary-shadow-4),
+    inset 0px -1px 1px -0.5px var(--shadow-primary-shadow-4); /* colored-shadows/primary */
+  --box-shadow-components-tooltip:
+    0px 1px 1px 0.5px rgb(23 23 23 / 0.04),
+    0px 3px 3px -1.5px rgb(23 23 23 / 0.02),
+    0px 6px 6px -3px rgb(23 23 23 / 0.04),
+    0px 12px 12px -6px rgb(23 23 23 / 0.04),
+    0px 24px 24px -12px rgb(23 23 23 / 0.04),
+    0px 48px 48px -24px rgb(23 23 23 / 0.04),
+    0px 0px 0px 1px var(--stroke-soft-200),
+    inset 0px -1px 1px -0.5px rgb(23 23 23 / 0.06); /* components/tooltip */
+  --box-shadow-components-buttons-primary-focus:
+    0px 0px 0px 2px var(--bg-white-0),
+    0px 0px 0px 4px var(--alpha-primary-alpha-10); /* components/buttons/primary-focus */
+  --box-shadow-components-buttons-important-focus:
+    0px 0px 0px 2px var(--bg-white-0),
+    0px 0px 0px 4px var(--alpha-slate-alpha-16); /* components/buttons/important-focus */
+  --box-shadow-components-buttons-error-focus:
+    0px 0px 0px 2px var(--bg-white-0),
+    0px 0px 0px 4px var(--alpha-red-alpha-10); /* components/buttons/error-focus */
+  --box-shadow-components-fancy-buttons-neutral:
+    0px 1px 2px 0px rgb(27 28 29 / 0.48),
+    0px 0px 0px 1px #242628; /* components/fancy-buttons/neutral */
+  --box-shadow-components-fancy-buttons-primary:
+    0px 1px 2px 0px rgb(14 18 27 / 0.24),
+    0px 0px 0px 1px var(--primary-base); /* components/fancy-buttons/primary */
+  --box-shadow-components-fancy-buttons-error:
+    0px 1px 2px 0px rgb(14 18 27 / 0.24),
+    0px 0px 0px 1px var(--state-error-base); /* components/fancy-buttons/error */
+  --box-shadow-components-fancy-buttons-stroke:
+    0px 1px 3px 0px rgb(14 18 27 / 0.12),
+    0px 0px 0px 1px var(--stroke-soft-200); /* components/fancy-buttons/stroke */
+  --box-shadow-components-toggle-switch:
+    0px 6px 10px 0px rgb(14 18 27 / 0.06),
+    0px 2px 4px 0px rgb(14 18 27 / 0.03); /* components/toggle/switch */
+  --box-shadow-components-custom-button-button:
+    0px 6px 6px -3px var(--shadow-gray-shadow-4),
+    0px 3px 3px -1.5px var(--shadow-gray-shadow-4),
+    0px 1px 1px -0.5px var(--shadow-gray-shadow-4),
+    0px 0px 0px 1px var(--shadow-gray-shadow-8),
+    inset 0px -1px 1px -0.5px var(--shadow-gray-shadow-4); /* components/custom-button/Button */
+  --box-shadow-components-custom-button-button-hover:
+    0px 0px 0px 1px var(--shadow-gray-shadow-8); /* components/custom-button/Button (Hover) */
+  --box-shadow-components-custom-input-input-default:
+    0px 3px 3px -1.5px var(--shadow-gray-shadow-4),
+    0px 1px 1px -0.5px var(--shadow-gray-shadow-4),
+    0px 0px 0px 1px var(--shadow-gray-shadow-8); /* components/custom-input/Input (Default) */
+  --box-shadow-components-custom-input-input-hover:
+    0px 0px 0px 1px var(--shadow-gray-shadow-8); /* components/custom-input/Input (Hover) */
+  --box-shadow-components-custom-input-input-active:
+    0px 6px 6px -3px var(--shadow-gray-shadow-2),
+    0px 3px 3px -1.5px var(--shadow-gray-shadow-4),
+    0px 1px 1px -0.5px var(--shadow-gray-shadow-4),
+    0px 0px 0px 1.4px var(--primary-base); /* components/custom-input/Input (Active) */
+}
