@@ -12,18 +12,13 @@ skills	break-ui	.claude/skills/break-ui	c0adeee	2026-12-02T07:42:10Z
 skills	choreograph	.claude/skills/choreograph	c0adeee	2026-12-02T07:42:10Z
 skills	emil-design-eng	.claude/skills/emil-design-eng	c0adeee	2026-12-02T07:42:10Z
 skills	find-animation-opportunities	.claude/skills/find-animation-opportunities	c0adeee	2026-12-02T07:42:10Z
-skills	gestures	.claude/skills/gestures	c0adeee	2026-12-02T07:42:10Z
 skills	improve-animations	.claude/skills/improve-animations	c0adeee	2026-12-02T07:42:10Z
 skills	learn-taste	.claude/skills/learn-taste	c0adeee	2026-12-02T07:42:10Z
 skills	mobile-native	.claude/skills/mobile-native	c0adeee	2026-12-02T07:42:10Z
-skills	pick-ui-library	.claude/skills/pick-ui-library	c0adeee	2026-12-02T07:42:10Z
 skills	prototype	.claude/skills/prototype	c0adeee	2026-12-02T07:42:10Z
 skills	remove-animations	.claude/skills/remove-animations	c0adeee	2026-12-02T07:42:10Z
 skills	review-animations	.claude/skills/review-animations	c0adeee	2026-12-02T07:42:10Z
-skills	better-ui	.claude/skills/better-ui	c0adeee	2026-12-02T07:42:10Z
 skills	changelog-generator	.claude/skills/changelog-generator	c0adeee	2026-12-02T07:42:10Z
-skills	design-taste-frontend	.claude/skills/design-taste-frontend	c0adeee	2026-12-02T07:42:11Z
-skills	grilling	.claude/skills/grilling	c0adeee	2026-12-02T07:42:11Z
 skills	nova	.claude/skills/nova	c0adeee	2026-12-02T07:42:11Z
 skills	ponytail	.claude/skills/ponytail	c0adeee	2026-12-02T07:42:11Z
 skills	ponytail-audit	.claude/skills/ponytail-audit	c0adeee	2026-12-02T07:42:11Z
@@ -36,3 +31,8 @@ skills	time-tracker	.claude/skills/time-tracker	c0adeee	2026-12-02T07:42:11Z
 agents	nova	.claude/agents/nova	c0adeee	2026-12-02T07:42:11Z
 plugins	impeccable	.claude/settings.json#impeccable	c0adeee	2026-12-02T07:52:43Z
 plugins	frontend-design	.claude/settings.json#frontend-design	c0adeee	2026-12-02T07:52:47Z
+skills	design-taste-frontend	.claude/skills/design-taste-frontend	c0adeee	2026-12-03T06:34:06Z
+skills	grilling	.claude/skills/grilling	c0adeee	2026-12-03T06:34:08Z
+skills	gestures	.claude/skills/gestures	c0adeee	2026-12-03T06:34:11Z
+skills	pick-ui-library	.claude/skills/pick-ui-library	c0adeee	2026-12-03T06:34:14Z
+skills	better-ui	.claude/skills/better-ui	c0adeee	2026-12-03T06:34:17Z

@@ -1,5 +1,5 @@
 # Where this skill comes from: the files here are a copy of that folder at the commit below.
 # `aistack upstream` checks it for changes and replaces the copy only when you accept them.
 url: https://github.com/jakubkrehel/skills/tree/main/skills/better-ui
-commit: 4c66b1fa86e9ab70187b43d7da9b6fdb29f2ef63
-date: 2026-10-13T02:06:01Z
+commit: 672ae44ace6aaed65b86cbb1e2fd6fbea0e79578
+date: 2026-11-19T04:11:30Z
