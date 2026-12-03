@@ -1,0 +1,959 @@
+/*
+ * The /design-system docs shell: sticky header (brand, search, appearance), page rail, content, On this page.
+ * Colours: AlignUI tokens (colors.css). Spacing, type and radius: UI SDK's --ui-* until T-002 and T-003 land.
+ * Widths: 3 columns from 80em (1280 px at the browser's default 16 px text); rail + content from 64em (1024 px),
+ * On this page folding into a bar; under 64em the rail and the appearance controls move into the Menu. The
+ * breakpoints are in em because every size inside is in rem: larger browser text steps the layout down instead
+ * of pushing it off the screen (an em in a media query is the browser's text size, like rem).
+ */
+@layer ui-sdk;
+
+:root {
+  --s: var(--ui-spacing);
+  --docs-header-height: calc(var(--s) * 14);
+  --docs-header-bottom: calc(var(--docs-header-height) + 1px);
+  /* What every anchored element keeps clear of: the header, and under 1280 px the On this page bar too. */
+  --docs-header-offset: var(--docs-header-bottom);
+  --docs-tocbar-height: calc(var(--s) * 11);
+  --docs-rail-width: calc(var(--s) * 60);
+  --docs-toc-width: calc(var(--s) * 52);
+  --docs-gap: calc(var(--s) * 12);
+  --docs-gutter: calc(var(--s) * 8);
+  --docs-focus: 2px solid var(--stroke-strong-950);
+  /*
+   * Type until T-002's text styles land: one variable per role, so each becomes one AlignUI text style in one
+   * change (Handoff notes map them). Multiples of UI SDK's text size, so they follow the browser's text size.
+   */
+  --docs-type-title: calc(var(--ui-font-size) * 2.5);
+  --docs-type-section: calc(var(--ui-font-size) * 1.7);
+  --docs-type-brand: calc(var(--ui-font-size) * 1.25);
+  --docs-type-lead: calc(var(--ui-font-size) * 1.15);
+  --docs-type-small: calc(var(--ui-font-size) * 0.92);
+  --docs-type-key: calc(var(--ui-font-size) * 0.85);
+}
+
+body {
+  margin: 0;
+  background: var(--bg-white-0);
+  color: var(--text-strong-950);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size);
+  line-height: var(--ui-line-height);
+}
+
+.ds-site :focus-visible {
+  outline: var(--docs-focus);
+  outline-offset: 2px;
+}
+
+/* Headings and main take focus only so a jump lands there; they draw no ring. */
+.ds-site :is(h1, h2, h3, main)[tabindex='-1']:focus {
+  outline: none;
+}
+
+.ds-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ds-icon {
+  flex: none;
+}
+
+/* Skip link: first Tab stop, shown only while focused. */
+.ds-skip {
+  position: fixed;
+  inset-block-start: calc(var(--s) * 2);
+  inset-inline-start: calc(var(--s) * 2);
+  z-index: 30;
+  padding: calc(var(--s) * 2) calc(var(--s) * 3);
+  background: var(--bg-strong-950);
+  color: var(--text-white-0);
+  font-weight: 500;
+  text-decoration: none;
+  translate: 0 -200%;
+}
+
+.ds-skip:focus {
+  translate: 0;
+  outline-color: var(--stroke-strong-950);
+}
+
+/* Header */
+.ds-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: var(--docs-rail-width) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--docs-gap);
+  block-size: var(--docs-header-height);
+  padding-inline: var(--docs-gutter);
+  border-block-end: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.ds-header-start {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--s) * 2);
+  min-inline-size: 0;
+}
+
+.ds-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: calc(var(--s) * 2);
+  /* One line tall: when the header has no room, "Design system" wraps to a second line that is cut off, so the
+     header's buttons never move; past that, "AlignUI" truncates. The link keeps its whole name. */
+  block-size: calc(var(--s) * 10);
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--text-strong-950);
+  line-height: calc(var(--s) * 10);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ds-brand b {
+  min-inline-size: 0;
+  overflow: hidden;
+  font-size: var(--docs-type-brand);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+}
+
+.ds-brand span {
+  color: var(--text-sub-600);
+}
+
+.ds-menu-trigger {
+  display: none;
+}
+
+/* Search: a field-shaped button that opens the search dialog. */
+.ds-site .ds-search-trigger {
+  justify-self: start;
+  inline-size: 100%;
+  max-inline-size: calc(var(--s) * 80);
+  block-size: calc(var(--s) * 9);
+  justify-content: flex-start;
+  gap: calc(var(--s) * 2);
+  padding-inline: calc(var(--s) * 3) calc(var(--s) * 2);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  color: var(--text-sub-600);
+  font-weight: 400;
+}
+
+.ds-kbd,
+.ds-site kbd {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: calc(var(--s) * 5);
+  padding-inline: calc(var(--s) * 1.5);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-weak-50);
+  color: var(--text-sub-600);
+  font-family: var(--ui-font-mono);
+  font-size: var(--docs-type-key);
+  line-height: 1;
+}
+
+.ds-kbd {
+  margin-inline-start: auto;
+}
+
+/* Appearance: mode, neutral, theme. */
+.ds-appearance {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--s) * 5);
+}
+
+.ds-site [data-slot='segmented-control'] {
+  border-color: var(--stroke-soft-200);
+  background: var(--bg-weak-50);
+}
+
+.ds-site [data-slot='segmented-control-item'] {
+  gap: calc(var(--s) * 1.5);
+  color: var(--text-sub-600);
+}
+
+/* Selected is drawn inverted, as in the pickers' lists and the search results: a fill, not a tint. */
+.ds-site [data-slot='segmented-control-item'][data-checked] {
+  color: var(--text-white-0);
+}
+
+.ds-site [data-slot='segmented-control-indicator'] {
+  border: 0;
+  background: var(--bg-strong-950);
+}
+
+.ds-pick {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--s) * 2);
+}
+
+.ds-pick [data-slot='select-label'] {
+  color: var(--text-sub-600);
+}
+
+.ds-site .ds-pick [data-slot='select-trigger'],
+.ds-pick-list {
+  border-color: var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  color: var(--text-strong-950);
+}
+
+.ds-site .ds-pick [data-slot='select-trigger'] {
+  gap: calc(var(--s) * 2);
+  min-inline-size: calc(var(--s) * 26);
+  justify-content: flex-start;
+}
+
+.ds-site .ds-pick [data-slot='select-trigger']::after {
+  margin-inline-start: auto;
+}
+
+.ds-pick-list [data-slot='select-item'] {
+  gap: calc(var(--s) * 2);
+  color: var(--text-strong-950);
+}
+
+.ds-pick-list [data-slot='select-item'][data-highlighted] {
+  background: var(--bg-strong-950);
+  color: var(--text-white-0);
+}
+
+.ds-swatch {
+  flex: none;
+  inline-size: calc(var(--s) * 3);
+  block-size: calc(var(--s) * 3);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--stroke-sub-300);
+}
+
+.ds-swatch[data-kind='theme'] {
+  background: var(--primary-base);
+  box-shadow: none;
+}
+
+.ds-swatch[data-kind='neutral'] {
+  background: linear-gradient(90deg, var(--neutral-300) 50%, var(--neutral-700) 50%);
+}
+
+/* Body: rail · content · On this page */
+.ds-body {
+  display: grid;
+  grid-template-columns: var(--docs-rail-width) minmax(0, 1fr) var(--docs-toc-width);
+  align-items: start;
+  gap: var(--docs-gap);
+  padding-inline: var(--docs-gutter);
+}
+
+.ds-main {
+  min-inline-size: 0;
+}
+
+/* Rail */
+.ds-rail {
+  position: sticky;
+  inset-block-start: var(--docs-header-bottom);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  max-block-size: calc(100vh - var(--docs-header-bottom));
+  box-sizing: border-box;
+  /* Link text lines up with the brand above; the link's padding hangs into the gutter. */
+  margin-inline-start: calc(var(--s) * -3);
+  padding-block: calc(var(--s) * 8);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ds-rail ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-rail-label {
+  margin: 0 0 calc(var(--s) * 1);
+  padding-inline: calc(var(--s) * 3);
+  color: var(--text-sub-600);
+  font-size: var(--docs-type-small);
+  font-weight: 500;
+}
+
+.ds-rail-empty {
+  margin: 0;
+  padding-inline: calc(var(--s) * 3);
+  color: var(--text-sub-600);
+  font-size: var(--docs-type-small);
+}
+
+.ds-rail a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 calc(var(--s) * 2);
+  min-block-size: calc(var(--s) * 8);
+  padding-inline: calc(var(--s) * 3);
+  border-radius: var(--ui-radius);
+  color: var(--text-sub-600);
+  text-decoration: none;
+}
+
+.ds-rail a[aria-current='page'] {
+  background: var(--bg-soft-200);
+  color: var(--text-strong-950);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .ds-rail a:not([aria-current]):hover {
+    background: var(--bg-weak-50);
+    color: var(--text-strong-950);
+  }
+}
+
+.ds-soon {
+  color: var(--text-sub-600);
+  font-size: var(--docs-type-small);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* On this page */
+.ds-toc {
+  position: sticky;
+  inset-block-start: var(--docs-header-bottom);
+  max-block-size: calc(100vh - var(--docs-header-bottom));
+  box-sizing: border-box;
+  padding-block: calc(var(--s) * 10);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ds-toc-title {
+  margin: 0 0 calc(var(--s) * 2);
+  font-weight: 600;
+}
+
+.ds-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-toc-list a {
+  display: flex;
+  align-items: center;
+  min-block-size: calc(var(--s) * 7);
+  color: var(--text-sub-600);
+  text-decoration: none;
+}
+
+.ds-toc-list [data-level='3'] a {
+  padding-inline-start: calc(var(--s) * 3);
+}
+
+.ds-toc-list a[aria-current] {
+  color: var(--text-strong-950);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .ds-toc-list a:hover {
+    color: var(--text-strong-950);
+  }
+}
+
+.ds-tocbar {
+  display: none;
+}
+
+/* Search dialog */
+.ds-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--overlay-overlay-gray);
+}
+
+[data-neutral='slate'] .ds-backdrop {
+  background: var(--overlay-overlay-slate);
+}
+
+.ds-site .ds-search {
+  position: fixed;
+  inset-block: 12vh auto;
+  inset-inline: 0;
+  z-index: 41;
+  gap: 0;
+  margin: 0 auto;
+  inline-size: min(calc(var(--s) * 140), calc(100vw - var(--s) * 8));
+  max-inline-size: none;
+  padding: 0;
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  color: var(--text-strong-950);
+  box-shadow: 0 calc(var(--s) * 4) calc(var(--s) * 10) calc(var(--s) * -2) var(--shadow-gray-shadow-8);
+}
+
+.ds-site .ds-search [data-slot='command'] {
+  inline-size: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.ds-site .ds-search-field {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--s) * 3);
+  block-size: calc(var(--s) * 13);
+  padding-inline: calc(var(--s) * 4);
+  border-block-end: 1px solid var(--stroke-soft-200);
+  color: var(--text-sub-600);
+}
+
+.ds-search-field:has(:focus-visible) {
+  box-shadow: inset 0 -2px 0 var(--stroke-strong-950);
+}
+
+.ds-site .ds-search-field [data-slot='command-input'] {
+  flex: 1;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-strong-950);
+  font-size: var(--docs-type-lead);
+  outline: none;
+}
+
+.ds-search-field [data-slot='command-input']::placeholder {
+  color: var(--text-sub-600);
+}
+
+.ds-site .ds-search-list {
+  max-block-size: min(calc(var(--s) * 100), 56vh);
+  padding: calc(var(--s) * 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ds-search-list [data-slot='command-group-label'] {
+  padding: calc(var(--s) * 2) calc(var(--s) * 3) calc(var(--s) * 1);
+  color: var(--text-sub-600);
+  font-size: var(--docs-type-small);
+  font-weight: 500;
+}
+
+.ds-site .ds-search-list [data-slot='command-item'] {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--s) * 3);
+  min-block-size: calc(var(--s) * 10);
+  padding-inline: calc(var(--s) * 3);
+  color: var(--text-strong-950);
+  cursor: pointer;
+}
+
+.ds-site .ds-search-list [data-slot='command-item'][data-highlighted] {
+  background: var(--bg-strong-950);
+  color: var(--text-white-0);
+}
+
+.ds-search-list [data-slot='command-item-icon'] {
+  display: inline-flex;
+  color: var(--text-sub-600);
+}
+
+.ds-search-list [data-highlighted] [data-slot='command-item-icon'],
+.ds-search-list [data-highlighted] .ds-search-meta {
+  color: var(--text-white-0);
+}
+
+.ds-search-list mark {
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ds-search-meta {
+  margin-inline-start: auto;
+  color: var(--text-sub-600);
+  font-size: var(--docs-type-small);
+}
+
+.ds-search-cancel {
+  display: none;
+}
+
+.ds-search-empty:not(:empty) {
+  padding: calc(var(--s) * 10) calc(var(--s) * 6);
+  text-align: center;
+  /* UI SDK's empty state brings its own grey and 12 px; the spec's first line is strong text at body size. */
+  color: var(--text-strong-950);
+  font-size: var(--ui-font-size);
+}
+
+.ds-search-empty p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ds-search-empty p:first-child {
+  font-weight: 500;
+}
+
+.ds-search-empty p + p {
+  margin-block-start: calc(var(--s) * 1);
+  color: var(--text-sub-600);
+}
+
+.ds-search-keys {
+  display: flex;
+  gap: calc(var(--s) * 5);
+  padding: calc(var(--s) * 2.5) calc(var(--s) * 4);
+  border-block-start: 1px solid var(--stroke-soft-200);
+  color: var(--text-sub-600);
+  font-size: var(--docs-type-small);
+}
+
+.ds-search-keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--s) * 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-search,
+  .ds-backdrop {
+    transition-property: opacity, scale;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  .ds-search[data-starting-style],
+  .ds-search[data-ending-style] {
+    scale: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-search,
+  .ds-backdrop {
+    transition: opacity 150ms ease-out;
+  }
+}
+
+.ds-search[data-starting-style],
+.ds-search[data-ending-style],
+.ds-backdrop[data-starting-style],
+.ds-backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+/*
+ * Under 80em (1280 px): On this page becomes a bar pinned under the header. It names the section being read, and
+ * opens the list under itself. Anchored sections keep clear of it through --docs-header-offset.
+ */
+@media (width < 80em) {
+  :root {
+    --docs-header-offset: calc(var(--docs-header-bottom) + var(--docs-tocbar-height) + 1px);
+    --docs-tocbar-inset: 0px;
+  }
+
+  .ds-body {
+    grid-template-columns: var(--docs-rail-width) minmax(0, 1fr);
+  }
+
+  .ds-toc {
+    display: none;
+  }
+
+  /* The header has room for the search's icon and shortcut only; its name stays for screen readers. */
+  .ds-site .ds-search-trigger {
+    inline-size: auto;
+  }
+
+  .ds-search-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ds-tocbar {
+    position: sticky;
+    inset-block-start: var(--docs-header-bottom);
+    z-index: 10;
+    display: block;
+    padding-inline: var(--docs-tocbar-inset);
+    border-block-end: 1px solid var(--stroke-soft-200);
+    background: var(--bg-white-0);
+  }
+
+  .ds-site .ds-tocbar-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: calc(var(--s) * 2);
+    inline-size: 100%;
+    block-size: var(--docs-tocbar-height);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--text-strong-950);
+    font-weight: 400;
+    text-align: start;
+  }
+
+  .ds-tocbar-label {
+    flex: none;
+    color: var(--text-sub-600);
+  }
+
+  .ds-tocbar-current {
+    min-inline-size: 0;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ds-tocbar-trigger .ds-icon {
+    margin-inline-start: auto;
+    color: var(--text-sub-600);
+  }
+
+  .ds-tocbar-trigger[aria-expanded='true'] .ds-icon {
+    rotate: 180deg;
+  }
+
+  .ds-site .ds-tocbar-list {
+    z-index: 15;
+    inline-size: var(--anchor-width);
+    max-inline-size: none;
+    max-block-size: min(var(--available-height), 60vh);
+    box-sizing: border-box;
+    padding: calc(var(--s) * 2) 0;
+    border: 1px solid var(--stroke-soft-200);
+    border-block-start: 0;
+    border-radius: 0;
+    background: var(--bg-white-0);
+    color: var(--text-strong-950);
+    box-shadow: 0 calc(var(--s) * 4) calc(var(--s) * 8) calc(var(--s) * -4) var(--shadow-gray-shadow-8);
+  }
+
+  .ds-tocbar-list .ds-toc-list a {
+    min-block-size: calc(var(--s) * 10);
+    padding-inline: max(var(--docs-tocbar-inset), calc(var(--s) * 4));
+  }
+
+  .ds-tocbar-list .ds-toc-list [data-level='3'] a {
+    padding-inline-start: calc(max(var(--docs-tocbar-inset), calc(var(--s) * 4)) + var(--s) * 4);
+  }
+
+  .ds-tocbar-list .ds-toc-list a[aria-current] {
+    background: var(--bg-weak-50);
+  }
+}
+
+/* Under 64em (1024 px): one column; the rail and the appearance controls move into the Menu. */
+@media (width < 64em) {
+  :root {
+    --docs-gutter: calc(var(--s) * 4);
+    --docs-tocbar-inset: var(--docs-gutter);
+  }
+
+  .ds-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: calc(var(--s) * 2);
+    padding-inline: calc(var(--s) * 2);
+  }
+
+  .ds-header > .ds-appearance,
+  .ds-body > .ds-rail {
+    display: none;
+  }
+
+  /* Menu and Search: two 40 px icon buttons on the header's two ends. */
+  .ds-site :is(.ds-menu-trigger, .ds-search-trigger, .ds-menu-close) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(var(--s) * 10);
+    block-size: calc(var(--s) * 10);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-strong-950);
+  }
+
+  .ds-site .ds-menu-trigger {
+    flex: none;
+  }
+
+  /* UI SDK sets an icon inside its parts to 1rem; the header's icons are 1.5em, like Search's, and grow with the text. */
+  .ds-site :is(.ds-menu-trigger, .ds-menu-close) > .ds-icon {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+
+  .ds-site .ds-search-trigger {
+    justify-self: end;
+  }
+
+  .ds-search-trigger .ds-kbd {
+    display: none;
+  }
+
+  .ds-search-trigger .ds-icon {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+
+  /* The bar runs edge to edge, its text on the content's edge. */
+  .ds-tocbar {
+    margin-inline: calc(var(--docs-gutter) * -1);
+  }
+
+  .ds-site .ds-tocbar-list {
+    border-inline: 0;
+  }
+
+  .ds-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Search: a sheet from the top, so the on-screen keyboard never covers the field or the first results. */
+  .ds-site .ds-search {
+    inset-block-start: calc(var(--s) * 2);
+    inline-size: calc(100vw - var(--s) * 4);
+  }
+
+  .ds-site .ds-search-list {
+    max-block-size: 45vh;
+  }
+
+  /* A long pasted term at large text grows the message past the sheet; like the list, it scrolls in place. */
+  .ds-site .ds-search-empty {
+    max-block-size: 45vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ds-site .ds-search-list [data-slot='command-item'] {
+    min-block-size: calc(var(--s) * 11);
+  }
+
+  .ds-site .ds-search-cancel {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-block-size: calc(var(--s) * 10);
+    margin-inline-end: calc(var(--s) * -2);
+    padding-inline: calc(var(--s) * 2);
+    border: 0;
+    background: none;
+    color: var(--text-strong-950);
+    font-weight: 500;
+  }
+
+  /* No keyboard keys to explain on a phone. */
+  .ds-search-keys {
+    display: none;
+  }
+}
+
+/* Menu: a sheet from the leading edge (Drawer). The drawer places and moves it; this gives it its size and surface. */
+.ds-menu-backdrop {
+  background: var(--overlay-overlay-gray);
+}
+
+[data-neutral='slate'] .ds-menu-backdrop {
+  background: var(--overlay-overlay-slate);
+}
+
+.ds-site .ds-menu {
+  gap: calc(var(--s) * 6);
+  inline-size: min(calc(var(--s) * 80), 88vw);
+  max-inline-size: none;
+  padding: calc(var(--s) * 2) calc(var(--s) * 4) calc(var(--s) * 8);
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* What Tab scrolls into view stays clear of the pinned head. */
+  scroll-padding-block-start: calc(var(--s) * 14);
+  border: 0;
+  border-inline-end: 1px solid var(--stroke-soft-200);
+  border-radius: 0;
+  background: var(--bg-white-0);
+  color: var(--text-strong-950);
+  box-shadow: none;
+}
+
+.ds-menu-head {
+  /* Pinned to the sheet's top while it scrolls, so Close is always in view, also when Tab wraps round to it. */
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--s) * 2);
+  min-block-size: calc(var(--s) * 12);
+  /* The close button's edge sits on the sheet's padding; the title lines up with the page names below. */
+  margin-block-start: calc(var(--s) * -2);
+  margin-inline: calc(var(--s) * -4);
+  padding-block-start: calc(var(--s) * 2);
+  padding-inline: calc(var(--s) * 7) calc(var(--s) * 2);
+  background: var(--bg-white-0);
+}
+
+.ds-menu-head [data-slot='drawer-title'] {
+  margin: 0;
+  font-size: var(--docs-type-lead);
+}
+
+.ds-menu .ds-rail {
+  position: static;
+  max-block-size: none;
+  margin-inline-start: 0;
+  padding-block: 0;
+  overflow: visible;
+}
+
+/* Page names are the sheet's main targets: 44 px rows. */
+.ds-menu .ds-rail a {
+  min-block-size: calc(var(--s) * 11);
+}
+
+.ds-menu-appearance {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  padding-block-start: calc(var(--s) * 6);
+  border-block-start: 1px solid var(--stroke-soft-200);
+}
+
+/*
+ * Mode across the sheet; Neutral and Theme as label and picker rows, the pickers lined up. When a row has no room
+ * (large text on a phone), its picker wraps under its label, full width, and Light and Dark stack.
+ */
+.ds-menu .ds-appearance {
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--s) * 3);
+}
+
+.ds-site .ds-menu .ds-mode {
+  flex-wrap: wrap;
+}
+
+.ds-menu .ds-mode [data-slot='segmented-control-item'] {
+  flex: 1 1 auto;
+  min-block-size: calc(var(--s) * 10);
+}
+
+.ds-menu .ds-pick {
+  flex-wrap: wrap;
+  gap: calc(var(--s) * 1) 0;
+}
+
+.ds-menu .ds-pick [data-slot='select-label'] {
+  flex: 0 0 calc(var(--s) * 20);
+  padding-inline-start: calc(var(--s) * 3);
+  box-sizing: border-box;
+}
+
+.ds-site .ds-menu .ds-pick [data-slot='select-trigger'] {
+  flex: 1 1 calc(var(--s) * 26);
+  min-inline-size: 0;
+  min-block-size: calc(var(--s) * 10);
+}
+
+/*
+ * A narrow screen or large text (under 20em: 320 px at the default size, 390 px from 125%): the bar names only the
+ * section being read, so its name isn't cut to one letter. "On this page" stays as the button's name for screen
+ * readers, and shows again at the top of the page, where no section is named yet.
+ */
+@media (width < 20em) {
+  /*
+   * Search field: Cancel gets its own row at the end and the magnifier goes (the placeholder already says Search),
+   * so the input has the sheet's whole width for what is typed.
+   */
+  .ds-site .ds-search-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'cancel' 'input';
+    block-size: auto;
+    padding-block-start: calc(var(--s) * 1);
+    padding-inline: calc(var(--s) * 3);
+  }
+
+  .ds-search-field > .ds-icon {
+    display: none;
+  }
+
+  .ds-site .ds-search-field [data-slot='command-input'] {
+    grid-area: input;
+    min-inline-size: 0;
+    block-size: calc(var(--s) * 11);
+  }
+
+  .ds-site .ds-search-cancel {
+    grid-area: cancel;
+    justify-self: end;
+  }
+
+  /* Search results: the page name (or Soon) drops under the result's name instead of running past the sheet. */
+  .ds-site .ds-search-list [data-slot='command-item'] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    padding-block: calc(var(--s) * 1.5);
+  }
+
+  .ds-site .ds-search-list [data-slot='command-item'] > :not([data-slot='command-item-icon']) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ds-site .ds-search-meta {
+    grid-column: 2;
+    margin-inline-start: 0;
+  }
+
+  .ds-tocbar-trigger:has(.ds-tocbar-current:not(:empty)) .ds-tocbar-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

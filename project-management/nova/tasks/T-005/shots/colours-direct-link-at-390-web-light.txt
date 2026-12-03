@@ -1,0 +1,13 @@
+# Colours via #semantic at 390 (Acceptance 3)
+Read 2026-12-03T08:25:22Z · /design-system/colours#semantic · 390x844 · text 16px · light/gray/blue · title: Colours | AlignUI design system
+
+## Structure
+- button "On this page Semantic tokens" [expanded=false, ref=e7319]
+
+## Values
+.ds-tocbar: 390x45 @0,57 · color rgb(23, 23, 23) · bg rgb(255, 255, 255) · font 13px/19.5px 400 · pad 0px 16px · border 0px/1px rgb(235, 235, 235) · sticky top 57px
+.ds-tocbar-current: 105x20 @101,69 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 600
+
+## Faults
+{"w":390,"fs":"16px","faults":"none"}
+landing: #semantic heading "Semantic tokens" top 126 px · header bottom 57 · bar bottom 102 · marked: Semantic tokens · scrollX 0 · active element H2

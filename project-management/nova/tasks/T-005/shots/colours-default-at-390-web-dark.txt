@@ -1,0 +1,18 @@
+# Colours at 390, dark
+Read 2026-12-03T08:25:26Z · /design-system/colours · 390x844 · text 16px · dark/gray/blue · title: Colours | AlignUI design system
+
+## Structure
+- banner
+  - button "Menu" [ref=e9353]
+  - link "AlignUI Design system" [ref=e8334]
+  - button "Search docs" [ref=e8335]
+- button "On this page" [expanded=false, ref=e8342]
+
+## Values
+.ds-header: 390x57 @0,0 · color rgb(255, 255, 255) · bg rgb(23, 23, 23) · font 13px/19.5px 400 · pad 0px 8px · gap 8px · border 0px/1px rgb(38, 38, 38) · sticky top 0px
+.ds-tocbar: 390x45 @0,57 · color rgb(255, 255, 255) · bg rgb(23, 23, 23) · font 13px/19.5px 400 · pad 0px 16px · border 0px/1px rgb(38, 38, 38) · sticky top 57px
+main h1: 358x37 @16,142 · color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 32.5px/37.375px 600
+.cp-page: 358x36287 @16,102 · color rgb(255, 255, 255) · bg rgb(23, 23, 23) · font 13px/19.5px 400 · pad 40px 0px 80px · gap 64px
+
+## Faults
+{"w":390,"fs":"16px","faults":"none"}

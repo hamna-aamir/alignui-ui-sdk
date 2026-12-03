@@ -1,0 +1,35 @@
+# Component page template, top, at 1440 (Acceptance 7)
+Read 2026-12-03T08:31:39Z · /design-system/component-page-template · 1440x900 · text 16px · light/gray/blue · title: Component page template | AlignUI design system
+
+## Structure
+- sectionheader
+  - heading "Component page template" [level=1, ref=e25380]
+  - paragraph
+    - StaticText "Every component page has these sections, in this order. Each section below says what goes in it, then shows it filled in for UI SDK's own Button, in UI SDK's default look, as a stand-in until AlignUI's first component ships."
+  - paragraph
+    - StaticText "The live examples keep UI SDK's default look for now, so the Theme you pick doesn't change them yet. They follow it once UI SDK takes the AlignUI look."
+- region "Page header" [ref=e25365]
+  - sectionheader
+    - heading "Page header" [level=2, ref=e25383]
+    - paragraph
+      - StaticText "The component's name as the page title, one sentence on what it is for, and the line that imports it."
+  - paragraph
+    - StaticText "Button"
+  - paragraph
+    - StaticText "Runs an action, shows that it's working, and stays reachable when disabled."
+  - group "Import"
+    - code
+      - StaticText "import { Button } from '@ui-sdk/react/button'"
+    - button "Copy" [ref=e25384] hint="in:Component page template Every component page "
+
+## Values
+main h1: 832x37 @320,97 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 32.5px/37.375px 600
+.dp-page > header .dp-lede: 640x67 @320,146 · color rgb(92, 92, 92) · bg rgba(0, 0, 0, 0) · font 14.95px/22.425px 400
+.dp-note: 655x39 @320,226 · color rgb(92, 92, 92) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400
+.dp-sample: 832x186 @320,393 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 24px · gap 12px · border 1px/1px rgb(235, 235, 235)
+.dp-sample-title: 782x37 @345,418 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 32.5px/37.375px 600
+.dp-code: 782x52 @345,502 · color rgb(23, 23, 23) · bg rgb(247, 247, 247) · font 13px/19.5px 400 · border 1px/1px rgb(235, 235, 235)
+.dp-copy: 58x28 @1060,511 · color rgb(23, 23, 23) · bg rgb(255, 255, 255) · font 13px/19.5px 500 · pad 1px 12px · gap 6px · border 1px/1px rgb(235, 235, 235)
+
+## Faults
+{"w":1440,"fs":"16px","faults":"none"}

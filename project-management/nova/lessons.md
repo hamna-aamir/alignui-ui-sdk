@@ -17,6 +17,8 @@ work to them.
 
 ## Lessons
 
+- 2026-12-03 · T-005 · browser Back with the Menu or search sheet open changed the page under the open layer → every overlay closes on popstate; walk Back (and the phone back gesture) with each overlay open
+
 - 2026-12-02 · T-005 · the docs shell repeated T-001's miss: px breakpoints around rem sizes, so 125–200% text scrolled sideways from 1024 up → before the pre-check, grep the CSS for px media queries and walk every breakpoint at 125, 150 and 200% text
 
 - 2026-12-02 · T-001 · at 390 with text at 200% the page scrolled sideways: a rem minimum met px breakpoints → write breakpoints in rem (or em) when sizes inside are rem, and walk 390 at 200% text

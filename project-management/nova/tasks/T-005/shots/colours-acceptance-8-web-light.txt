@@ -1,0 +1,8 @@
+# Acceptance 8: at 200% text, the Colours page inside the shell doesn't scroll sideways at 721, 741 or 320 px
+From the walk (docs-shell-build-walk-web-all.txt), Colours at the top and scrolled to the end:
+741 @200% /colours: faults: none
+721 @200% /colours: faults: none
+320 @200% /colours: faults: none | truncated: a.ds-brand 165>96 "AlignUIDesign system"; b 108>96 "AlignUI"
+
+Colours at 320 with 200% text, jumped to #semantic: colours-at-320-text-200-web-light.txt (landing 250 px = 113 header + 89 bar + 48, faults none).
+The two rules moved from the mock into src/screens/design-system/colours/colours-page.css: .cp-page { overflow-wrap: break-word } and .cp-flag code { overflow-wrap: anywhere }.

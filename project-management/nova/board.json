@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.1.0",
-  "generatedAt": "2026-12-02T14:29:45.128Z",
+  "generatedAt": "2026-12-03T10:01:19.006Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -150,16 +150,16 @@
       "title": "Typography tokens, text styles and fonts",
       "type": "feature",
       "lane": "FULL",
-      "status": "INTAKE",
-      "column": "backlog",
+      "status": "DESIGN QA",
+      "column": "in-progress",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-001",
       "opened": "2026-12-02",
-      "updated": "2026-12-02",
-      "note": "Type tokens and text styles waiting to start",
+      "updated": "2026-12-03",
+      "note": "Typography design being reviewed",
       "summary": "Requirement 2 of R-001. Font families, sizes, weights, line heights and letter spacing as tokens, every Figma text style of the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK) as a named style built from them, and AlignUI's fonts loading with a fallback. Adds its page to the /design-system docs site (R-002, shell from T-005).",
-      "brief": "Requirement 2 of R-001. Font families, sizes, weights, line heights and letter spacing as tokens, every Figma text style of the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK) as a named style built from them, and AlignUI's fonts loading with a fallback. Adds its page to the /design-system docs site (R-002, shell from T-005).",
+      "brief": "Requirement 2 of R-001. Font families, sizes, weights, line heights and letter spacing as tokens, every Figma text style of the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK) as a named style built from them, and AlignUI's fonts loading with a fallback. Adds its page to the /design-system docs site (R-002, shell from T-005).\n\nFor the team and anyone building AlignUI screens, when they need the right text style. The Typography page sits in the T-005 docs shell like Colours: every style rendered with its name and values, in light and dark, at 1440 and 390, holding at 100–200% text. States: default, dark, a font that fails to load (the fallback shows and is named), a direct link to a section. The docs shell's own local type scale already maps to these styles (T-005 hand-off, D-Y1); swapping it is not part of this card.",
       "acceptance": [
         {
           "text": "Every text style in the Figma file exists in code under its name and renders with the same family, size, weight, line height and letter spacing.",
@@ -184,6 +184,10 @@
         {
           "date": "2026-12-02",
           "to": "backlog"
+        },
+        {
+          "date": "2026-12-03",
+          "to": "in-progress"
         }
       ],
       "doneAt": ""
@@ -279,14 +283,14 @@
       "title": "Docs shell, component page template, DESIGN.md and coverage test",
       "type": "feature",
       "lane": "FULL",
-      "status": "DESIGN",
-      "column": "in-progress",
+      "status": "COMMIT",
+      "column": "in-review",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-002",
       "opened": "2026-12-02",
-      "updated": "2026-12-02",
-      "note": "Paused mid-fix: 11 of 13 review fixes made, not yet re-checked",
+      "updated": "2026-12-03",
+      "note": "Approved; being committed",
       "summary": "R-002. The public /design-system documentation site, modelled on the Girudo project's docs (~/Projects/armazelabs/girudo: src/app/(docs)/ and DESIGN.md, structure only, not its look), built with the AlignUI tokens and UI SDK: side rail of every page, search, an On this page list that follows scrolling, a remembered light/dark toggle, shipped in the production build. Also the component page template (live examples per variant and state, usage, do and don't), the project's DESIGN.md, and a test that fails when a component in src/components/ui has no docs page. The foundations pages' content comes from T-001 to T-004.",
       "brief": "R-002. The public /design-system documentation site, modelled on the Girudo project's docs (~/Projects/armazelabs/girudo: src/app/(docs)/ and DESIGN.md, structure only, not its look), built with the AlignUI tokens and UI SDK: side rail of every page, search, an On this page list that follows scrolling, a remembered light/dark toggle, shipped in the production build. Also the component page template (live examples per variant and state, usage, do and don't), the project's DESIGN.md, and a test that fails when a component in src/components/ui has no docs page. The foundations pages' content comes from T-001 to T-004.",
       "acceptance": [
@@ -331,11 +335,40 @@
           "done": false
         }
       ],
-      "whereToSee": [],
-      "approvals": [],
+      "whereToSee": [
+        {
+          "label": "Colours page in the shell",
+          "url": "http://localhost:3400/design-system/colours"
+        },
+        {
+          "label": "Component page template",
+          "url": "http://localhost:3400/design-system/component-page-template"
+        }
+      ],
+      "approvals": [
+        {
+          "kind": "design",
+          "date": "2026-12-03",
+          "name": "Hamna Amir",
+          "notes": "Approve"
+        },
+        {
+          "kind": "team",
+          "date": "2026-12-03",
+          "name": "Hamna Amir",
+          "notes": "Approve, done",
+          "route": "done"
+        }
+      ],
       "history": [],
       "file": "project-management/nova/tasks/T-005.md",
-      "shots": [],
+      "shots": [
+        "project-management/nova/tasks/T-005/shots/menu-soon-row-at-320-text-200-web-light.jpg",
+        "project-management/nova/tasks/T-005/shots/overview-at-1440-text-200-web-light.jpg",
+        "project-management/nova/tasks/T-005/shots/search-field-at-320-text-200-web-light.jpg",
+        "project-management/nova/tasks/T-005/shots/search-no-results-long-at-320-web-light.jpg",
+        "project-management/nova/tasks/T-005/shots/search-results-at-360-text-200-web-light.jpg"
+      ],
       "prdTitle": "AlignUI design system documentation site",
       "moves": [
         {
@@ -345,6 +378,10 @@
         {
           "date": "2026-12-02",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-03",
+          "to": "in-review"
         }
       ],
       "doneAt": ""

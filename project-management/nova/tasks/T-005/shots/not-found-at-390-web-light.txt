@@ -1,0 +1,27 @@
+# Not found (/design-system/nope) at 390: no outline, rail marks no page, two actions
+Read 2026-12-03T08:32:17Z · /design-system/nope · 390x844 · text 16px · light/gray/blue · title: No page here | AlignUI design system
+
+## Structure
+- main
+  - article
+    - sectionheader
+      - heading "No page here" [level=1, ref=e25706]
+      - paragraph
+        - StaticText "This address doesn't match a docs page. It may have moved, or the link may be mistyped."
+    - paragraph
+      - StaticText "Find it by name, or start from the overview."
+    - button "Search docs" [ref=e25696] hint="in:No page here This address doesn't match a doc"
+    - link "Go to the overview" [ref=e25697]
+No accessibility node found for selector 'nav[aria-label='Docs pages']'
+
+## Values
+main h1: 358x37 @16,97 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 32.5px/37.375px 600
+.dp-empty: 358x220 @16,215 · color rgb(23, 23, 23) · bg rgb(247, 247, 247) · font 13px/19.5px 400 · pad 40px 24px · gap 4px
+.dp-actions: 310x100 @40,295 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · gap 12px
+.dp-actions > :first-child: 310x44 @40,295 · color oklch(1 0 0) · bg oklch(0.145 0 0) · font 13px/19.5px 500 · pad 1px 12px · gap 6px · border 1px/1px oklch(0.145 0 0)
+.dp-actions > :last-child: 310x44 @40,351 · color rgb(23, 23, 23) · bg oklch(1 0 0) · font 13px/19.5px 500 · pad 0px 12px · gap 6px · border 1px/1px oklch(0.64 0 0)
+.ds-rail a[aria-current="page"]: absent
+.ds-tocbar: absent
+
+## Faults
+{"w":390,"fs":"16px","faults":"none"}

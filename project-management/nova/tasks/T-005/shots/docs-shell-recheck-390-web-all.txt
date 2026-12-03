@@ -1,0 +1,20 @@
+T-005 design QA re-check, 390 half · 2026-12-03 · Orca browser, same-origin iframes of the target size + real keys in the tab · text size via ?text (shots: none)
+
+Walk: 390, 360, 320 x 100/125/150/200% x overview, colours, typography, template, not found = 60: no document sideways scroll, no header overlap, no target under 24 px. Menu 40/50/60/80 px, bar 44/55/66/88.
+  (main.ds-main scrollWidth > clientWidth = the edge-to-edge bar, intended; pre scrolls inside its own box; at 200% only the brand truncates; long titles break)
+Walk: 321@100, 401@125, 481@150, 641@200 (just above the 20em step) x 5 pages = 20 clean.
+Unwritten: spacing, radius, shadows, ui-sdk-theming at 390/320 x 100/200% x light/dark = 32 clean, each "It arrives ..." line reads correctly.
+On this page: 15 width/text pairs (320-641) x colours#semantic, template#do-and-dont, #example-destructive, overview#using-the-system: lands 24 px x text under the bars (overview at the page end can't reach), focus on the heading, section name never cut, label hidden under 20em and shown above it. Colours at 200% names the section after ~1.5 s (kept note).
+Bar list: 390/360/320 x 4 sizes x 3 pages: 0..width, top = bar bottom, rows 40-80, rows on the 16 px(x text) edge, no inner overflow.
+Menu: 390/360/320 x 4 sizes: sheet sw = cw, nothing past it, Close stays at top 20-40 after scrolling to the end, rows >= 40. Exception: 320@200 "Typography Soon" row 235 > 217 (D-Y5).
+  Real keys (360@200, 320@200, 390@100): Enter opens, focus Close; Tab to Theme; Enter opens list in view (32..284, 32..249, 96..303); ArrowDown+Enter picks, focus on Theme; Tab wraps to Close (top 40/40/20); Esc closes, focus on Menu.
+Keyboard 390 (100 and 200%): bar Enter -> Tab Tab -> Enter: list closed, focus on h3 "Default", #example-default; Esc returns to the bar; search Cancel and Esc (clear) Esc return focus to Search; Back returns to the page top, focus on h1.
+Contrast 390, light/dark x Gray+Blue / Slate+Purple: pages, Menu, search, bar list: lowest 4.85 (Button Save, light), 5.81 dark.
+
+Search sheet (390/360/320 x 4 sizes; "", "s", "semantic", no results, long unbroken query):
+  FAULT D-O9 input width at 200%: 390 113 px, 360 86, 320 45 (font 30 px); Cancel 112 px. 320@150: 111-113. Typed "colo" at 320@200 shows "colo" with the first letter cut (seen).
+  FAULT D-O10 results list scrolls sideways, page names past the sheet: 390@200 list 383>356; 360@200 383>326; 320@200 383>286 (also "Soon" with nothing typed); 320@150 item 280>270.
+  FAULT D-Y6 long unbroken query in "No page or section is called ...": 320@100 317>302; 390@200 583>356; 320@200 583>286.
+  Otherwise: sheet inside the viewport, Cancel >= 57x39, rows >= 43, empty state centred.
+
+lint 0 · typecheck 0 · test 15/15

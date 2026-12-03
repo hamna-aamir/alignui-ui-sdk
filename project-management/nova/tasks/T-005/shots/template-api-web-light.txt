@@ -1,0 +1,85 @@
+# Template, Accessibility and API reference at 1440
+Read 2026-12-03T08:31:43Z · /design-system/component-page-template · 1440x900 · text 16px · light/gray/blue · title: Component page template | AlignUI design system
+
+## Structure
+- region "Accessibility" [ref=e25370]
+  - sectionheader
+    - heading "Accessibility" [level=2, ref=e25395]
+    - paragraph
+      - StaticText "The keys it answers to, and what a screen reader hears."
+  - table "Button keyboard"
+    - caption
+      - StaticText "Button keyboard"
+    - rowgroup
+      - row
+        - columnheader "Key" [ref=e25425]
+        - columnheader "Does" [ref=e25426]
+    - row
+      - rowheader "Enter" [ref=e25407]
+      - cell "Presses the button." [ref=e25408]
+    - row
+      - rowheader "Space" [ref=e25409]
+      - cell "Presses the button." [ref=e25410]
+    - row
+      - rowheader "Tab" [ref=e25411]
+      - cell "Moves focus to it. A disabled button is skipped, unless focusableWhenDisabled is set." [ref=e25412]
+  - paragraph
+    - StaticText "While pending it is busy and ignores presses; after a second it announces its "
+    - code
+      - StaticText "pendingAnnouncement"
+    - StaticText "."
+- region "API reference" [ref=e25371]
+  - sectionheader
+    - heading "API reference" [level=2, ref=e25396]
+    - paragraph
+      - StaticText "Every prop, its type and what it does."
+  - table "Button props"
+    - caption
+      - StaticText "Button props"
+    - rowgroup
+      - row
+        - columnheader "Prop" [ref=e25427]
+        - columnheader "Type" [ref=e25428]
+        - columnheader "Does" [ref=e25429]
+    - row
+      - rowheader "disabled" [ref=e25413]
+        - code
+          - StaticText "disabled"
+      - cell "boolean" [ref=e25414]
+        - code
+          - StaticText "boolean"
+      - cell "Stops presses and leaves the tab order." [ref=e25415]
+    - row
+      - rowheader "focusableWhenDisabled" [ref=e25416]
+        - code
+          - StaticText "focusableWhenDisabled"
+      - cell "boolean" [ref=e25417]
+        - code
+          - StaticText "boolean"
+      - cell "Keeps a disabled button in the tab order, so it can say why." [ref=e25418]
+    - row
+      - rowheader "type" [ref=e25419]
+        - code
+          - StaticText "type"
+      - cell "\"button\" | \"reset\" | \"submit\"" [ref=e25420]
+        - code
+          - StaticText "\"button\" | \"reset\" | \"submit\""
+      - cell "What it does in a form." [ref=e25421]
+    - row
+      - rowheader "pendingAnnouncement" [ref=e25422]
+        - code
+          - StaticText "pendingAnnouncement"
+      - cell "string" [ref=e25423]
+        - code
+          - StaticText "string"
+      - cell "What screen readers hear once it has been pending for a second." [ref=e25424]
+
+## Values
+.dp-table: 832x172 @320,258 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400
+#api-reference .dp-table: 832x200 @320,620 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400
+#api-reference .dp-table tr: 832x36 @320,620 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400
+#api-reference .dp-table th: 178x36 @320,620 · color rgb(92, 92, 92) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 500 · pad 8px 16px 8px 0px · border 0px/1px rgb(235, 235, 235)
+#api-reference .dp-table td: 237x40 @498,656 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 10px 16px 10px 0px · border 0px/1px rgb(235, 235, 235)
+
+## Faults
+{"w":1440,"fs":"16px","faults":"none"}

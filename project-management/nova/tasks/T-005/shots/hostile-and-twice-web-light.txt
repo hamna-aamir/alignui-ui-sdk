@@ -1,0 +1,21 @@
+# Hostile addresses and using it twice (pre-check), dev server, 1440
+
+## Addresses a link could carry
+/design-system/colours%2F..%2F → /design-system/colours%2F..%2F · title "No page here | AlignUI design system" · h1 "No page here" · current none · scrollX 0 · errors 0 · {"w":1440,"fs":"16px","faults":"none"}
+/design-system/../design-system/colours → /design-system/colours · title "Colours | AlignUI design system" · h1 "Colours" · current Colours · scrollX 0 · errors 0 · {"w":1440,"fs":"16px","faults":"none"}
+/design-system/colours.html → /design-system/colours.html · title "No page here | AlignUI design system" · h1 "No page here" · current none · scrollX 0 · errors 0 · {"w":1440,"fs":"16px","faults":"none"}
+/design-system/COLOURS → /design-system/COLOURS · title "No page here | AlignUI design system" · h1 "No page here" · current none · scrollX 0 · errors 0 · {"w":1440,"fs":"16px","faults":"none"}
+/design-system/colours#%E0%A4%A → /design-system/colours#%E0%A4%A · title "Colours | AlignUI design system" · h1 "Colours" · current Colours · scrollX 0 · errors 0 · {"w":1440,"fs":"16px","faults":"none"}
+/design-system/colours#nope → /design-system/colours#nope · title "Colours | AlignUI design system" · h1 "Colours" · current Colours · scrollX 0 · errors 0 · {"w":1440,"fs":"16px","faults":"none"}
+/design-system/colours#<img src=x onerror=alert(1)> → /design-system/colours#%3Cimg%20src=x%20onerror=alert(1)%3E · title "Colours | AlignUI design system" · h1 "Colours" · current Colours · scrollX 0 · errors 0 · {"w":1440,"fs":"16px","faults":"none"}
+/design-system/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa → /design-system/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa · title "No page here | AlignUI design system" · h1 "No page here" · current none · scrollX 0 · errors 0 · {"w":1440,"fs":"16px","faults":"none"}
+/design-system/overview → /design-system/overview · title "Overview | AlignUI design system" · h1 "AlignUI design system" · current Overview · scrollX 0 · errors 0 · {"w":1440,"fs":"16px","faults":"none"}
+/design-system//colours → /design-system//colours · title "Colours | AlignUI design system" · h1 "Colours" · current Colours · scrollX 0 · errors 0 · {"w":1440,"fs":"16px","faults":"none"}
+/design-systems → /design-systems · title "AlignUI" · h1 "AlignUI" · current none · scrollX 0 · errors 0 · {"w":1440,"fs":"16px","faults":"none"}
+
+## Using it twice, no reload
+search 'semantic' + Enter, visit 1: landing: #semantic heading "Semantic tokens" top 81 px · header bottom 57 · bar bottom 0 · marked: Semantic tokens · scrollX 0 · active element H2 · query on next open: (empty)
+  rail Overview, visit 1: → /design-system · title "Overview | AlignUI design system" · h1 "AlignUI design system" · current Overview · scrollX 0 · errors 0
+search 'semantic' + Enter, visit 2: landing: #semantic heading "Semantic tokens" top 81 px · header bottom 57 · bar bottom 0 · marked: Semantic tokens · scrollX 0 · active element H2 · query on next open: (empty)
+  rail Overview, visit 2: → /design-system · title "Overview | AlignUI design system" · h1 "AlignUI design system" · current Overview · scrollX 0 · errors 0
+Colours → template → Colours (second mount): → /design-system/colours · title "Colours | AlignUI design system" · h1 "Colours" · current Colours · scrollX 0 · errors 0 · Colours outline links 6 · values filled 491 code cells · faults {"w":1440,"fs":"16px","faults":"none"}

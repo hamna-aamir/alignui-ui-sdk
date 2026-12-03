@@ -1,0 +1,67 @@
+# Template, States, Usage, Do and don't at 1440
+Read 2026-12-03T08:31:42Z · /design-system/component-page-template · 1440x900 · text 16px · light/gray/blue · title: Component page template | AlignUI design system
+
+## Structure
+- region "States" [ref=e25367]
+  - sectionheader
+    - heading "States" [level=2, ref=e25392]
+    - paragraph
+      - StaticText "Every state the component has, live. A state that needs a person, like hover or focus, says how to see it."
+  - list
+    - listitem [level=1]
+      - button "Save" [ref=e25400] hint="in:Default As it first renders."
+    - listitem [level=1]
+      - button "Save" [ref=e25401] hint="in:Hover Point at it."
+    - listitem [level=1]
+      - button "Save" [ref=e25402] hint="in:Focus Tab to it."
+    - listitem [level=1]
+      - button "Save" [ref=e25403] hint="in:Pending Press it: it waits 2 seconds."
+    - listitem [level=1]
+      - button "Save" [disabled, ref=e25404] hint="in:Disabled Set disabled."
+- region "Usage" [ref=e25368]
+  - sectionheader
+    - heading "Usage" [level=2, ref=e25393]
+    - paragraph
+      - StaticText "When to use it, and what to use instead."
+  - heading "Use it to" [level=3, ref=e25381]
+  - list
+    - listitem [level=1]
+      - ListMarker "• "
+      - StaticText "Run an action on this page: save, send, delete."
+    - listitem [level=1]
+      - ListMarker "• "
+      - StaticText "Submit a form."
+  - heading "Use something else to" [level=3, ref=e25382]
+  - list
+    - listitem [level=1]
+      - ListMarker "• "
+      - StaticText "Go to another page: use a link."
+    - listitem [level=1]
+      - ListMarker "• "
+      - StaticText "Turn a setting on or off: use a switch."
+- region "Do and don't" [ref=e25369]
+  - sectionheader
+    - heading "Do and don't" [level=2, ref=e25394]
+    - paragraph
+      - StaticText "Pairs that show a right and a wrong use side by side, each with the reason."
+  - list
+    - listitem [level=1]
+      - button "Save changes" [ref=e25405]
+      - paragraph
+        - StaticText "Name the action, so the label says what happens."
+    - listitem [level=1]
+      - button "OK" [ref=e25406]
+      - paragraph
+        - StaticText "Use a vague label. OK doesn't say what it does."
+
+## Values
+.dp-states: 832x157 @320,-139 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · gap 16px
+.dp-usage: 832x73 @320,163 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · gap 32px
+.dp-guidance: 832x138 @320,383 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · gap 24px
+.dp-guidance > *:first-child .dp-stage: 404x83 @320,383 · color rgb(23, 23, 23) · bg rgb(255, 255, 255) · font 13px/19.5px 400 · pad 24px · gap 16px · border 2px/1px rgb(31, 193, 107)
+.dp-guidance > *:last-child .dp-stage: 404x83 @748,383 · color rgb(23, 23, 23) · bg rgb(255, 255, 255) · font 13px/19.5px 400 · pad 24px · gap 16px · border 2px/1px rgb(251, 55, 72)
+.dp-verdict: 404x20 @320,478 · color rgb(11, 70, 39) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 600 · gap 6px
+.dp-guidance > *:last-child .dp-verdict: 404x20 @748,478 · color rgb(104, 18, 25) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 600 · gap 6px
+
+## Faults
+{"w":1440,"fs":"16px","faults":"none"}

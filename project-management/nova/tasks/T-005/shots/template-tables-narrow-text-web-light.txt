@@ -1,0 +1,37 @@
+# Template tables at narrow widths and large text, rework visit 2 (B-O1) · /design-system/component-page-template · text size by the dev ?text aid (__docsTextSize), which also rewrites em media queries · 2026-12-03T09:37:05Z
+# Per table: scrollWidth/clientWidth of .dp-table-wrap; cells-out = th/td/code wider than itself or past the box's right edge. Page = documentElement.scrollWidth/innerWidth.
+## Before the fix (rules removed for the read): Check's numbers
+320 @ 200%: page 320/320 · 2-col Button keyboar 429/256 cells-out 4 · stacked Button props 318/256 cells-out 17
+390 @ 200%: page 390/390 · 2-col Button keyboar 429/326 cells-out 4 · stacked Button props 326/326
+## After
+320 @ 100%: page 320/320 · 2-col Button keyboar 288/288 · stacked Button props 288/288
+320 @ 125%: page 320/320 · 2-col Button keyboar 280/280 · stacked Button props 280/280
+320 @ 150%: page 320/320 · 2-col Button keyboar 272/272 · stacked Button props 272/272
+320 @ 175%: page 320/320 · 2-col Button keyboar 264/264 · stacked Button props 264/264
+320 @ 200%: page 320/320 · 2-col Button keyboar 256/256 · stacked Button props 256/256
+321 @ 100%: page 321/321 · 2-col Button keyboar 289/289 · stacked Button props 289/289
+321 @ 125%: page 321/321 · 2-col Button keyboar 281/281 · stacked Button props 281/281
+321 @ 150%: page 321/321 · 2-col Button keyboar 273/273 · stacked Button props 273/273
+321 @ 175%: page 321/321 · 2-col Button keyboar 265/265 · stacked Button props 265/265
+321 @ 200%: page 321/321 · 2-col Button keyboar 257/257 · stacked Button props 257/257
+360 @ 100%: page 360/360 · 2-col Button keyboar 328/328 · stacked Button props 328/328
+360 @ 125%: page 360/360 · 2-col Button keyboar 320/320 · stacked Button props 320/320
+360 @ 150%: page 360/360 · 2-col Button keyboar 312/312 · stacked Button props 312/312
+360 @ 175%: page 360/360 · 2-col Button keyboar 304/304 · stacked Button props 304/304
+360 @ 200%: page 360/360 · 2-col Button keyboar 296/296 · stacked Button props 296/296
+390 @ 100%: page 390/390 · 2-col Button keyboar 358/358 · stacked Button props 358/358
+390 @ 125%: page 390/390 · 2-col Button keyboar 350/350 · stacked Button props 350/350
+390 @ 150%: page 390/390 · 2-col Button keyboar 342/342 · stacked Button props 342/342
+390 @ 175%: page 390/390 · 2-col Button keyboar 334/334 · stacked Button props 334/334
+390 @ 200%: page 390/390 · 2-col Button keyboar 326/326 · stacked Button props 326/326
+721 @ 100%: page 721/721 · 2-col Button keyboar 689/689 · stacked Button props 689/689
+721 @ 125%: page 721/721 · 2-col Button keyboar 681/681 · stacked Button props 681/681
+721 @ 150%: page 721/721 · 2-col Button keyboar 673/673 · stacked Button props 673/673
+721 @ 175%: page 721/721 · 2-col Button keyboar 665/665 · stacked Button props 665/665
+721 @ 200%: page 721/721 · 2-col Button keyboar 657/657 · stacked Button props 657/657
+1440 @ 100%: page 1440/1440 · 2-col Button keyboar 832/832 · stacked Button props 832/832
+1440 @ 125%: page 1440/1440 · 2-col Button keyboar 1000/1000 · stacked Button props 1000/1000
+1440 @ 150%: page 1440/1440 · 2-col Button keyboar 1392/1392 · stacked Button props 1392/1392
+1440 @ 175%: page 1440/1440 · 2-col Button keyboar 1384/1384 · stacked Button props 1384/1384
+1440 @ 200%: page 1440/1440 · 2-col Button keyboar 1376/1376 · stacked Button props 1376/1376
+faults: none (30 reads: 6 widths × 5 text sizes)

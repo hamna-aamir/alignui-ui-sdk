@@ -1,0 +1,11 @@
+# Appearance: switch the whole site and remember it (Acceptance 4 and 5), 1440, on the Component page template (live examples)
+
+Saved choice cleared (?forget), then the plain URL: html data-mode dark, data-neutral gray, data-theme blue · saved null · bridge: Mode dark, Neutral gray, Theme blue · page bg rgb(23, 23, 23) · header bg rgb(23, 23, 23) · example stage bg rgb(23, 23, 23) · --primary-base #4D82FF
+  (mode follows the system until chosen: prefers-color-scheme dark is true on this Mac)
+click Light → html data-mode light, data-neutral gray, data-theme blue · saved {"mode":"light"} · bridge: Mode light, Neutral gray, Theme blue · page bg rgb(255, 255, 255) · header bg rgb(255, 255, 255) · example stage bg rgb(255, 255, 255) · --primary-base #335CFF
+click Dark → html data-mode dark, data-neutral gray, data-theme blue · saved {"mode":"dark"} · bridge: Mode dark, Neutral gray, Theme blue · page bg rgb(23, 23, 23) · header bg rgb(23, 23, 23) · example stage bg rgb(23, 23, 23) · --primary-base #4D82FF
+Neutral › Slate (clicked) → html data-mode dark, data-neutral slate, data-theme blue · saved {"mode":"dark","neutral":"slate"} · bridge: Mode dark, Neutral slate, Theme blue · page bg rgb(14, 18, 27) · header bg rgb(14, 18, 27) · example stage bg rgb(14, 18, 27) · --primary-base #4D82FF
+Theme › Green (clicked) → html data-mode dark, data-neutral slate, data-theme green · saved {"mode":"dark","neutral":"slate","theme":"green"} · bridge: Mode dark, Neutral slate, Theme green · page bg rgb(14, 18, 27) · header bg rgb(14, 18, 27) · example stage bg rgb(14, 18, 27) · --primary-base #1DAF61
+reload → html data-mode dark, data-neutral slate, data-theme green · saved {"mode":"dark","neutral":"slate","theme":"green"} · bridge: Mode dark, Neutral slate, Theme green · page bg rgb(14, 18, 27) · header bg rgb(14, 18, 27) · example stage bg rgb(14, 18, 27) · --primary-base #1DAF61
+another page, full load → html data-mode dark, data-neutral slate, data-theme green · saved {"mode":"dark","neutral":"slate","theme":"green"} · bridge: Mode dark, Neutral slate, Theme green · page bg rgb(14, 18, 27) · header bg rgb(14, 18, 27) · example stage bg - · --primary-base #1DAF61
+the Colours page follows too: .cp-page bg rgb(14, 18, 27)

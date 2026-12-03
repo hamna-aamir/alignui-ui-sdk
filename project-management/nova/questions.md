@@ -11,6 +11,7 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 
 ## Answered
 
+- 2026-12-03 · T-005 · Approve the docs site design? → Hamna Amir: "Approve"
 <!-- - <YYYY-MM-DD> · <id> · <question> → <name>: "<their words>" -->
 - 2026-12-02 · project · Where do the AlignUI token values and component specs come from? → Hamna Amir: "AlignUI Figma file" ("i alreay have figma file of align ui")
 - 2026-12-02 · project · What does the first PRD cover? → Hamna Amir: "Foundations only" (tokens and text styles; components in later PRDs)

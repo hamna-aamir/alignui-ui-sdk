@@ -1,12 +1,11 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-02 14:29 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-03 10:01 UTC. Don't edit it by hand.
 
 ## Backlog
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-002 | Typography tokens, text styles and fonts | Hamna Amir | feature | R-001 | 2026-12-02 | Type tokens and text styles waiting to start |
 | T-003 | Spacing, radius, shadow and other tokens | Hamna Amir | feature | R-001 | 2026-12-02 | Spacing, radius and shadow tokens waiting to start |
 | T-004 | UI SDK themed with the AlignUI foundations | Hamna Amir | feature | R-001 | 2026-12-02 | UI SDK theming waiting to start |
 
@@ -14,11 +13,13 @@ Written by `board.mjs build` from the task files and PRDs at 2026-12-02 14:29 UT
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-005 | Docs shell, component page template, DESIGN.md and coverage test | Hamna Amir | feature | R-002 | 2026-12-02 | Paused mid-fix: 11 of 13 review fixes made, not yet re-checked |
+| T-002 | Typography tokens, text styles and fonts | Hamna Amir | feature | R-001 | 2026-12-03 | Typography design being reviewed |
 
 ## In review
 
-_Nothing here._
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-005 | Docs shell, component page template, DESIGN.md and coverage test | Hamna Amir | feature | R-002 | 2026-12-03 | Approved; being committed |
 
 ## Client approval
 

@@ -1,0 +1,64 @@
+# On this page follows scrolling, and a pick from it (Acceptance 3)
+
+## 390: pick a row from the open bar list
+click 'Semantic tokens' in the open list → landing: #semantic heading "Semantic tokens" top 126 px · header bottom 57 · bar bottom 102 · marked: Semantic tokens · scrollX 0 · active element H2 · list open: false · url /design-system/colours#semantic
+Back → url /design-system/colours · scrollY 6738
+Forward → landing: #semantic heading "Semantic tokens" top 126 px · header bottom 57 · bar bottom 102 · marked: Semantic tokens · scrollX 0 · active element H2
+
+Read in Orca's browser tab, which is not the visible tab, so it paints no frames and sends scroll events late: after each scroll the probe fires one scroll event, then reads. Positions are the real scroll.
+
+## 390 · Colours: the bar names the last section whose top passed 3rem under the pinned bars (the line)
+top → none
+#how-colour-works top 8 px above the line (150; top 142) → How colour works
+#how-colour-works top 8 px below the line (150; top 158) → none
+#base-palette top 8 px above the line (150; top 142) → Base palette
+#base-palette top 8 px below the line (150; top 158) → How colour works
+#alpha top 8 px above the line (150; top 142) → Alpha colours
+#alpha top 8 px below the line (150; top 158) → Base palette
+#neutral top 8 px above the line (150; top 142) → Neutral
+#neutral top 8 px below the line (150; top 158) → Alpha colours
+#semantic top 8 px above the line (150; top 142) → Semantic tokens
+#semantic top 8 px below the line (150; top 158) → Neutral
+#primary top 8 px above the line (150; top 142) → Primary
+#primary top 8 px below the line (150; top 158) → Semantic tokens
+page end → Primary
+
+## 1440 · Colours: the outline marks the same (aria-current=location)
+top → none
+#how-colour-works top 8 px above the line (105; top 97) → How colour works
+#how-colour-works top 8 px below the line (105; top 113) → none
+#base-palette top 8 px above the line (105; top 97) → Base palette
+#base-palette top 8 px below the line (105; top 113) → How colour works
+#alpha top 8 px above the line (105; top 97) → Alpha colours
+#alpha top 8 px below the line (105; top 113) → Base palette
+#neutral top 8 px above the line (105; top 97) → Neutral
+#neutral top 8 px below the line (105; top 113) → Alpha colours
+#semantic top 8 px above the line (105; top 97) → Semantic tokens
+#semantic top 8 px below the line (105; top 113) → Neutral
+#primary top 8 px above the line (105; top 97) → Primary
+#primary top 8 px below the line (105; top 113) → Semantic tokens
+page end → Primary
+
+## 1440 · Component page template (h3 entries Default, Solid, Destructive are never the marked one, D-Y3)
+top → none
+#page-header top 8 px above the line (105; top 97) → Page header
+#page-header top 8 px below the line (105; top 113) → none
+#examples top 8 px above the line (105; top 97) → Examples
+#examples top 8 px below the line (105; top 113) → Page header
+#example-default top 8 px above the line (105; top 97) → Examples
+#example-default top 8 px below the line (105; top 113) → Examples
+#example-solid top 8 px above the line (105; top 97) → Examples
+#example-solid top 8 px below the line (105; top 113) → Examples
+#example-destructive top 8 px above the line (105; top 97) → Examples
+#example-destructive top 8 px below the line (105; top 113) → Examples
+#states top 8 px above the line (105; top 97) → States
+#states top 8 px below the line (105; top 113) → Examples
+#usage top 8 px above the line (105; top 97) → Usage
+#usage top 8 px below the line (105; top 113) → States
+#do-and-dont top 8 px above the line (105; top 97) → Do and don't
+#do-and-dont top 8 px below the line (105; top 113) → Usage
+#accessibility top 8 px above the line (105; top 176) → API reference
+#accessibility top 8 px below the line (105; top 176) → API reference
+#api-reference top 8 px above the line (105; top 538) → API reference
+#api-reference top 8 px below the line (105; top 538) → API reference
+page end → API reference

@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AlignUI</title>
+    <script>
+      // Before first paint, so a remembered dark or Slate never flashes light Gray. Keep in step with
+      // src/screens/design-system/appearance.ts (same key, same options, same defaults).
+      try {
+        const saved = JSON.parse(localStorage.getItem('alignui-docs-appearance') || '{}')
+        const root = document.documentElement
+        root.dataset.mode = ['light', 'dark'].includes(saved.mode) ? saved.mode : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        root.dataset.neutral = ['gray', 'slate'].includes(saved.neutral) ? saved.neutral : 'gray'
+        root.dataset.theme = ['blue', 'purple', 'orange', 'green'].includes(saved.theme) ? saved.theme : 'blue'
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

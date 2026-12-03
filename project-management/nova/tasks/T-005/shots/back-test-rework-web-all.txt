@@ -1,0 +1,50 @@
+# Back test, rework visit 2 (B-R1) · dev server, real routes, Orca tab · 2026-12-03T09:37:05Z
+# Each step: load the first page, move with a rail link (in-site, pushState), open the layer, history.back() (Forward on the last). Read: address, h1, every visible dialog/listbox, focused element.
+390 · Menu: Overview → Colours, open Menu, Back
+  open: {"path":"/design-system/colours","h1":"Colours","open":["dialog.ds-menu"],"focus":"button Close"}
+  after Back: {"path":"/design-system","h1":"AlignUI design system","open":"none","focus":"h1 AlignUI design system"}
+390 · Search (Search button): Overview → Colours, open search, type, Back
+  open: {"path":"/design-system/colours","h1":"Colours","open":["dialog.ds-search","listbox.ds-search-list"],"focus":"input#ui-sdk-_r_b_-input Search pages and sections"}
+  after Back: {"path":"/design-system","h1":"AlignUI design system","open":"none","focus":"h1 AlignUI design system"}
+390 · On this page bar list: Colours → #semantic (in page), open bar list, Back
+  open: {"path":"/design-system/colours","h1":"Colours","open":["dialog.ds-tocbar-list"],"focus":"a How colour works"}
+  after Back: {"path":"/design-system","h1":"AlignUI design system","open":"none","focus":"h1 AlignUI design system"}
+390 · Menu then Theme list inside it: Overview → template, open Menu, open Theme, Back
+  open: {"path":"/design-system/component-page-template","h1":"Component page template","open":["dialog.ds-menu","listbox.ds-pick-list"],"focus":"div#ui-sdk-_r_s_-option-blue Blue"}
+  after Back: {"path":"/design-system","h1":"AlignUI design system","open":"none","focus":"h1 AlignUI design system"}
+1440 · Search by ⌘K from a heading: Overview → Colours, ⌘K, Back
+  open: {"path":"/design-system/colours","h1":"Colours","open":["dialog.ds-search","listbox.ds-search-list"],"focus":"input#ui-sdk-_r_b_-input Search pages and sections"}
+  after Back: {"path":"/design-system","h1":"AlignUI design system","open":"none","focus":"h1 AlignUI design system"}
+1440 · Search by click: Overview → template, open, Back
+  open: {"path":"/design-system/component-page-template","h1":"Component page template","open":["dialog.ds-search","listbox.ds-search-list"],"focus":"input#ui-sdk-_r_p_-input Search pages and sections"}
+  after Back: {"path":"/design-system","h1":"AlignUI design system","open":"none","focus":"h1 AlignUI design system"}
+1440 · Theme list: Overview → Colours, open Theme, Back
+  open: {"path":"/design-system/colours","h1":"Colours","open":["listbox.ds-pick-list"],"focus":"div#ui-sdk-_r_6_-option-blue Blue"}
+  after Back: {"path":"/design-system","h1":"AlignUI design system","open":"none","focus":"h1 AlignUI design system"}
+1440 · Neutral list: Overview → template, open Neutral, Back
+  open: {"path":"/design-system/component-page-template","h1":"Component page template","open":["listbox.ds-pick-list"],"focus":"div#ui-sdk-_r_5_-option-gray Gray"}
+  after Back: {"path":"/design-system","h1":"AlignUI design system","open":"none","focus":"h1 AlignUI design system"}
+1440 · Search then Forward: back to Overview, open search, Forward
+  open: {"path":"/design-system","h1":"AlignUI design system","open":["dialog.ds-search","listbox.ds-search-list"],"focus":"input#ui-sdk-_r_t_-input Search pages and sections"}
+  after Forward: {"path":"/design-system/component-page-template","h1":"Component page template","open":"none","focus":"h1 Component page template"}
+
+# Unchanged closes (real clicks, 1440, Colours): Esc and a pick still behave as before; B-Y3: Esc returns focus to where it was
+real click Search, Esc:
+  open: open 2 · focus input Search pages and section · theme blue
+  after Esc: open 0 · focus button Search docs⁦⌘K⁩ · theme blue
+real click Theme, click Green:
+  open: open 1 · focus div Blue · theme blue
+  after pick: open 0 · focus button Green · theme green
+real click Theme, Esc:
+  after Esc: open 0 · focus button Green · theme green
+real click Theme, pick Blue (restore):
+  after pick: open 0 · focus button Blue · theme blue
+  ⌘K from the focused h1, Esc → focus h1 Colours (where it was), open 0
+
+# Unit test: src/App.test.tsx › Back with the Menu or the search open closes it… (red with either popstate close removed: 'expected <div class="ds-menu"…> to be null' / '…ds-search…')
+Menu open 1: /design-system/component-page-template · open ds-menu · focus button Close
+  Back: /design-system/colours · open none · focus h1 Colours
+Menu open 2: /design-system/colours · open ds-menu · focus button Close
+  Back: /design-system · open none · focus h1 AlignUI design system
+Menu → Colours link after two Backs: /design-system/colours · open none · focus h1 Colours
+search reopened after Back: /design-system · open ds-search,ds-search-list · focus input Search pages and section · query ''

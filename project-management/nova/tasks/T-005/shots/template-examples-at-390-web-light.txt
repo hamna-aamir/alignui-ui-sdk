@@ -1,0 +1,47 @@
+# Template, Examples (live UI SDK Buttons, exact code, Copy) at 390
+Read 2026-12-03T08:31:47Z · /design-system/component-page-template · 390x844 · text 16px · light/gray/blue · title: Component page template | AlignUI design system
+
+## Structure
+- region "Examples" [ref=e25455]
+  - sectionheader
+    - heading "Examples" [level=2, ref=e25474]
+    - paragraph
+      - StaticText "One example per variant, named by the variant: a line on when to pick it, the live component, and the exact code that renders it."
+  - generic
+    - heading "Default" [level=3, ref=e25475]
+    - paragraph
+      - StaticText "Most actions: Cancel, Edit, Export."
+    - button "Save" [ref=e25476] hint="in:Component page template Every component page "
+    - group "Default code"
+      - code
+        - StaticText "import { Button } from '@ui-sdk/react/button'\n\n<Button>Save</Button>"
+      - button "Copy" [ref=e25486] hint="in:Component page template Every component page "
+  - generic
+    - heading "Solid" [level=3, ref=e25477]
+    - paragraph
+      - StaticText "The one main action of a view: Save, Send."
+    - button "Save" [ref=e25478] hint="in:Component page template Every component page "
+    - group "Solid code"
+      - code
+        - StaticText "import { Button } from '@ui-sdk/react/button'\n\n<Button data-variant=\"solid\">Save</Button>"
+      - button "Copy" [ref=e25487] hint="in:Component page template Every component page "
+  - generic
+    - heading "Destructive" [level=3, ref=e25479]
+    - paragraph
+      - StaticText "An action that deletes or cannot be undone."
+    - button "Save" [ref=e25480] hint="in:Component page template Every component page "
+    - group "Destructive code"
+      - code
+        - StaticText "import { Button } from '@ui-sdk/react/button'\n\n<Button data-variant=\"destructive\">Save</Button>"
+      - button "Copy" [ref=e25488] hint="in:Component page template Every component page "
+
+## Values
+#examples h3: 358x22 @16,253 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 14.95px/22.425px 600
+.dp-example .dp-stage: 358x98 @16,311 · color rgb(23, 23, 23) · bg rgb(255, 255, 255) · font 13px/19.5px 400 · pad 32px · gap 16px · border 1px/1px rgb(235, 235, 235)
+.dp-example .dp-code: 358x119 @16,409 · color rgb(23, 23, 23) · bg rgb(247, 247, 247) · font 13px/19.5px 400 · border 0px/1px rgb(235, 235, 235)
+.dp-example pre: 356x78 @17,449 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 11.96px/17.94px 400 · pad 8px 16px 16px
+.dp-example .dp-copy: 58x32 @307,417 · color rgb(23, 23, 23) · bg rgb(255, 255, 255) · font 13px/19.5px 500 · pad 1px 12px · gap 6px · border 1px/1px rgb(235, 235, 235)
+.dp-example .dp-stage [data-slot="button"]: 56x32 @49,344 · color oklch(0.145 0 0) · bg oklch(1 0 0) · font 13px/19.5px 500 · pad 1px 12px · gap 6px · border 1px/1px oklch(0.64 0 0)
+
+## Faults
+{"w":390,"fs":"16px","faults":"none"}

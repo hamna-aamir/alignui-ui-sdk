@@ -1,0 +1,491 @@
+CHECK · T-005 · Build QA FULL, 390 half · 2026-12-03 · dev server :3400 (real routes), production on vite preview :3401 (stopped after)
+Viewport: orca viewport --mobile, width read back as documentElement.clientWidth. Text sizes: the dev ?text aid (window.__docsTextSize), not the browser setting.
+
+## Faults walk (overview, colours, typography, ui-sdk-theming, component-page-template, nope) · 390/360/320 and each 20em step ±1 at 100/125/150/175/200% · 22 width × text pairs, 132 reads
+(a.ds-brand 'cut' and b 'AlignUI' truncated = the hand-off's brand rule: 'Design system' wraps out of view, then AlignUI truncates. dp-table-wrap scrolls-x = B-O1.)
+w=390 iw=390 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=360 iw=360 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=320 iw=320 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=321 iw=321 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=390 iw=390 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=360 iw=360 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=320 iw=320 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=401 iw=401 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=399 iw=399 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=390 iw=390 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=360 iw=360 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: scrolls-x div.dp-table-wrap 326>312
+/nope: none
+w=320 iw=320 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: scrolls-x div.dp-table-wrap 326>272
+/nope: none
+w=481 iw=481 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=479 iw=479 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=390 iw=390 text=175% fs=28px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: scrolls-x div.dp-table-wrap 376>334
+/nope: none
+w=360 iw=360 text=175% fs=28px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: scrolls-x div.dp-table-wrap 376>304
+/nope: none
+w=320 iw=320 text=175% fs=28px
+/: cut a.ds-brand "AlignUIDesign system" 144>124
+/colours: cut a.ds-brand "AlignUIDesign system" 144>124
+/typography: cut a.ds-brand "AlignUIDesign system" 144>124
+/ui-sdk-theming: cut a.ds-brand "AlignUIDesign system" 144>124
+/component-page-template: cut a.ds-brand "AlignUIDesign system" 144>124 | scrolls-x div.dp-table-wrap 376>264 | scrolls-x div.dp-table-wrap 279>264
+/nope: cut a.ds-brand "AlignUIDesign system" 144>124
+w=561 iw=561 text=175% fs=28px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=559 iw=559 text=175% fs=28px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=390 iw=390 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: scrolls-x div.dp-table-wrap 429>326
+/nope: none
+w=360 iw=360 text=200% fs=32px
+/: cut a.ds-brand "AlignUIDesign system" 165>136
+/colours: cut a.ds-brand "AlignUIDesign system" 165>136
+/typography: cut a.ds-brand "AlignUIDesign system" 165>136
+/ui-sdk-theming: cut a.ds-brand "AlignUIDesign system" 165>136
+/component-page-template: cut a.ds-brand "AlignUIDesign system" 165>136 | scrolls-x div.dp-table-wrap 429>296 | scrolls-x div.dp-table-wrap 318>296
+/nope: cut a.ds-brand "AlignUIDesign system" 165>136
+w=320 iw=320 text=200% fs=32px
+/: cut a.ds-brand "AlignUIDesign system" 165>96 | truncated b. "AlignUI" 108>96
+/colours: cut a.ds-brand "AlignUIDesign system" 165>96 | truncated b. "AlignUI" 108>96
+/typography: cut a.ds-brand "AlignUIDesign system" 165>96 | truncated b. "AlignUI" 108>96
+/ui-sdk-theming: cut a.ds-brand "AlignUIDesign system" 165>96 | truncated b. "AlignUI" 108>96
+/component-page-template: cut a.ds-brand "AlignUIDesign system" 165>96 | truncated b. "AlignUI" 108>96 | scrolls-x div.dp-table-wrap 429>256 | scrolls-x div.dp-table-wrap 318>256
+/nope: cut a.ds-brand "AlignUIDesign system" 165>96 | truncated b. "AlignUI" 108>96
+w=641 iw=641 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+w=639 iw=639 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/ui-sdk-theming: none
+/component-page-template: none
+/nope: none
+
+## Overlays (colours; search typed 'o', then a 35-letter term; Menu scrolled to its end; bar list at the page end) · 390/360/320 × 100/125/150/200
+(input scroll-x = the typed term scrolling inside the field; 1x1 inputs and textareas in the Menu = Select's hidden form inputs. Focus lines here follow JS clicks: real-key focus is in the keyboard section.)
+== w=390 text=100
+.ds-search 374x435 @8: ok · scrollsY: ds-search-list
+list end: last item 434 list bottom 442 vh 844 items 27
+.ds-search 374x233 @8: scroll-x input. "" 277>250
+{"open":false,"focus":"Colours"}
+.ds-menu 320x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 39>1 | scroll-x textarea. "blue" 39>1 · scrollsY: ds-menu
+menu end: last control bottom 812 vh 844 head top 8
+{"menu":false,"focus":null}
+.ds-tocbar-list 390x257 @102: ok
+{"list":false,"focus":""}
+== w=360 text=100
+.ds-search 344x435 @8: ok · scrollsY: ds-search-list
+list end: last item 434 list bottom 442 vh 844 items 27
+.ds-search 344x233 @8: scroll-x input. "" 277>220
+{"open":false,"focus":"Colours"}
+.ds-menu 317x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 39>1 | scroll-x textarea. "blue" 39>1 · scrollsY: ds-menu
+menu end: last control bottom 812 vh 844 head top 8
+{"menu":false,"focus":null}
+.ds-tocbar-list 360x257 @102: ok
+{"list":false,"focus":""}
+== w=320 text=100
+.ds-search 304x435 @8: ok · scrollsY: ds-search-list
+list end: last item 434 list bottom 442 vh 844 items 27
+.ds-search 304x253 @8: scroll-x input. "" 277>180
+{"open":false,"focus":"Colours"}
+.ds-menu 282x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 39>1 | scroll-x textarea. "blue" 39>1 · scrollsY: ds-menu
+menu end: last control bottom 812 vh 844 head top 8
+{"menu":false,"focus":null}
+.ds-tocbar-list 320x257 @102: ok
+{"list":false,"focus":""}
+== w=390 text=125
+.ds-search 370x508 @10: ok · scrollsY: ds-search-list
+list end: last item 507 list bottom 517 vh 844 items 27
+.ds-search 370x375 @10: ok
+{"open":false,"focus":"Colours"}
+.ds-menu 343x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 48>1 | scroll-x textarea. "blue" 48>1 · scrollsY: ds-menu
+menu end: last control bottom 804 vh 844 head top 10
+{"menu":false,"focus":null}
+.ds-tocbar-list 390x321 @127: ok
+{"list":false,"focus":""}
+== w=360 text=125
+.ds-search 340x508 @10: ok · scrollsY: ds-search-list
+list end: last item 507 list bottom 517 vh 844 items 27
+.ds-search 340x399 @10: scroll-x input. "" 337>308
+{"open":false,"focus":"Colours"}
+.ds-menu 317x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 48>1 | scroll-x textarea. "blue" 48>1 · scrollsY: ds-menu
+menu end: last control bottom 804 vh 844 head top 10
+{"menu":false,"focus":null}
+.ds-tocbar-list 360x321 @127: ok
+{"list":false,"focus":""}
+== w=320 text=125
+.ds-search 294x498 @15: ok · scrollsY: ds-search-list
+list end: last item 502 list bottom 512 vh 844 items 27
+.ds-search 300x399 @10: scroll-x input. "" 337>268
+{"open":false,"focus":"Colours"}
+.ds-menu 282x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 48>1 | scroll-x textarea. "blue" 48>1 · scrollsY: ds-menu
+menu end: last control bottom 804 vh 844 head top 10
+{"menu":false,"focus":null}
+.ds-tocbar-list 320x321 @127: ok
+{"list":false,"focus":""}
+== w=390 text=150
+.ds-search 366x533 @12: ok · scrollsY: ds-search-list
+list end: last item 532 list bottom 544 vh 844 items 27
+.ds-search 366x479 @12: scroll-x input. "" 389>328
+{"open":false,"focus":"Colours"}
+.ds-menu 343x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 58>1 | scroll-x textarea. "blue" 58>1 · scrollsY: ds-menu
+menu end: last control bottom 796 vh 844 head top 12
+{"menu":false,"focus":null}
+.ds-tocbar-list 390x385 @152: ok
+{"list":false,"focus":""}
+== w=360 text=150
+.ds-search 336x533 @12: ok · scrollsY: ds-search-list
+list end: last item 532 list bottom 544 vh 844 items 27
+.ds-search 336x479 @12: scroll-x input. "" 389>298
+{"open":false,"focus":"Colours"}
+.ds-menu 317x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 58>1 | scroll-x textarea. "blue" 58>1 · scrollsY: ds-menu
+menu end: last control bottom 796 vh 844 head top 12
+{"menu":false,"focus":null}
+.ds-tocbar-list 360x385 @152: ok
+{"list":false,"focus":""}
+== w=320 text=150
+.ds-search 290x522 @17: ok · scrollsY: ds-search-list
+list end: last item 527 list bottom 538 vh 844 items 27
+.ds-search 296x537 @12: scroll-x input. "" 389>258
+{"open":false,"focus":"Colours"}
+.ds-menu 282x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 58>1 | scroll-x textarea. "blue" 58>1 · scrollsY: ds-menu
+menu end: last control bottom 796 vh 844 head top 12
+{"menu":false,"focus":null}
+.ds-tocbar-list 320x385 @152: ok
+{"list":false,"focus":""}
+== w=390 text=200
+.ds-search 358x583 @16: ok · scrollsY: ds-search-list
+list end: last item 582 list bottom 598 vh 844 items 27
+.ds-search 358x615 @16: scroll-x input. "" 513>308 · scrollsY: ds-search-empty
+{"open":false,"focus":"Colours"}
+.ds-menu 343x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 77>1 | scroll-x textarea. "blue" 77>1 · scrollsY: ds-menu
+menu end: last control bottom 780 vh 844 head top 16
+{"menu":false,"focus":null}
+.ds-tocbar-list 390x506 @202: ok · scrollsY: ds-tocbar-list
+{"list":false,"focus":""}
+== w=360 text=200
+.ds-search 321x571 @22: ok · scrollsY: ds-search-list
+list end: last item 577 list bottom 592 vh 844 items 27
+.ds-search 328x615 @16: scroll-x input. "" 513>278 · scrollsY: ds-search-empty
+{"open":false,"focus":"Colours"}
+.ds-menu 317x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 77>1 | scroll-x textarea. "blue" 77>1 · scrollsY: ds-menu
+menu end: last control bottom 780 vh 844 head top 16
+{"menu":false,"focus":null}
+.ds-tocbar-list 360x506 @202: ok · scrollsY: ds-tocbar-list
+{"list":false,"focus":""}
+== w=320 text=200
+.ds-search 288x583 @16: ok · scrollsY: ds-search-list
+list end: last item 582 list bottom 598 vh 844 items 27
+.ds-search 288x615 @16: scroll-x input. "" 513>238 · scrollsY: ds-search-empty
+{"open":false,"focus":"Colours"}
+.ds-menu 282x844 @0: small input "" 1x1 | small input "" 1x1 | scroll-x textarea. "gray" 77>1 | scroll-x textarea. "blue" 77>1 · scrollsY: ds-menu
+menu end: last control bottom 780 vh 844 head top 16
+{"menu":false,"focus":null}
+.ds-tocbar-list 320x506 @202: ok · scrollsY: ds-tocbar-list
+{"list":false,"focus":""}
+
+## Keyboard (real keys) · Menu, Menu page link, bar list, search Esc/Cancel · 390/100, 360/150, 320/200
+=== w=390 text=100
+-- Menu: Shift+Tab back to Menu, Enter
+open: button.ds-menu-close "Close" top 20 in-view true
+  tab 1: a "Overview" top 80 in-view true
+  tab 2: a "Colours" top 170 in-view true
+  tab 3: a "TypographySoon" top 215 in-view true
+  tab 4: a "SpacingSoon" top 260 in-view true
+  tab 5: a "RadiusSoon" top 305 in-view true
+  tab 6: a "ShadowsSoon" top 350 in-view true
+  tab 7: a "UI SDK themingSoon" top 395 in-view true
+  tab 8: a "Component page template" top 567 in-view true
+  tab 9: button "Light" top 693 in-view true
+  tab 10: button "Gray" top 748 in-view true
+  tab 11: button "Blue" top 800 in-view true
+  tab 12: button.ds-menu-close "Close" top 20 in-view true
+  tab 13: a "Overview" top 80 in-view true
+  tab 14: a "Colours" top 170 in-view true
+  tab 15: a "TypographySoon" top 215 in-view true
+  tab 16: a "SpacingSoon" top 260 in-view true
+esc: menu=false button.ds-menu-trigger "Menu" top 8 in-view true
+-- Menu: Enter, Tab to Typography, Enter
+on: a "TypographySoon" top 215 in-view true
+after: /design-system/typography menu=false  h1 "Typography" top 97 in-view true
+-- Search: Esc twice and Cancel
+esc1: open=true value=
+esc2: open=false button.ds-search-trigger "Search docs⁦⌘K⁩" top 8 in-view true
+tab from field: button.ds-search-cancel "Cancel" top 15 in-view true
+cancel: open=false button.ds-search-trigger "Search docs⁦⌘K⁩" top 8 in-view true
+-- Bar: focus, Enter, Tab x2, Enter
+open: a "How colour works" top 110 in-view true
+on: a "Alpha colours" top 190 in-view true
+jump: list=false hash=#alpha h2 "Alpha colours" top 126 in-view true bar=Alpha colours
+esc: list=false button.ds-tocbar-trigger "On this pageAlpha colours" top 57 in-view true
+=== w=360 text=150
+-- Menu: Shift+Tab back to Menu, Enter
+open: button.ds-menu-close "Close" top 30 in-view true
+  tab 1: a "Overview" top 120 in-view true
+  tab 2: a "Colours" top 255 in-view true
+  tab 3: a "TypographySoon" top 322 in-view true
+  tab 4: a "SpacingSoon" top 389 in-view true
+  tab 5: a "RadiusSoon" top 456 in-view true
+  tab 6: a "ShadowsSoon" top 523 in-view true
+  tab 7: a "UI SDK themingSoon" top 590 in-view true
+  tab 8: a "Component page template" top 431 in-view true
+  tab 9: button "Light" top 618 in-view true
+  tab 10: button "Gray" top 732 in-view true
+  tab 11: button "Blue" top 784 in-view true
+  tab 12: button.ds-menu-close "Close" top 30 in-view true
+  tab 13: a "Overview" top 120 in-view true
+  tab 14: a "Colours" top 255 in-view true
+  tab 15: a "TypographySoon" top 322 in-view true
+  tab 16: a "SpacingSoon" top 389 in-view true
+esc: menu=false button.ds-menu-trigger "Menu" top 12 in-view true
+-- Menu: Enter, Tab to Typography, Enter
+on: a "TypographySoon" top 322 in-view true
+after: /design-system/typography menu=false  h1 "Typography" top 145 in-view true
+-- Search: Esc twice and Cancel
+esc1: open=true value=
+esc2: open=false button.ds-search-trigger "Search docs⁦⌘K⁩" top 12 in-view true
+tab from field: button.ds-search-cancel "Cancel" top 19 in-view true
+cancel: open=false button.ds-search-trigger "Search docs⁦⌘K⁩" top 12 in-view true
+-- Bar: focus, Enter, Tab x2, Enter
+open: a "How colour works" top 164 in-view true
+on: a "Alpha colours" top 284 in-view true
+jump: list=false hash=#alpha h2 "Alpha colours" top 188 in-view true bar=Alpha colours
+esc: list=false button.ds-tocbar-trigger "On this pageAlpha colours" top 85 in-view true
+=== w=320 text=200
+-- Menu: Shift+Tab back to Menu, Enter
+open: button.ds-menu-close "Close" top 40 in-view true
+  tab 1: a "Overview" top 160 in-view true
+  tab 2: a "Colours" top 340 in-view true
+  tab 3: a "TypographySoon" top 429 in-view true
+  tab 4: a "SpacingSoon" top 518 in-view true
+  tab 5: a "RadiusSoon" top 607 in-view true
+  tab 6: a "ShadowsSoon" top 696 in-view true
+  tab 7: a "UI SDK themingSoon" top 730 in-view true
+  tab 8: a "Component page template" top 434 in-view true
+  tab 9: button "Light" top 682 in-view true
+  tab 10: button "Gray" top 552 in-view true
+  tab 11: button "Blue" top 700 in-view true
+  tab 12: button.ds-menu-close "Close" top 40 in-view true
+  tab 13: a "Overview" top 160 in-view true
+  tab 14: a "Colours" top 340 in-view true
+  tab 15: a "TypographySoon" top 429 in-view true
+  tab 16: a "SpacingSoon" top 518 in-view true
+esc: menu=false button.ds-menu-trigger "Menu" top 16 in-view true
+-- Menu: Enter, Tab to Typography, Enter
+on: a "TypographySoon" top 429 in-view true
+after: /design-system/typography menu=false  h1 "Typography" top 193 in-view true
+-- Search: Esc twice and Cancel
+esc1: open=true value=
+esc2: open=false button.ds-search-trigger "Search docs⁦⌘K⁩" top 16 in-view true
+tab from field: button.ds-search-cancel "Cancel" top 25 in-view true
+cancel: open=false button.ds-search-trigger "Search docs⁦⌘K⁩" top 16 in-view true
+-- Bar: focus, Enter, Tab x2, Enter
+open: a "How colour works" top 218 in-view true
+on: a "Alpha colours" top 378 in-view true
+jump: list=false hash=#alpha h2 "Alpha colours" top 250 in-view true bar=Alpha colours
+esc: list=false button.ds-tocbar-trigger "On this pageAlpha colours" top 113 in-view true
+
+## Keyboard (real keys) · tab order from the skip link, search to a section, Back/Forward, no results
+=== w=390 text=100
+0: a.ds-skip "Skip to content" top -63
+1: button.ds-menu-trigger "Menu" top 8
+2: a.ds-brand "AlignUIDesign system" top 8
+3: button.ds-search-trigger "Search docs⁦⌘K⁩" top 8
+4: button.ds-tocbar-trigger "On this page" top 57
+5: button.cp-step "Copy var(--neutral-slate-0)" top 375
+-- skip link: Enter
+skip→ main.ds-main "On this pageHow colour works" top -684
+-- Search: Enter, type semantic, Enter
+open: input "Search pages and sections" top 13 sheet=12,12 367
+land: /design-system/colours#semantic top 126 bar Semantic tokens open false · h2 "Semantic tokens" top 126
+-- Back, Forward
+back: /design-system/colours y 0
+fwd: /design-system/colours#semantic top 126
+-- Search no results
+nores: No page or section is called “zebra”. / Search matches page and section names, like Colours or Semantic tokens.
+=== w=360 text=150
+0: a.ds-skip "Skip to content" top -94
+1: button.ds-menu-trigger "Menu" top 12
+2: a.ds-brand "AlignUIDesign system" top 12
+3: button.ds-search-trigger "Search docs⁦⌘K⁩" top 12
+4: button.ds-tocbar-trigger "On this page" top 85
+5: button.cp-step "Copy var(--neutral-slate-0)" top 352
+-- skip link: Enter
+skip→ main.ds-main "On this pageBase paletteColo" top -1720
+-- Search: Enter, type semantic, Enter
+open: input "Search pages and sections" top 101 sheet=15,17 329
+land: /design-system/colours#semantic top 188 bar Semantic tokens open false · h2 "Semantic tokens" top 188
+-- Back, Forward
+back: /design-system/colours y 0
+fwd: /design-system/colours#semantic top 188
+-- Search no results
+nores: No page or section is called “zebra”. / Search matches page and section names, like Colours or Semantic tokens.
+=== w=320 text=200
+0: a.ds-skip "Skip to content" top -126
+1: button.ds-menu-trigger "Menu" top 16
+2: a.ds-brand "AlignUIDesign system" top 16
+3: button.ds-search-trigger "Search docs⁦⌘K⁩" top 16
+4: button.ds-tocbar-trigger "On this page" top 113
+5: button.cp-step "Copy var(--neutral-slate-0)" top 328
+-- skip link: Enter
+skip→ main.ds-main "On this pageBase paletteColo" top -3714
+-- Search: Enter, type semantic, Enter
+open: input "Search pages and sections" top 133 sheet=19,22 282
+land: /design-system/colours#semantic top 250 bar Semantic tokens open false · h2 "Semantic tokens" top 250
+-- Back, Forward
+back: /design-system/colours y 0
+fwd: /design-system/colours#semantic top 250
+-- Search no results
+nores: No page or section is called “zebra”. / Search matches page and section names, like Colours or Semantic tokens.
+
+## On this page bar follows scrolling (each h2 brought 4 px past 3rem under the bar, then 12 px back)
+390/100: top→none · each of the 6 sections marked at 44 px under the bar · 12 px before → the one above (Alpha's first read lagged a frame in the hidden tab; re-read: 56 px → Base palette) · end→Primary
+360/150: top→none · all 6 marked at 68 px · 12 px before → the one above · end→Primary
+320/200: top→none · all 6 marked at 92 px · 12 px before → the one above · end→Primary
+
+## Direct link, fresh load (same-origin iframe of the target size)
+colours#semantic 390: land 126, bar Semantic tokens, title Colours | AlignUI design system, sw 390 = cw
+colours?text=200#semantic 320: land 250, bar Semantic tokens, sw 320 = cw
+component-page-template#api-reference 390: land 241 (last section, page end), bar API reference
+component-page-template?text=200#accessibility 320: land 250, bar Accessibility, sw 320 = cw
+colours#primary 360×640: land 126, bar Primary
+(dev focuses the h2 on first load: StrictMode, noted by Build; production below moves no focus)
+
+## Production (vite preview :3401, iframe)
+/design-system 390: Overview, Menu shown, header appearance hidden, Menu lists Overview, Colours, Typography Soon, Spacing Soon, Radius Soon, Shadows Soon, UI SDK theming Soon, Component page template · focus BODY · no __uiAgent, no __docsTextSize
+/design-system/colours#semantic 390: land 126, bar Semantic tokens, focus BODY, no sideways scroll
+/design-system/nope 320: No page here | AlignUI design system, no bar, Menu 8 pages, sw 320 = cw
+
+## Values at 390/100 (spec.md §1, §3, §6, §10, §11)
+header 390×57 pad 0 8 · Menu 40×40 at 8,8 icon 20 · brand 152×40 · Search 40×40 at 342,8 icon 20 · bar 0,57 390×45 (44 + 1 rule) pad 0 16 · h1 at x 16 (gutter 16), 32.5 px 600
+not found: Search docs (solid) 310×44 top 295, then Go to the overview (link) 310×44 top 351: stacked, main first · no bar · rail marks none
+Overview list one column (358 px) · template Copy 58×32 on its own row above the code · API table stacked (thead none, rows column) · Usage one column
+search sheet 374 wide (100vw − 16) at 8 · Menu 320 (390), 317 (360), 282 (320 = 88vw) · Menu rows 44, picker list rows 44
+
+## Behaviour (bridge) and appearance in the Menu, real clicks
+snapshot: drawer Menu open, segmented-control Mode light, select Neutral gray, select Theme blue (one set: the header's controls are hidden under 64em)
+click Dark → html data-mode dark, saved {mode:dark,neutral:gray,theme:blue}, body rgb(23,23,23), template stage rgb(23,23,23)
+click Neutral, listbox 96–303 in the sheet, options Gray 44, Slate 44; click Slate → data-neutral slate, saved, body rgb(14,18,27); focus back on the trigger
+Theme by keys (Enter, ↓↓↓, Enter) → bridge Theme=green, data-theme green, saved · Esc closes the Menu · reload → dark/slate/green kept
+template at 390: Pending Save → aria-busy true, aria-disabled true; back to idle after 2 s · Copy → 'Copied' + 'Copied to the clipboard.' (clipboard contents not read)
+
+## Back test (browser Back with a layer open) · 390/100 · B-R1
+Menu open on the template (focus Close) → history.back(): path /design-system/colours, h1 Colours, Menu still open 0..320, focus on the h1 behind the modal
+Search open (focus in the field) → history.back(): path /design-system/colours, h1 Colours, search sheet still open (opacity 1), focus on the h1 behind it
+On this page list open → history.back(): list closed, path /design-system/colours, bar shown ✓
+
+## B-O1 detail · 390/200
+accessibility (2 columns, not stacked) table 429 px in a 326 px box: tbody th white-space nowrap + the 'Does' cell's long word (focusableWhenDisabled) set the table's minimum
+api-reference (stacked) at 320/200: th 'pendingAnnouncement' white-space nowrap → 318 px in 256
+first seen: 360/150 (326>312), 390/175 (376>334), 320/150 (326>272); clean at 100 and 125%

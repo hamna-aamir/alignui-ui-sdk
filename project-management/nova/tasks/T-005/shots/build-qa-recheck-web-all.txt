@@ -1,0 +1,18 @@
+# Build QA re-check 1 · T-005 · Orca tab, real routes
+Checks rerun: lint 0 · typecheck 0 · test 7 files 34/34 · build 0 (560 kB chunk warning)
+Server: Back walks on the production preview (:3401, this build's bundle) and again on dev (:3400); text sizes on dev (__docsTextSize).
+## Back (B-R1): layer open -> history.back() -> read after 3 s: address, h1, visible layers, focus
+390 Menu / Search / bar list, Colours -> Overview: no layer, focus h1 Overview
+390 Menu / Search, #alpha -> /colours (same page): no layer, focus h1 Colours
+390 and 1100 bar list, #alpha -> /colours (same page; JS click, Enter, real click): list gone, aria-expanded=false, focus h1
+390 Menu with Theme list open inside it: both closed, focus h1
+390 Menu opened, Back, template -> Colours, 3 runs: no Menu in the DOM
+1440 search (click), Theme list, Neutral list; 320 search: closed, focus h1, no inert, no scroll lock, page scrolls
+1440 Forward with search open: closed, focus h1 Component page template
+Production: __uiAgent undefined. Dev bridge after Back: Menu open false, Search open false, On this page open false
+## Unchanged closes (B-Y3)
+Ctrl/Cmd+K from the focused h1, Esc -> h1 · Search button Enter, Esc -> Search button · Theme list Esc -> Theme trigger
+## Template tables (B-O1): 320, 321, 360, 390, 719, 721, 1024, 1440 x 100/125/150/175/200% text (40 reads)
+Every read: page scrollWidth = clientWidth; both table wraps scrollWidth = clientWidth; no th/td/code past its box
+320 @200%, 2-column table: Key 78 px, Does 178 px
+Code blocks (pre) scroll sideways inside their box under 45em: unchanged, not part of this change list

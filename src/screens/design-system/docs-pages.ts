@@ -1,0 +1,63 @@
+import { COLOURS_OUTLINE } from './colours/colours-outline.ts'
+
+/*
+ * Every docs page, in the rail's order. The rail, the search and each page's On this page list all read this,
+ * so a page is listed, found and outlined from one entry. A page's outline is its h2 sections (level 3 indents).
+ * `written: false` is a foundation whose task has not landed yet: listed, marked Soon, and opens its empty state.
+ */
+export type OutlineEntry = { id: string; title: string; level?: 2 | 3 }
+
+export type DocsPage = {
+  slug: string
+  label: string
+  group: GroupId
+  written: boolean
+  /** One line, for the Overview's list and the not-yet-written state. */
+  summary: string
+  /** A page not written yet: what it arrives with, ending the sentence "It arrives …". */
+  arrives?: string
+  outline: readonly OutlineEntry[]
+  /** More words search matches, like a token prefix. */
+  keywords?: string[]
+}
+
+export type GroupId = 'start' | 'foundations' | 'components' | 'contributing'
+
+export const GROUPS: { id: GroupId; label: string | null; empty?: string }[] = [
+  { id: 'start', label: null },
+  { id: 'foundations', label: 'Foundations' },
+  { id: 'components', label: 'Components', empty: 'None yet. Each component adds its page when it ships.' },
+  { id: 'contributing', label: 'Contributing' },
+]
+
+export const OVERVIEW_OUTLINE = [
+  { id: 'foundations', title: 'Foundations' },
+  { id: 'components', title: 'Components' },
+  { id: 'using-the-system', title: 'Using the system' },
+] as const
+
+export const TEMPLATE_OUTLINE = [
+  { id: 'page-header', title: 'Page header' },
+  { id: 'examples', title: 'Examples' },
+  { id: 'example-default', title: 'Default', level: 3 },
+  { id: 'example-solid', title: 'Solid', level: 3 },
+  { id: 'example-destructive', title: 'Destructive', level: 3 },
+  { id: 'states', title: 'States' },
+  { id: 'usage', title: 'Usage' },
+  { id: 'do-and-dont', title: "Do and don't" },
+  { id: 'accessibility', title: 'Accessibility' },
+  { id: 'api-reference', title: 'API reference' },
+] as const satisfies readonly OutlineEntry[]
+
+export const DOCS_PAGES: DocsPage[] = [
+  { slug: 'overview', label: 'Overview', group: 'start', written: true, summary: 'What the system holds and how to use it.', outline: OVERVIEW_OUTLINE },
+  { slug: 'colours', label: 'Colours', group: 'foundations', written: true, summary: 'Every colour token, light and dark, with its Figma name and value.', outline: COLOURS_OUTLINE, keywords: ['color', 'palette', 'tokens'] },
+  { slug: 'typography', label: 'Typography', group: 'foundations', written: false, summary: 'Every text style, rendered, with its family, size, weight, line height and letter spacing.', outline: [], keywords: ['type', 'font', 'text styles'], arrives: 'with the text styles' },
+  { slug: 'spacing', label: 'Spacing', group: 'foundations', written: false, summary: 'Every spacing token, with its name and value.', outline: [], arrives: 'with the spacing tokens' },
+  { slug: 'radius', label: 'Radius', group: 'foundations', written: false, summary: 'Every radius token, with its name and value.', outline: [], keywords: ['corner'], arrives: 'with the radius tokens' },
+  { slug: 'shadows', label: 'Shadows', group: 'foundations', written: false, summary: 'Every shadow, layer for layer, in light and dark.', outline: [], keywords: ['elevation', 'effects'], arrives: 'with the shadow tokens' },
+  { slug: 'ui-sdk-theming', label: 'UI SDK theming', group: 'foundations', written: false, summary: "How UI SDK's components take the AlignUI look, in light and dark.", outline: [], keywords: ['theme'], arrives: 'when UI SDK takes the AlignUI look' },
+  { slug: 'component-page-template', label: 'Component page template', group: 'contributing', written: true, summary: 'The sections every component page has, in order.', outline: TEMPLATE_OUTLINE, keywords: ['template', 'writing'] },
+]
+
+export const pageBySlug = (slug: string) => DOCS_PAGES.find((p) => p.slug === slug)

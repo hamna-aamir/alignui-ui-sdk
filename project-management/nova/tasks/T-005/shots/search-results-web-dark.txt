@@ -1,0 +1,41 @@
+# Search 'colour' at 1440, dark
+Read 2026-12-03T08:29:49Z · /design-system · 1440x900 · text 16px · dark/gray/blue · title: Overview | AlignUI design system
+
+## Structure
+- dialog "Search the docs"
+  - heading "Search the docs" [level=2, ref=e18990]
+  - combobox "Search pages and sections" [expanded=true, ref=e18991]: colour
+  - listbox "Search pages and sections" [ref=e18992]
+    - group "Pages"
+      - StaticText "Pages"
+      - option "Colours" [selected, ref=e18994]
+        - mark
+          - StaticText "Colour"
+        - StaticText "s"
+    - group "Sections"
+      - StaticText "Sections"
+      - option "How colour works Colours" [ref=e19001]
+        - mark
+          - StaticText "colour"
+        - StaticText " works"
+        - StaticText "Colours"
+      - option "Base palette Colours" [ref=e19002]
+      - option "Alpha colours Colours" [ref=e19003]
+        - mark
+          - StaticText "colour"
+        - StaticText "s"
+        - StaticText "Colours"
+      - option "Neutral Colours" [ref=e19004]
+      - option "Semantic tokens Colours" [ref=e19005]
+      - option "Primary Colours" [ref=e19006]
+
+## Values
+.ds-search: 560x456 @440,108 · color rgb(255, 255, 255) · bg rgb(23, 23, 23) · font 13px/19.5px 400 · gap 0px · border 1px/1px rgb(38, 38, 38) · fixed top 108px
+.ds-search-field input: 498x52 @485,109 · color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 14.95px/22.425px 400
+.ds-search-list [data-highlighted]: 542x40 @449,200 · color rgb(23, 23, 23) · bg rgb(255, 255, 255) · font 13px/19.5px 400 · pad 0px 12px · gap 12px
+.ds-search-list [data-slot="command-item"]:not([data-highlighted]) .ds-search-meta: 0x0 @0,0 · color rgb(163, 163, 163) · bg rgba(0, 0, 0, 0) · font 11.96px/17.94px 400
+.ds-search-keys: 558x45 @441,518 · color rgb(163, 163, 163) · bg rgba(0, 0, 0, 0) · font 11.96px/17.94px 400 · pad 10px 16px · gap 20px · border 1px/0px rgb(38, 38, 38)
+.ds-backdrop: 1440x900 @0,0 · color rgb(255, 255, 255) · bg rgba(51, 51, 51, 0.56) · font 13px/19.5px 400 · fixed top 0px
+
+## Faults
+{"w":1440,"fs":"16px","faults":"none"}

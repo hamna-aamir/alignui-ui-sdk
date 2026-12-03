@@ -1,0 +1,92 @@
+# Template, Accessibility and API reference at 390
+Read 2026-12-03T08:31:50Z · /design-system/component-page-template · 390x844 · text 16px · light/gray/blue · title: Component page template | AlignUI design system
+
+## Structure
+- region "Accessibility" [ref=e25459]
+  - sectionheader
+    - heading "Accessibility" [level=2, ref=e25484]
+    - paragraph
+      - StaticText "The keys it answers to, and what a screen reader hears."
+  - table "Button keyboard"
+    - caption
+      - StaticText "Button keyboard"
+    - rowgroup
+      - row
+        - columnheader "Key" [ref=e25514]
+        - columnheader "Does" [ref=e25515]
+    - row
+      - rowheader "Enter" [ref=e25496]
+      - cell "Presses the button." [ref=e25497]
+    - row
+      - rowheader "Space" [ref=e25498]
+      - cell "Presses the button." [ref=e25499]
+    - row
+      - rowheader "Tab" [ref=e25500]
+      - cell "Moves focus to it. A disabled button is skipped, unless focusableWhenDisabled is set." [ref=e25501]
+  - paragraph
+    - StaticText "While pending it is busy and ignores presses; after a second it announces its "
+    - code
+      - StaticText "pendingAnnouncement"
+    - StaticText "."
+- region "API reference" [ref=e25460]
+  - sectionheader
+    - heading "API reference" [level=2, ref=e25485]
+    - paragraph
+      - StaticText "Every prop, its type and what it does."
+  - table "Button props"
+    - caption
+      - StaticText "Button props"
+    - row
+      - rowheader "disabled" [ref=e25502]
+        - code
+          - StaticText "disabled"
+      - cell "Type boolean" [ref=e25503]
+        - StaticText "Type"
+        - code
+          - StaticText "boolean"
+      - cell "Does Stops presses and leaves the tab order." [ref=e25504]
+        - StaticText "Does"
+        - StaticText "Stops presses and leaves the tab order."
+    - row
+      - rowheader "focusableWhenDisabled" [ref=e25505]
+        - code
+          - StaticText "focusableWhenDisabled"
+      - cell "Type boolean" [ref=e25506]
+        - StaticText "Type"
+        - code
+          - StaticText "boolean"
+      - cell "Does Keeps a disabled button in the tab order, so it can say why." [ref=e25507]
+        - StaticText "Does"
+        - StaticText "Keeps a disabled button in the tab order, so it can say why."
+    - row
+      - rowheader "type" [ref=e25508]
+        - code
+          - StaticText "type"
+      - cell "Type \"button\" | \"reset\" | \"submit\"" [ref=e25509]
+        - StaticText "Type"
+        - code
+          - StaticText "\"button\" | \"reset\" | \"submit\""
+      - cell "Does What it does in a form." [ref=e25510]
+        - StaticText "Does"
+        - StaticText "What it does in a form."
+    - row
+      - rowheader "pendingAnnouncement" [ref=e25511]
+        - code
+          - StaticText "pendingAnnouncement"
+      - cell "Type string" [ref=e25512]
+        - StaticText "Type"
+        - code
+          - StaticText "string"
+      - cell "Does What screen readers hear once it has been pending for a second." [ref=e25513]
+        - StaticText "Does"
+        - StaticText "What screen readers hear once it has been pending for a second."
+
+## Values
+.dp-table: 358x206 @16,230 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400
+#api-reference .dp-table: 358x441 @16,646 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400
+#api-reference .dp-table tr: 0x0 @0,0 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 12px 0px · gap 8px · border 0px/1px rgb(235, 235, 235)
+#api-reference .dp-table th: 0x0 @0,0 · color rgb(92, 92, 92) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 500
+#api-reference .dp-table td: 358x20 @16,686 · color rgb(23, 23, 23) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · gap 12px
+
+## Faults
+{"w":390,"fs":"16px","faults":"none"}

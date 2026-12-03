@@ -6,6 +6,8 @@
 
 .cp-page {
   --cp-s: var(--ui-spacing);
+  /* Breaks only a word that can't fit (a ramp name, a Figma name), so 320 px at 200% text never scrolls sideways. */
+  overflow-wrap: break-word;
   display: flex;
   flex-direction: column;
   gap: calc(var(--cp-s) * 16);
@@ -41,6 +43,11 @@
   padding: 1px var(--cp-s);
   border-radius: calc(var(--ui-radius) / 2);
   background: var(--bg-weak-50);
+}
+
+/* In a grid track that sizes to its content, only "anywhere" lowers the track's minimum. */
+.cp-flag code {
+  overflow-wrap: anywhere;
 }
 
 .cp-page-head {

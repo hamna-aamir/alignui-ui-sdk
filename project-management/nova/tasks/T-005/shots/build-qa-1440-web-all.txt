@@ -1,0 +1,368 @@
+CHECK · T-005 · Build QA FULL, 1440 half · 2026-12-03 · dev server :3400 (real routes), production on vite preview :3401 (stopped after)
+Text sizes: the dev ?text aid (window.__docsTextSize), not the browser setting.
+
+## Faults walk (pages: overview, colours, typography, component-page-template, nope) · 43 width × text pairs, 215 reads
+w=1440 iw=1440 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=2561 iw=2561 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1281 iw=1281 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1279 iw=1279 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1025 iw=1025 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1023 iw=1023 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=721 iw=721 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=719 iw=719 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=741 iw=741 text=100% fs=16px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1440 iw=1440 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=2561 iw=2561 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1601 iw=1601 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1599 iw=1599 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1281 iw=1281 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1279 iw=1279 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=901 iw=901 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=899 iw=899 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1025 iw=1025 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=721 iw=721 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=741 iw=741 text=125% fs=20px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1440 iw=1440 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=2561 iw=2561 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1921 iw=1921 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1919 iw=1919 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1537 iw=1537 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1535 iw=1535 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1081 iw=1081 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1079 iw=1079 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1281 iw=1281 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1025 iw=1025 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=721 iw=721 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=741 iw=741 text=150% fs=24px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1440 iw=1440 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=2561 iw=2561 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=2559 iw=2559 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=2049 iw=2049 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=2047 iw=2047 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1441 iw=1441 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1439 iw=1439 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1281 iw=1281 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=1025 iw=1025 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=721 iw=721 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+w=741 iw=741 text=200% fs=32px
+/: none
+/colours: none
+/typography: none
+/component-page-template: none
+/nope: none
+
+## Overlays at larger text (colours; search typed 'o', Menu or Theme list, On this page list scrolled to 3000)
+== w=1440 text=100
+.ds-search 560x500 @108: ok · scrollsY: ds-search-list
+.ds-pick-list 0x0 @0: ok
+== w=1279 text=100
+.ds-search 560x500 @108: ok · scrollsY: ds-search-list
+.ds-pick-list 0x0 @0: ok
+.ds-tocbar-list 927x257 @102: ok
+== w=1025 text=100
+.ds-search 560x500 @108: ok · scrollsY: ds-search-list
+.ds-pick-list 0x0 @0: ok
+.ds-tocbar-list 673x257 @102: ok
+== w=1023 text=100
+.ds-search 1007x460 @8: ok · scrollsY: ds-search-list
+.ds-menu 320x900 @0: hidden form inputs only (select-form-input, radio inputs)
+.ds-tocbar-list 1023x257 @102: ok
+== w=721 text=100
+.ds-search 701x457 @9: ok · scrollsY: ds-search-list
+.ds-menu 320x900 @0: hidden form inputs only (select-form-input, radio inputs)
+.ds-tocbar-list 721x257 @102: ok
+== w=1440 text=125
+.ds-search 700x623 @108: ok · scrollsY: ds-search-list
+.ds-pick-list 0x0 @0: ok
+.ds-tocbar-list 1000x321 @127: ok
+== w=1599 text=125
+.ds-search 700x623 @108: ok · scrollsY: ds-search-list
+.ds-pick-list 0x0 @0: ok
+.ds-tocbar-list 1159x321 @127: ok
+== w=1281 text=125
+.ds-search 700x623 @108: ok · scrollsY: ds-search-list
+.ds-pick-list 0x0 @0: ok
+.ds-tocbar-list 841x321 @127: ok
+== w=1279 text=125
+.ds-search 1259x473 @10: ok · scrollsY: ds-search-list
+.ds-menu 400x900 @0: hidden form inputs only (select-form-input, radio inputs) · scrollsY: ds-menu
+.ds-tocbar-list 1279x321 @127: ok
+== w=721 text=125
+.ds-search 701x473 @10: ok · scrollsY: ds-search-list
+.ds-menu 400x900 @0: hidden form inputs only (select-form-input, radio inputs) · scrollsY: ds-menu
+.ds-tocbar-list 721x321 @127: ok
+== w=1440 text=150
+.ds-search 1416x486 @12: ok · scrollsY: ds-search-list
+.ds-menu 480x900 @0: hidden form inputs only (select-form-input, radio inputs) · scrollsY: ds-menu
+.ds-tocbar-list 1440x385 @152: ok
+== w=1919 text=150
+.ds-search 840x650 @108: ok · scrollsY: ds-search-list
+.ds-pick-list 0x0 @0: ok
+.ds-tocbar-list 1391x385 @152: ok
+== w=1537 text=150
+.ds-search 840x650 @108: ok · scrollsY: ds-search-list
+.ds-pick-list 0x0 @0: ok
+.ds-tocbar-list 1009x385 @152: ok
+== w=1535 text=150
+.ds-search 1481x476 @17: ok · scrollsY: ds-search-list
+.ds-menu 480x900 @0: hidden form inputs only (select-form-input, radio inputs) · scrollsY: ds-menu
+.ds-tocbar-list 1535x385 @152: ok
+== w=721 text=150
+.ds-search 697x486 @12: ok · scrollsY: ds-search-list
+.ds-menu 480x900 @0: hidden form inputs only (select-form-input, radio inputs) · scrollsY: ds-menu
+.ds-tocbar-list 721x385 @152: ok
+== w=1440 text=200
+.ds-search 1408x512 @16: ok · scrollsY: ds-search-list
+.ds-menu 640x900 @0: hidden form inputs only (select-form-input, radio inputs) · scrollsY: ds-menu
+.ds-tocbar-list 1440x513 @202: ok
+== w=2559 text=200
+.ds-search 1120x696 @108: ok · scrollsY: ds-search-list
+.ds-pick-list 0x0 @0: ok
+.ds-tocbar-list 1855x513 @202: ok
+== w=2049 text=200
+.ds-search 1120x696 @108: ok · scrollsY: ds-search-list
+.ds-pick-list 0x0 @0: ok
+.ds-tocbar-list 1345x513 @202: ok
+== w=2047 text=200
+.ds-search 2015x512 @16: ok · scrollsY: ds-search-list
+.ds-menu 640x900 @0: hidden form inputs only (select-form-input, radio inputs) · scrollsY: ds-menu
+.ds-tocbar-list 2047x513 @202: ok
+== w=721 text=200
+.ds-search 689x512 @16: ok · scrollsY: ds-search-list
+.ds-menu 634x900 @0: hidden form inputs only (select-form-input, radio inputs) · scrollsY: ds-menu
+.ds-tocbar-list 721x513 @202: ok
+Theme list opened by click: w=1440 t=100 104x130 ok · 1440/125 130x162 ok · 1919/150 156x194 ok · 2561/200 208x258 ok
+
+## Behaviour (1440, 100%)
+⌘K → dialog open, focus in "Search pages and sections", 8 pages listed, keys "Esc close", Cancel display none
+type "semantic" → Semantic tokens · Colours highlighted, keys "Esc clear"; Enter → /design-system/colours#semantic, title "Colours | AlignUI design system", dialog closed, focus H2 Semantic tokens, top 81, outline marks Semantic tokens
+type "colour" → Colours + 6 Colours sections · Esc → query "" keys "Esc close" · "zebra" → 0 items, "No page or section is called “zebra”." + helper, centred · Esc Esc → closed
+click Search docs, Esc → focus .ds-search-trigger · opened by ⌘K from a heading, Esc → focus back on that heading (spec: the Search button) → B-Y3
+outline follows scroll (Colours): 0→none · 1→none · 137→How colour works · 532→Base palette · 2270→Alpha colours · 3845→Neutral · 4848→Semantic tokens · 18036→Primary · end→Primary
+direct links in a 1440×900 iframe (dev): colours#semantic 81, focus H2 (dev StrictMode) · template#api-reference page end · /design-system#using-the-system page end · /design-system/Nope/ not found · /design-system/colours/ Colours
+production (vite preview): /design-system, /colours, /nope, /colours/ → 200; rail 8 pages; colours#semantic 81, #primary 81, template#states 81, focus BODY (first load moves none); __uiAgent and __docsTextSize undefined; inline head script present
+production remembered: Light + Theme Green by click → reload → data-mode light, theme green, saved {"mode":"light","theme":"green"}
+dev: Dark by click → html dark, body rgb(23,23,23), template stage + live Button switch (oklch(1 0 0) → oklch(0.145 0 0)); Neutral Slate by click, Theme Purple by keys (Enter, ↓, Enter) → html dark/slate/purple, saved, --primary-base #8C71F6; full load of /design-system/colours → Dark checked, Slate, Purple
+nothing saved, system dark → dark / gray / blue, nothing written
+keyboard (dev, from h1): content links → outline → Skip → brand → Search → Light → Gray → Blue → rail · skip link at 8,8, Enter → focus main#content · rail Colours + Enter → /colours, focus H1, aria-current Colours · Back → Overview · Forward → Colours
+not found: Search docs (solid, 32 px) and Go to the overview (a, /design-system); real click on Search docs opens search, Esc → focus back on it
+typography: status "This page isn't written yet. It arrives with the text styles. Until then, Colours shows…", no outline, no bar
+template (bridge): Pending c17 press → pending true, disabled true, aria-busy true; after 2.5 s not busy · Disabled c18 disabled true · Copy (Default code) → "Copied", status "Copied to the clipboard."
+
+## Values (1440, light, Colours)
+header 57 (56 + 1 rule) sticky z20 · rail left 20 width 252 (240 + 12 into the gutter) sticky top 57 · main left 320 width 832 · gap 48 · outline 208 sticky · search trigger left 320 w 320 h 36 · rail current rgb(235,235,235) (--bg-soft-200 #EBEBEB) 600 rgb(23,23,23) 32 px · h1 32.5px 600 · h2 22.1px 600 · brand 16.25px 700 · body 13px · outline rows min 28
+contrast (text): light/gray sub/white 6.69, sub/weak 6.24, sub/soft 5.61, inverted 17.93 · dark/gray 7.11/6.00/5.01/17.93 · slate light 7.13/6.64/6.03 · slate dark 7.13/5.81/5.03 · success-dark 10.4–10.9, error-dark 6.39–12.43
+
+## break-ui (1440)
+search, 300-letter word + 色彩 🎨 <b>x</b> at 100 and 200%: only the input scrolls its own text, nothing past the sheet
+/design-system/xxx…(400)#<img onerror> → No page here, faults none · /design-system/COLOURS → No page here (paths are case-sensitive)

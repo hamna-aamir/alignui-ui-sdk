@@ -1,14 +1,9 @@
 import { Button } from '@ui-sdk/react/button'
-import { ColoursPage } from './screens/design-system/colours/ColoursPage'
-
-// shortcut: a plain pathname switch, no router; T-005's docs shell replaces it with its own routes and wraps the pages.
-const PAGES: Record<string, () => React.JSX.Element> = {
-  '/design-system/colours': ColoursPage,
-}
+import { DocsShell } from './screens/design-system/DocsShell'
+import { BASE } from './screens/design-system/route'
 
 export default function App() {
-  const Page = PAGES[location.pathname.replace(/\/+$/, '')]
-  if (Page) return <Page />
+  if (location.pathname === BASE || location.pathname.startsWith(`${BASE}/`)) return <DocsShell />
   return (
     <main>
       <h1>AlignUI</h1>

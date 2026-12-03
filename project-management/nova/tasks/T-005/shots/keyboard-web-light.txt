@@ -1,0 +1,103 @@
+# Keyboard only (Acceptance 6). Orca's tab has focus for keys; :focus-visible matches and the 2 px ring computes, but no picture was looked at (shots: none).
+
+## 1440 · Colours: from the top of the page
+Tab → a "Skip to content" · 118x36 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "AlignUIDesign system" · 152x40 at 32,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Search docs⁦⌘K⁩" · 320x36 at 320,10 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button[radio] "Light" · 77x28 at 905,14 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button[combobox] "Gray" · 104x32 at 1132,12 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button[combobox] "Blue" · 104x32 at 1304,12 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "Overview" · 252x32 at 20,89 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "Colours" · 252x32 at 20,167 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+(rail continues: Typography … Component page template, then the content, then the outline)
+
+## 1440 · skip link
+Tab → a "Skip to content" · 118x36 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Enter → main "On this pageColoursEvery AlignUI colour," · 832x19165 at 320,0 · focus-visible true · outline none 3px rgb(23, 23, 23)
+  (main#content focused, tabindex -1)
+
+## 1440 · Search by keys
+Tab → a "Skip to content" · 118x36 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "AlignUIDesign system" · 152x40 at 32,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Search docs⁦⌘K⁩" · 320x36 at 320,10 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Enter → input[combobox] "Search pages and sections" · 488x51 at 490,114 · focus-visible true · outline none 3px rgb(23, 23, 23)
+typed 'base' → highlighted: Base paletteColours
+ArrowDown → input[combobox] "Search pages and sections" · 498x52 at 485,109 · focus-visible true · outline none 3px rgb(23, 23, 23)
+  highlighted: Base paletteColours
+Enter → h2 "Base palette" · 832x28 at 320,81 · focus-visible true · outline none 3px rgb(23, 23, 23)
+  landing: #base-palette heading "Base palette" top 81 px · header bottom 57 · bar bottom 0 · marked: Base palette · scrollX 0 · active element H2 · url /design-system/colours#base-palette
+
+## 1440 · Mode, Neutral, Theme by keys
+Tab → a "Skip to content" · 118x36 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "AlignUIDesign system" · 152x40 at 32,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Search docs⁦⌘K⁩" · 320x36 at 320,10 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button[radio] "Light" · 77x28 at 905,14 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+ArrowRight → button[radio] "Dark" · 75x28 at 984,14 · focus-visible true · outline solid 2px rgb(255, 255, 255)
+  → html data-mode dark, data-neutral gray, data-theme blue · saved {"mode":"dark","neutral":"gray","theme":"blue"} 
+ArrowLeft → button[radio] "Light" · 77x28 at 905,14 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+  → html data-mode light, data-neutral gray, data-theme blue · saved {"mode":"light","neutral":"gray","theme":"blue"} 
+Tab → button[combobox] "Gray" · 104x32 at 1132,12 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Enter → div[option] "Gray" · 94x30 at 1137,53 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+ArrowDown → div[option] "Slate" · 94x30 at 1137,83 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Enter → button[combobox] "Slate" · 104x32 at 1132,12 · focus-visible true · outline solid 2px rgb(14, 18, 27)
+  → html data-mode light, data-neutral slate, data-theme blue · saved {"mode":"light","neutral":"slate","theme":"blue"} 
+Enter → div[option] "Slate" · 94x30 at 1137,83 · focus-visible true · outline solid 2px rgb(14, 18, 27)
+ArrowUp → div[option] "Gray" · 94x30 at 1137,53 · focus-visible true · outline solid 2px rgb(14, 18, 27)
+Enter → button[combobox] "Gray" · 104x32 at 1132,12 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+  → back: html data-mode light, data-neutral gray, data-theme blue · saved {"mode":"light","neutral":"gray","theme":"blue"} 
+
+## 390 · Colours: from the top
+Tab → a "Skip to content" · 118x36 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Menu" · 40x40 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "AlignUIDesign system" · 152x40 at 56,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Search docs⁦⌘K⁩" · 40x40 at 342,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "On this page" · 358x44 at 16,57 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Copy var(--neutral-slate-0)" · 53x93 at 16,375 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+
+## 390 · Menu
+Tab → a "Skip to content" · 118x36 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Menu" · 40x40 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Enter → button "Close" · 40x40 at 271,20 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+  open, focus: button "Close" · 40x40 at 271,20 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "Overview" · 287x44 at 16,80 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "Colours" · 287x44 at 16,170 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "TypographySoon" · 287x44 at 16,215 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "SpacingSoon" · 287x44 at 16,260 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "RadiusSoon" · 287x44 at 16,305 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "ShadowsSoon" · 287x44 at 16,350 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "UI SDK themingSoon" · 287x44 at 16,395 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "Component page template" · 287x44 at 16,567 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button[radio] "Light" · 141x40 at 19,693 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button[combobox] "Gray" · 207x40 at 96,748 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button[combobox] "Blue" · 207x40 at 96,788 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Close" · 40x40 at 271,20 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Escape → button "Menu" · 40x40 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+  after Esc: Menu open false · focus: button "Menu" · 40x40 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Enter → button "Close" · 40x40 at -81,20 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "Overview" · 287x44 at 16,80 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "Colours" · 287x44 at 16,170 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "TypographySoon" · 287x44 at 16,215 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Enter → h1 "Typography" · 358x37 at 16,97 · focus-visible true · outline none 3px rgb(23, 23, 23)
+  page link by Enter: url /design-system/typography · Menu open false · focus h1 "Typography" · 358x37 at 16,97 · focus-visible true · outline none 3px rgb(23, 23, 23)
+
+## 390 · On this page bar
+Tab → a "Skip to content" · 118x36 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Menu" · 40x40 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "AlignUIDesign system" · 152x40 at 56,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Search docs⁦⌘K⁩" · 40x40 at 342,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "On this page" · 358x44 at 16,57 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Enter → a "How colour works" · 390x40 at 0,110 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "Base palette" · 390x40 at 0,150 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "Alpha colours" · 390x40 at 0,190 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "Neutral" · 390x40 at 0,230 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "Semantic tokens" · 390x40 at 0,270 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Enter → h2 "Semantic tokens" · 358x28 at 16,126 · focus-visible true · outline none 3px rgb(23, 23, 23)
+  landing: #semantic heading "Semantic tokens" top 126 px · header bottom 57 · bar bottom 102 · marked: Semantic tokens · scrollX 0 · active element H2 · list open false
+Tab → a "Skip to content" · 118x36 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Menu" · 40x40 at 8,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → a "AlignUIDesign system" · 152x40 at 56,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "Search docs⁦⌘K⁩" · 40x40 at 342,8 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Tab → button "On this page" · 358x44 at 16,57 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Enter → a "How colour works" · 390x40 at 0,110 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+Escape → button "On this page" · 358x44 at 16,57 · focus-visible true · outline solid 2px rgb(23, 23, 23)
+  Esc: list open false
