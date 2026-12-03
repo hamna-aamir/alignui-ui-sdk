@@ -1,0 +1,1 @@
+- comparing web fonts or sizing a fallback face → a throwaway venv with fonttools+brotli in the scratchpad reads npm-pack files; compute size-adjust per opsz, one value is 8% off (T-002)

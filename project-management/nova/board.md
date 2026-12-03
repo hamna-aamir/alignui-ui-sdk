@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-03 10:01 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-03 11:33 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -13,13 +13,11 @@ Written by `board.mjs build` from the task files and PRDs at 2026-12-03 10:01 UT
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-002 | Typography tokens, text styles and fonts | Hamna Amir | feature | R-001 | 2026-12-03 | Typography design being reviewed |
+| T-002 | Typography tokens, text styles and fonts | Hamna Amir | feature | R-001 | 2026-12-03 | Typography design passed review with 1 small fix left |
 
 ## In review
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-005 | Docs shell, component page template, DESIGN.md and coverage test | Hamna Amir | feature | R-002 | 2026-12-03 | Approved; being committed |
+_Nothing here._
 
 ## Client approval
 
@@ -29,6 +27,7 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
+| T-005 | Docs shell, component page template, DESIGN.md and coverage test | Hamna Amir | feature | R-002 | 2026-12-03 | The docs site is live at /design-system, with search, light and dark, and the component page template |
 | T-001 | Colour tokens, light and dark | Hamna Amir | feature | R-001 | 2026-12-02 | Colour tokens and the Colours page are live, light and dark |
 | T-006 | Project README | Hamna Amir | chore | - | 2026-12-02 | README added |
 
