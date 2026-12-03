@@ -1,4 +1,5 @@
 import { COLOURS_OUTLINE } from './colours/colours-outline.ts'
+import { TYPOGRAPHY_OUTLINE } from './typography/typography-outline.ts'
 
 /*
  * Every docs page, in the rail's order. The rail, the search and each page's On this page list all read this,
@@ -52,7 +53,7 @@ export const TEMPLATE_OUTLINE = [
 export const DOCS_PAGES: DocsPage[] = [
   { slug: 'overview', label: 'Overview', group: 'start', written: true, summary: 'What the system holds and how to use it.', outline: OVERVIEW_OUTLINE },
   { slug: 'colours', label: 'Colours', group: 'foundations', written: true, summary: 'Every colour token, light and dark, with its Figma name and value.', outline: COLOURS_OUTLINE, keywords: ['color', 'palette', 'tokens'] },
-  { slug: 'typography', label: 'Typography', group: 'foundations', written: false, summary: 'Every text style, rendered, with its family, size, weight, line height and letter spacing.', outline: [], keywords: ['type', 'font', 'text styles'], arrives: 'with the text styles' },
+  { slug: 'typography', label: 'Typography', group: 'foundations', written: true, summary: 'Every text style, rendered, with its family, size, weight, line height and letter spacing.', outline: TYPOGRAPHY_OUTLINE, keywords: ['type', 'font', 'text styles', 'inter', 'dm mono', 'fallback'] },
   { slug: 'spacing', label: 'Spacing', group: 'foundations', written: false, summary: 'Every spacing token, with its name and value.', outline: [], arrives: 'with the spacing tokens' },
   { slug: 'radius', label: 'Radius', group: 'foundations', written: false, summary: 'Every radius token, with its name and value.', outline: [], keywords: ['corner'], arrives: 'with the radius tokens' },
   { slug: 'shadows', label: 'Shadows', group: 'foundations', written: false, summary: 'Every shadow, layer for layer, in light and dark.', outline: [], keywords: ['elevation', 'effects'], arrives: 'with the shadow tokens' },

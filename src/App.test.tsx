@@ -52,9 +52,15 @@ test('/design-system/overview and a trailing slash open the Overview too', () =>
 })
 
 test('a page not written yet opens its empty state', () => {
-  openAt('/design-system/typography')
+  openAt('/design-system/spacing')
+  expect(title()).toBe('Spacing')
+  expect(screen.getByRole('status').textContent).toContain('It arrives with the spacing tokens.')
+})
+
+test('/design-system/typography shows the Typography page in the shell', () => {
+  const { container } = openAt('/design-system/typography')
   expect(title()).toBe('Typography')
-  expect(screen.getByRole('status').textContent).toContain('It arrives with the text styles.')
+  expect(container.querySelectorAll('.tp-style')).toHaveLength(34)
 })
 
 test('any other address under /design-system opens Not found in the shell, with no page marked', () => {

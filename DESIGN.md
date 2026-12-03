@@ -49,11 +49,19 @@ AlignUI tokens replace its defaults, its components keep UI SDK's own look.
 ## Text styles
 
 - All text takes its size, weight and line height from a named text style.
-- AlignUI's text styles come with the Typography page (T-002). Until then,
-  the docs site sets every size from one of six role variables, multiples of
-  UI SDK's `--ui-font-size`: `--docs-type-title`, `--docs-type-section`,
+- AlignUI's 34 text styles are classes in `src/theme/typography.css`, named
+  `.text-` plus the Figma name lower-cased, with `/` and spaces turned into
+  `-` (`Label/X Large` is `.text-label-x-large`). Each sets only the type
+  (family, size, line height, weight, letter spacing, optical size, and
+  capitals for Subheading) from the type tokens; colour comes from a colour
+  token. The font families are Figma's own, each under its own name with its
+  own sized fallback: Inter and Inter Variable (the Landing Title styles), both
+  on the one variable Inter file, Inter Display (the Title styles) and DM Mono,
+  self-hosted in `src/theme/fonts.css`. The Typography page lists every style.
+- The docs site sets its own sizes from one of six role variables, multiples
+  of UI SDK's `--ui-font-size`: `--docs-type-title`, `--docs-type-section`,
   `--docs-type-brand`, `--docs-type-lead`, `--docs-type-small` and
-  `--docs-type-key`. Each becomes its AlignUI text style when T-002 lands. No
+  `--docs-type-key`. Each becomes its AlignUI text style in a later change. No
   other `font-size` appears in the docs CSS.
 - Sizes are in `rem`, so text follows the browser's text size. Breakpoints
   around them are in `em` (never `px`), so larger text steps the layout down

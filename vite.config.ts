@@ -13,7 +13,7 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['./src/test/setup.ts'],
-    // The Colours page reads src/theme/colors.css as text (?raw); Vitest blanks CSS unless it is included.
-    css: { include: [/colors\.css/] },
+    // Pages and tests read src/theme CSS as text (?raw); Vitest blanks CSS unless it is included.
+    css: { include: [/colors\.css/, /typography\.css/, /fonts\.css/] },
   },
 })

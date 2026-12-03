@@ -1,0 +1,16 @@
+CHECK · T-002 · Build QA re-check 1 (FULL) · 2026-12-03 · Orca's browser, dev server :3400 · /design-system/typography
+Walk: 1440,1281,1025,721,390,360,321,320 x 100/125/150/175/200% x light/dark x loaded/?fonts=fail = 160/160: 0 page sideways, 0 past the edge, 0 inner sideways scrollers, 0 targets < 24px, 34 rows, 0 Differs, 0 or 34 "System font" cells as expected. Clipped text only in the shell's header brand (T-005: 1px height at >=1440 enlarged text; "AlignUI" ellipsized at 320/321@200).
+Pangram width, fallback vs loaded (1440): Landing Title H1-H6 +0.02..0.03%; Title H1,H3 -0.29%; Label/Paragraph/Docs 0.00..0.03%
+Row heights loaded vs fail (40 width x text combos): Landing Title changes in 10, Title in 4. On the 12 combos of the first pass: Landing 1 (390@100 h2 224>168), Title 2.
+Fonts table: Inter | Inter Variable | Inter Display | DM Mono, all Loaded; woff2 fetched: inter-latin-opsz-normal (once), InterDisplay-Medium-subset, dm-mono-latin-500
+Dark (bridge: act Mode setValue dark -> snapshot dark): body rgb(23,23,23), specimen rgb(255,255,255), 0 Differs; back to light: body rgb(255,255,255)
+Loading (faces held by a server that never answers), 1440 and 390: 4x Loading, no notice, 34 rows
+Inter Display alone failing: its status Didn't load, 6 Family cells, notice names it alone
+Swap (faces delayed 3s), 1440/390/320 x 100/200%: Loading -> Loaded, layout-shift total 0 in all 6
+Copied (real click on text-label-large): status "Copied text-label-large", hint "Copied"; later: empty
+Copy refused (no navigator.clipboard), 1440@100, 390@100, 320@200: note shown inside the viewport
+On this page 390@100/200: 16 entries, list scrolls (656/505, 1312/505), last entry 9/17px inside, 0 sideways; Back -> /design-system/colours, sheet closed; Forward -> 34 rows; two entries used in turn: sheet closes, heading 25px (100%) / 49px (200%) under the bar, focus on it
+Keyboard: focus() on all 34 copy buttons down and up at 390 x 100/200: none under the bar or off screen; Tab from the last Title copy button -> Copy text-label-x-large
+Direct links: styles-paragraph, styles-landing-title, tokens-letter-spacing, fonts land with focus in the target; unknown, malformed, markup and 3000-char hashes: page holds, nothing injected; ?fonts=FAIL, %00fail, x&fonts=fail: fonts load
+break-ui: WCAG 1.4.12 text spacing and dir=rtl at 1440, 390, 320@200: 0 sideways, 0 past the edge, 0 clipped. Root font 300% at 320 (beyond the brief's 200%): 35px sideways.
+/design-system/colours: 0 preload links, 0 woff2 fetched. dist: 0 preload, 0 __uiAgent, no fonts-that-are-not-there. Console: no errors.

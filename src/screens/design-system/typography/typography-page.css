@@ -1,0 +1,288 @@
+/*
+ * The Typography page (T-002 draft). Page and section metrics come from docs-page.css, like every docs page.
+ * The page's own text uses the docs roles (--docs-type-*); only the specimens use the AlignUI text styles, so
+ * every specimen shows its style and nothing else. Spacing: --s (UI SDK's 4 px step) until T-003's tokens land.
+ */
+
+/* How type works: three layers, one rule between each */
+.tp-layers {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--stroke-soft-200);
+  counter-reset: layer;
+}
+
+.tp-layers li {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 40) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: calc(var(--s) * 4);
+  padding-block: calc(var(--s) * 3);
+  border-block-end: 1px solid var(--stroke-soft-200);
+  counter-increment: layer;
+}
+
+.tp-layers b {
+  font-weight: 600;
+}
+
+.tp-layers b::before {
+  content: counter(layer) '. ';
+  color: var(--text-sub-600);
+  font-weight: 400;
+}
+
+.tp-layers span {
+  color: var(--text-sub-600);
+}
+
+/* Text styles: a group per Figma group, a row per style */
+.tp-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+}
+
+.tp-group + .tp-group {
+  margin-block-start: calc(var(--s) * 10);
+}
+
+.tp-group-head {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 1);
+}
+
+.tp-group-head p {
+  margin: 0;
+  max-inline-size: 80ch;
+  color: var(--text-sub-600);
+}
+
+.tp-page :is(.tp-group h3, .tp-token-kind h3) {
+  scroll-margin-block-start: calc(var(--docs-header-offset, 0px) + var(--s) * 6);
+}
+
+.tp-styles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--stroke-soft-200);
+}
+
+.tp-style {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+  padding-block: calc(var(--s) * 5) calc(var(--s) * 6);
+  border-block-end: 1px solid var(--stroke-soft-200);
+}
+
+.tp-style-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(var(--s) * 4);
+}
+
+.tp-copy {
+  display: inline-flex;
+  max-inline-size: 100%;
+  min-block-size: calc(var(--s) * 6); /* 24 px: the web's minimum target (WCAG 2.2 2.5.8) */
+  align-items: center;
+  gap: calc(var(--s) * 2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-strong-950);
+  font: inherit;
+  cursor: pointer;
+  scroll-margin-block: calc(var(--docs-header-offset, 0px) + var(--s) * 6);
+}
+
+.tp-copy code {
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+/* The class dot is drawn, not text, so a selected name pastes as the class name itself. */
+.tp-copy code::before {
+  content: '.';
+}
+
+.tp-copy-hint {
+  color: var(--text-sub-600);
+  opacity: 0;
+}
+
+.tp-copy:focus-visible .tp-copy-hint,
+.tp-copy[data-copied] .tp-copy-hint {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .tp-copy:hover .tp-copy-hint {
+    opacity: 1;
+  }
+}
+
+.tp-copy[data-copied] .tp-copy-hint {
+  color: var(--state-success-dark);
+}
+
+.tp-figma {
+  color: var(--text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+/* The specimen takes its whole type from its text style; this only sets its colour and lets a long line wrap. */
+.tp-specimen {
+  margin: 0;
+  color: var(--text-strong-950);
+  overflow-wrap: break-word;
+}
+
+.tp-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--s) * 1) calc(var(--s) * 6);
+  margin: 0;
+  font-size: var(--docs-type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-values div {
+  display: flex;
+  gap: calc(var(--s) * 1.5);
+}
+
+.tp-values dt {
+  color: var(--text-sub-600);
+}
+
+.tp-values dd {
+  margin: 0;
+  color: var(--text-strong-950);
+}
+
+.tp-values dd span {
+  color: var(--text-sub-600);
+}
+
+.tp-values [data-warn] dd {
+  color: var(--state-error-dark);
+}
+
+.tp-differs {
+  margin: 0;
+  color: var(--state-error-dark);
+}
+
+/* A font that didn't load: centred, as every status and retry message is */
+.tp-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--s) * 2);
+  margin-block-start: calc(var(--s) * 3);
+  padding: calc(var(--s) * 5) calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-weak-50);
+  text-align: center;
+}
+
+.tp-notice p {
+  margin: 0;
+  max-inline-size: 64ch;
+}
+
+.tp-notice p + p {
+  color: var(--text-sub-600);
+}
+
+.tp-notice b {
+  font-weight: 600;
+}
+
+.tp-notice button {
+  margin-block-start: calc(var(--s) * 1);
+}
+
+.tp-font-state {
+  white-space: nowrap;
+}
+
+.tp-font-state[data-state='failed'] {
+  color: var(--state-error-dark);
+}
+
+.tp-font-state[data-state='loading'] {
+  color: var(--text-sub-600);
+}
+
+/* Type tokens */
+.tp-tokens {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 10);
+}
+
+.tp-token-kind {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+}
+
+.tp-page .dp-table td:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-copy-status:empty {
+  display: none;
+}
+
+.tp-copy-status {
+  position: fixed;
+  inset-block-end: calc(var(--s) * 6);
+  inset-inline: 0;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - var(--s) * 8);
+  box-sizing: border-box; /* the padding stays inside the max width, so the note keeps a margin on a 320 px screen at 200% text */
+  margin: 0 auto;
+  padding: calc(var(--s) * 2) calc(var(--s) * 4);
+  background: var(--bg-strong-950);
+  color: var(--text-white-0);
+  text-align: center;
+}
+
+/* Under 45em (720 px at the default text size), the page's own break: the layers stack their name over their line. */
+@media (width < 45em) {
+  .tp-layers li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(var(--s) * 1);
+  }
+}
+
+/*
+ * Stacked tables (under 45em): a token name may wrap. The shared rule keeps row names on one line, which at 200% text on a
+ * 360 px screen is wider than the column (--letter-spacing-minus-1-5), so the table scrolled sideways. It breaks at its
+ * hyphens first, anywhere only when one part is still too long.
+ */
+@media (width < 45em) {
+  .tp-page .dp-table[data-stack] tbody th {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .tp-page .dp-table[data-stack] code {
+    overflow-wrap: anywhere;
+  }
+
+  /* The font status stays on one line in the wide table only: at 320 px with 200% text "Didn't load" is wider than its column. */
+  .tp-font-state {
+    white-space: normal;
+  }
+}

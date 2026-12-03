@@ -1,0 +1,7 @@
+State: On this page open, under 45em · /design-system/typography?mode=light · Orca's browser, 390x844 · 2026-12-03 rework (B-R1)
+Action: tap the On this page bar (.ds-tocbar-trigger)
+390@100: sheet open (aria-expanded true), 16 entries, How type works … Letter spacing; .ds-tocbar-list scrolls 656/505, scrolled to the end the last entry sits 9 px inside it; page 0 px sideways
+390@200: sheet open, 16 entries; list scrolls 1312/505, last entry 17 px inside; page 0 px sideways
+Used twice, no reload: open → Landing Title → open again → Fonts and fallback: each time the sheet closes, the hash is the entry's, the section lands at 126 px under the bar's 102 px bottom
+Back with the sheet open (Colours → Typography by its link, open the sheet, history.back()): page /design-system/colours, sheet closed, aria-expanded false
+Matches Check's own read in Build QA (B-R1).

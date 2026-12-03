@@ -17,6 +17,10 @@ work to them.
 
 ## Lessons
 
+- 2026-12-03 · T-002 · build hand-in had no proof for two hand-off states (On this page open, Copied) and no test for the success path → before the pre-check, tick every state the hand-off lists, one proof line each, and test both the success and the refused path
+
+- 2026-12-03 · T-002 · Figma's Inter Display was served as Inter at opsz 32 and the team asked for the real family → use each font family Figma names under that name in code (own files, own fallback), never fold one into another
+
 - 2026-12-03 · T-005 · browser Back with the Menu or search sheet open changed the page under the open layer → every overlay closes on popstate; walk Back (and the phone back gesture) with each overlay open
 
 - 2026-12-02 · T-005 · the docs shell repeated T-001's miss: px breakpoints around rem sizes, so 125–200% text scrolled sideways from 1024 up → before the pre-check, grep the CSS for px media queries and walk every breakpoint at 125, 150 and 200% text

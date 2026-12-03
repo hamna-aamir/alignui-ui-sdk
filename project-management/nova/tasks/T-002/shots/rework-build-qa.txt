@@ -1,0 +1,18 @@
+Rework after Build QA · 2026-12-03 · Orca's browser, dev server :3400 · /design-system/typography
+
+B-O1 · Landing Title on Figma's own 'Inter Variable' family
+- fonts.css: 'Inter Variable' faces on the same two url()s as 'Inter'; 'Inter Variable Fallback' Arial, size-adjust 103.2%, ascent 93.9%, descent 23.4%, line gap 0%
+  (fontTools: Inter file instanced at opsz 26, wght 550, pangram advance width against macOS Arial 103.7%, ascent 0.9686 em, descent 0.2416 em;
+   scaled by 0.995, the same factor that turns the pangram number into the Inter Display fallback's measured −0.3%)
+- loaded faces: Inter, Inter Variable, Inter Display, DM Mono, Inter Display Fallback, Inter Variable Fallback; woff2 fetched: inter-latin-opsz-normal, InterDisplay-Medium-subset, dm-mono-latin-500 (Inter's file once, for both families)
+- pangram width, fallback against loaded, 1440: Landing Title H1…H6 0.0% (was +5.0 to +5.1%); Title H1…H6 −0.3% (unchanged)
+- specimen heights, loaded against ?fonts=fail (all four Didn't load), 12 combos (1440, 1025, 721, 390, 360, 320 × 100/200%), innerWidth checked each:
+  Landing Title changes 1/12: 390@100 landing-h2 224→168 (was 9/12)
+  Title changes 2/12: 320@100 title-h3 192→144, 320@200 title-h1 1408→1280 (as Check's walk, accepted)
+  Landing ≤ Title ✓
+- page: Fonts table 4 rows (Inter / Inter Variable / Inter Display / DM Mono), all Loaded; 6 Family cells "Inter Variable"; .text-landing-title-h1-title computes "Inter Variable", "Inter Variable Fallback", …
+- build: dist CSS has url(/assets/inter-latin-opsz-normal-BwkfbSeq.woff2) twice (Inter and Inter Variable), one file
+
+B-Y1 · preloads dropped from index.html
+- dev /design-system/colours: 0 font preload links, 0 woff2 fetched
+- dist/index.html: 0 preload links

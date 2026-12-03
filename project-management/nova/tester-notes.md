@@ -1,5 +1,10 @@
 ## 2026-12-03
 
+- Open /design-system/typography: 34 text styles with their values, in light and dark.
+- Select a style's name: it is copied and "Copied" shows briefly.
+- Open /design-system/typography?fonts=fail on the local dev site: a notice names the fonts that did not load.
+- Open a direct link to a section: it lands on that section.
+- Check at desktop and phone width, by keyboard, and at 200% text: no sideways scrolling.
 - Open /design-system: Overview shows, and the side rail (the Menu on a phone) lists every page.
 - Search "colour" and a word with no match: results, then a no-results message.
 - Scroll a long page and open a direct section link: On this page follows, and the link lands on its section.

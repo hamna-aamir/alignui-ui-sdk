@@ -1,0 +1,6 @@
+T-002 · only Inter Display fails · Build job 2/3 · 2026-12-03T12:40Z
+Method: a proxy (:3413) answering 404 for InterDisplay files only (Inter and DM Mono load), page in an iframe; light and dark.
+light 1440@100 | states Loaded/Didn't load/Loaded | notice: Inter Display didn't load, so this page shows the system font in its place. | Display cells 6 all fallback cells 6 | Inter loaded true Display loaded false | docScroll 0 over 0 small 0 scrollers 0 rows 34
+dark 1440@100 | states Loaded/Didn't load/Loaded | notice: Inter Display didn't load, so this page shows the system font in its place. | Display cells 6 all fallback cells 6 | Inter loaded true Display loaded false | docScroll 0 over 0 small 0 scrollers 0 rows 34
+light 390@200 | states Loaded/Didn't load/Loaded | notice: Inter Display didn't load, so this page shows the system font in its place. | Display cells 6 all fallback cells 6 | Inter loaded true Display loaded false | docScroll 0 over 0 small 0 scrollers 0 rows 34
+dark 320@200 | states Loaded/Didn't load/Loaded | notice: Inter Display didn't load, so this page shows the system font in its place. | Display cells 6 all fallback cells 6 | Inter loaded true Display loaded false | docScroll 0 over 0 small 0 scrollers 0 rows 34

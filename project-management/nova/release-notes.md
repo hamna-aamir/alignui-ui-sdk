@@ -1,5 +1,8 @@
 ## 2026-12-03
 
+- New Typography page at /design-system/typography: all 34 AlignUI text styles, shown with their names and values, in light and dark.
+- Text uses the same fonts as the AlignUI Figma file (Inter, Inter Variable, Inter Display for titles, DM Mono), served by the site itself.
+- While the fonts load, or if they fail, a closely sized stand-in shows; a few lines may still rewrap when the fonts arrive.
 - The design system docs now live at /design-system: a side rail of every page, search and an On this page list.
 - Light or dark, neutral and theme apply to the whole site and are remembered.
 - A component page template shows how component pages will look, and DESIGN.md explains how to use the system.

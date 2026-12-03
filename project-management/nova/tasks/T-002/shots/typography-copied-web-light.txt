@@ -1,0 +1,7 @@
+State: Copied (copy succeeded) · 2026-12-03 rework (B-R1)
+Orca's browser tab refuses the clipboard, so the proof is the unit test (as Check asked):
+src/screens/design-system/typography/TypographyPage.test.tsx › "a copy that succeeds shows Copied on its button and in the status line, and both leave after 1.6 s"
+- clipboard.writeText resolves → called with 'text-label-large'; that button's hint reads "Copied", data-copied="true"; status line reads "Copied text-label-large"; another row's hint still reads "Copy"
+- fake timers: at 1599 ms still "Copied"; at 1600 ms the hint is "Copy", data-copied gone, the status line empty
+Broken once each: timeout 1600 → 2000: red; success path sent to the refused branch: red. Restored: green.
+The refused path stays covered by "a second refused copy keeps its note while its own name is selected".

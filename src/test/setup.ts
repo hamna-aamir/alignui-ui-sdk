@@ -17,3 +17,10 @@ globalThis.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 }
+
+// jsdom has no FontFaceSet; the Typography page reads font status from document.fonts. Here no face is known.
+if (!('fonts' in document))
+  Object.defineProperty(document, 'fonts', {
+    configurable: true,
+    value: { [Symbol.iterator]: () => [][Symbol.iterator](), load: () => Promise.resolve([]), addEventListener() {}, removeEventListener() {} },
+  })

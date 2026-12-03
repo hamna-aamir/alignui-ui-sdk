@@ -1,0 +1,380 @@
+/*
+ * AlignUI's type tokens and its 34 text styles, from the AlignUI Figma file's text styles (the file has no type
+ * variables, so the tokens are the values its styles use).
+ *
+ * Naming, one rule for all: a scale token is its kind plus its Figma value (--font-size-16 is 16 px, like the
+ * file's own spacing-16); a minus sign is "minus-" and a decimal point "-" (--letter-spacing-minus-1-1 is -1.1%).
+ * A text style is a class: "text-" plus the Figma name lower-cased, "/" and spaces turned into "-"
+ * (Label/X Large is .text-label-x-large).
+ *
+ * Sizes and line heights are rem (16 px = 1rem), so text follows the browser's text size. Letter spacing is em,
+ * the Figma percentage of the size. Figma's Inter and Inter Variable are each their own family in code, both on the
+ * one variable Inter file with its optical size pinned: Inter is opsz 14 (text), Inter Variable opsz 26. Inter Display
+ * is its own font, as in Figma. Fonts load in fonts.css, which also holds 'Inter Fallback', 'Inter Variable Fallback'
+ * and 'Inter Display Fallback' (Arial sized to each, so the swap doesn't shift the layout).
+ */
+:root {
+  /* Families, with the fallback each shows while its font loads or if it fails */
+  --font-family-inter: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-inter-variable: 'Inter Variable', 'Inter Variable Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-inter-display: 'Inter Display', 'Inter Display Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-dm-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Optical size of the variable Inter, per Figma family */
+  --font-opsz-inter: 14;
+  --font-opsz-inter-variable: 26;
+
+  /* Sizes */
+  --font-size-10: 0.625rem;
+  --font-size-11: 0.6875rem;
+  --font-size-12: 0.75rem;
+  --font-size-13: 0.8125rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+  --font-size-32: 2rem;
+  --font-size-40: 2.5rem;
+  --font-size-48: 3rem;
+  --font-size-56: 3.5rem;
+
+  /* Line heights */
+  --line-height-12: 0.75rem;
+  --line-height-16: 1rem;
+  --line-height-20: 1.25rem;
+  --line-height-24: 1.5rem;
+  --line-height-28: 1.75rem;
+  --line-height-32: 2rem;
+  --line-height-40: 2.5rem;
+  --line-height-48: 3rem;
+  --line-height-56: 3.5rem;
+  --line-height-64: 4rem;
+
+  /* Weights (550 is the Landing titles' Medium on the variable font) */
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-550: 550;
+
+  /* Letter spacing, Figma % of the size */
+  --letter-spacing-minus-1-5: -0.015em;
+  --letter-spacing-minus-1-1: -0.011em;
+  --letter-spacing-minus-1: -0.01em;
+  --letter-spacing-minus-0-6: -0.006em;
+  --letter-spacing-minus-0-5: -0.005em;
+  --letter-spacing-0: 0;
+  --letter-spacing-2: 0.02em;
+  --letter-spacing-4: 0.04em;
+  --letter-spacing-6: 0.06em;
+}
+
+/* Text styles, in the docs page's order */
+.text-title-h1-title {
+  font-family: var(--font-family-inter-display);
+  font-size: var(--font-size-56);
+  line-height: var(--line-height-64);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-1);
+  font-variation-settings: normal;
+}
+
+.text-title-h2-title {
+  font-family: var(--font-family-inter-display);
+  font-size: var(--font-size-48);
+  line-height: var(--line-height-56);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-1);
+  font-variation-settings: normal;
+}
+
+.text-title-h3-title {
+  font-family: var(--font-family-inter-display);
+  font-size: var(--font-size-40);
+  line-height: var(--line-height-48);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-1);
+  font-variation-settings: normal;
+}
+
+.text-title-h4-title {
+  font-family: var(--font-family-inter-display);
+  font-size: var(--font-size-32);
+  line-height: var(--line-height-40);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-0-5);
+  font-variation-settings: normal;
+}
+
+.text-title-h5-title {
+  font-family: var(--font-family-inter-display);
+  font-size: var(--font-size-24);
+  line-height: var(--line-height-32);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: normal;
+}
+
+.text-title-h6-title {
+  font-family: var(--font-family-inter-display);
+  font-size: var(--font-size-20);
+  line-height: var(--line-height-28);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: normal;
+}
+
+.text-label-x-large {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-24);
+  line-height: var(--line-height-32);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-1-5);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-label-large {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-18);
+  line-height: var(--line-height-24);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-1-5);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-label-medium {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-24);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-1-1);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-label-small {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-label-compact {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-label-x-small {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-paragraph-x-large {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-24);
+  line-height: var(--line-height-32);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-1-5);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-paragraph-large {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-18);
+  line-height: var(--line-height-24);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-1-5);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-paragraph-medium {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-24);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-1-1);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-paragraph-small {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-paragraph-compact {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-paragraph-x-small {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-subheading-medium {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-24);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  text-transform: uppercase;
+}
+
+.text-subheading-small {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  text-transform: uppercase;
+}
+
+.text-subheading-x-small {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-4);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  text-transform: uppercase;
+}
+
+.text-subheading-2x-small {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-11);
+  line-height: var(--line-height-12);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-2);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  text-transform: uppercase;
+}
+
+.text-dm-mono-medium {
+  font-family: var(--font-family-dm-mono);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-24);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: normal;
+}
+
+.text-dm-mono-small {
+  font-family: var(--font-family-dm-mono);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: normal;
+}
+
+.text-dm-mono-x-small {
+  font-family: var(--font-family-dm-mono);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: normal;
+}
+
+.text-dm-mono-2x-small {
+  font-family: var(--font-family-dm-mono);
+  font-size: var(--font-size-10);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: normal;
+}
+
+.text-landing-title-h1-title {
+  font-family: var(--font-family-inter-variable);
+  font-size: var(--font-size-56);
+  line-height: var(--line-height-64);
+  font-weight: var(--font-weight-550);
+  letter-spacing: var(--letter-spacing-minus-1);
+  font-variation-settings: 'opsz' var(--font-opsz-inter-variable);
+}
+
+.text-landing-title-h2-title {
+  font-family: var(--font-family-inter-variable);
+  font-size: var(--font-size-48);
+  line-height: var(--line-height-56);
+  font-weight: var(--font-weight-550);
+  letter-spacing: var(--letter-spacing-minus-1);
+  font-variation-settings: 'opsz' var(--font-opsz-inter-variable);
+}
+
+.text-landing-title-h3-title {
+  font-family: var(--font-family-inter-variable);
+  font-size: var(--font-size-40);
+  line-height: var(--line-height-48);
+  font-weight: var(--font-weight-550);
+  letter-spacing: var(--letter-spacing-minus-1);
+  font-variation-settings: 'opsz' var(--font-opsz-inter-variable);
+}
+
+.text-landing-title-h4-title {
+  font-family: var(--font-family-inter-variable);
+  font-size: var(--font-size-32);
+  line-height: var(--line-height-40);
+  font-weight: var(--font-weight-550);
+  letter-spacing: var(--letter-spacing-minus-0-5);
+  font-variation-settings: 'opsz' var(--font-opsz-inter-variable);
+}
+
+.text-landing-title-h5-title {
+  font-family: var(--font-family-inter-variable);
+  font-size: var(--font-size-24);
+  line-height: var(--line-height-32);
+  font-weight: var(--font-weight-550);
+  letter-spacing: var(--letter-spacing-minus-0-5);
+  font-variation-settings: 'opsz' var(--font-opsz-inter-variable);
+}
+
+.text-landing-title-h6-title {
+  font-family: var(--font-family-inter-variable);
+  font-size: var(--font-size-20);
+  line-height: var(--line-height-28);
+  font-weight: var(--font-weight-550);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter-variable);
+}
+
+.text-docs-label {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-18);
+  line-height: var(--line-height-32);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-1-5);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.text-docs-paragraph {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-18);
+  line-height: var(--line-height-32);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-1-5);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}

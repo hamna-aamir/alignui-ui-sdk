@@ -1,6 +1,7 @@
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from '@ui-sdk/react/drawer'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { ColoursPage } from './colours/ColoursPage.tsx'
+import { TypographyPage } from './typography/TypographyPage.tsx'
 import { AppearanceControls } from './AppearanceControls.tsx'
 import { pageBySlug, type DocsPage } from './docs-pages.ts'
 import { DocsRail } from './DocsRail.tsx'
@@ -16,6 +17,7 @@ import './docs-page.css'
 const CONTENT: Record<string, () => React.JSX.Element> = {
   overview: OverviewPage,
   colours: ColoursPage,
+  typography: TypographyPage,
   'component-page-template': TemplatePage,
 }
 

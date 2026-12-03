@@ -1,0 +1,19 @@
+T-002 · fonts loading and throttled swap · Build job 2/3 · 2026-12-03T12:40Z
+Method: a local proxy in front of the dev server (:3411 holds every .woff2 4 s; :3412 never answers one), the job's tab on the proxy origin, the page in an iframe at each width. Polled every 100 ms from first render; layout-shift entries summed by a PerformanceObserver inside the page (buffered). Rows named by code name; heights in px.
+
+Never arrives (Loading state, read after 3.8 s):
+light 1440@100  first read 107 ms: Loading/Loading/Loading → 3846 ms: Loading/Loading/Loading · notice false · CLS 0 · sideways 0,0 · doc height 9562->9562 · rows whose height changed at the swap: none
+dark 390@100    first read 106 ms: Loading/Loading/Loading → 3848 ms: Loading/Loading/Loading · notice false · CLS 0 · sideways 0,0 · doc height 16413->16413 · rows whose height changed at the swap: none
+light 320@200   first read 106 ms: Loading/Loading/Loading → 3852 ms: Loading/Loading/Loading · notice false · CLS 0 · sideways 0,0 · doc height 56566->56566 · rows whose height changed at the swap: none
+Fonts table at 390 while loading: {"fontsTable":["Inter Inter, Inter Variable Variable: weight 100 to 900, optical size 14 to 32 Loading 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif","Inter Display Inter Display Weight 500 Loading 'Inter Display Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif","DM Mono DM Mono Weight 500 Loading ui-monospace, 'SF Mono', Menlo, Consolas, monospace"],"notice":false,"titleFamilyCell":"Family Inter Display","docScroll":0}
+
+Arrives after 4 s (swap):
+light 1440@100  first read 119 ms: Loading/Loading/Loading → 4980 ms: Loaded/Loaded/Loaded · notice false · CLS 0 · sideways 0,0 · doc height 9562->9514 · rows whose height changed at the swap: landing-title-h3-title:207->159
+light 390@100   first read 106 ms: Loading/Loading/Loading → 4958 ms: Loaded/Loaded/Loaded · notice false · CLS 0 · sideways 0,0 · doc height 16413->16357 · rows whose height changed at the swap: subheading-x-small:187->171, landing-title-h4-title:294->254
+light 320@200   first read 105 ms: Loading/Loading/Loading → 4908 ms: Loaded/Loaded/Loaded · notice false · CLS 0 · sideways 0,0 · doc height 56566->56534 · rows whose height changed at the swap: title-h1-title:1813->1941, subheading-x-small:705->673, landing-title-h1-title:2105->1977
+dark 1440@100   first read 102 ms: Loading/Loading/Loading → 4956 ms: Loaded/Loaded/Loaded · notice false · CLS 0 · sideways 0,0 · doc height 9562->9514 · rows whose height changed at the swap: landing-title-h3-title:207->159
+dark 390@200    first read 105 ms: Loading/Loading/Loading → 4960 ms: Loaded/Loaded/Loaded · notice false · CLS 0 · sideways 0,0 · doc height 47927->47831 · rows whose height changed at the swap: landing-title-h3-title:1229->1133
+light 360@150   first read 128 ms: Loading/Loading/Loading → 5007 ms: Loaded/Loaded/Loaded · notice false · CLS 0 · sideways 0,0 · doc height 31414->31414 · rows whose height changed at the swap: none
+
+Reading: CLS 0 everywhere (the shifts happen below the first screen). The six Title rows keep their height at the swap except Title/H1 at 320@200 (+128 px: one more line in Inter Display than in its Arial fallback at that width). Landing Title rows (Inter at opsz 26, on the text-sized Inter Fallback, 5a) and Subheading/X Small (capitals, +5 to 9% wide in Arial, accepted in 5a) change by a line at some widths. Before this change (same method, earlier today) titles moved at 1440 too: doc height -96 there, now -48.
+Requests (proxy log): the preload (/node_modules/inter-ui/display-latin/…) and the CSS (/node_modules/.pnpm/inter-ui@4.1.1/…) ask for the same file under two URLs in dev only, as for Inter; in dist both are /assets/InterDisplay-Medium-subset-CKUK-Ag5.woff2.

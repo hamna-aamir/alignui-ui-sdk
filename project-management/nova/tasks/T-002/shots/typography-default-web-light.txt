@@ -1,0 +1,133 @@
+T-002 · typography-default-web-light · Build job 2/3 · 2026-12-03T12:40Z · after the Inter Display change
+Method: the job's own Orca tab on the dev server (:3400); each read loads the real page /design-system/typography in a same-origin iframe of the given width (900 px tall), with ?mode=, ?text= (the dev text-size aid: root font size and every em/rem media query rewritten) and ?fonts=fail, waits for document.fonts.ready, then reads it. Faults read per references/proof.md: page wider than the viewport, elements past the edge, inner sideways scrollers, clipped/ellipsized text, click targets under 24 px. Widths: 1440 and 390/360/320 (targets), and 1281/1025/721/321 (just above the 80em/64em/45em/20em breakpoints). Not a fault: .ds-tocbar-label, the shell's visually hidden label (docs-shell.css:951, 1 px clip), which the scroller check sees at 200%.
+
+Faults (40 reads, 40 clean):
+1440@100  root 16px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1440@125  root 20px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1440@150  root 24px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1440@175  root 28px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1440@200  root 32px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1281@100  root 16px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1281@125  root 20px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1281@150  root 24px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1281@175  root 28px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1281@200  root 32px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1025@100  root 16px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1025@125  root 20px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1025@150  root 24px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1025@175  root 28px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+1025@200  root 32px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+721@100   root 16px  wide        · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+721@125   root 20px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+721@150   root 24px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+721@175   root 28px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+721@200   root 32px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+390@100   root 16px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+390@125   root 20px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+390@150   root 24px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+390@175   root 28px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+390@200   root 32px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+360@100   root 16px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+360@125   root 20px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+360@150   root 24px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+360@175   root 28px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+360@200   root 32px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+321@100   root 16px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+321@125   root 20px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+321@150   root 24px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+321@175   root 28px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+321@200   root 32px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+320@100   root 16px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+320@125   root 20px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+320@150   root 24px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+320@175   root 28px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+320@200   root 32px  stacked+Menu · rows 34 · Differs 0 · Fonts Loaded/Loaded/Loaded · Title family "Inter Display", fvs normal · no notice · faults: none
+
+Values (1440, getComputedStyle):
+light @1440
+Title/H1 specimen: family "Inter Display", "Inter Display Fallback" · 56px/64px · weight 500 · ls -0.56px · fvs normal · colour rgb(23, 23, 23) · bg rgba(0, 0, 0, 0)
+Title/H6 specimen: family "Inter Display", "Inter Display Fallback" · 20px/28px · weight 500 · ls normal · fvs normal · colour rgb(23, 23, 23) · bg rgba(0, 0, 0, 0)
+Landing Title/H1 specimen: family Inter, "Inter Fallback" · 56px/64px · weight 550 · ls -0.56px · fvs "opsz" 26 · colour rgb(23, 23, 23) · bg rgba(0, 0, 0, 0)
+Paragraph/Medium specimen: family Inter, "Inter Fallback" · 16px/24px · weight 400 · ls -0.176px · fvs "opsz" 14 · colour rgb(23, 23, 23) · bg rgba(0, 0, 0, 0)
+DM Mono/Medium specimen: family "DM Mono", ui-monospace · 16px/24px · weight 500 · ls normal · fvs normal · colour rgb(23, 23, 23) · bg rgba(0, 0, 0, 0)
+Fonts table status "Loaded": family ui-sans-serif, system-ui · 13px/19.5px · weight 400 · ls normal · fvs normal · colour rgb(23, 23, 23) · bg rgba(0, 0, 0, 0)
+Fonts table status "Loaded": family ui-sans-serif, system-ui · 13px/19.5px · weight 400 · ls normal · fvs normal · colour rgb(23, 23, 23) · bg rgba(0, 0, 0, 0)
+Fonts table status "Loaded": family ui-sans-serif, system-ui · 13px/19.5px · weight 400 · ls normal · fvs normal · colour rgb(23, 23, 23) · bg rgba(0, 0, 0, 0)
+Title/H1 Family cell "Inter Display": family ui-sans-serif, system-ui · 11.96px/17.94px · weight 400 · ls normal · fvs normal · colour rgb(23, 23, 23) · bg rgba(0, 0, 0, 0)
+
+Structure (orca snapshot, 1440, light, changed parts only):
+              - StaticText ". "
+              - StaticText "Fonts"
+            - StaticText "Inter, one variable font for Figma's Inter and Inter Variable; Inter Display, for the titles; and DM Mono. Each has a system fallback."
+          - listitem [level=1]
+            - StaticText "Grouped as in Figma. Each shows its code and Figma names, the style rendered, and the values the browser renders it with."
+        - heading "Title" [level=3, ref=e7248]
+        - paragraph
+          - StaticText "Headings, H1 to H6, each a level of importance. Inter Display, weight 500."
+        - list
+          - listitem [level=1]
+            - button "Copy text-title-h1-title"
+              - code
+                - StaticText "."
+                - StaticText "text-title-h1-title"
+            - StaticText "Title/H1 Title"
+            - paragraph
+              - StaticText "The quick brown fox jumps over the lazy dog."
+            - DescriptionList
+              - term "Family"
+              - definition
+                - StaticText "Inter Display"
+              - term "Size"
+              - definition
+                - StaticText "56 px · 3.5rem"
+              - term "Line height"
+              - definition
+                - StaticText "64 px · 4rem"
+              - term "Weight"
+              - definition
+                - StaticText "500"
+              - term "Letter spacing"
+              - definition
+  …
+          - heading "Fonts and fallback" [level=2, ref=e7262]
+        - table "AlignUI fonts, whether each has loaded, and their fallbacks"
+              - columnheader "Font"
+              - columnheader "Figma families"
+              - columnheader "Loads"
+              - columnheader "Status"
+              - columnheader "Fallback"
+            - rowheader "Inter"
+            - cell "Inter, Inter Variable"
+            - cell "Variable: weight 100 to 900, optical size 14 to 32"
+            - cell "Loaded"
+            - cell "'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+            - rowheader "Inter Display"
+            - cell "Inter Display"
+            - cell "Weight 500"
+            - cell "Loaded"
+            - cell "'Inter Display Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+        - table "Families and optical size tokens"
+              - columnheader "Token"
+              - columnheader "Value"
+              - columnheader "Figma"
+              - columnheader "Styles"
+            - rowheader "--font-family-inter"
+            - cell "'Inter', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+            - cell "Inter, Inter Variable"
+            - cell "24"
+            - rowheader "--font-family-inter-display"
+            - cell "'Inter Display', 'Inter Display Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+            - cell "Inter Display"
+            - cell "6"
+            - rowheader "--font-family-dm-mono"
+            - cell "'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
+            - cell "DM Mono"
+            - cell "4"
+            - rowheader "--font-opsz-inter"
+            - cell "14"
+            - cell "Inter, optical size 14"
+            - cell "18"
+            - rowheader "--font-opsz-inter-variable"
+            - cell "26"
+            - cell "Inter Variable, optical size 26"
+            - cell "6"

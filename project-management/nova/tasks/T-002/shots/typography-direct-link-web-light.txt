@@ -1,0 +1,56 @@
+T-002 · direct link · Build job 2/3 · 2026-12-03T12:40Z
+Same iframe method; light with fonts loaded and dark with fonts=fail; 3 targets (#styles-paragraph, #tokens-letter-spacing, #fonts) at 1440/721/390/320 × 100/200% where noted.
+
+Faults and focus (42 reads):
+light 1440@100#styles-paragraph            heading top 81 · focus inside the target true · rows 34 · faults: none
+light 1440@100#tokens-letter-spacing       heading top 384 · focus inside the target true · rows 34 · faults: none
+light 1440@100#fonts                       heading top 81 · focus inside the target true · rows 34 · faults: none
+dark fail 1440@100#styles-paragraph        heading top 81 · focus inside the target true · rows 34 · faults: none
+dark fail 1440@100#tokens-letter-spacing   heading top 385 · focus inside the target true · rows 34 · faults: none
+dark fail 1440@100#fonts                   heading top 81 · focus inside the target true · rows 34 · faults: none
+light 1440@200#styles-paragraph            heading top 250 · focus inside the target true · rows 34 · faults: none
+light 1440@200#tokens-letter-spacing       heading top 250 · focus inside the target true · rows 34 · faults: none
+light 1440@200#fonts                       heading top 250 · focus inside the target true · rows 34 · faults: none
+dark fail 1440@200#styles-paragraph        heading top 250 · focus inside the target true · rows 34 · faults: none
+dark fail 1440@200#tokens-letter-spacing   heading top 250 · focus inside the target true · rows 34 · faults: none
+dark fail 1440@200#fonts                   heading top 250 · focus inside the target true · rows 34 · faults: none
+light 721@100#styles-paragraph             heading top 126 · focus inside the target true · rows 34 · faults: none
+light 721@100#tokens-letter-spacing        heading top 385 · focus inside the target true · rows 34 · faults: none
+light 721@100#fonts                        heading top 126 · focus inside the target true · rows 34 · faults: none
+dark fail 721@100#styles-paragraph         heading top 126 · focus inside the target true · rows 34 · faults: none
+dark fail 721@100#tokens-letter-spacing    heading top 385 · focus inside the target true · rows 34 · faults: none
+dark fail 721@100#fonts                    heading top 126 · focus inside the target true · rows 34 · faults: none
+light 390@100#styles-paragraph             heading top 126 · focus inside the target true · rows 34 · faults: none
+light 390@100#tokens-letter-spacing        heading top 126 · focus inside the target true · rows 34 · faults: none
+light 390@100#fonts                        heading top 126 · focus inside the target true · rows 34 · faults: none
+dark fail 390@100#styles-paragraph         heading top 126 · focus inside the target true · rows 34 · faults: none
+dark fail 390@100#tokens-letter-spacing    heading top 126 · focus inside the target true · rows 34 · faults: none
+dark fail 390@100#fonts                    heading top 126 · focus inside the target true · rows 34 · faults: none
+light 390@200#styles-paragraph             heading top 250 · focus inside the target true · rows 34 · faults: none
+light 390@200#tokens-letter-spacing        heading top 250 · focus inside the target true · rows 34 · faults: none
+light 390@200#fonts                        heading top 250 · focus inside the target true · rows 34 · faults: none
+dark fail 390@200#styles-paragraph         heading top 250 · focus inside the target true · rows 34 · faults: none
+dark fail 390@200#tokens-letter-spacing    heading top 250 · focus inside the target true · rows 34 · faults: none
+dark fail 390@200#fonts                    heading top 250 · focus inside the target true · rows 34 · faults: none
+light 320@100#styles-paragraph             heading top 126 · focus inside the target true · rows 34 · faults: none
+light 320@100#tokens-letter-spacing        heading top 126 · focus inside the target true · rows 34 · faults: none
+light 320@100#fonts                        heading top 126 · focus inside the target true · rows 34 · faults: none
+dark fail 320@100#styles-paragraph         heading top 126 · focus inside the target true · rows 34 · faults: none
+dark fail 320@100#tokens-letter-spacing    heading top 126 · focus inside the target true · rows 34 · faults: none
+dark fail 320@100#fonts                    heading top 126 · focus inside the target true · rows 34 · faults: none
+light 320@200#styles-paragraph             heading top 250 · focus inside the target true · rows 34 · faults: none
+light 320@200#tokens-letter-spacing        heading top 250 · focus inside the target true · rows 34 · faults: none
+light 320@200#fonts                        heading top 250 · focus inside the target true · rows 34 · faults: none
+dark fail 320@200#styles-paragraph         heading top 250 · focus inside the target true · rows 34 · faults: none
+dark fail 320@200#tokens-letter-spacing    heading top 250 · focus inside the target true · rows 34 · faults: none
+dark fail 320@200#fonts                    heading top 250 · focus inside the target true · rows 34 · faults: none
+
+Landing under the bars (header + On this page bar bottom, after a scroll event: a background Orca tab runs ~2 fps, so the bar's current section is read after one):
+1440@100#styles-title: heading top 81, bars bottom 57, current "Text styles" whole, focus in target true (H3)
+1440@200#fonts: heading top 250, bars bottom 202, current "Fonts and fallback" whole, focus in target true (H2)
+721@100#styles-paragraph: heading top 126, bars bottom 102, current "Text styles" whole, focus in target true (H3)
+390@100#fonts: heading top 126, bars bottom 102, current "Fonts and fallback" whole, focus in target true (H2)
+390@200#styles-title: heading top 250, bars bottom 202, current "Text styles" whole, focus in target true (H3)
+320@100#tokens-families: heading top 126, bars bottom 102, current "Type tokens" whole, focus in target true (H3)
+320@200#fonts: heading top 250, bars bottom 202, current "Fonts and fallback" truncated, focus in target true (H2)
+320@200#styles-paragraph: heading top 250, bars bottom 202, current "Text styles" whole, focus in target true (H3)
