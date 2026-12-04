@@ -1,0 +1,340 @@
+/* The Compact Button docs page's own parts, on the template's metrics (docs-page.css), as the Button page's. */
+
+/* Modifiable is white with no fill, so every sample of it sits on black, to be seen. */
+.cp-on-colour {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--s) * 3);
+  padding: calc(var(--s) * 2);
+  border-radius: var(--radius-8);
+  background: var(--static-static-black);
+}
+
+/* Every style in every state */
+.cp-matrix {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  padding: calc(var(--s) * 6) calc(var(--s) * 8);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.cp-matrix-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 2) calc(var(--s) * 3);
+}
+
+.cp-matrix-head p {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+.cp-size {
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+}
+
+.cp-table {
+  border-collapse: collapse;
+}
+
+.cp-table :is(th, td) {
+  padding: calc(var(--s) * 3) calc(var(--s) * 8) calc(var(--s) * 3) 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.cp-table thead th,
+.cp-table tbody th {
+  color: var(--text-sub-600);
+  font-weight: var(--font-weight-500);
+  white-space: nowrap;
+}
+
+/* Soft and full radius side by side, at their own heights. */
+.cp-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--s) * 3);
+}
+
+/* Narrower than the table (rem: a container query's em is the docs' 13 px text): each state becomes a row of labelled cells that wraps. */
+@container (width < 34rem) {
+  .cp-table,
+  .cp-table tbody {
+    display: block;
+  }
+
+  .cp-table thead {
+    display: none;
+  }
+
+  .cp-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--s) * 3) calc(var(--s) * 6);
+    padding-block: calc(var(--s) * 3);
+    border-block-start: 1px solid var(--stroke-soft-200);
+  }
+
+  .cp-table tbody th {
+    flex-basis: 100%;
+    padding: 0;
+    color: var(--text-strong-950);
+    font-weight: var(--font-weight-550);
+  }
+
+  .cp-table td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--s) * 1);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: 0;
+  }
+
+  .cp-table td::before {
+    content: attr(data-label);
+    color: var(--text-sub-600);
+  }
+}
+
+/* Contrast */
+.cp-contrast {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+}
+
+.cp-probes {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  min-block-size: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.cp-contrast-summary {
+  margin: 0;
+  font-weight: var(--font-weight-550);
+}
+
+.cp-flag-name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 2) calc(var(--s) * 3);
+  white-space: normal;
+}
+
+.cp-flag-colour {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--s) * 1);
+  overflow-wrap: anywhere;
+}
+
+.cp-page .dp-table code {
+  overflow-wrap: anywhere;
+}
+
+.cp-flag-specimen {
+  display: inline-flex;
+  flex: none;
+}
+
+.cp-ratio {
+  white-space: nowrap;
+}
+
+/* Accessibility notes, Built on */
+.cp-notes,
+.cp-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.cp-notes {
+  margin-block-start: calc(var(--s) * 4);
+}
+
+.cp-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.cp-built p {
+  margin: 0;
+}
+
+/* Samples: a row of buttons, each at its own height. */
+.cp-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--s) * 3);
+}
+
+.cp-row[data-gap='roomy'] {
+  gap: var(--spacing-4);
+}
+
+.cp-row[data-gap='none'] {
+  gap: 0;
+}
+
+/* Do: a dialog's header line, its title and the close button at the end. */
+.cp-header-sample {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--s) * 3);
+  inline-size: min(100%, calc(var(--s) * 70));
+  padding: calc(var(--s) * 3) calc(var(--s) * 4);
+  border: 1px solid var(--stroke-soft-200);
+  border-radius: var(--radius-12);
+  background: var(--bg-white-0);
+}
+
+.cp-header-sample b {
+  min-inline-size: 0;
+  color: var(--text-strong-950);
+  font-weight: var(--font-weight-550);
+  overflow-wrap: anywhere;
+}
+
+/* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
+.cp-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Usage › which style, size and radius: a term beside its line, stacked under the narrow break. */
+.cp-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.cp-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 24) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.cp-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.cp-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+/* Figma's own note on Modifiable, quoted. */
+.cp-figma-note {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 8);
+  padding-inline-start: calc(var(--s) * 4);
+  border-inline-start: 2px solid var(--stroke-soft-200);
+}
+
+.cp-figma-note blockquote,
+.cp-figma-note p {
+  margin: 0;
+}
+
+.cp-figma-note figcaption {
+  color: var(--text-sub-600);
+}
+
+/* Added beyond Figma: the sample on the leading side, what was added beside it. */
+.cp-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 60)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.cp-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.cp-added p {
+  margin: 0;
+}
+
+.cp-added-how {
+  color: var(--text-sub-600);
+}
+
+.cp-added > li.cp-added-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cp-added-picture {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--s) * 3);
+}
+
+/* The page's narrow break (45em, as docs-page.css). */
+@media (width < 45em) {
+  .cp-page .dp-guidance,
+  .cp-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cp-ratio {
+    white-space: normal;
+  }
+
+  .cp-matrix {
+    padding: calc(var(--s) * 4);
+  }
+
+  .cp-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+}
+
+/* The shell's narrowest break (20em): the table's frame gives its side padding and border to the pictures. */
+@media (width < 20em) {
+  .cp-matrix {
+    padding-inline: 0;
+    border-inline: 0;
+  }
+}
