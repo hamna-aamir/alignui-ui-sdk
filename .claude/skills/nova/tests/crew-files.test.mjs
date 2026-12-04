@@ -31,7 +31,6 @@ const BUDGET = {
   [path.join(crew, "references", "setup-problems.md")]: 45,
   [path.join(crew, "references", "ui-kit.md")]: 55,
   [path.join(crew, "references", "services.md")]: 45,
-  [path.join(crew, "references", "ui-sdk-proof.md")]: 45,
   [path.join(crew, "references", "build-full.md")]: 175,
   [path.join(crew, "references", "check-build.md")]: 30,
   [path.join(crew, "references", "pixel-figma.md")]: 50,

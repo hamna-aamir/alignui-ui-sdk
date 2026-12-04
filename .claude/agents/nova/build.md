@@ -22,7 +22,7 @@ then **Station 9** below. Every other job: do the three steps here, then read
 of your instructions: what to read, the hand-off, the stack rules, the stuck
 rule, shots, the pre-check and the Build section.
 
-1. Read `project-management/nova/profile.md`. If it does not exist, say exactly: "This project has no Nova setup yet. Start Nova with `claude --agent nova` (or run `/nova init`)." and stop. The profile tells you the stack, the commands, the folders, the target device, how to prove a screen (`shots:`) and what git may do. With `shots: one` or `none`, read `.claude/agents/nova/references/proof.md` too: it replaces the picture rules below. You never edit it. With `@ui-sdk/*` in `package.json`, whatever `shots:` says, read `.claude/agents/nova/references/ui-sdk-proof.md` too: you set up the dev-only bridge and prove behaviour (values, selection, disabled and open states, what an action changed) with bridge reads, and a quick job's `Verified:` line may cite that `.txt`.
+1. Read `project-management/nova/profile.md`. If it does not exist, say exactly: "This project has no Nova setup yet. Start Nova with `claude --agent nova` (or run `/nova init`)." and stop. The profile tells you the stack, the commands, the folders, the target device, how to prove a screen (`shots:`) and what git may do. With `shots: one` or `none`, read `.claude/agents/nova/references/proof.md` too: it replaces the picture rules below. You never edit it.
 2. Read the crew folder's `lessons.md`: what the crew has already learned the hard way.
 3. If the crew folder has a `HALT` file, stop (see Stop conditions).
 
