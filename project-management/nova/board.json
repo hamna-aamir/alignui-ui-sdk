@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-04T08:33:08.904Z",
+  "generatedAt": "2026-12-04T09:24:31.830Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -236,14 +236,14 @@
       "title": "Spacing, radius, shadow and other tokens",
       "type": "feature",
       "lane": "FULL",
-      "status": "COMMIT",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-001",
       "opened": "2026-12-02",
       "updated": "2026-12-04",
-      "note": "Approved; being committed",
+      "note": "Spacing, radius, shadow, gradient and layout grid tokens and their five pages are live",
       "summary": "Requirement 3 of R-001. Every remaining variable collection or style in the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK): spacing, radius, shadows/effects, borders and any others, as tokens, in light and dark where they differ. Adds its page to the /design-system docs site (R-002, shell from T-005).",
       "brief": "Requirement 3 of R-001. Every remaining variable collection or style in the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK): spacing, radius, shadows/effects, borders and any others, as tokens, in light and dark where they differ. Adds its page to the /design-system docs site (R-002, shell from T-005).\n\nIncludes the fancy/* and linear/* gradient paint styles (answered 2026-12-02, questions.md). For the team and anyone building AlignUI screens, when they need the right spacing, radius, shadow or gradient. Each group gets its page (or section) in the T-005 docs shell like Colours and Typography: every token shown with its name, value and a visual sample (a spacing bar, a radiused box, a shadowed card, a gradient swatch), copyable name first, in light and dark, at 1440 and 390, holding at 100–200% text with no sideways scroll. States: default, dark, a direct link to a section, copy done/refused. Values are Figma's as they are; a value that looks like a slip is copied and flagged, as in T-001. Wiring these tokens into UI SDK is T-004, not this card. Answered 2026-12-03 by Hamna Amir: the 20 Template/* image paints are left out (\"Leave them out\"); the 4 layout grid styles are tokens on their own Layout grids page (\"thier own page\"); gradients get their own Gradients page in Foundations after Shadows.",
       "acceptance": [
@@ -298,16 +298,9 @@
           "text": "Hamna Amir waived the design gate for token work: \"you can build tokens directly without me approving it\"  then \"the foundation tokens\", \"for now\" (Design QA still runs; Nova approves the design after its check)"
         }
       ],
-      "file": "project-management/nova/tasks/T-003.md",
+      "file": "project-management/nova/tasks/done/T-003.md",
       "shots": [
-        "project-management/nova/tasks/T-003/shots/check-figma-130-556-primary-focus@4x.png",
-        "project-management/nova/tasks/T-003/shots/gradients-1440.jpg",
-        "project-management/nova/tasks/T-003/shots/layout-grids-1440.jpg",
-        "project-management/nova/tasks/T-003/shots/radius-320-200.jpg",
-        "project-management/nova/tasks/T-003/shots/radius-copied-1440.jpg",
-        "project-management/nova/tasks/T-003/shots/radius-copy-1440.jpg",
-        "project-management/nova/tasks/T-003/shots/radius-copy-refused-1440.jpg",
-        "project-management/nova/tasks/T-003/shots/shadows-card-390-200.jpg"
+        "project-management/nova/tasks/done/T-003/shots/check-figma-130-556-primary-focus@4x.png"
       ],
       "prdTitle": "AlignUI tokens and text styles in code",
       "moves": [
@@ -322,28 +315,36 @@
         {
           "date": "2026-12-04",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-04",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-04"
     },
     {
       "id": "T-004",
       "title": "UI SDK themed with the AlignUI foundations",
       "type": "feature",
       "lane": "FULL",
-      "status": "INTAKE",
-      "column": "backlog",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
-      "prd": "R-001",
+      "prd": "R-003",
       "opened": "2026-12-02",
-      "updated": "2026-12-02",
-      "note": "UI SDK theming waiting to start",
-      "summary": "Requirement 4 of R-001. Replace UI SDK's default styles with the AlignUI tokens from T-001 to T-003 through UI SDK's own theming (see AGENTS.md and the ui-sdk skill), without forking or patching UI SDK, in light and dark. Adds its page to the /design-system docs site (R-002, shell from T-005).",
-      "brief": "Requirement 4 of R-001. Replace UI SDK's default styles with the AlignUI tokens from T-001 to T-003 through UI SDK's own theming (see AGENTS.md and the ui-sdk skill), without forking or patching UI SDK, in light and dark. Adds its page to the /design-system docs site (R-002, shell from T-005).",
+      "updated": "2026-12-04",
+      "note": "Dropped at the team's request: AlignUI components style themselves from the tokens",
+      "summary": "Requirement 1 of R-003 (moved from R-001 requirement 4 on 2026-12-04). Follows the site-wide neutral and theme colour switch as well as light and dark (answered 2026-12-04). Replace UI SDK's default styles with the AlignUI tokens from T-001 to T-003 through UI SDK's own theming (see AGENTS.md and the ui-sdk skill), without forking or patching UI SDK, in light and dark. Adds its page to the /design-system docs site (R-002, shell from T-005).",
+      "brief": "Requirement 1 of R-003 (moved from R-001 requirement 4 on 2026-12-04). Follows the site-wide neutral and theme colour switch as well as light and dark (answered 2026-12-04). Replace UI SDK's default styles with the AlignUI tokens from T-001 to T-003 through UI SDK's own theming (see AGENTS.md and the ui-sdk skill), without forking or patching UI SDK, in light and dark. Adds its page to the /design-system docs site (R-002, shell from T-005).",
       "acceptance": [
         {
           "text": "A plain UI SDK component on a page shows AlignUI colour, type, radius and focus ring, not UI SDK's defaults, in light and dark.",
+          "done": false
+        },
+        {
+          "text": "They follow the site's neutral and theme colour switch.",
           "done": false
         },
         {
@@ -359,21 +360,34 @@
       "approvals": [],
       "history": [
         {
+          "date": "2026-12-04",
+          "stage": "team",
+          "text": "Hamna Amir dropped it: \"what if we dont do themeing and like mve forwarsd straight to buildig algn ui components\", then \"Drop it, go to components\""
+        },
+        {
           "date": "2026-12-03",
           "stage": "team",
           "text": "Hamna Amir waived the design gate for token work: \"you can build tokens directly without me approving it\"  then \"the foundation tokens\", \"for now\" (Design QA still runs; Nova approves the design after its check)"
         }
       ],
-      "file": "project-management/nova/tasks/T-004.md",
+      "file": "project-management/nova/tasks/done/T-004.md",
       "shots": [],
-      "prdTitle": "AlignUI tokens and text styles in code",
+      "prdTitle": "AlignUI components built on UI SDK",
       "moves": [
         {
           "date": "2026-12-02",
           "to": "backlog"
+        },
+        {
+          "date": "2026-12-04",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-04",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-04"
     },
     {
       "id": "T-005",
@@ -535,6 +549,129 @@
         }
       ],
       "doneAt": "2026-12-02"
+    },
+    {
+      "id": "T-007",
+      "title": "AlignUI component list matched to UI SDK",
+      "type": "chore",
+      "lane": "FULL",
+      "status": "COMMIT",
+      "column": "in-review",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-003",
+      "opened": "2026-12-04",
+      "updated": "2026-12-04",
+      "note": "Component list approved; being committed",
+      "summary": "Requirement 2 of R-003. The full list of components in the AlignUI Figma file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK), each with its variants, sizes and states, matched to the UI SDK component it builds on (node_modules/@ui-sdk/react/docs/components/) or marked \"built from UI SDK core\", in build order: most-used first (buttons, then text inputs, checkbox, radio, switch and select, then overlays, then the rest). UI SDK components AlignUI has none of are left out. Written as project-management/requirements/modules/components/component-list.md, a page the team can read, then approved by a teammate before any component after the buttons is built (answered 2026-12-04).",
+      "brief": "Requirement 2 of R-003. The full list of components in the AlignUI Figma file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK), each with its variants, sizes and states, matched to the UI SDK component it builds on (node_modules/@ui-sdk/react/docs/components/) or marked \"built from UI SDK core\", in build order: most-used first (buttons, then text inputs, checkbox, radio, switch and select, then overlays, then the rest). UI SDK components AlignUI has none of are left out. Written as project-management/requirements/modules/components/component-list.md, a page the team can read, then approved by a teammate before any component after the buttons is built (answered 2026-12-04).",
+      "acceptance": [
+        {
+          "text": "Every component in the Figma file is on the list, none missing, none invented.",
+          "done": false
+        },
+        {
+          "text": "Each is matched to a UI SDK component or marked \"built from UI SDK core\", with its variants, sizes and states.",
+          "done": false
+        },
+        {
+          "text": "Each component marked \"built from UI SDK core\" names the core behaviours it will use (focus, keyboard, open and close and so on), in plain words (asked 2026-12-04).",
+          "done": false
+        },
+        {
+          "text": "A teammate has approved the list and its order.",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [
+        {
+          "kind": "design",
+          "date": "2026-12-04",
+          "name": "Hamna Amir",
+          "notes": "Approve"
+        },
+        {
+          "kind": "team",
+          "date": "2026-12-04",
+          "name": "Hamna Amir, done: \"Approve\" (the list is the whole deliverable; no code to build)",
+          "notes": ""
+        }
+      ],
+      "history": [],
+      "file": "project-management/nova/tasks/T-007.md",
+      "shots": [],
+      "prdTitle": "AlignUI components built on UI SDK",
+      "moves": [
+        {
+          "date": "2026-12-04",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-04",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-04",
+          "to": "in-review"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-008",
+      "title": "AlignUI buttons",
+      "type": "feature",
+      "lane": "FULL",
+      "status": "DESIGN",
+      "column": "in-progress",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-003",
+      "opened": "2026-12-04",
+      "updated": "2026-12-04",
+      "note": "Designing the AlignUI buttons and their pages",
+      "summary": "Requirement 3 and 4 of R-003, first group: the AlignUI button components in the Figma file (every variant, size and state), built on UI SDK's Button, using tokens and text styles only (colours Figma exact; a pair below WCAG AA is flagged on its page, answered 2026-12-04), light and dark, following the site's neutral and theme colour switch. Its page on /design-system from the component page template (R-002, T-005). The six are nos. 1-6 of the approved list (project-management/requirements/modules/components/component-list.md): Button, Compact Button, Link Button, Fancy Button, Social Button, Button Group (on Button, Toggle and Menu). Each gets its own docs page.",
+      "brief": "Requirement 3 and 4 of R-003, first group: the AlignUI button components in the Figma file (every variant, size and state), built on UI SDK's Button, using tokens and text styles only (colours Figma exact; a pair below WCAG AA is flagged on its page, answered 2026-12-04), light and dark, following the site's neutral and theme colour switch. Its page on /design-system from the component page template (R-002, T-005). The six are nos. 1-6 of the approved list (project-management/requirements/modules/components/component-list.md): Button, Compact Button, Link Button, Fancy Button, Social Button, Button Group (on Button, Toggle and Menu). Each gets its own docs page.",
+      "acceptance": [
+        {
+          "text": "Each AlignUI button matches its Figma component in light and dark: every variant, size and state.",
+          "done": false
+        },
+        {
+          "text": "It works by keyboard and with a screen reader as UI SDK's Button does, and can be read and driven through the UI SDK agent bridge in development.",
+          "done": false
+        },
+        {
+          "text": "Tokens and text styles only, no raw values.",
+          "done": false
+        },
+        {
+          "text": "Its docs page shows every variant, size and state, live, in light and dark, with how to use it.",
+          "done": false
+        },
+        {
+          "text": "Its docs page says what it is built on: the UI SDK component it uses, or each UI SDK core behaviour it takes, in plain words (R-003 requirement 4).",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-008.md",
+      "shots": [],
+      "prdTitle": "AlignUI components built on UI SDK",
+      "moves": [
+        {
+          "date": "2026-12-04",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-04",
+          "to": "in-progress"
+        }
+      ],
+      "doneAt": ""
     }
   ],
   "prds": [
@@ -542,13 +679,13 @@
       "id": "R-001",
       "title": "AlignUI tokens and text styles in code",
       "module": "foundations",
-      "status": "building",
+      "status": "built",
       "stage": "approved",
       "requestedBy": "Hamna Amir",
       "summary": "Every AlignUI foundation (colours, type, spacing, radius, shadows) exists in code as tokens and text styles, and UI SDK components use them instead of their default look.",
       "source": "chat 2026-12-02 (\"I want to code/build Align UI design system in this project but on top of or using ui sdk\"); reference: AlignUI Figma file https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK",
       "opened": "2026-12-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-04",
       "cards": [
         "T-001",
         "T-002",
@@ -573,9 +710,19 @@
           "date": "2026-12-02",
           "stage": "team",
           "text": "Hamna Amir asked for proper design system docs: requirement 5 now points to the R-002 docs site instead of a dev-only page; approved with R-002"
+        },
+        {
+          "date": "2026-12-04",
+          "stage": "team",
+          "text": "Hamna Amir moved requirement 4 (UI SDK theming, card T-004) into R-003, the AlignUI components PRD: \"Fold it into the PRD\""
+        },
+        {
+          "date": "2026-12-04",
+          "stage": "team",
+          "text": "Hamna Amir approved the move with R-003: \"Approve\"; every remaining card is done, so R-001 is built"
         }
       ],
-      "body": "# AlignUI tokens and text styles in code\n\n- **Id:** R-001\n- **Status:** building\n- **Summary:** Every AlignUI foundation (colours, type, spacing, radius, shadows) exists in code as tokens and text styles, and UI SDK components use them instead of their default look.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-02 (\"I want to code/build Align UI design system in this project but on top of or using ui sdk\"); reference: AlignUI Figma file https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK\n- **Module:** foundations\n- **Opened:** 2026-12-02\n- **Updated:** 2026-12-02\n\n## Problem\nThe project has UI SDK installed with its default styles and nothing of AlignUI yet. Before any AlignUI component can be built, its foundations must exist in code, taken exactly from the AlignUI Figma file, so components never carry raw values or one-off styles.\n\n## Users\nWhoever builds AlignUI components and screens in this project, and the people using them, who expect them to look exactly like AlignUI.\n\n## Scope\n- The AlignUI Figma file is the single source of truth for every value. It is read as a reference; design work in this project stays in code (mock-ups on the project's own components).\n- Tokens: colours (base palette and the semantic layer the file defines), typography (families, sizes, weights, line heights, letter spacing), spacing, radius, shadows, and any other variable collection in the file (for example borders, blur, sizes).\n- Text styles: every text style in the file, as a named style in code.\n- Wiring: UI SDK's default styles are replaced by the AlignUI tokens, so a UI SDK component drops onto a page already in the AlignUI look.\n- Each foundation shown on its own page of the design system docs site (R-002), so the team can compare it with Figma side by side.\n\n## Out of scope\n- AlignUI components (Button, Input and the rest): later PRDs, built on these foundations.\n- Icons and illustrations.\n- Publishing the system as a package.\n\n## Requirements\n### 1. Colour tokens\nEvery colour variable in the AlignUI file exists in code with the same name and value, base palette and semantic layer alike, and semantic tokens point at the base ones the way they do in Figma.\nAcceptance:\n- [ ] Each colour variable in the Figma file has a code token with the same name (in code naming form) and the same value.\n- [ ] Semantic tokens reference base tokens, not raw values, as in Figma.\n- [ ] No colour value appears in the code outside the token definitions.\n\n### 2. Typography tokens and text styles\nFont families, sizes, weights, line heights and letter spacing as tokens, and every Figma text style as a named style built from them.\nAcceptance:\n- [ ] Every text style in the Figma file exists in code under its name and renders with the same family, size, weight, line height and letter spacing.\n- [ ] The fonts AlignUI uses load in the app, with a fallback.\n\n### 3. Spacing, radius, shadow and other tokens\nEvery remaining variable collection or style in the file (spacing, radius, shadows/effects, borders, and any others) exists as tokens.\nAcceptance:\n- [ ] Each of these Figma variables or styles has a matching code token with the same value.\n- [ ] Shadows match the Figma effect styles layer for layer.\n\n### 4. UI SDK uses the AlignUI foundations\nUI SDK's default styles are replaced by the AlignUI tokens through UI SDK's own theming, without forking or patching UI SDK.\nAcceptance:\n- [ ] A plain UI SDK component on a page shows AlignUI colour, type, radius and focus ring, not UI SDK's defaults.\n- [ ] UI SDK stays at its pinned version, unpatched.\n\n### 5. Foundations docs pages\nEach foundation has its page on the docs site from R-002 (replaces the development-only page, decided 2026-12-02).\nAcceptance:\n- [ ] Every token and text style from requirements 1 to 3 is on its docs page, live, with name and value, in light and dark.\n\n## States\n- Light and dark mode: both, every token that differs has a value in each.\n\n## Edge cases\n- A Figma variable with no clear code name (spaces, emoji, slashes): converted by one written rule, the same for all.\n- A Figma value that refers to a library the file hasn't imported: listed, not guessed.\n\n## Success measures\n- Side by side, the foundations page and the Figma file show the same values for every token and text style.\n- The first component PRD needs no new raw values.\n\n## Open questions\n- Does the first version include dark mode (if the Figma file has a dark mode), or light only? (asked 2026-12-02) → Hamna Amir: \"Light and dark\"\n\n## Approvals\n- Team: approved 2026-12-02 by Hamna Amir: \"Approve\" (may approve her own until a second teammate joins; client: none)\n\n## Cards\n- T-001 · Colour tokens, light and dark\n- T-002 · Typography tokens, text styles and fonts\n- T-003 · Spacing, radius, shadow and other tokens\n- T-004 · UI SDK themed with the AlignUI foundations\n\n## History\n- 2026-12-02 · drafted from chat for Hamna Amir\n- 2026-12-02 · team · Hamna Amir asked for proper design system docs: requirement 5 now points to the R-002 docs site instead of a dev-only page; approved with R-002",
+      "body": "# AlignUI tokens and text styles in code\n\n- **Id:** R-001\n- **Status:** built\n- **Summary:** Every AlignUI foundation (colours, type, spacing, radius, shadows) exists in code as tokens and text styles, and UI SDK components use them instead of their default look.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-02 (\"I want to code/build Align UI design system in this project but on top of or using ui sdk\"); reference: AlignUI Figma file https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK\n- **Module:** foundations\n- **Opened:** 2026-12-02\n- **Updated:** 2026-12-04\n\n## Problem\nThe project has UI SDK installed with its default styles and nothing of AlignUI yet. Before any AlignUI component can be built, its foundations must exist in code, taken exactly from the AlignUI Figma file, so components never carry raw values or one-off styles.\n\n## Users\nWhoever builds AlignUI components and screens in this project, and the people using them, who expect them to look exactly like AlignUI.\n\n## Scope\n- The AlignUI Figma file is the single source of truth for every value. It is read as a reference; design work in this project stays in code (mock-ups on the project's own components).\n- Tokens: colours (base palette and the semantic layer the file defines), typography (families, sizes, weights, line heights, letter spacing), spacing, radius, shadows, and any other variable collection in the file (for example borders, blur, sizes).\n- Text styles: every text style in the file, as a named style in code.\n- Wiring: UI SDK's default styles are replaced by the AlignUI tokens, so a UI SDK component drops onto a page already in the AlignUI look.\n- Each foundation shown on its own page of the design system docs site (R-002), so the team can compare it with Figma side by side.\n\n## Out of scope\n- AlignUI components (Button, Input and the rest): later PRDs, built on these foundations.\n- Icons and illustrations.\n- Publishing the system as a package.\n\n## Requirements\n### 1. Colour tokens\nEvery colour variable in the AlignUI file exists in code with the same name and value, base palette and semantic layer alike, and semantic tokens point at the base ones the way they do in Figma.\nAcceptance:\n- [ ] Each colour variable in the Figma file has a code token with the same name (in code naming form) and the same value.\n- [ ] Semantic tokens reference base tokens, not raw values, as in Figma.\n- [ ] No colour value appears in the code outside the token definitions.\n\n### 2. Typography tokens and text styles\nFont families, sizes, weights, line heights and letter spacing as tokens, and every Figma text style as a named style built from them.\nAcceptance:\n- [ ] Every text style in the Figma file exists in code under its name and renders with the same family, size, weight, line height and letter spacing.\n- [ ] The fonts AlignUI uses load in the app, with a fallback.\n\n### 3. Spacing, radius, shadow and other tokens\nEvery remaining variable collection or style in the file (spacing, radius, shadows/effects, borders, and any others) exists as tokens.\nAcceptance:\n- [ ] Each of these Figma variables or styles has a matching code token with the same value.\n- [ ] Shadows match the Figma effect styles layer for layer.\n\n### 4. UI SDK uses the AlignUI foundations\nMoved to R-003 requirement 1 on 2026-12-04 at Hamna Amir's request (\"Fold it into the PRD\").\nUI SDK's default styles are replaced by the AlignUI tokens through UI SDK's own theming, without forking or patching UI SDK.\nAcceptance:\n- [ ] A plain UI SDK component on a page shows AlignUI colour, type, radius and focus ring, not UI SDK's defaults.\n- [ ] UI SDK stays at its pinned version, unpatched.\n\n### 5. Foundations docs pages\nEach foundation has its page on the docs site from R-002 (replaces the development-only page, decided 2026-12-02).\nAcceptance:\n- [ ] Every token and text style from requirements 1 to 3 is on its docs page, live, with name and value, in light and dark.\n\n## States\n- Light and dark mode: both, every token that differs has a value in each.\n\n## Edge cases\n- A Figma variable with no clear code name (spaces, emoji, slashes): converted by one written rule, the same for all.\n- A Figma value that refers to a library the file hasn't imported: listed, not guessed.\n\n## Success measures\n- Side by side, the foundations page and the Figma file show the same values for every token and text style.\n- The first component PRD needs no new raw values.\n\n## Open questions\n- Does the first version include dark mode (if the Figma file has a dark mode), or light only? (asked 2026-12-02) → Hamna Amir: \"Light and dark\"\n\n## Approvals\n- Team: approved 2026-12-02 by Hamna Amir: \"Approve\" (may approve her own until a second teammate joins; client: none)\n\n## Cards\n- T-001 · Colour tokens, light and dark\n- T-002 · Typography tokens, text styles and fonts\n- T-003 · Spacing, radius, shadow and other tokens\n- T-004 · moved to R-003 (2026-12-04)\n\n## History\n- 2026-12-02 · drafted from chat for Hamna Amir\n- 2026-12-02 · team · Hamna Amir asked for proper design system docs: requirement 5 now points to the R-002 docs site instead of a dev-only page; approved with R-002\n- 2026-12-04 · team · Hamna Amir moved requirement 4 (UI SDK theming, card T-004) into R-003, the AlignUI components PRD: \"Fold it into the PRD\"\n- 2026-12-04 · team · Hamna Amir approved the move with R-003: \"Approve\"; every remaining card is done, so R-001 is built",
       "file": "project-management/requirements/modules/foundations/features/R-001-alignui-tokens-and-text-styles.md",
       "moves": [
         {
@@ -628,6 +775,65 @@
         },
         {
           "date": "2026-12-02",
+          "to": "approved"
+        }
+      ]
+    },
+    {
+      "id": "R-003",
+      "title": "AlignUI components built on UI SDK",
+      "module": "components",
+      "status": "building",
+      "stage": "approved",
+      "requestedBy": "Hamna Amir",
+      "summary": "Every AlignUI component exists in code, looking exactly like the AlignUI Figma file and behaving like UI SDK, each with its own page on the design system site.",
+      "source": "chat 2026-12-04 (\"what I need you to do is to build all the align UI components okay but using uisdk as base or like its bevaiours\"); reference: AlignUI Figma file https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK",
+      "opened": "2026-12-04",
+      "updated": "2026-12-04",
+      "cards": [
+        "T-004",
+        "T-007",
+        "T-008"
+      ],
+      "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-04",
+          "name": "Hamna Amir",
+          "notes": "Approve"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-04",
+          "stage": "",
+          "text": "drafted from chat for Hamna Amir; R-001 requirement 4 (UI SDK theming) and its card T-004 moved here at her request (\"Fold it into the PRD\")"
+        },
+        {
+          "date": "2026-12-04",
+          "stage": "team",
+          "text": "Hamna Amir approved it (client: none); split into T-004, T-007, T-008"
+        },
+        {
+          "date": "2026-12-04",
+          "stage": "team",
+          "text": "Hamna Amir dropped requirement 1 (UI SDK theming, T-004): \"Drop it, go to components\"; colours stay Figma exact, low-contrast pairs flagged"
+        },
+        {
+          "date": "2026-12-04",
+          "stage": "team",
+          "text": "Hamna Amir added to requirement 4: \"add what beviours you used to create a new components in documnetaion of these componets pages if you are using ui sdk compone then mention that as well and if creating new from behaviours then mnetin the behaviours os i ca undertsind things\""
+        }
+      ],
+      "body": "# AlignUI components built on UI SDK\n\n- **Id:** R-003\n- **Status:** building\n- **Summary:** Every AlignUI component exists in code, looking exactly like the AlignUI Figma file and behaving like UI SDK, each with its own page on the design system site.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-04 (\"what I need you to do is to build all the align UI components okay but using uisdk as base or like its bevaiours\"); reference: AlignUI Figma file https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK\n- **Module:** components\n- **Opened:** 2026-12-04\n- **Updated:** 2026-12-04\n\n## Problem\nThe AlignUI foundations (colours, type, spacing, radius, shadows, gradients, layout grids) are in code, but there are no AlignUI components yet. Anyone building a screen today would get UI SDK's default look, or would restyle components one by one and drift from the Figma file.\n\n## Users\nWhoever builds AlignUI screens in this project, and the people using those screens, who expect them to look like AlignUI and to work with a keyboard, a screen reader, light and dark.\n\n## Scope\n- Every component in the AlignUI Figma file, with every variant, size and state the file defines.\n- The look comes from the AlignUI Figma file and the foundations tokens only; the behaviour (focus, keyboard, screen reader, open and close) comes from UI SDK.\n- Where UI SDK ships a matching component, the AlignUI component is built on it. Where it doesn't, the component is built from UI SDK's core behaviours, the way UI SDK's own docs describe (answered 2026-12-04).\n- No global UI SDK theme: each AlignUI component takes its look from the tokens itself (dropped 2026-12-04).\n- Colours are Figma's exactly, even where a pair falls below WCAG AA contrast (error text, control edges, the focus ring halo, white text on primary in some dark themes); each such pair is flagged on the component's page (answered 2026-12-04).\n- Each component has its own page on the design system site, from the component page template (R-002).\n- Built most-used first: buttons, then text inputs, checkbox, radio, switch and select, then overlays (dialog, popover, menu, tooltip, toast), then the rest (answered 2026-12-04).\n\n## Out of scope\n- Icons and illustrations (R-001).\n- Publishing the components as a package (R-001).\n- Changing or patching UI SDK itself: it stays at its pinned version, unpatched.\n- Screens and templates made from the components.\n- UI SDK components that AlignUI has none of: left as they are, with no design work, docs page or checks (answered 2026-12-04).\n\n## Requirements\n### 1. UI SDK takes the AlignUI look (dropped 2026-12-04)\nDropped by Hamna Amir: \"Drop it, go to components\". Kept here as a record; its acceptance no longer applies.\nUI SDK's default styles are replaced by the AlignUI tokens through UI SDK's own theming, without forking or patching it.\nAcceptance:\n- [ ] A plain UI SDK component on a page shows AlignUI colour, type, radius and focus ring, not UI SDK's defaults, in light and dark.\n- [ ] It follows the site's neutral and theme colour switch.\n- [ ] UI SDK stays at its pinned version (0.1.0-beta.23), unpatched.\n\n### 2. The component list\nThe full list of AlignUI components in the Figma file, each matched to the UI SDK component it builds on or marked \"built from UI SDK core\", in build order.\nAcceptance:\n- [ ] Every component in the Figma file is on the list, none missing, none invented.\n- [ ] A teammate has approved the list and its order before any component after the buttons is built.\n\n### 3. Each AlignUI component\nEach component on the list, in code, with every variant, size and state the Figma file shows.\nAcceptance:\n- [ ] It matches the Figma component in light and dark: every variant, size and state.\n- [ ] It works by keyboard and with a screen reader as UI SDK's component does (or, built from core, as UI SDK's docs describe for that kind of component).\n- [ ] It uses tokens and text styles only, no raw values.\n- [ ] Its behaviour can be read and driven through UI SDK's agent bridge in development.\n\n### 4. A page per component\nEach component has its page on the design system site, from the component page template.\nAcceptance:\n- [ ] The page shows every variant, size and state, live, in light and dark, with how to use it.\n- [ ] The page says what the component is built on: the UI SDK component it uses, or, when built from UI SDK core, each behaviour it takes from it (for example focus handling, keyboard navigation, open and close), in plain words (asked 2026-12-04).\n\n## States\nEvery component in light and dark, with the site's neutral and theme colour; each interactive state the Figma file defines (default, hover, focus, pressed, disabled, error, loading where it exists).\n\n## Edge cases\nLong labels and values, right-to-left text, 200% text size, narrow screens (320 px), many items in lists and menus, an overlay opened on a phone.\n\n## Success measures\nA screen can be built from AlignUI components alone, with no restyling and no raw values, and it looks like the Figma file.\n\n## Open questions\n- AlignUI colour pairs below WCAG AA (error text 3.65:1, control edges 1.52:1, focus halo 1.13:1, white on primary in dark Blue, Purple, Orange, Green 2.78 to 3.61:1): keep or swap? (asked 2026-12-04) → Hamna Amir: \"Keep Figma exact\", flagged on each page\n- UI SDK components AlignUI has none of: theme them to match, or leave them? (asked 2026-12-04) → Hamna Amir: \"Leave them alone\" (no design work, docs or checks for them)\n- Does the component list (requirement 2) come back to the team before building goes past the first group? (asked 2026-12-04) → Hamna Amir: \"Yes, approve it first\"\n\n## Approvals\n- Team: approved 2026-12-04 by Hamna Amir: \"Approve\"\n\n## Cards\n- T-004 · UI SDK themed with the AlignUI foundations (dropped 2026-12-04)\n- T-007 · AlignUI component list matched to UI SDK\n- T-008 · AlignUI buttons\n- The other component groups get their cards once the T-007 list is approved\n\n## History\n- 2026-12-04 · drafted from chat for Hamna Amir; R-001 requirement 4 (UI SDK theming) and its card T-004 moved here at her request (\"Fold it into the PRD\")\n- 2026-12-04 · team · Hamna Amir approved it (client: none); split into T-004, T-007, T-008\n- 2026-12-04 · team · Hamna Amir dropped requirement 1 (UI SDK theming, T-004): \"Drop it, go to components\"; colours stay Figma exact, low-contrast pairs flagged\n- 2026-12-04 · team · Hamna Amir added to requirement 4: \"add what beviours you used to create a new components in documnetaion of these componets pages if you are using ui sdk compone then mention that as well and if creating new from behaviours then mnetin the behaviours os i ca undertsind things\"",
+      "file": "project-management/requirements/modules/components/features/R-003-alignui-components-on-ui-sdk.md",
+      "moves": [
+        {
+          "date": "2026-12-04",
+          "to": "draft"
+        },
+        {
+          "date": "2026-12-04",
           "to": "approved"
         }
       ]

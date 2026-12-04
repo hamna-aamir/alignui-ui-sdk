@@ -1,5 +1,6 @@
 ## 2026-12-04
 
+- Read project-management/requirements/modules/components/component-list.md: 74 components in 8 groups, in build order. Nothing new to try on the site for this.
 - Open /design-system/spacing, /radius, /shadows, /gradients and /layout-grids: every token shows its name, value and a sample, in light and dark.
 - Select a token's name: it is copied and "Copied" shows briefly.
 - Follow a flag link on Shadows: it lands on the flagged token.

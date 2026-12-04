@@ -1,0 +1,159 @@
+/*
+ * The UI SDK theming page. Page layout only: the specimens carry no class of ours beyond the label that holds a
+ * checkbox or switch, so what they show is ui-sdk.css alone. Spacing on --s, colours from colors.css.
+ */
+.tp-item {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  scroll-margin-block: calc(var(--docs-header-offset, 0px) + var(--s) * 6);
+}
+.tp-item + .tp-item {
+  margin-block-start: calc(var(--s) * 10);
+}
+.tp-item > p {
+  margin: 0;
+  max-inline-size: 80ch;
+  color: var(--text-sub-600);
+}
+
+/* Specimens show a component as an app would, with its own focus ring rather than the docs site's. */
+.ds-site :is(.tp-stage, .tp-mode) [data-slot]:focus-visible {
+  outline: none;
+}
+
+.tp-stage {
+  align-items: flex-start;
+}
+
+.tp-states {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: calc(var(--s) * 6) calc(var(--s) * 8);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-stage[data-wide] .tp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+}
+.tp-states > li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+  min-inline-size: 0;
+}
+.tp-specimen {
+  display: flex;
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+.tp-specimen > [data-slot='field'] {
+  flex: 1;
+}
+.tp-states > li > span {
+  color: var(--text-sub-600);
+  font-size: var(--docs-type-small);
+}
+
+/* A checkbox or switch named by the text beside it, the label as UI SDK's docs write it. */
+.tp-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--s) * 2);
+  min-block-size: calc(var(--s) * 6);
+  cursor: pointer;
+}
+.tp-choice:has([data-disabled]) {
+  color: var(--text-disabled-300);
+  cursor: not-allowed;
+}
+
+.tp-tabs {
+  inline-size: 100%;
+}
+
+.tp-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(var(--s) * 2);
+}
+
+.tp-modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  border: 1px solid var(--stroke-soft-200);
+}
+.tp-mode {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 5);
+  min-inline-size: 0;
+  padding: calc(var(--s) * 8);
+  background: var(--bg-white-0);
+  color: var(--text-strong-950);
+}
+.tp-mode-name {
+  margin: 0;
+  color: var(--text-sub-600);
+  font-size: var(--docs-type-small);
+  font-weight: 600;
+}
+.tp-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--s) * 4);
+}
+
+.tp-ui-token {
+  overflow-wrap: anywhere;
+}
+.tp-alignui {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 2) calc(var(--s) * 3);
+  min-inline-size: 0;
+}
+.tp-alignui code {
+  overflow-wrap: anywhere;
+}
+.tp-swatch {
+  flex: none;
+  inline-size: calc(var(--s) * 5);
+  block-size: calc(var(--s) * 5);
+  border-radius: var(--radius-4);
+  box-shadow: inset 0 0 0 1px var(--stroke-soft-200);
+}
+
+.tp-pair code {
+  overflow-wrap: anywhere;
+}
+.tp-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s);
+  white-space: nowrap;
+}
+.tp-verdict[data-ok='false'] {
+  color: var(--state-error-dark);
+  font-weight: 600;
+}
+
+.tp-subhead {
+  margin-block-start: calc(var(--s) * 8);
+}
+.tp-subhead + .dp-note {
+  margin-block: calc(var(--s) * 2) calc(var(--s) * 4);
+}
+
+.tp-stays {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+  max-inline-size: 80ch;
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}

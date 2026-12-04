@@ -33,3 +33,12 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 - 2026-12-02 · T-001 · Design gate: approve the Colours page design? → Hamna Amir: "Approve"
 - 2026-12-02 · T-005 · Unwritten foundation pages in production? → Hamna Amir: "Show as Soon"
 - 2026-12-02 · T-005 · /design-system landing? → Hamna Amir: "An Overview page"
+- 2026-12-04 · T-004 · Should themed UI SDK components follow the site-wide neutral and theme colour switch? → Hamna Amir: "Yes, follow it"
+- 2026-12-04 · T-004 · Which UI SDK components does T-004 cover? → Hamna Amir: "what I need you to do is to build all the align UI components okay but using uisdk as base or like its bevaiours" (AlignUI components are outside R-001: a new PRD)
+- 2026-12-04 · R-003 · UI SDK components AlignUI has none of? → Hamna Amir: "Leave them alone"
+- 2026-12-04 · R-003 · Component list back to the team before building past the buttons? → Hamna Amir: "Yes, approve it first"
+- 2026-12-04 · R-003 · Build order? → Hamna Amir: "Most-used first"; no UI SDK match → built from UI SDK core; a docs page per component: "Yes, one each"; T-004 folded into R-003
+- 2026-12-04 · T-004 · AlignUI pairs below WCAG AA: keep or swap? → Hamna Amir: "Keep Figma exact" (flag them); and theming dropped: "Drop it, go to components"
+- 2026-12-04 · T-007 · Product Components (36 sets: sidebar, top bar, headers, dashboard widgets): build or leave out? → Hamna Amir: "we will decide for them at the end"
+- 2026-12-04 · R-003 · Docs pages say what each component is built on (the UI SDK component, or the UI SDK core behaviours) → Hamna Amir asked for it; added to requirement 4, T-007 and T-008
+- 2026-12-04 · T-007 · Approve the component list and order? → Hamna Amir: "Approve". What opens the vertical filter? → "decide": a Popover from the Filter button, as proposed

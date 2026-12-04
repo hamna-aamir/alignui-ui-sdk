@@ -1,0 +1,58 @@
+/*
+ * DRAFT of src/theme/ui-sdk.css (T-004): UI SDK in the AlignUI look, through UI SDK's own theming.
+ * Import it after @ui-sdk/core/web.css. web.css sits in @layer ui-sdk; these rules sit outside any layer,
+ * so they win without !important, and UI SDK stays as installed (no fork, no patch).
+ *
+ * Every --ui-* token is set to an AlignUI token, so UI SDK's parts follow data-mode, data-neutral and
+ * data-theme with no rule written per mode. Colours are declared on :root and on every [data-mode], as in
+ * colors.css and shadows.css, so a nested data-mode (a dark panel on a light page) resolves them again.
+ */
+:root,
+[data-mode] {
+  --ui-background: var(--bg-white-0);
+  --ui-foreground: var(--text-strong-950);
+  --ui-muted: var(--bg-weak-50);
+  --ui-muted-foreground: var(--text-sub-600);
+  --ui-border: var(--stroke-soft-200);
+  --ui-input: var(--state-faded-base);
+  --ui-primary: var(--primary-base);
+  --ui-primary-foreground: var(--static-static-white);
+  --ui-destructive: var(--state-error-base);
+  --ui-ring: var(--stroke-strong-950);
+  --ui-ring-border: var(--primary-base);
+  --ui-overlay: var(--overlay-overlay-gray);
+  --ui-shadow: var(--box-shadow-regular-shadow-medium);
+}
+
+[data-neutral='slate'],
+[data-neutral='slate'] [data-mode] {
+  --ui-overlay: var(--overlay-overlay-slate);
+}
+
+:root {
+  --ui-radius: var(--radius-8);
+  --ui-spacing: var(--spacing-4);
+  --ui-font-size: var(--font-size-14);
+  --ui-font-sans: var(--font-family-inter);
+  --ui-font-mono: var(--font-family-dm-mono);
+}
+
+/*
+ * Three places where AlignUI's own value is below WCAG 2.2 AA take a passing AlignUI token instead (decided in
+ * T-004, measured on the UI SDK theming page): control edges are state-faded-base, not stroke-sub-300 (1.52:1);
+ * error text is state-error-dark, not state-error-base (3.65:1); and the focus ring keeps AlignUI's shape (a 2 px
+ * gap in the surface colour, then a 2 px ring, as the components/buttons/*-focus shadows draw it) in --ui-ring,
+ * not the alpha-primary-alpha-10 halo (1.13:1). An invalid or destructive control rings in --ui-destructive.
+ */
+:where([data-slot]):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ui-background), 0 0 0 4px var(--ui-ring);
+}
+
+:where([data-slot][data-invalid], [data-slot][data-variant='destructive']):focus-visible {
+  box-shadow: 0 0 0 2px var(--ui-background), 0 0 0 4px var(--ui-destructive);
+}
+
+:where([data-slot='field-error'], [data-slot][data-variant='destructive'], [data-slot][data-destructive]) {
+  color: var(--state-error-dark);
+}

@@ -1,5 +1,6 @@
 ## 2026-12-04
 
+- The AlignUI component list is approved: 74 components in 8 groups, in build order, each matched to UI SDK or marked as built from UI SDK core. It is a page for the team; no component on it is built by this change.
 - New Spacing, Radius, Shadows, Gradients and Layout grids pages on the design system site, in light and dark.
 - The 88 AlignUI tokens behind them are now in the theme.
 - Select a token's name to copy it.

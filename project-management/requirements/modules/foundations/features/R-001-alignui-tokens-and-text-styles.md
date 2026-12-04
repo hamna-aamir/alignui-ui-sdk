@@ -1,13 +1,13 @@
 # AlignUI tokens and text styles in code
 
 - **Id:** R-001
-- **Status:** building
+- **Status:** built
 - **Summary:** Every AlignUI foundation (colours, type, spacing, radius, shadows) exists in code as tokens and text styles, and UI SDK components use them instead of their default look.
 - **Requested by:** Hamna Amir
 - **Source:** chat 2026-12-02 ("I want to code/build Align UI design system in this project but on top of or using ui sdk"); reference: AlignUI Figma file https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK
 - **Module:** foundations
 - **Opened:** 2026-12-02
-- **Updated:** 2026-12-02
+- **Updated:** 2026-12-04
 
 ## Problem
 The project has UI SDK installed with its default styles and nothing of AlignUI yet. Before any AlignUI component can be built, its foundations must exist in code, taken exactly from the AlignUI Figma file, so components never carry raw values or one-off styles.
@@ -48,6 +48,7 @@ Acceptance:
 - [ ] Shadows match the Figma effect styles layer for layer.
 
 ### 4. UI SDK uses the AlignUI foundations
+Moved to R-003 requirement 1 on 2026-12-04 at Hamna Amir's request ("Fold it into the PRD").
 UI SDK's default styles are replaced by the AlignUI tokens through UI SDK's own theming, without forking or patching UI SDK.
 Acceptance:
 - [ ] A plain UI SDK component on a page shows AlignUI colour, type, radius and focus ring, not UI SDK's defaults.
@@ -79,8 +80,10 @@ Acceptance:
 - T-001 · Colour tokens, light and dark
 - T-002 · Typography tokens, text styles and fonts
 - T-003 · Spacing, radius, shadow and other tokens
-- T-004 · UI SDK themed with the AlignUI foundations
+- T-004 · moved to R-003 (2026-12-04)
 
 ## History
 - 2026-12-02 · drafted from chat for Hamna Amir
 - 2026-12-02 · team · Hamna Amir asked for proper design system docs: requirement 5 now points to the R-002 docs site instead of a dev-only page; approved with R-002
+- 2026-12-04 · team · Hamna Amir moved requirement 4 (UI SDK theming, card T-004) into R-003, the AlignUI components PRD: "Fold it into the PRD"
+- 2026-12-04 · team · Hamna Amir approved the move with R-003: "Approve"; every remaining card is done, so R-001 is built
