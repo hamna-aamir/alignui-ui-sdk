@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-04 09:24 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-04 09:26 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -14,9 +14,7 @@ _Nothing here._
 
 ## In review
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-007 | AlignUI component list matched to UI SDK | Hamna Amir | chore | R-003 | 2026-12-04 | Component list approved; being committed |
+_Nothing here._
 
 ## Client approval
 
@@ -28,6 +26,7 @@ _Nothing here._
 |---|---|---|---|---|---|---|
 | T-003 | Spacing, radius, shadow and other tokens | Hamna Amir | feature | R-001 | 2026-12-04 | Spacing, radius, shadow, gradient and layout grid tokens and their five pages are live |
 | T-004 | UI SDK themed with the AlignUI foundations | Hamna Amir | feature | R-003 | 2026-12-04 | Dropped at the team's request: AlignUI components style themselves from the tokens |
+| T-007 | AlignUI component list matched to UI SDK | Hamna Amir | chore | R-003 | 2026-12-04 | Component list approved and committed (6215b25) |
 | T-002 | Typography tokens, text styles and fonts | Hamna Amir | feature | R-001 | 2026-12-03 | Typography tokens, the 34 text styles, the four AlignUI fonts and the Typography page are live |
 | T-005 | Docs shell, component page template, DESIGN.md and coverage test | Hamna Amir | feature | R-002 | 2026-12-03 | The docs site is live at /design-system, with search, light and dark, and the component page template |
 | T-001 | Colour tokens, light and dark | Hamna Amir | feature | R-001 | 2026-12-02 | Colour tokens and the Colours page are live, light and dark |

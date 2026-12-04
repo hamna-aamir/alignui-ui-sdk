@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-04T09:24:31.830Z",
+  "generatedAt": "2026-12-04T09:26:52.647Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -555,14 +555,14 @@
       "title": "AlignUI component list matched to UI SDK",
       "type": "chore",
       "lane": "FULL",
-      "status": "COMMIT",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-04",
       "updated": "2026-12-04",
-      "note": "Component list approved; being committed",
+      "note": "Component list approved and committed (6215b25)",
       "summary": "Requirement 2 of R-003. The full list of components in the AlignUI Figma file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK), each with its variants, sizes and states, matched to the UI SDK component it builds on (node_modules/@ui-sdk/react/docs/components/) or marked \"built from UI SDK core\", in build order: most-used first (buttons, then text inputs, checkbox, radio, switch and select, then overlays, then the rest). UI SDK components AlignUI has none of are left out. Written as project-management/requirements/modules/components/component-list.md, a page the team can read, then approved by a teammate before any component after the buttons is built (answered 2026-12-04).",
       "brief": "Requirement 2 of R-003. The full list of components in the AlignUI Figma file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK), each with its variants, sizes and states, matched to the UI SDK component it builds on (node_modules/@ui-sdk/react/docs/components/) or marked \"built from UI SDK core\", in build order: most-used first (buttons, then text inputs, checkbox, radio, switch and select, then overlays, then the rest). UI SDK components AlignUI has none of are left out. Written as project-management/requirements/modules/components/component-list.md, a page the team can read, then approved by a teammate before any component after the buttons is built (answered 2026-12-04).",
       "acceptance": [
@@ -599,7 +599,7 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-007.md",
+      "file": "project-management/nova/tasks/done/T-007.md",
       "shots": [],
       "prdTitle": "AlignUI components built on UI SDK",
       "moves": [
@@ -614,9 +614,13 @@
         {
           "date": "2026-12-04",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-04",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-04"
     },
     {
       "id": "T-008",
