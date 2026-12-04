@@ -1,0 +1,14 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+overview-components-web-dark.txt · http://localhost:3400/design-system · 1440×900 · html data-mode dark, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:56:09.780Z
+
+Structure:
+  heading 2 "Components"
+  p "AlignUI's components, each built on UI SDK. Each page shows every variant, size and state, live, and what it i…"
+  li "ButtonRuns an action: three kinds, four styles and four sizes, with or without icons."
+  link "Button" → /design-system/button
+
+Values:
+  heading "Components" · color rgb(255 255 255) · 22.1px/27.625px 600
+  text "AlignUI's components, each built on UI S…" · color rgb(163 163 163) · 14.95px/22.425px 400
+
+Faults: none (1 controls checked for viewport and cover)

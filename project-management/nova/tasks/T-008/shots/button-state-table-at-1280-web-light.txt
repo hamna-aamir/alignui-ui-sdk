@@ -1,0 +1,106 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+button-state-table-at-1280-web-light.txt · http://localhost:3400/design-system/button · 1280×900 · html data-mode light, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:56:01.674Z
+
+Structure:
+  heading 3 "Every variant in every state"
+  p "Pictures of each state, so hover and focus show without pointing or tabbing. Pick a size to see it in all of t…"
+  p "Size"
+  radio "Medium (40)" · checked true
+  radio "Small (36)" · checked false
+  radio "X-Small (32)" · checked false
+  radio "2X-Small (28)" · checked false
+  heading 4 "Primary"
+  caption "Primary buttons, Medium, every variant in every state"
+  th "Filled"
+  th "Stroke"
+  th "Lighter"
+  th "Ghost"
+  th "Default"
+  td "Button"
+  img "Primary Filled, default: with icons, and icon only"
+  td "Button"
+  img "Primary Stroke, default: with icons, and icon only"
+  td "Button"
+  img "Primary Lighter, default: with icons, and icon only"
+  td "Button"
+  img "Primary Ghost, default: with icons, and icon only"
+  th "Hover"
+  td "Button"
+  img "Primary Filled, hover: with icons, and icon only"
+  td "Button"
+  img "Primary Stroke, hover: with icons, and icon only"
+  td "Button"
+  img "Primary Lighter, hover: with icons, and icon only"
+  td "Button"
+  img "Primary Ghost, hover: with icons, and icon only"
+  th "Focus"
+  td "Button"
+  img "Primary Filled, focus: with icons, and icon only"
+  td "Button"
+  img "Primary Stroke, focus: with icons, and icon only"
+  td "Button"
+  img "Primary Lighter, focus: with icons, and icon only"
+  td "Button"
+  img "Primary Ghost, focus: with icons, and icon only"
+  th "Disabled"
+  td "Button"
+  img "Primary Filled, disabled: with icons, and icon only"
+  td "Button"
+  img "Primary Stroke, disabled: with icons, and icon only"
+  td "Button"
+  img "Primary Lighter, disabled: with icons, and icon only"
+  td "Button"
+  img "Primary Ghost, disabled: with icons, and icon only"
+  heading 4 "Neutral"
+  caption "Neutral buttons, Medium, every variant in every state"
+  th "Filled"
+  th "Stroke"
+  th "Lighter"
+  th "Ghost"
+  th "Default"
+  td "Button"
+  img "Neutral Filled, default: with icons, and icon only"
+  td "Button"
+  img "Neutral Stroke, default: with icons, and icon only"
+  td "Button"
+  img "Neutral Lighter, default: with icons, and icon only"
+  td "Button"
+  img "Neutral Ghost, default: with icons, and icon only"
+  th "Hover"
+  td "Button"
+  img "Neutral Filled, hover: with icons, and icon only"
+  td "Button"
+  img "Neutral Stroke, hover: with icons, and icon only"
+  td "Button"
+  … 64 more lines
+
+Values:
+  heading "Every variant in every state" · color rgb(23 23 23) · 14.95px/22.425px 600
+  text "Pictures of each state, so hover and foc…" · color rgb(92 92 92) · 13px/19.5px 400
+  picture primary/filled/medium "Button" · 119.3×40 · bg rgb(51 92 255) · label rgb(255 255 255) 14px/20px 500 · icon rgb(255 255 255) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture primary/lighter/medium "Button" · 119.3×40 · bg rgb(71 108 255 0.1) · label rgb(51 92 255) 14px/20px 500 · icon rgb(51 92 255) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture primary/filled/medium hover "Button" · 119.3×40 · bg rgb(37 71 208) · label rgb(255 255 255) 14px/20px 500 · icon rgb(255 255 255) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture primary/lighter/medium hover "Button" · 119.3×40 · bg rgb(255 255 255) · label rgb(51 92 255) 14px/20px 500 · icon rgb(51 92 255) · pad 10px · gap 4px · radius 10px · shadow rgb(51 92 255) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture primary/filled/medium focus "Button" · 119.3×40 · bg rgb(51 92 255) · label rgb(255 255 255) 14px/20px 500 · icon rgb(255 255 255) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(255 255 255) 0px 0px 0px 2px, rgb(71 108 255 0.1) …
+  picture primary/lighter/medium focus "Button" · 119.3×40 · bg rgb(255 255 255) · label rgb(51 92 255) 14px/20px 500 · icon rgb(51 92 255) · pad 10px · gap 4px · radius 10px · shadow rgb(51 92 255) 0px 0px 0px 1px inset, rgb(255 255 255) 0px 0px 0px 2px, rgb(71 108 255 0.1…
+  picture primary/filled/medium disabled "Button" · 119.3×40 · bg rgb(247 247 247) · label rgb(209 209 209) 14px/20px 500 · icon rgb(209 209 209) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture primary/lighter/medium disabled "Button" · 119.3×40 · bg rgb(247 247 247) · label rgb(209 209 209) 14px/20px 500 · icon rgb(209 209 209) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture neutral/filled/medium "Button" · 119.3×40 · bg rgb(38 38 38) · label rgb(255 255 255) 14px/20px 500 · icon rgb(255 255 255) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture neutral/lighter/medium "Button" · 119.3×40 · bg rgb(247 247 247) · label rgb(92 92 92) 14px/20px 500 · icon rgb(92 92 92) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture neutral/filled/medium hover "Button" · 119.3×40 · bg rgb(23 23 23) · label rgb(255 255 255) 14px/20px 500 · icon rgb(255 255 255) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture neutral/lighter/medium hover "Button" · 119.3×40 · bg rgb(255 255 255) · label rgb(23 23 23) 14px/20px 500 · icon rgb(23 23 23) · pad 10px · gap 4px · radius 10px · shadow rgb(235 235 235) 0px 0px 0px 1px inset, rgb(10 13 20 0.03) 0px 1px 2px 0px
+  picture neutral/filled/medium focus "Button" · 119.3×40 · bg rgb(38 38 38) · label rgb(255 255 255) 14px/20px 500 · icon rgb(255 255 255) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(255 255 255) 0px 0px 0px 2px, rgb(153 160 174 0.16…
+  picture neutral/lighter/medium focus "Button" · 119.3×40 · bg rgb(255 255 255) · label rgb(23 23 23) 14px/20px 500 · icon rgb(23 23 23) · pad 10px · gap 4px · radius 10px · shadow rgb(23 23 23) 0px 0px 0px 1px inset, rgb(255 255 255) 0px 0px 0px 2px, rgb(153 160 174 0.1…
+  picture neutral/filled/medium disabled "Button" · 119.3×40 · bg rgb(247 247 247) · label rgb(209 209 209) 14px/20px 500 · icon rgb(209 209 209) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture neutral/lighter/medium disabled "Button" · 119.3×40 · bg rgb(247 247 247) · label rgb(209 209 209) 14px/20px 500 · icon rgb(209 209 209) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/filled/medium "Button" · 119.3×40 · bg rgb(251 55 72) · label rgb(255 255 255) 14px/20px 500 · icon rgb(255 255 255) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/lighter/medium "Button" · 119.3×40 · bg rgb(251 55 72 0.1) · label rgb(251 55 72) 14px/20px 500 · icon rgb(251 55 72) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/filled/medium hover "Button" · 119.3×40 · bg rgb(208 37 51) · label rgb(255 255 255) 14px/20px 500 · icon rgb(255 255 255) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/lighter/medium hover "Button" · 119.3×40 · bg rgb(255 255 255) · label rgb(251 55 72) 14px/20px 500 · icon rgb(251 55 72) · pad 10px · gap 4px · radius 10px · shadow rgb(251 55 72) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/filled/medium focus "Button" · 119.3×40 · bg rgb(251 55 72) · label rgb(255 255 255) 14px/20px 500 · icon rgb(255 255 255) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(255 255 255) 0px 0px 0px 2px, rgb(251 55 72 0.1) 0…
+  picture error/lighter/medium focus "Button" · 119.3×40 · bg rgb(255 255 255) · label rgb(251 55 72) 14px/20px 500 · icon rgb(251 55 72) · pad 10px · gap 4px · radius 10px · shadow rgb(251 55 72) 0px 0px 0px 1px inset, rgb(255 255 255) 0px 0px 0px 2px, rgb(251 55 72 0.1)…
+  picture error/filled/medium disabled "Button" · 119.3×40 · bg rgb(247 247 247) · label rgb(209 209 209) 14px/20px 500 · icon rgb(209 209 209) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/lighter/medium disabled "Button" · 119.3×40 · bg rgb(247 247 247) · label rgb(209 209 209) 14px/20px 500 · icon rgb(209 209 209) · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  (24 of 96 buttons and pictures read, every 4th)
+
+Faults: none (4 controls checked for viewport and cover)

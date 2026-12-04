@@ -1,0 +1,40 @@
+T-008 · build job 3 · text proof (shots: none) on the real route
+button-added-beyond-figma-web-light.txt · http://localhost:3400/design-system/button · 1440×900 · html data-mode light, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T13:09:11.455Z
+
+Structure:
+  heading 2 "Added beyond Figma"
+  p "States and behaviours the Button needs that the AlignUI Figma file doesn't draw, what each looks like here, an…"
+  button "Save"
+  button "Copy"
+  button "Copy link"
+  button "Save"
+  heading 3 "Pending"
+  p "Figma has no loading look for Button. While its action runs, a spinner shows before the label, in the icon's c…"
+  p "Press them to see it: each waits 2 seconds."
+  img "Primary Filled and Neutral Stroke, disabled, with focus"
+  heading 3 "Focus on a disabled button"
+  p "Figma has no focus look for a disabled button. A disabled button can keep focus with focusableWhenDisabled, so…"
+  p "That ring is faint: it uses the same Figma tokens as the Filled focus ring, kept exactly, so it falls below th…"
+  link "Colour pairs below AA" → /design-system/button#contrast
+  p "Tab to this one to see it: Save"
+  button "Save" · aria-disabled
+  heading 3 "Forced colours"
+  p "Figma draws the button's edge and focus ring as shadows, and forced colours (Windows contrast themes) remove s…"
+  p "To see it, turn on a contrast theme in Windows, or emulate forced colours in the browser's developer tools."
+  heading 3 "Hover on a mouse only"
+  p "The hover look shows only on devices with a mouse, so on a phone a tapped button doesn't stay looking hovered.…"
+  p "To see it, point at a button with a mouse; on a phone, tap one: it keeps its default look."
+  pictures (span.al-button, role img by their state cell): primary filled 1 · neutral stroke 1 · 2 in all
+
+Values:
+  heading "Added beyond Figma" · color rgb(23 23 23) · 22.1px/27.625px 600
+  text "States and behaviours the Button needs t…" · color rgb(92 92 92) · 14.95px/22.425px 400
+  button primary/filled/medium "Save" · 60.4×40 · bg rgb(51 92 255) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  button neutral/stroke/medium "Copy" · 40×40 · bg rgb(255 255 255) · label - · icon rgb(92 92 92) · pad 10px · gap 4px · radius 10px · shadow rgb(235 235 235) 0px 0px 0px 1px inset, rgb(10 13 20 0.03) 0px 1px 2px 0px
+  button neutral/stroke/medium "Copy link" · 113.5×40 · bg rgb(255 255 255) · label rgb(92 92 92) 14px/20px 500 · icon rgb(92 92 92) · pad 10px · gap 4px · radius 10px · shadow rgb(235 235 235) 0px 0px 0px 1px inset, rgb(10 13 20 0.03) 0px 1px 2px 0px
+  button primary/filled/2x-small "Save" · 52.4×28 · bg rgb(51 92 255) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture primary/filled/medium focus disabled "Save" · 60.4×40 · bg rgb(247 247 247) · label rgb(209 209 209) 14px/20px 500 · icon - · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(255 255 255) 0px 0px 0px 2px, rgb(71 108 255 0.1) …
+  picture neutral/stroke/medium focus disabled "Export" · 71.3×40 · bg rgb(247 247 247) · label rgb(209 209 209) 14px/20px 500 · icon - · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(255 255 255) 0px 0px 0px 2px, rgb(153 160 174 0.16…
+  button primary/filled/2x-small disabled "Save" · 52.4×28 · bg rgb(247 247 247) · label rgb(209 209 209) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+
+Faults: none (6 controls checked for viewport and cover)

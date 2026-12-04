@@ -1,0 +1,13 @@
+T-008 · build job 3 · text proof (shots: none) on the real route
+button-hover-mouse-only-web-light.txt · http://localhost:3400/design-system/button#added-beyond-figma · first Pending sample (Primary Filled Medium "Save") · light, gray, blue · read 2026-12-04
+
+Mouse (viewport 1440×1024, matchMedia("(hover: hover)") true), focus blurred first:
+  before hover · :hover false · bg rgb(51, 92, 255) (primary-base)
+  orca hover   · :hover true  · bg rgb(37, 71, 208) (primary-dark, the hover set)
+
+Phone (orca viewport 390×844 --scale 3 --mobile: (hover: hover) false, (any-hover: hover) false):
+  pointer still over it · :hover true · bg rgb(51, 92, 255) (default, no hover look)
+  orca click (tap)      · :hover true · data-pending · bg rgb(51, 92, 255) · label rgb(255, 255, 255)
+  3 s later             · :hover true (sticky, as phones keep it) · pending ended · bg rgb(51, 92, 255): default look, not hovered
+
+Guarded by: src/components/ui/Button.test.tsx "the hover look applies only where there is a mouse" (every :hover rule in button.css inside @media (hover: hover); red when the query is changed) and src/App.test.tsx "the Button page and the template list hover on a mouse only" (red when either line is removed).

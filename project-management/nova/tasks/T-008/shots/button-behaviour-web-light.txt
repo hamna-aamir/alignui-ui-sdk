@@ -1,0 +1,31 @@
+# Button behaviour walk · 1440 · light Gray Blue · 2026-12-04T09:37:51Z
+## Behaviour (bridge)
+["c8 Save changes · Examples · actions press","c9 Export · Examples · actions press","c10 Delete · Examples · actions press","c12 Save changes · Examples · actions press","c13 Export · Examples · actions press","c14 Delete · Examples · actions press","c16 Save changes · Examples · actions press","c17 Export · Examples · actions press","c18 Delete · Examples · actions press","c20 Save changes · Examples · actions press","c21 Export · Examples · actions press","c22 Delete · Examples · actions press","c32 Copy link · Examples · actions press","c33 Copy link · Examples · actions press","c34 Copy link · Examples · actions press"]
+snapshot length (whole page): 45
+act press c40 (States › Pending, Save; onClick waits 2 s) → 0.3 s after: {"pending":true,"ariaBusy":"true","ariaDisabled":"true","filter":"opacity(1)","snapshot":{"ref":"c40","component":"button","actions":[],"label":"Save","row":"Pending Press it: it waits 2 seconds and ignores more presses.","pending":true,"disabled":true}}
+2.7 s after: {"pending":false,"ariaBusy":null,"snapshot":{"ref":"c40","component":"button","actions":["press"],"label":"Save","row":"Pending Press it: it waits 2 seconds and ignores more presses."}}
+States › Disabled (c39): {"disabledNative":true,"snapshot":{"ref":"c39","component":"button","actions":[],"label":"Save","row":"Disabled Set disabled. Tab skips it.","disabled":true}}
+Note: the live state examples sit in a StateGrid with no heading of their own, so the bridge gives them no section; c36–c40 are Default, Hover, Focus, Disabled, Pending.
+## Focus (CSS)
+Focus look read from the state table's focus pictures: the same CSS rule as :focus-visible (`.al-button:is(:focus-visible, [data-preview='focus'])`); Orca's tab has no window focus, so :focus-visible itself can't be triggered there.
+primary filled focus: bg rgb(51, 92, 255) · text rgb(255, 255, 255) · shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px
+primary stroke focus: bg rgb(255, 255, 255) · text rgb(51, 92, 255) · shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px
+primary lighter focus: bg rgb(255, 255, 255) · text rgb(51, 92, 255) · shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px
+primary ghost focus: bg rgb(255, 255, 255) · text rgb(51, 92, 255) · shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px
+neutral filled focus: bg rgb(38, 38, 38) · text rgb(255, 255, 255) · shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16) 0px 0px 0px 4px
+neutral stroke focus: bg rgb(255, 255, 255) · text rgb(23, 23, 23) · shadow rgb(23, 23, 23) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16) 0px 0px 0px 4px
+neutral lighter focus: bg rgb(255, 255, 255) · text rgb(23, 23, 23) · shadow rgb(23, 23, 23) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16) 0px 0px 0px 4px
+neutral ghost focus: bg rgb(255, 255, 255) · text rgb(23, 23, 23) · shadow rgb(23, 23, 23) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16) 0px 0px 0px 4px
+error filled focus: bg rgb(251, 55, 72) · text rgb(255, 255, 255) · shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(251, 55, 72, 0.1) 0px 0px 0px 4px
+error stroke focus: bg rgb(255, 255, 255) · text rgb(251, 55, 72) · shadow rgb(251, 55, 72) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(251, 55, 72, 0.1) 0px 0px 0px 4px
+error lighter focus: bg rgb(255, 255, 255) · text rgb(251, 55, 72) · shadow rgb(251, 55, 72) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(251, 55, 72, 0.1) 0px 0px 0px 4px
+error ghost focus: bg rgb(255, 255, 255) · text rgb(251, 55, 72) · shadow rgb(251, 55, 72) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(251, 55, 72, 0.1) 0px 0px 0px 4px
+## Tab order from the page title (document.activeElement after each Tab)
+{"stops":44,"pictures_focusable":0,"disabled_in_order":0,"first":["On this page","Copy","Save changes","Export","Delete","Copy","Save changes","Export"]}
+## Contrast list follows the header's switches (bridge, no reload; each read after the act settled)
+before: Light, Gray, Blue: 10 of 39 pairs are below AA.
+act Theme purple, Mode dark (ok) → Dark, Gray, Purple: 11 of 39 pairs are below AA. · ratios 3.62:1, 4.15:1, 4.32:1, 3.95:1, 3.95:1, 4.32:1, 4.32:1, 3.95:1, 1.08:1, 1.30:1, 1.09:1
+act Neutral slate, Theme green (ok) → Dark, Slate, Green: 9 of 39 pairs are below AA.
+## Size switch (bridge)
+act Size 2x-small (ok) → {"value":"2x-small","pictureHeights":[28],"iconOnlyWidth":28}
+reset (ok) → Light, Gray, Blue: 10 of 39 pairs are below AA.

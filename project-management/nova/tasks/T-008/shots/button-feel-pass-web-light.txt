@@ -1,0 +1,40 @@
+T-008 · build job 3 · feel pass on the real routes (Orca's browser) · 2026-12-04T13:15:35Z
+
+Back from a layer: Overview → rail link Button (pushState) → Playground Kind select opened (listbox 1, :popover-open 1) → history.back()
+  1440: after Back /design-system, h1 "AlignUI design system", listbox 0, popover 0, aria-expanded none
+  390:  the same
+
+Use it twice (no reload, window marker kept across both visits): Label "Publish", Pending on, press → data-pending, aria-busy true; press again while pending → still one pending; 3 s → back; rail Overview → Button → fresh Playground (Save, code <Button>Save</Button>, one #playground); second visit identical; 32 bridge entries both times
+
+Keyboard, 1440, real Tab from the page title (section · role · name · :focus-visible · ring = non-transparent outline or box-shadow):
+  1  · button · "Copy" · fv · ring
+  2 playground · button · "Save" · fv · ring
+  3 playground · combobox · "Primary" · fv · ring
+  4 playground · combobox · "Filled" · fv · ring
+  5 playground · combobox · "Medium (40)" · fv · ring
+  6 playground · combobox · "None" · fv · ring
+  7 playground · input · "Save" · fv · ring
+  8 playground · switch · "" · fv · ring
+  9 playground · switch · "" · fv · ring
+  10 playground · switch · "" · fv · ring
+  11 playground · button · "Copy" · fv · ring
+  12 states · button · "Save" · fv · ring
+  13 states · button · "Save" · fv · ring
+  14 states · button · "Save" · fv · ring
+  15 states · button · "Save" · fv · ring
+  16 states · radio · "Medium (40)" · fv · ring
+  17 do-and-dont · button · "Cancel" · fv · ring
+  18 do-and-dont · button · "Save changes" · fv · ring
+  19 do-and-dont · button · "Save draft" · fv · ring
+  20 do-and-dont · button · "Publish" · fv · ring
+  21 do-and-dont · button · "Delete project" · fv · ring
+  22 do-and-dont · button · "OK" · fv · ring
+  23 built-on · a · "Added beyond Figma" · fv · ring
+  24 added-beyond-figma · button · "Save" · fv · ring
+  25 added-beyond-figma · button · "Copy" · fv · ring
+  26 added-beyond-figma · button · "Copy link" · fv · ring
+  27 added-beyond-figma · button · "Save" · fv · ring
+  28 added-beyond-figma · a · "Colour pairs below AA" · fv · ring
+  29 added-beyond-figma · button · "Save" · fv · ring
+  30 OUT Playground
+  29 stops in #content in reading order, every one focus-visible with a ring; then focus leaves for On this page. The Hover on a mouse only entry adds no stop (text only).

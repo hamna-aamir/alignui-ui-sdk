@@ -1,0 +1,27 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+button-states-at-390-web-dark.txt · http://localhost:3400/design-system/button · 390×900 · html data-mode dark, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:55:56.746Z
+
+Structure:
+  heading 2 "States"
+  p "Every state, live, then every kind, style and size in every state, laid out as the Figma component set is."
+  li "SaveDefaultAs it first renders."
+  button "Save"
+  li "SaveHoverPoint at it."
+  button "Save"
+  li "SaveFocusTab to it."
+  button "Save"
+  li "SaveDisabledSet disabled. Tab skips it."
+  button "Save" · disabled
+  li "SavePendingPress it: a spinner shows before its label for 2 seconds, and more presses are ignored."
+  button "Save"
+
+Values:
+  heading "States" · color rgb(255 255 255) · 22.1px/27.625px 600
+  text "Every state, live, then every kind, styl…" · color rgb(163 163 163) · 14.95px/22.425px 400
+  button primary/filled/medium "Save" · 60.4×40 · bg rgb(77 130 255) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  button primary/filled/medium "Save" · 60.4×40 · bg rgb(77 130 255) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  button primary/filled/medium "Save" · 60.4×40 · bg rgb(77 130 255) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  button primary/filled/medium disabled "Save" · 60.4×40 · bg rgb(28 28 28) · label rgb(92 92 92) 14px/20px 500 · icon - · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  button primary/filled/medium "Save" · 60.4×40 · bg rgb(77 130 255) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+
+Faults: none (5 controls checked for viewport and cover)

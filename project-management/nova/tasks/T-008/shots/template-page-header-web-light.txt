@@ -1,0 +1,18 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+template-page-header-web-light.txt · http://localhost:3400/design-system/component-page-template · 1440×900 · html data-mode light, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:56:05.608Z
+
+Structure:
+  heading 2 "Page header"
+  p "The component's name as the page title, one sentence on what it is for, and the line that imports it. An Align…"
+  p "Button"
+  p "Runs an action, shows that it's working, and stays reachable when disabled."
+  group "Import"
+  code "import { Button } from '@ui-sdk/react/button'"
+  button "Copy"
+
+Values:
+  heading "Page header" · color rgb(23 23 23) · 22.1px/27.625px 600
+  text "The component's name as the page title, …" · color rgb(92 92 92) · 14.95px/22.425px 400
+  code block "Import" · bg rgb(247 247 247) · text rgb(23 23 23) 11.96px/17.94px 400 · 767×51.9
+
+Faults: none (1 controls checked for viewport and cover)

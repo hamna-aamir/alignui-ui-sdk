@@ -1,0 +1,13 @@
+T-008 · build job 3 · text proof (shots: none) on the real route
+button-added-hover-mouse-only-at-390-web-dark.txt · http://localhost:3400/design-system/button · 390×900 · html data-mode dark, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T13:09:19.896Z
+
+Structure:
+  heading 3 "Hover on a mouse only"
+  p "The hover look shows only on devices with a mouse, so on a phone a tapped button doesn't stay looking hovered.…"
+  p "To see it, point at a button with a mouse; on a phone, tap one: it keeps its default look."
+
+Values:
+  heading "Hover on a mouse only" · color rgb(255 255 255) · 14.95px/22.425px 600
+  text "The hover look shows only on devices wit…" · color rgb(255 255 255) · 13px/19.5px 400
+
+Faults: none (0 controls checked for viewport and cover)

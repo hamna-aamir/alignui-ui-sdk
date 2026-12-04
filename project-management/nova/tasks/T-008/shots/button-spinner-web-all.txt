@@ -1,0 +1,18 @@
+## light
+primary filled medium: width 60.4→60.4 · at 60 ms spinner/label opacity 0/1 · at 400 ms 1/0 · spinner 20.009765625px colour rgb(255, 255, 255) = label rgb(255, 255, 255) · al-button-spin 0.8s · filter none · aria-busy true · name "Save" · bridge Save pending
+  after: pending false spinner 0 label 1
+neutral stroke small: width 56.4→56.4 · at 60 ms spinner/label opacity 0/1 · at 400 ms 1/0 · spinner 20.009765625px colour rgb(92, 92, 92) = label rgb(92, 92, 92) · al-button-spin 0.8s · filter none · aria-busy true · name "Save" · bridge Save pending
+  after: pending false spinner 0 label 1
+error lighter x-small: width 52.4→52.4 · at 60 ms spinner/label opacity 0/1 · at 400 ms 1/0 · spinner 20px colour rgb(251, 55, 72) = label rgb(251, 55, 72) · al-button-spin 0.8s · filter none · aria-busy true · name "Save" · bridge Save pending
+  after: pending false spinner 0 label 1
+primary ghost 2x-small: width 52.4→52.4 · at 60 ms spinner/label opacity 0/1 · at 400 ms 1/0 · spinner 20.0059814453125px colour rgb(51, 92, 255) = label rgb(51, 92, 255) · al-button-spin 0.8s · filter none · aria-busy true · name "Save" · bridge Save pending
+  after: pending false spinner 0 label 1
+## dark
+primary filled medium: width 60.4→60.4 · at 60 ms spinner/label opacity 0/1 · at 400 ms 1/0 · spinner 20.0157470703125px colour rgb(255, 255, 255) = label rgb(255, 255, 255) · al-button-spin 0.8s · filter none · aria-busy true · name "Save" · bridge Save pending
+  after: pending false spinner 0 label 1
+neutral stroke small: width 56.4→56.4 · at 60 ms spinner/label opacity 0/1 · at 400 ms 1/0 · spinner 20.009765625px colour rgb(163, 163, 163) = label rgb(163, 163, 163) · al-button-spin 0.8s · filter none · aria-busy true · name "Save" · bridge Save pending
+  after: pending false spinner 0 label 1
+error lighter x-small: width 52.4→52.4 · at 60 ms spinner/label opacity 0/1 · at 400 ms 1/0 · spinner 20.0059814453125px colour rgb(233, 53, 68) = label rgb(233, 53, 68) · al-button-spin 0.8s · filter none · aria-busy true · name "Save" · bridge Save pending
+  after: pending false spinner 0 label 1
+primary ghost 2x-small: width 52.4→52.4 · at 60 ms spinner/label opacity 0/1 · at 400 ms 1/0 · spinner 20.0059814453125px colour rgb(77, 130, 255) = label rgb(77, 130, 255) · al-button-spin 0.8s · filter none · aria-busy true · name "Save" · bridge Save pending
+  after: pending false spinner 0 label 1

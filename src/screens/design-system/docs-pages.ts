@@ -1,3 +1,4 @@
+import { BUTTON_OUTLINE } from './button/button-outline.ts'
 import { COLOURS_OUTLINE } from './colours/colours-outline.ts'
 import { GRADIENTS_OUTLINE, GRIDS_OUTLINE, RADIUS_OUTLINE, SHADOWS_OUTLINE, SPACING_OUTLINE } from './foundations/outlines.ts'
 import { TYPOGRAPHY_OUTLINE } from './typography/typography-outline.ts'
@@ -40,14 +41,13 @@ export const OVERVIEW_OUTLINE = [
 
 export const TEMPLATE_OUTLINE = [
   { id: 'page-header', title: 'Page header' },
-  { id: 'examples', title: 'Examples' },
-  { id: 'example-default', title: 'Default', level: 3 },
-  { id: 'example-solid', title: 'Solid', level: 3 },
-  { id: 'example-destructive', title: 'Destructive', level: 3 },
+  { id: 'playground', title: 'Playground' },
   { id: 'states', title: 'States' },
   { id: 'usage', title: 'Usage' },
   { id: 'do-and-dont', title: "Do and don't" },
   { id: 'accessibility', title: 'Accessibility' },
+  { id: 'built-on', title: 'Built on' },
+  { id: 'added-beyond-figma', title: 'Added beyond Figma' },
   { id: 'api-reference', title: 'API reference' },
 ] as const satisfies readonly OutlineEntry[]
 
@@ -60,7 +60,7 @@ export const DOCS_PAGES: DocsPage[] = [
   { slug: 'shadows', label: 'Shadows', group: 'foundations', written: true, summary: 'Every shadow, layer for layer, in light and dark.', outline: SHADOWS_OUTLINE, keywords: ['elevation', 'effects', 'box-shadow', 'focus ring', 'tokens'] },
   { slug: 'gradients', label: 'Gradients', group: 'foundations', written: true, summary: 'Every gradient paint style, fancy and linear, in light and dark.', outline: GRADIENTS_OUTLINE, keywords: ['fancy', 'linear', 'background', 'tokens'] },
   { slug: 'layout-grids', label: 'Layout grids', group: 'foundations', written: true, summary: 'The four 1440 layout grids: columns, gutters and the space for a sidebar.', outline: GRIDS_OUTLINE, keywords: ['grid', 'columns', 'gutter', 'layout', 'tokens'] },
-  { slug: 'ui-sdk-theming', label: 'UI SDK theming', group: 'foundations', written: false, summary: "How UI SDK's components take the AlignUI look, in light and dark.", outline: [], keywords: ['theme'], arrives: 'when UI SDK takes the AlignUI look' },
+  { slug: 'button', label: 'Button', group: 'components', written: true, summary: 'Runs an action: three kinds, four styles and four sizes, with or without icons.', outline: BUTTON_OUTLINE, keywords: ['buttons', 'action', 'submit', 'icon button', 'primary', 'neutral', 'error', 'filled', 'stroke', 'lighter', 'ghost'] },
   { slug: 'component-page-template', label: 'Component page template', group: 'contributing', written: true, summary: 'The sections every component page has, in order.', outline: TEMPLATE_OUTLINE, keywords: ['template', 'writing'] },
 ]
 

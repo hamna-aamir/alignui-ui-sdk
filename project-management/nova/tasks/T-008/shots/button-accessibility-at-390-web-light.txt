@@ -1,0 +1,24 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+button-accessibility-at-390-web-light.txt · http://localhost:3400/design-system/button · 390×900 · html data-mode light, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:55:46.706Z
+
+Structure:
+  heading 2 "Accessibility"
+  p "The keys it answers to, what a screen reader hears, and the colour pairs below AA."
+  caption "Button keyboard"
+  th "Key"
+  th "Does"
+  th "Enter"
+  td "Presses the button. A button rendered as a link follows it."
+  th "Space"
+  td "Presses the button."
+  th "Tab"
+  td "Moves focus to it, and shows the focus ring. A disabled button is skipped, unless focusableWhenDisabled is set…"
+  li "A screen reader hears its label and “button”. An icon-only button is named by its aria-label; its icons are hi…"
+  li "While its action runs it is busy and ignores presses. After a second it announces its pendingAnnouncement (“Lo…"
+  li "Every size is at least 28 px tall, above the 24 px target WCAG 2.2 asks for (2.5.8)."
+
+Values:
+  heading "Accessibility" · color rgb(23 23 23) · 22.1px/27.625px 600
+  text "The keys it answers to, what a screen re…" · color rgb(92 92 92) · 14.95px/22.425px 400
+
+Faults: none (0 controls checked for viewport and cover)

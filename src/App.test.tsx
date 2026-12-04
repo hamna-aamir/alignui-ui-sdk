@@ -1,6 +1,10 @@
 import { act, render, screen } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
+import { Button } from '@/components/ui/Button'
+import { Button as UiButton } from '@ui-sdk/react/button'
 import App from './App'
+import type { DocsPage } from './screens/design-system/docs-pages.ts'
+import { NotWrittenPage } from './screens/design-system/pages.tsx'
 
 afterEach(() => history.replaceState(null, '', '/'))
 
@@ -30,7 +34,7 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/shadows',
     '/design-system/gradients',
     '/design-system/layout-grids',
-    '/design-system/ui-sdk-theming',
+    '/design-system/button',
     '/design-system/component-page-template',
   ])
   expect(rail.querySelector('[aria-current="page"]')?.textContent).toBe('Overview')
@@ -54,9 +58,11 @@ test('/design-system/overview and a trailing slash open the Overview too', () =>
 })
 
 test('a page not written yet opens its empty state', () => {
-  openAt('/design-system/ui-sdk-theming')
-  expect(title()).toBe('UI SDK theming')
-  expect(screen.getByRole('status').textContent).toContain('It arrives when UI SDK takes the AlignUI look.')
+  // No page is unwritten today, so a stand-in entry keeps the empty state covered.
+  const page: DocsPage = { slug: 'later', label: 'Later', group: 'foundations', written: false, summary: 'A page to come.', outline: [], arrives: 'with its task' }
+  render(<NotWrittenPage page={page} />)
+  expect(title()).toBe('Later')
+  expect(screen.getByRole('status').textContent).toContain('It arrives with its task.')
 })
 
 test('Spacing, Radius, Shadows, Gradients and Layout grids open in the shell, written', () => {
@@ -66,6 +72,41 @@ test('Spacing, Radius, Shadows, Gradients and Layout grids open in the shell, wr
     expect(document.querySelectorAll('#content .fp-copy').length).toBeGreaterThan(0)
     unmount()
   }
+})
+
+test('/design-system/button shows the Button page in the shell, its live buttons on the AlignUI look', () => {
+  const { container } = openAt('/design-system/button')
+  expect(title()).toBe('Button')
+  expect(screen.getByRole('group', { name: 'Button playground controls' })).toBeTruthy()
+  expect(container.querySelectorAll('#content button.al-button').length).toBeGreaterThan(0)
+})
+
+test('the Button page and the template list hover on a mouse only under Added beyond Figma', () => {
+  for (const path of ['/design-system/button', '/design-system/component-page-template']) {
+    const { container, unmount } = openAt(path)
+    expect(container.querySelector('#added-beyond-figma')?.textContent).toContain("The hover look shows only on devices with a mouse, so on a phone a tapped button doesn't stay looking hovered. UI SDK shows hover on every device.")
+    unmount()
+  }
+})
+
+test('every code block on the Button page imports Button from @/components/ui/Button, and that import resolves', async () => {
+  const { container } = openAt('/design-system/button')
+  const code = [...container.querySelectorAll('#content .dp-code code')].map((c) => c.textContent ?? '')
+  const from = code.flatMap((c) => [...c.matchAll(/from '([^']+)'/g)].map((m) => m[1]))
+  expect(from.length).toBeGreaterThanOrEqual(2) // the page header's Import and the Playground's code
+  expect(new Set(from)).toEqual(new Set(['@/components/ui/Button']))
+  // Copied as is into any file, the line finds the same Button the page renders.
+  const mod = await import(/* @vite-ignore */ from[0])
+  expect(mod.Button).toBe(Button)
+})
+
+test("the template's code blocks import UI SDK's own Button from its package, and that import resolves", async () => {
+  const { container } = openAt('/design-system/component-page-template')
+  const code = [...container.querySelectorAll('#content .dp-code code')].map((c) => c.textContent ?? '')
+  const from = new Set(code.flatMap((c) => [...c.matchAll(/from '([^']+)'/g)].map((m) => m[1])))
+  expect(from).toEqual(new Set(['@ui-sdk/react/button']))
+  const mod = await import(/* @vite-ignore */ [...from][0])
+  expect(mod.Button).toBe(UiButton)
 })
 
 test('/design-system/typography shows the Typography page in the shell', () => {

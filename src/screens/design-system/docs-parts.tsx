@@ -1,4 +1,8 @@
 import { Button } from '@ui-sdk/react/button'
+import { Field, FieldLabel } from '@ui-sdk/react/field'
+import { Input } from '@ui-sdk/react/input'
+import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
+import { Switch, SwitchThumb } from '@ui-sdk/react/switch'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from './icons.tsx'
 
@@ -65,15 +69,57 @@ export function CodeBlock({ code, label }: { code: string; label: string }) {
   )
 }
 
-/** One variant: its h3, a line on when to pick it, the live specimen on a stage, and the exact code under it. */
-export function DocsExample({ id, title, note, code, children }: { id: string; title: string; note: ReactNode; code: string; children: ReactNode }) {
+/** A component page's Playground: one live component on a stage, a control per prop, and one code block that follows the controls, with Copy. The three read as one framed unit. */
+export function Playground({ live, controls, code, label }: { live: ReactNode; controls: ReactNode; code: string; label: string }) {
   return (
-    <div className="dp-example" id={id}>
-      <h3>{title}</h3>
-      <p>{note}</p>
-      <div className="dp-stage">{children}</div>
-      <CodeBlock code={code} label={`${title} code`} />
+    <div className="dp-playground">
+      <div className="dp-stage dp-playground-stage">{live}</div>
+      <div className="dp-playground-controls" role="group" aria-label={`${label} controls`}>{controls}</div>
+      <CodeBlock code={code} label={`${label} code`} />
     </div>
+  )
+}
+
+export type Option<T extends string> = { value: T; label: string }
+
+/** A prop with a few values: UI SDK's Select, its label above it. */
+export function PlaygroundSelect<T extends string>({ label, value, options, onChange, disabled }: { label: string; value: T; options: Option<T>[]; onChange: (v: T) => void; disabled?: boolean }) {
+  return (
+    <Select items={options} value={value} onValueChange={(v) => v !== null && onChange(v as T)} disabled={disabled}>
+      <div className="dp-control">
+        <SelectLabel>{label}</SelectLabel>
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+      </div>
+      <SelectContent className="ds-pick-list">
+        {options.map((o) => (
+          <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}
+
+/** A prop that is on or off: UI SDK's Switch, inside its label. */
+export function PlaygroundSwitch({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="dp-control dp-control-switch">
+      {label}
+      <Switch checked={checked} onCheckedChange={(next) => onChange(next)}>
+        <SwitchThumb />
+      </Switch>
+    </label>
+  )
+}
+
+/** Text the component shows: UI SDK's Input in a Field. */
+export function PlaygroundText({ label, value, placeholder, onChange }: { label: string; value: string; placeholder: string; onChange: (v: string) => void }) {
+  return (
+    <Field className="dp-control">
+      <FieldLabel>{label}</FieldLabel>
+      <Input value={value} placeholder={placeholder} onValueChange={(v) => onChange(v)} autoComplete="off" />
+    </Field>
   )
 }
 

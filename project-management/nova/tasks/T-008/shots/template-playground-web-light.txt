@@ -1,0 +1,44 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+template-playground-web-light.txt · http://localhost:3400/design-system/component-page-template · 1440×900 · html data-mode light, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:56:05.641Z
+
+Structure:
+  heading 2 "Playground"
+  p "One live component, a control for each of its props, and one code block under it that follows the controls, wi…"
+  button "Save"
+  group "Button playground controls"
+  combobox "Variant" · value "Default"
+  textbox "Label" · value "Save"
+  switch "Disabled" · checked false
+  switch "Pending on press" · checked false
+  group "Button playground code"
+  code "import { Button } from '@ui-sdk/react/button' ⏎ ⏎ <Button>Save</Button>"
+  button "Copy"
+
+Values:
+  heading "Playground" · color rgb(23 23 23) · 22.1px/27.625px 600
+  text "One live component, a control for each o…" · color rgb(92 92 92) · 14.95px/22.425px 400
+  code block "Button playground code" · bg rgb(247 247 247) · text rgb(23 23 23) 11.96px/17.94px 400 · 817×86.8
+  control select-trigger "Default" · 176.8×36 · color rgb(23 23 23) · bg rgb(255 255 255) · radius 0px
+  control input "Save" · 176.8×36 · color rgb(23 23 23) · bg rgb(255 255 255) · radius 0px
+  control switch "" · 32×18 · color rgb(0 0 0) · bg rgb(255 255 255) · radius 0px
+  control switch "" · 32×18 · color rgb(0 0 0) · bg rgb(255 255 255) · radius 0px
+
+Faults: none (5 controls checked for viewport and cover)
+
+Behaviour (bridge), spikes/T-008/tpl-bridge.js:
+  snapshot: 18 entries; playground: select "Variant" "default", input "Label" "Save", switch "Disabled" false, switch "Pending on press" false
+  start → live: "Save" data-variant none · code: import { Button } from '@ui-sdk/react/button' ⏎ <Button>Save</Button>
+  act Variant setValue ["solid"] → live: "Save" data-variant solid · code: import { Button } from '@ui-sdk/react/button' ⏎ <Button data-variant="solid">Save</Button>
+  act Variant setValue ["destructive"] → live: "Save" data-variant destructive · code: import { Button } from '@ui-sdk/react/button' ⏎ <Button data-variant="destructive">Save</Button>
+  act Label setValue ["Save <now>"] → live: "Save <now>" data-variant destructive · code: import { Button } from '@ui-sdk/react/button' ⏎ <Button data-variant="destructive">{"Save <now>"}</Button>
+  act Disabled setChecked [true] → live: "Save <now>" data-variant destructive, disabled · code: import { Button } from '@ui-sdk/react/button' ⏎ <Button data-variant="destructive" disabled>{"Save <now>"}</Button>
+  act Disabled setChecked [false] → live: "Save <now>" data-variant destructive · code: import { Button } from '@ui-sdk/react/button' ⏎ <Button data-variant="destructive">{"Save <now>"}</Button>
+  act Label setValue ["Save"] → live: "Save" data-variant destructive · code: import { Button } from '@ui-sdk/react/button' ⏎ <Button data-variant="destructive">Save</Button>
+  act Pending on press setChecked [true] → live: "Save" data-variant destructive · code: import { Button } from '@ui-sdk/react/button' ⏎ // save() returns a Promise: the button stays pending until it settles. ⏎ <Button data-variant="destructive" onClick={save}>Save</Button>
+  act c8 press → Pressed "Save". (settled with the press's Promise after 3050 ms)
+    read 500 ms: data-pending, aria-busy true, bridge pending true
+    read 1000 ms: data-pending, aria-busy true, bridge pending true
+    read 1500 ms: data-pending, aria-busy true, bridge pending true
+    read 2000 ms: data-pending, aria-busy true, bridge pending true
+    read 2500 ms: not pending
+    read 3000 ms: not pending

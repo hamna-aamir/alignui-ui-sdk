@@ -1,0 +1,42 @@
+T-008 · build job 3 · hostile input in the Button page's Playground Label (orca fill on the real route) · 2026-12-04T13:14:35Z
+Each row: viewport · typed value · the live button's name · its height · page scrollWidth-clientWidth · stage scrolls inside itself · the code's last line; then the code parsed as TSX (TypeScript transpileModule, jsx preserve).
+
+390 · "Save\tdraft" · name "Save\tdraft" · 40 px · page 0 · stage scrolls false · <Button>Save	draft</Button>
+390 · "Line oneLine two" · name "Line oneLine two" · 40 px · page 0 · stage scrolls false · <Button>Line oneLine two</Button>
+390 · "<h1>Heading</h1>" · name "<h1>Heading</h1>" · 40 px · page 0 · stage scrolls false · <Button>{"<h1>Heading</h1>"}</Button>
+390 · "</Button><script>alert(1)</script>" · name "</Button><script>alert(1)</script>" · 40 px · page 0 · stage scrolls false · <Button>{"</Button><script>alert(1)</script>"}</Button>
+390 · "{x} & \"y\" \\ z" · name "{x} & \"y\" \\ z" · 40 px · page 0 · stage scrolls false · <Button>{"{x} & \"y\" \\ z"}</Button>
+390 · "Export Export Export Export Export Expor" · name "Export Export Export Export Export Expor" · 40 px · page 0 · stage scrolls true · <Button>Export Export Export Export Export Export Export Export Export Export Export Expor
+390 · "حفظ المسودة" · name "حفظ المسودة" · 40 px · page 0 · stage scrolls false · <Button>حفظ المسودة</Button>
+390 · "  " · name "Button" · 40 px · page 0 · stage scrolls false · <Button>Button</Button>
+390 · "%2e%2e%2fsave.pdf" · name "%2e%2e%2fsave.pdf" · 40 px · page 0 · stage scrolls false · <Button>%2e%2e%2fsave.pdf</Button>
+1440 · "Save\tdraft" · name "Save\tdraft" · 40 px · page 0 · stage scrolls false · <Button>Save	draft</Button>
+1440 · "Line oneLine two" · name "Line oneLine two" · 40 px · page 0 · stage scrolls false · <Button>Line oneLine two</Button>
+1440 · "<h1>Heading</h1>" · name "<h1>Heading</h1>" · 40 px · page 0 · stage scrolls false · <Button>{"<h1>Heading</h1>"}</Button>
+1440 · "</Button><script>alert(1)</script>" · name "</Button><script>alert(1)</script>" · 40 px · page 0 · stage scrolls false · <Button>{"</Button><script>alert(1)</script>"}</Button>
+1440 · "{x} & \"y\" \\ z" · name "{x} & \"y\" \\ z" · 40 px · page 0 · stage scrolls false · <Button>{"{x} & \"y\" \\ z"}</Button>
+1440 · "Export Export Export Export Export Expor" · name "Export Export Export Export Export Expor" · 40 px · page 0 · stage scrolls true · <Button>Export Export Export Export Export Export Export Export Export Export Export Expor
+1440 · "حفظ المسودة" · name "حفظ المسودة" · 40 px · page 0 · stage scrolls false · <Button>حفظ المسودة</Button>
+1440 · "  " · name "Button" · 40 px · page 0 · stage scrolls false · <Button>Button</Button>
+1440 · "%2e%2e%2fsave.pdf" · name "%2e%2e%2fsave.pdf" · 40 px · page 0 · stage scrolls false · <Button>%2e%2e%2fsave.pdf</Button>
+
+TSX h-1440-1.json parses
+TSX h-1440-2.json parses
+TSX h-1440-3.json parses
+TSX h-1440-4.json parses
+TSX h-1440-5.json parses
+TSX h-1440-6.json parses
+TSX h-1440-7.json parses
+TSX h-1440-8.json parses
+TSX h-1440-9.json parses
+TSX h-390-1.json parses
+TSX h-390-2.json parses
+TSX h-390-3.json parses
+TSX h-390-4.json parses
+TSX h-390-5.json parses
+TSX h-390-6.json parses
+TSX h-390-7.json parses
+TSX h-390-8.json parses
+TSX h-390-9.json parses
+
+A pasted new line is dropped by the text field (a one-line input), so the label stays one line. Only spaces → "Button", as the empty label. Markup is shown as text, never rendered. 60 words: the button grows on one line and only the Playground's stage scrolls sideways (as designed), never the page.

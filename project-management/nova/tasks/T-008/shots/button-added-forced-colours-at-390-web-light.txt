@@ -1,0 +1,13 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+button-added-forced-colours-at-390-web-light.txt · http://localhost:3400/design-system/button · 390×900 · html data-mode light, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:55:46.935Z
+
+Structure:
+  heading 3 "Forced colours"
+  p "Figma draws the button's edge and focus ring as shadows, and forced colours (Windows contrast themes) remove s…"
+  p "To see it, turn on a contrast theme in Windows, or emulate forced colours in the browser's developer tools."
+
+Values:
+  heading "Forced colours" · color rgb(23 23 23) · 14.95px/22.425px 600
+  text "Figma draws the button's edge and focus …" · color rgb(23 23 23) · 13px/19.5px 400
+
+Faults: none (0 controls checked for viewport and cover)

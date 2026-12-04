@@ -1,0 +1,319 @@
+/* The Button docs page's own parts, on the template's metrics (docs-page.css). */
+
+/* Every variant in every state */
+.bp-matrix {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  padding: calc(var(--s) * 6) calc(var(--s) * 8);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.bp-matrix-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 2) calc(var(--s) * 3);
+}
+
+.bp-matrix-head p {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+.bp-size {
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+}
+
+.bp-matrix-kind h4 {
+  margin: 0 0 calc(var(--s) * 2);
+  font-size: var(--docs-type-lead);
+  font-weight: 600;
+}
+
+.bp-table {
+  border-collapse: collapse;
+}
+
+.bp-table :is(th, td) {
+  padding: calc(var(--s) * 2) calc(var(--s) * 6) calc(var(--s) * 2) 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.bp-table thead th,
+.bp-table tbody th {
+  color: var(--text-sub-600);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bp-pair {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--s) * 2);
+}
+
+/* Narrower than the table at Medium (rem: a container query's em is the docs' 13 px text): each state becomes a row of labelled specimens that wraps. */
+@container (width < 44rem) {
+  .bp-table,
+  .bp-table tbody {
+    display: block;
+  }
+
+  .bp-table thead {
+    display: none;
+  }
+
+  .bp-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--s) * 3) calc(var(--s) * 6);
+    padding-block: calc(var(--s) * 3);
+    border-block-start: 1px solid var(--stroke-soft-200);
+  }
+
+  .bp-table tbody th {
+    flex-basis: 100%;
+    padding: 0;
+    color: var(--text-strong-950);
+    font-weight: 600;
+  }
+
+  .bp-table td {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--s) * 1);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .bp-pair {
+    max-inline-size: 100%;
+  }
+
+  .bp-table td::before {
+    content: attr(data-label);
+    color: var(--text-sub-600);
+  }
+}
+
+/* Contrast */
+.bp-contrast {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+}
+
+.bp-probes {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  min-block-size: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bp-contrast-summary {
+  margin: 0;
+  font-weight: 600;
+}
+
+.bp-flag-name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 2) calc(var(--s) * 3);
+  white-space: normal;
+}
+
+.bp-flag-colour {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--s) * 1);
+}
+
+.bp-flag-specimen {
+  display: inline-flex;
+  flex: none;
+}
+
+.bp-ratio {
+  white-space: nowrap;
+}
+
+/* Accessibility notes, Built on */
+.bp-notes,
+.bp-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.bp-notes {
+  margin-block-start: calc(var(--s) * 4);
+}
+
+.bp-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.bp-built p {
+  margin: 0;
+}
+
+/* Do and don't, Added beyond Figma › Pending: a row of buttons, each at its own height. */
+.bp-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--s) * 3);
+}
+
+/* Each Do beside its Don't, two to a row, so a pair reads as one lesson and a two-button sample keeps its row. */
+.bp-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Added beyond Figma: the sample on the leading side, what was added beside it. */
+.bp-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 60)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.bp-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.bp-added p {
+  margin: 0;
+}
+
+.bp-added-how {
+  color: var(--text-sub-600);
+}
+
+.bp-added > li.bp-added-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bp-added-picture {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--s) * 3);
+}
+
+/* The page's own narrow break (45em, as docs-page.css): a tighter frame, and the size switch's labels may wrap. */
+@media (width < 45em) {
+  .bp-page .dp-guidance,
+  .bp-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* At 125–200% text "4.32:1 · AA needs 4.5:1" is wider than a 320–390 px cell: let it wrap at its spaces. */
+  .bp-ratio {
+    white-space: normal;
+  }
+
+  .bp-matrix {
+    padding: calc(var(--s) * 4);
+  }
+
+  /*
+   * The size switch two to a row, each segment as tall as its label: with large text a label wraps inside its segment,
+   * and the segment, and the indicator UI SDK sizes from it, grow with it, so the picked label is always on the indicator.
+   */
+  .bp-size {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: 100%;
+  }
+
+  .bp-size [data-slot='segmented-control-item'] {
+    min-inline-size: 0;
+    block-size: auto;
+    min-block-size: calc(var(--ui-spacing) * 7);
+    padding-block: calc(var(--s) * 1);
+    padding-inline: calc(var(--s) * 2);
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Phones (the 45em break): each Do and don't stage gives its buttons the column's width. */
+@media (width < 45em) {
+  .bp-page #do-and-dont .dp-stage {
+    padding: calc(var(--s) * 4);
+  }
+}
+
+/*
+ * The shell's narrowest break (20em: 320 px at 125%, 390 px from 150%): the state table's frame gives its side padding
+ * and border to the pictures, so a Medium picture with both icons keeps its whole "Button" label at 320 with 200% text.
+ * The stacked rows keep their own rules between states.
+ */
+@media (width < 20em) {
+  .bp-matrix {
+    padding-inline: 0;
+    border-inline: 0;
+  }
+}
+
+/* Usage › which kind, style and size: a term beside its line, stacked under the narrow break. */
+.bp-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 8);
+}
+
+.bp-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 24) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.bp-pick dt {
+  font-weight: 600;
+}
+
+.bp-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+@media (width < 45em) {
+  .bp-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+}

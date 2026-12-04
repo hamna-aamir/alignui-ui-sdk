@@ -1,0 +1,68 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+button-contrast-at-390-web-light.txt · http://localhost:3400/design-system/button · 390×900 · html data-mode light, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:55:46.707Z
+
+Structure:
+  heading 3 "Colour pairs below AA"
+  p "AlignUI's Figma colours are kept exactly (team decision, 2026-12-04), so some pairs fall below WCAG 2.2 AA: 4.…"
+  p "Light, Gray, Blue: 10 of 39 pairs are below AA."
+  caption "Button colour pairs below WCAG AA"
+  th "Button"
+  th "Colour"
+  th "On"
+  th "Contrast"
+  th "ButtonError Filled, default and focus"
+  td "Textstatic/static-white"
+  td "state/error/base"
+  td "3.66:1 · AA needs 4.5:1"
+  th "ButtonError Stroke, default and focus"
+  td "Textstate/error/base"
+  td "bg/white-0"
+  td "3.66:1 · AA needs 4.5:1"
+  th "ButtonError Stroke, hover"
+  td "Textstate/error/base"
+  td "alpha/red/alpha-10"
+  td "3.19:1 · AA needs 4.5:1"
+  th "ButtonError Lighter, default"
+  td "Textstate/error/base"
+  td "alpha/red/alpha-10"
+  td "3.19:1 · AA needs 4.5:1"
+  th "ButtonError Lighter, hover and focus"
+  td "Textstate/error/base"
+  td "bg/white-0"
+  td "3.66:1 · AA needs 4.5:1"
+  th "ButtonError Ghost, default and focus"
+  td "Textstate/error/base"
+  td "bg/white-0"
+  td "3.66:1 · AA needs 4.5:1"
+  th "ButtonError Ghost, hover"
+  td "Textstate/error/base"
+  td "alpha/red/alpha-10"
+  td "3.19:1 · AA needs 4.5:1"
+  th "ButtonPrimary Filled, focus"
+  td "Focus ringalpha/primary-alpha-10"
+  td "bg/white-0"
+  td "1.13:1 · AA needs 3:1"
+  th "ButtonNeutral Filled, focus"
+  td "Focus ringalpha/slate/alpha-16"
+  td "bg/white-0"
+  td "1.14:1 · AA needs 3:1"
+  th "ButtonError Filled, focus"
+  td "Focus ringalpha/red/alpha-10"
+  td "bg/white-0"
+  td "1.15:1 · AA needs 3:1"
+
+Values:
+  heading "Colour pairs below AA" · color rgb(23 23 23) · 14.95px/22.425px 600
+  text "AlignUI's Figma colours are kept exactly…" · color rgb(92 92 92) · 13px/19.5px 400
+  picture error/filled/2x-small "Button" · 63.3×28 · bg rgb(251 55 72) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/stroke/2x-small "Button" · 63.3×28 · bg rgb(255 255 255) · label rgb(251 55 72) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(251 55 72) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/stroke/2x-small hover "Button" · 63.3×28 · bg rgb(251 55 72 0.1) · label rgb(251 55 72) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/lighter/2x-small "Button" · 63.3×28 · bg rgb(251 55 72 0.1) · label rgb(251 55 72) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/lighter/2x-small hover "Button" · 63.3×28 · bg rgb(255 255 255) · label rgb(251 55 72) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(251 55 72) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/ghost/2x-small "Button" · 63.3×28 · bg rgb(0 0 0 0) · label rgb(251 55 72) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture error/ghost/2x-small hover "Button" · 63.3×28 · bg rgb(251 55 72 0.1) · label rgb(251 55 72) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  picture primary/filled/2x-small focus "Button" · 63.3×28 · bg rgb(51 92 255) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(255 255 255) 0px 0px 0px 2px, rgb(71 108 255 0.1) …
+  picture neutral/filled/2x-small focus "Button" · 63.3×28 · bg rgb(38 38 38) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(255 255 255) 0px 0px 0px 2px, rgb(153 160 174 0.16…
+  picture error/filled/2x-small focus "Button" · 63.3×28 · bg rgb(251 55 72) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(255 255 255) 0px 0px 0px 2px, rgb(251 55 72 0.1) 0…
+
+Faults: none (0 controls checked for viewport and cover)

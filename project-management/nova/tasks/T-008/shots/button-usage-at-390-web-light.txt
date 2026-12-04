@@ -1,0 +1,38 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+button-usage-at-390-web-light.txt · http://localhost:3400/design-system/button · 390×900 · html data-mode light, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:55:46.513Z
+
+Structure:
+  heading 2 "Usage"
+  p "When to use it, which kind and style to pick, and what to use instead."
+  dt "Primary"
+  dd "Most actions."
+  dt "Neutral"
+  dd "Where the brand colour would compete, like a toolbar or a dense table."
+  dt "Error"
+  dd "An action that deletes or can't be undone."
+  dt "Filled"
+  dd "The one main action of a view, like Save or Send. One per view, so it stays the obvious next step."
+  dt "Stroke"
+  dd "An action beside the main one, like Cancel or Export. It keeps its edge on any background."
+  dt "Lighter"
+  dd "An action that needs a little weight without competing with Filled, like Add member in a list."
+  dt "Ghost"
+  dd "A quiet action in a toolbar, a table row or a card, where many actions sit together."
+  dt "Sizes"
+  dd "Medium (40) for forms and pages, Small (36) and X-Small (32) in denser layouts, 2X-Small (28) inside tables an…"
+  dt "Icons"
+  dd "An icon before the label, after it, or both. It repeats what the label says; it never replaces it. Icon only j…"
+  heading 3 "Use it to"
+  li "Run an action on this page: save, send, export, delete."
+  li "Submit or reset a form."
+  li "Show the one main action of a view as Filled, and the others as Stroke, Lighter or Ghost."
+  heading 3 "Use something else to"
+  li "Go to another page: use a link."
+  li "Turn a setting on or off: use a switch."
+  li "Show a status that nobody presses: use a badge."
+
+Values:
+  heading "Usage" · color rgb(23 23 23) · 22.1px/27.625px 600
+  text "When to use it, which kind and style to …" · color rgb(92 92 92) · 14.95px/22.425px 400
+
+Faults: none (0 controls checked for viewport and cover)

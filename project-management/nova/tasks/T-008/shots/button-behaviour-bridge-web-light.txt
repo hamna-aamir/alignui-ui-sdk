@@ -1,0 +1,39 @@
+T-008 · Button page · /design-system/button · 1440 · light, Gray, Blue · build job 1 (real files, mock deleted after)
+
+Behaviour (bridge):
+snapshot: 32 entries; 17 live Buttons, 144 pictures (spans, not in the bridge)
+start → bridge: button "Save" · live: kind primary, variant filled, size medium, height 40, name "Save" · code: import { Button } from './components/ui/Button.tsx' ⏎ <Button>Save</Button>
+act Kind setValue ["error"] → bridge: button "Save" · live: kind error, variant filled, size medium, height 40, name "Save" · code: import { Button } from './components/ui/Button.tsx' ⏎ <Button kind="error">Save</Button>
+act Style setValue ["stroke"] → bridge: button "Save" · live: kind error, variant stroke, size medium, height 40, name "Save" · code: import { Button } from './components/ui/Button.tsx' ⏎ <Button kind="error" variant="stroke">Save</Button>
+act Size setValue ["2x-small"] → bridge: button "Save" · live: kind error, variant stroke, size 2x-small, height 28, name "Save" · code: import { Button } from './components/ui/Button.tsx' ⏎ <Button kind="error" variant="stroke" size="2x-small">Save</Button>
+act Icons setValue ["both"] → bridge: button "Save" · live: kind error, variant stroke, size 2x-small, height 28, name "Save" · code: import { Button } from './components/ui/Button.tsx' ⏎ <Button kind="error" variant="stroke" size="2x-small" leadingIcon={<ArrowLeftIcon />} trailingIcon={<ArrowRightIcon />}>Save</Button> · icons 2 (leading, trailing)
+act Label setValue ["Delete"] → bridge: button "Delete" · live: kind error, variant stroke, size 2x-small, height 28, name "Delete" · code: import { Button } from './components/ui/Button.tsx' ⏎ <Button kind="error" variant="stroke" size="2x-small" leadingIcon={<ArrowLeftIcon />} trailingIcon={<ArrowRightIcon />}>Delete</Button>
+act Icon only setChecked [true] → bridge: button "Delete" · live: kind error, variant stroke, size 2x-small, icon only, height 28, name "Delete" · code: import { Button } from './components/ui/Button.tsx' ⏎ <Button kind="error" variant="stroke" size="2x-small" icon={<CopyIcon />} aria-label="Delete" /> · Icons select disabled
+act Disabled setChecked [true] → bridge: button "Delete" disabled · live: kind error, variant stroke, size 2x-small, icon only, data-disabled, height 28, name "Delete" · code: import { Button } from './components/ui/Button.tsx' ⏎ <Button kind="error" variant="stroke" size="2x-small" icon={<CopyIcon />} aria-label="Delete" disabled />
+act Disabled setChecked [false] → bridge: button "Delete" · live: kind error, variant stroke, size 2x-small, icon only, height 28, name "Delete" · code: import { Button } from './components/ui/Button.tsx' ⏎ <Button kind="error" variant="stroke" size="2x-small" icon={<CopyIcon />} aria-label="Delete" />
+act Icon only setChecked [false] → bridge: button "Delete" · live: kind error, variant stroke, size 2x-small, height 28, name "Delete" · code: import { Button } from './components/ui/Button.tsx' ⏎ <Button kind="error" variant="stroke" size="2x-small" leadingIcon={<ArrowLeftIcon />} trailingIcon={<ArrowRightIcon />}>Delete</Button>
+act Pending on press setChecked [true] → bridge: button "Delete" · live: kind error, variant stroke, size 2x-small, height 28, name "Delete" · code: import { Button } from './components/ui/Button.tsx' ⏎ // save() returns a Promise: the button stays pending until it settles. ⏎ <Button kind="error" variant="stroke" size="2x-small" leadingIcon={<ArrowLeftIcon />} trailingIcon={<ArrowRightIcon />} onClick={save}>Delete</Button>
+act c8 press → Pressed "Delete". (act settled after 2170 ms, with the press's Promise)
+  read 500 ms: data-pending, aria-busy true, aria-disabled true, spinner opacity 0, filter none, name "Delete", bridge label "Delete"
+  read 1000 ms: data-pending, aria-busy true, aria-disabled true, spinner opacity 1, filter none, name "Delete", bridge label "Delete"
+  read 1500 ms: data-pending, aria-busy true, aria-disabled true, spinner opacity 1, filter none, name "Delete", bridge label "Delete"
+  read 2000 ms: data-pending, aria-busy true, aria-disabled true, spinner opacity 1, filter none, name "Delete", bridge label "Delete"
+  read 2500 ms: not pending, spinner opacity 0
+States row: As it first renders.: button  · Point at it.: button  · Tab to it.: button  · Set disabled. Tab skips it.: button data-disabled · Press it: a spinner shows before its label for 2 seconds, and more presses are ignored.: button 
+bridge disabled entries: c22 Save, c35 Save
+
+Walked for real (orca click / keypress, not the bridge):
+orca click Delete → focused, data-pending aria-busy true, focus-visible false
+after 3 s → focused, not pending, focus-visible false
+keypress Enter on the focused live button → focused, data-pending aria-busy true, focus-visible true
+keypress Tab → focus on: Error (select-trigger)
+
+Real page against the approved mock (every element in #content: box, colour, background, shadow, type, padding, radius, opacity, filter): 0 differences
+button&mode=light:390: {"real":1391,"mock":1391,"diffs":0,"first":[]}
+button&mode=dark:390: {"real":1406,"mock":1406,"diffs":0,"first":[]}
+component-page-template&mode=light:1440: {"real":207,"mock":207,"diffs":0,"first":[]}
+overview&mode=light:1440: {"real":64,"mock":64,"diffs":0,"first":[]}
+button&mode=light&neutral=slate&theme=purple:1440: {"real":1436,"mock":1436,"diffs":0,"first":[]}
+button&mode=dark:1440: {"real":1406,"mock":1406,"diffs":0}
+
+Production bundle (vite build): 0 references to __uiAgent or createAgent; button.css in the bundle (59 al-button selectors).

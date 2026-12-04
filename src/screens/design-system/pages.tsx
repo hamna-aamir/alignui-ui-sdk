@@ -1,7 +1,9 @@
 import { Button } from '@ui-sdk/react/button'
-import { CodeBlock, DocsExample, DocsPageHeader, DocsSection, Guidance, SpecTable, StateGrid, UsageLists } from './docs-parts.tsx'
+import { useState } from 'react'
+import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, SpecTable, StateGrid, UsageLists } from './docs-parts.tsx'
 import { DOCS_PAGES, type DocsPage } from './docs-pages.ts'
 import { hrefFor, onLinkClick, openSearch } from './route.ts'
+import { jsxText } from './playground-code.ts'
 
 /* Sample content lives here, in one place: the template page fills each block in for UI SDK's own Button. */
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -12,6 +14,7 @@ const Link = ({ slug, section, children }: { slug: string; section?: string; chi
 
 export function OverviewPage() {
   const foundations = DOCS_PAGES.filter((p) => p.group === 'foundations')
+  const components = DOCS_PAGES.filter((p) => p.group === 'components')
   return (
     <article className="dp-page">
       <DocsPageHeader
@@ -31,13 +34,17 @@ export function OverviewPage() {
           ))}
         </ul>
       </DocsSection>
-      <DocsSection id="components" title="Components">
-        <div className="dp-empty">
-          <p>No components yet.</p>
-          <p>
-            Each component adds its page here when it ships, made from the <Link slug="component-page-template">component page template</Link>.
-          </p>
-        </div>
+      <DocsSection id="components" title="Components" lede="AlignUI's components, each built on UI SDK. Each page shows every variant, size and state, live, and what it is built on.">
+        <ul className="dp-index">
+          {components.map((p) => (
+            <li key={p.slug}>
+              <span className="dp-index-name">
+                <Link slug={p.slug}>{p.label}</Link>
+              </span>
+              <span>{p.summary}</span>
+            </li>
+          ))}
+        </ul>
       </DocsSection>
       <DocsSection id="using-the-system" title="Using the system">
         <ol className="dp-rules">
@@ -79,25 +86,49 @@ export function NotFoundPage() {
 }
 
 const VARIANTS = [
-  { id: 'example-default', title: 'Default', variant: undefined, note: 'Most actions: Cancel, Edit, Export.' },
-  { id: 'example-solid', title: 'Solid', variant: 'solid', note: 'The one main action of a view: Save, Send.' },
-  { id: 'example-destructive', title: 'Destructive', variant: 'destructive', note: 'An action that deletes or cannot be undone.' },
+  { value: 'default', label: 'Default' },
+  { value: 'solid', label: 'Solid' },
+  { value: 'destructive', label: 'Destructive' },
 ] as const
+type Variant = (typeof VARIANTS)[number]['value']
 
-const codeFor = (variant?: string, label = 'Save') =>
-  `import { Button } from '@ui-sdk/react/button'\n\n<Button${variant ? ` data-variant="${variant}"` : ''}>${label}</Button>`
+/** The template's Playground, filled in for UI SDK's own Button: a control per prop, and the code that follows them. */
+function TemplatePlayground() {
+  const [variant, setVariant] = useState<Variant>('default')
+  const [label, setLabel] = useState('Save')
+  const [disabled, setDisabled] = useState(false)
+  const [pending, setPending] = useState(false)
+  const text = label.trim() || 'Button'
+  const props = [variant !== 'default' && `data-variant="${variant}"`, disabled && 'disabled', pending && 'onClick={save}'].filter(Boolean)
+  const code = `import { Button } from '@ui-sdk/react/button'\n\n${pending ? '// save() returns a Promise: the button stays pending until it settles.\n' : ''}<Button${props.length ? ` ${props.join(' ')}` : ''}>${jsxText(text)}</Button>`
+  return (
+    <Playground
+      label="Button playground"
+      live={<Button data-variant={variant === 'default' ? undefined : variant} disabled={disabled} onClick={pending ? () => wait(2000) : undefined}>{text}</Button>}
+      code={code}
+      controls={
+        <>
+          <PlaygroundSelect label="Variant" value={variant} options={[...VARIANTS]} onChange={setVariant} />
+          <PlaygroundText label="Label" value={label} placeholder="Button" onChange={setLabel} />
+          <PlaygroundSwitch label="Disabled" checked={disabled} onChange={setDisabled} />
+          <PlaygroundSwitch label="Pending on press" checked={pending} onChange={setPending} />
+        </>
+      }
+    />
+  )
+}
 
 export function TemplatePage() {
   return (
     <article className="dp-page">
       <DocsPageHeader
         title="Component page template"
-        lede="Every component page has these sections, in this order. Each section below says what goes in it, then shows it filled in for UI SDK's own Button, in UI SDK's default look, as a stand-in until AlignUI's first component ships."
+        lede="Every component page has these sections, in this order. Each section below says what goes in it, then shows it filled in for UI SDK's own Button, in UI SDK's default look."
       >
-        <p className="dp-note">The live examples keep UI SDK's default look for now, so the Theme you pick doesn't change them yet. They follow it once UI SDK takes the AlignUI look.</p>
+        <p className="dp-note">The examples here keep UI SDK's default look on purpose: this page shows the sections, not a component. <Link slug="button">Button</Link> is a finished page.</p>
       </DocsPageHeader>
 
-      <DocsSection id="page-header" title="Page header" lede="The component's name as the page title, one sentence on what it is for, and the line that imports it.">
+      <DocsSection id="page-header" title="Page header" lede="The component's name as the page title, one sentence on what it is for, and the line that imports it. An AlignUI component imports from '@/components/ui/<Component>', so the line works pasted into any file; the sample below imports UI SDK's own Button from its package.">
         <div className="dp-sample">
           <p className="dp-sample-title">Button</p>
           <p className="dp-lede">Runs an action, shows that it's working, and stays reachable when disabled.</p>
@@ -105,12 +136,8 @@ export function TemplatePage() {
         </div>
       </DocsSection>
 
-      <DocsSection id="examples" title="Examples" lede="One example per variant, named by the variant: a line on when to pick it, the live component, and the exact code that renders it.">
-        {VARIANTS.map((v) => (
-          <DocsExample key={v.id} id={v.id} title={v.title} note={v.note} code={codeFor(v.variant)}>
-            <Button data-variant={v.variant}>Save</Button>
-          </DocsExample>
-        ))}
+      <DocsSection id="playground" title="Playground" lede="One live component, a control for each of its props, and one code block under it that follows the controls, with Copy. It takes the place of separate example blocks: keep it to the controls the component has.">
+        <TemplatePlayground />
       </DocsSection>
 
       <DocsSection id="states" title="States" lede="Every state the component has, live. A state that needs a person, like hover or focus, says how to see it.">
@@ -152,6 +179,26 @@ export function TemplatePage() {
           ]}
         />
         <p className="dp-note">While pending it is busy and ignores presses; after a second it announces its <code>pendingAnnouncement</code>.</p>
+      </DocsSection>
+
+      <DocsSection id="built-on" title="Built on" lede="What the component is built on, in plain words: the UI SDK component it uses and each behaviour it takes from it, or, when UI SDK has no such component, each UI SDK core behaviour it is built from. Then what AlignUI adds.">
+        <div className="dp-sample">
+          <p><b>UI SDK's Button</b> (<code>@ui-sdk/react/button</code>).</p>
+          <ul>
+            <li><b>A real button.</b> Enter and Space press it, Tab reaches it, screen readers call it a button.</li>
+            <li><b>Waits while its action runs.</b> It stays pending and ignores more presses until the action settles.</li>
+          </ul>
+          <p><b>AlignUI adds the look only.</b></p>
+        </div>
+      </DocsSection>
+
+      <DocsSection id="added-beyond-figma" title="Added beyond Figma" lede="Each state or behaviour the component needs that the AlignUI Figma file doesn't draw, in plain words: what Figma lacks, what was added, and how to see it. When Figma draws everything the component needs, say so in one line.">
+        <div className="dp-sample">
+          <p><b>Pending.</b> Figma has no loading look. While its action runs, a spinner shows before the label (alone on icon only and the smallest size), the button keeps its name, and it ignores more presses. It replaces UI SDK's own fade. On the Button page, press the Pending example under States to see it.</p>
+          <p><b>Focus on a disabled button.</b> Figma has no focus look for a disabled button. One that keeps focus with <code>focusableWhenDisabled</code> shows the focus ring over its disabled look, so people using a keyboard can see where they are. The ring is faint, as Figma's tokens make it: see the component's colour pairs below AA.</p>
+          <p><b>Forced colours.</b> Figma draws the edge and focus ring as shadows, which forced colours remove, so there the button gets an outline in the system's colours, thicker with focus.</p>
+          <p><b>Hover on a mouse only.</b> The hover look shows only on devices with a mouse, so on a phone a tapped button doesn't stay looking hovered. UI SDK shows hover on every device.</p>
+        </div>
       </DocsSection>
 
       <DocsSection id="api-reference" title="API reference" lede="Every prop, its type and what it does.">

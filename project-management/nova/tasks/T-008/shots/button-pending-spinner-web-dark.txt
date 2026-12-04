@@ -1,0 +1,35 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+button-pending-spinner-web-dark.txt · http://localhost:3400/design-system/button · 1440×900 · html data-mode dark, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:55:52.197Z
+
+Structure:
+  button "Save"
+  button "Copy"
+  button "Copy link"
+  button "Save"
+  heading 3 "Pending"
+  p "Figma has no loading look for Button. While its action runs, a spinner shows before the label, in the icon's c…"
+  p "Press them to see it: each waits 2 seconds."
+
+Values:
+  heading "Pending" · color rgb(255 255 255) · 14.95px/22.425px 600
+  text "Figma has no loading look for Button. Wh…" · color rgb(255 255 255) · 13px/19.5px 400
+  button primary/filled/medium "Save" · 60.4×40 · bg rgb(77 130 255) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  button neutral/stroke/medium "Copy" · 40×40 · bg rgb(23 23 23) · label - · icon rgb(163 163 163) · pad 10px · gap 4px · radius 10px · shadow rgb(38 38 38) 0px 0px 0px 1px inset, rgb(10 13 20 0.03) 0px 1px 2px 0px
+  button neutral/stroke/medium "Copy link" · 113.5×40 · bg rgb(23 23 23) · label rgb(163 163 163) 14px/20px 500 · icon rgb(163 163 163) · pad 10px · gap 4px · radius 10px · shadow rgb(38 38 38) 0px 0px 0px 1px inset, rgb(10 13 20 0.03) 0px 1px 2px 0px
+  button primary/filled/2x-small "Save" · 52.4×28 · bg rgb(77 130 255) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 4px 6px · gap 2px · radius 8px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+
+Pressed:
+  timing (visible tab, the hidden frame paints too few frames to time): spinner transition-delay at rest 0.3s, 0.3s, 0.3s | pending 0.15s, 0.15s, 0.15s | after pending ended 0.3s, 0.3s, 0.3s (in 150 ms after the press, out 300 ms after the end)
+  pressed (el.click) all 4 samples
+  settled look while pending (transitions off):
+    "Save" medium · data-pending · aria-busy true · spinner opacity 1 20px rgb(255 255 255) · label opacity 1 · leading icon - · width 60 → 84.4 · filter none
+    "Copy" medium icon only · data-pending · aria-busy true · spinner opacity 1 40px rgb(163 163 163) · label opacity - · leading icon - · width 40 → 40 · filter none
+    "Copy link" medium · data-pending · aria-busy true · spinner opacity 1 20px rgb(163 163 163) · label opacity 1 · leading icon 0px · width 113 → 113.5 · filter none
+    "Save" 2x-small · data-pending · aria-busy true · spinner opacity 1 52px rgb(255 255 255) · label opacity 0 · leading icon - · width 52 → 52.4 · filter none
+  settled look after pending ended (2 s action, read at 2.7 s):
+    "Save" medium · not pending · aria-busy null · spinner opacity 0 0px rgb(255 255 255) · label opacity 1 · leading icon - · width 60 → 60.4 · filter none
+    "Copy" medium icon only · not pending · aria-busy null · spinner opacity 0 40px rgb(163 163 163) · label opacity - · leading icon - · width 40 → 40 · filter none
+    "Copy link" medium · not pending · aria-busy null · spinner opacity 0 0px rgb(163 163 163) · label opacity 1 · leading icon 20px · width 113 → 113.5 · filter none
+    "Save" 2x-small · not pending · aria-busy null · spinner opacity 0 52px rgb(255 255 255) · label opacity 1 · leading icon - · width 52 → 52.4 · filter none
+
+Faults: none (4 controls checked for viewport and cover)

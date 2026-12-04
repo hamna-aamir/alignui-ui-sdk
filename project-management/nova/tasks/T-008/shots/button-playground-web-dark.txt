@@ -1,0 +1,33 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+button-playground-web-dark.txt · http://localhost:3400/design-system/button · 1440×900 · html data-mode dark, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:55:51.191Z
+
+Structure:
+  heading 2 "Playground"
+  p "Pick a kind, style and size, add icons, change the label, and turn on Disabled or Pending. The code under it f…"
+  button "Save"
+  group "Button playground controls"
+  combobox "Kind" · value "Primary"
+  combobox "Style" · value "Filled"
+  combobox "Size" · value "Medium (40)"
+  combobox "Icons" · value "None"
+  textbox "Label" · value "Save"
+  switch "Icon only" · checked false
+  switch "Disabled" · checked false
+  switch "Pending on press" · checked false
+  group "Button playground code"
+  code "import { Button } from '@/components/ui/Button' ⏎ ⏎ <Button>Save</Button>"
+  button "Copy"
+
+Values:
+  heading "Playground" · color rgb(255 255 255) · 22.1px/27.625px 600
+  text "Pick a kind, style and size, add icons, …" · color rgb(163 163 163) · 14.95px/22.425px 400
+  button primary/filled/medium "Save" · 60.4×40 · bg rgb(77 130 255) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  code block "Button playground code" · bg rgb(38 38 38) · text rgb(255 255 255) 11.96px/17.94px 400 · 817×86.8
+  control select-trigger "Primary" · 176.8×36 · color rgb(255 255 255) · bg rgb(23 23 23) · radius 0px
+  control select-trigger "Filled" · 176.8×36 · color rgb(255 255 255) · bg rgb(23 23 23) · radius 0px
+  control select-trigger "Medium (40)" · 176.8×36 · color rgb(255 255 255) · bg rgb(23 23 23) · radius 0px
+  control select-trigger "None" · 176.8×36 · color rgb(255 255 255) · bg rgb(23 23 23) · radius 0px
+  control input "Save" · 176.8×36 · color rgb(255 255 255) · bg rgb(23 23 23) · radius 0px
+  control switch "" · 32×18 · color rgb(255 255 255) · bg rgb(23 23 23) · radius 0px
+
+Faults: none (9 controls checked for viewport and cover)

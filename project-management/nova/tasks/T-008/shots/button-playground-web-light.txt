@@ -1,0 +1,64 @@
+T-008 · build job 2 · text proof (shots: none) on the real route
+button-playground-web-light.txt · http://localhost:3400/design-system/button · 1440×900 · html data-mode light, neutral gray, theme blue · classic 15 px scrollbar · read 2026-12-04T12:55:40.661Z
+
+Structure:
+  heading 2 "Playground"
+  p "Pick a kind, style and size, add icons, change the label, and turn on Disabled or Pending. The code under it f…"
+  button "Save"
+  group "Button playground controls"
+  combobox "Kind" · value "Primary"
+  combobox "Style" · value "Filled"
+  combobox "Size" · value "Medium (40)"
+  combobox "Icons" · value "None"
+  textbox "Label" · value "Save"
+  switch "Icon only" · checked false
+  switch "Disabled" · checked false
+  switch "Pending on press" · checked false
+  group "Button playground code"
+  code "import { Button } from '@/components/ui/Button' ⏎ ⏎ <Button>Save</Button>"
+  button "Copy"
+
+Values:
+  heading "Playground" · color rgb(23 23 23) · 22.1px/27.625px 600
+  text "Pick a kind, style and size, add icons, …" · color rgb(92 92 92) · 14.95px/22.425px 400
+  button primary/filled/medium "Save" · 60.4×40 · bg rgb(51 92 255) · label rgb(255 255 255) 14px/20px 500 · icon - · pad 10px · gap 4px · radius 10px · shadow rgb(0 0 0 0) 0px 0px 0px 1px inset, rgb(0 0 0 0) 0px 0px 0px 0px
+  code block "Button playground code" · bg rgb(247 247 247) · text rgb(23 23 23) 11.96px/17.94px 400 · 817×86.8
+  control select-trigger "Primary" · 176.8×36 · color rgb(23 23 23) · bg rgb(255 255 255) · radius 0px
+  control select-trigger "Filled" · 176.8×36 · color rgb(23 23 23) · bg rgb(255 255 255) · radius 0px
+  control select-trigger "Medium (40)" · 176.8×36 · color rgb(23 23 23) · bg rgb(255 255 255) · radius 0px
+  control select-trigger "None" · 176.8×36 · color rgb(23 23 23) · bg rgb(255 255 255) · radius 0px
+  control input "Save" · 176.8×36 · color rgb(23 23 23) · bg rgb(255 255 255) · radius 0px
+  control switch "" · 32×18 · color rgb(0 0 0) · bg rgb(255 255 255) · radius 0px
+
+Faults: none (9 controls checked for viewport and cover)
+
+Behaviour (bridge), spikes/T-008/bridge.js:
+  snapshot: 32 entries; 17 live Buttons, 144 pictures (spans, not in the bridge)
+  start → bridge: button "Save" · live: kind primary, variant filled, size medium, height 40, name "Save" · code: import { Button } from '@/components/ui/Button' ⏎ <Button>Save</Button>
+  act Kind setValue ["error"] → bridge: button "Save" · live: kind error, variant filled, size medium, height 40, name "Save" · code: import { Button } from '@/components/ui/Button' ⏎ <Button kind="error">Save</Button>
+  act Style setValue ["stroke"] → bridge: button "Save" · live: kind error, variant stroke, size medium, height 40, name "Save" · code: import { Button } from '@/components/ui/Button' ⏎ <Button kind="error" variant="stroke">Save</Button>
+  act Size setValue ["2x-small"] → bridge: button "Save" · live: kind error, variant stroke, size 2x-small, height 28, name "Save" · code: import { Button } from '@/components/ui/Button' ⏎ <Button kind="error" variant="stroke" size="2x-small">Save</Button>
+  act Icons setValue ["both"] → bridge: button "Save" · live: kind error, variant stroke, size 2x-small, height 28, name "Save" · code: import { Button } from '@/components/ui/Button' ⏎ <Button kind="error" variant="stroke" size="2x-small" leadingIcon={<ArrowLeftIcon />} trailingIcon={<ArrowRightIcon />}>Save</Button> · icons 2 (leading, trailing)
+  act Label setValue ["Delete"] → bridge: button "Delete" · live: kind error, variant stroke, size 2x-small, height 28, name "Delete" · code: import { Button } from '@/components/ui/Button' ⏎ <Button kind="error" variant="stroke" size="2x-small" leadingIcon={<ArrowLeftIcon />} trailingIcon={<ArrowRightIcon />}>Delete</Button>
+  act Icon only setChecked [true] → bridge: button "Delete" · live: kind error, variant stroke, size 2x-small, icon only, height 28, name "Delete" · code: import { Button } from '@/components/ui/Button' ⏎ <Button kind="error" variant="stroke" size="2x-small" icon={<CopyIcon />} aria-label="Delete" /> · Icons select disabled
+  act Disabled setChecked [true] → bridge: button "Delete" disabled · live: kind error, variant stroke, size 2x-small, icon only, data-disabled, height 28, name "Delete" · code: import { Button } from '@/components/ui/Button' ⏎ <Button kind="error" variant="stroke" size="2x-small" icon={<CopyIcon />} aria-label="Delete" disabled />
+  act Disabled setChecked [false] → bridge: button "Delete" · live: kind error, variant stroke, size 2x-small, icon only, height 28, name "Delete" · code: import { Button } from '@/components/ui/Button' ⏎ <Button kind="error" variant="stroke" size="2x-small" icon={<CopyIcon />} aria-label="Delete" />
+  act Icon only setChecked [false] → bridge: button "Delete" · live: kind error, variant stroke, size 2x-small, height 28, name "Delete" · code: import { Button } from '@/components/ui/Button' ⏎ <Button kind="error" variant="stroke" size="2x-small" leadingIcon={<ArrowLeftIcon />} trailingIcon={<ArrowRightIcon />}>Delete</Button>
+  act Pending on press setChecked [true] → bridge: button "Delete" · live: kind error, variant stroke, size 2x-small, height 28, name "Delete" · code: import { Button } from '@/components/ui/Button' ⏎ // save() returns a Promise: the button stays pending until it settles. ⏎ <Button kind="error" variant="stroke" size="2x-small" leadingIcon={<ArrowLeftIcon />} trailingIcon={<ArrowRightIcon />} onClick={save}>Delete</Button>
+  act c8 press → Pressed "Delete". (act settled after 2118 ms, with the press's Promise)
+    read 500 ms: data-pending, aria-busy true, aria-disabled true, spinner opacity 0, filter none, name "Delete", bridge label "Delete"
+    read 1000 ms: data-pending, aria-busy true, aria-disabled true, spinner opacity 1, filter none, name "Delete", bridge label "Delete"
+    read 1500 ms: data-pending, aria-busy true, aria-disabled true, spinner opacity 1, filter none, name "Delete", bridge label "Delete"
+    read 2000 ms: data-pending, aria-busy true, aria-disabled true, spinner opacity 1, filter none, name "Delete", bridge label "Delete"
+    read 2500 ms: not pending, spinner opacity 0
+
+Real walk (orca click, fill, keys; spikes/T-008/real-walk-out.txt):
+  orca click switch Pending on press → live "Save" kind primary not pending · focus  · code: import { Button } from '@/components/ui/Button' ⏎ // save() returns a Promise: the button stays pending until it settles. ⏎ <Button onClick={save}>Save</Button>
+  orca fill Label 'Publish' → live "Publish" kind primary not pending · focus  · code: import { Button } from '@/components/ui/Button' ⏎ // save() returns a Promise: the button stays pending until it settles. ⏎ <Button onClick={save}>Publish</Button>
+  orca click live button → live "Publish" kind primary data-pending aria-busy true · focus Publish · code: import { Button } from '@/components/ui/Button' ⏎ // save() returns a Promise: the button stays pending until it settles. ⏎ <Button onClick={save}>Publish</Button>
+  after 3 s → live "Publish" kind primary not pending · focus Publish · code: import { Button } from '@/components/ui/Button' ⏎ // save() returns a Promise: the button stays pending until it settles. ⏎ <Button onClick={save}>Publish</Button>
+  focus live button, key Enter → live "Publish" kind primary data-pending aria-busy true · focus Publish · code: import { Button } from '@/components/ui/Button' ⏎ // save() returns a Promise: the button stays pending until it settles. ⏎ <Button onClick={save}>Publish</Button> · focus-visible true
+  key Tab → focus on Kind
+  orca click Copy → copy button reads "Copied" · status "Copied to the clipboard."
+  Shift+Tab from Kind → focus "Save" primary/filled · :focus-visible true · box-shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px
+  blurred, orca hover live Save → :hover true · :focus-visible false · bg rgb(37, 71, 208) (primary-dark #2547D0)

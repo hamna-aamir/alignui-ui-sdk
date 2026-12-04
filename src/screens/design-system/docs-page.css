@@ -208,6 +208,119 @@
   color: var(--text-sub-600);
 }
 
+/* Before .dp-stage on purpose: where the two set the same property at equal weight, the stage's own rule wins. */
+/*
+ * A component page's Playground. Stage, controls and code share their edges, so they
+ * read as one frame: the live component, then the props that change it, then the code they write.
+ */
+.dp-playground {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * The live component keeps its own size (a Button is one line and grows with its label, as UI SDK's does). A label
+ * typed wider than the stage scrolls inside the stage, as a long line does in the code block, and never widens the page;
+ * `safe` keeps its start in reach.
+ */
+.dp-playground-stage {
+  justify-content: safe center;
+  min-block-size: calc(var(--s) * 40);
+  overflow-x: auto;
+}
+
+/* A row of controls, as many to a line as fit: on a phone they stack, one to a line. */
+.dp-playground-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 36)), 1fr));
+  gap: calc(var(--s) * 4) calc(var(--s) * 5);
+  align-items: end;
+  padding: calc(var(--s) * 5) calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  border-block-start: 0;
+  background: var(--bg-white-0);
+}
+
+.dp-playground-controls + .dp-code {
+  border-block-start: 0;
+}
+
+.dp-control {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 1.5);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.dp-control :is([data-slot='select-label'], [data-slot='field-label']) {
+  color: var(--text-sub-600);
+  font-weight: 500;
+}
+
+.ds-site .dp-control :is([data-slot='select-trigger'], [data-slot='input']) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: calc(var(--s) * 9);
+  border-color: var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  color: var(--text-strong-950);
+}
+
+/* A picked value that wraps (320 px at 200% text) makes its trigger taller rather than spilling out of it. */
+.ds-site .dp-control [data-slot='select-trigger'] {
+  block-size: auto;
+  min-block-size: calc(var(--s) * 9);
+}
+
+.ds-site .dp-control [data-slot='input']::placeholder {
+  color: var(--text-soft-400);
+}
+
+/* A switch sits after its label on the same line, at the controls' height, so the row's baselines meet; with very large text it drops under its label rather than past the frame. */
+.dp-control-switch {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--s) * 3);
+  min-block-size: calc(var(--s) * 9);
+  color: var(--text-strong-950);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Off: a grey thumb on an outlined track (thumb 3:1 or more against the track, WCAG 1.4.11); on: a white thumb on the strong fill. */
+.ds-site .dp-control-switch [data-slot='switch'] {
+  border-color: var(--text-soft-400);
+  background: var(--bg-white-0);
+}
+
+.ds-site .dp-control-switch [data-slot='switch'][data-checked] {
+  border-color: var(--bg-strong-950);
+  background: var(--bg-strong-950);
+}
+
+.ds-site .dp-control-switch [data-slot='switch-thumb'] {
+  background: var(--text-sub-600);
+}
+
+.ds-site .dp-control-switch [data-slot='switch-thumb'][data-checked] {
+  background: var(--bg-white-0);
+}
+
+/* Under the page's narrow break: a tighter frame, the controls one to a line. */
+@media (width < 45em) {
+  .dp-playground .dp-playground-stage {
+    padding: calc(var(--s) * 4);
+  }
+
+  .dp-playground-controls {
+    padding: calc(var(--s) * 4);
+  }
+}
+
 .dp-stage {
   display: flex;
   flex-wrap: wrap;
@@ -298,7 +411,8 @@
   margin-block-end: calc(var(--s) * 2);
 }
 
-.dp-states span {
+/* The state's caption only: a docs rule never reaches inside a live component. */
+.dp-states li > span {
   color: var(--text-sub-600);
 }
 
@@ -383,6 +497,15 @@
 .dp-table code {
   font-family: var(--ui-font-mono);
   font-size: var(--docs-type-small);
+}
+
+/*
+ * Under the narrow break the docs table lets a cell break anywhere, which split
+ * a key name in a keys table letter by letter ("En te r"). A key name stays whole.
+ */
+.dp-table kbd {
+  overflow-wrap: normal;
+  white-space: nowrap;
 }
 
 /*

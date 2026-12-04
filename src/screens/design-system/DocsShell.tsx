@@ -10,6 +10,7 @@ import { DocsSearch } from './DocsSearch.tsx'
 import { DocsToc, DocsTocBar } from './DocsToc.tsx'
 import { Icon } from './icons.tsx'
 import { NotFoundPage, NotWrittenPage, OverviewPage, TemplatePage } from './pages.tsx'
+import { ButtonPage } from './button/ButtonPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
 import './docs-shell.css'
 import './docs-page.css'
@@ -24,6 +25,7 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   shadows: ShadowsPage,
   gradients: GradientsPage,
   'layout-grids': LayoutGridsPage,
+  button: ButtonPage,
   'component-page-template': TemplatePage,
 }
 

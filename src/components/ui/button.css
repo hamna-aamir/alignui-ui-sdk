@@ -1,0 +1,379 @@
+/*
+ * The AlignUI Button, Figma "Buttons [1.1]" (129:1422), read 2026-12-04. Unlayered on purpose: it must beat UI SDK's layered web.css.
+ * Tokens and the Label/Small text style only. Each kind sets its colours, each variant says which of them it shows in
+ * each state, and the state rules at the end swap the default set for the hover or focus set. data-preview="hover" or
+ * "focus" shows a state without a person causing it (the docs' state table); it is not for product screens.
+ */
+.al-button {
+  --_none: 0 0 transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_gap);
+  box-sizing: border-box;
+  height: auto;
+  padding: var(--_pad-block) var(--_pad-inline);
+  border: 0;
+  border-radius: var(--_radius);
+  outline: none;
+  opacity: 1;
+  background: var(--_bg);
+  /* Figma's 1 px inside stroke, then the variant's shadow (x-small lift or the focus ring). */
+  box-shadow: inset 0 0 0 1px var(--_stroke), var(--_shadow);
+  color: var(--_fg);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  text-decoration: none;
+}
+
+/* One line, and the button grows with its label: UI SDK's own behaviour (team, 2026-12-04: no ellipsis). */
+.al-button-label {
+  padding-inline: var(--spacing-4);
+  white-space: nowrap;
+}
+
+.al-button-icon {
+  display: flex;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+/*
+ * Each part sets its own colour, at two classes (0,2,0), so a page's rule on its own spans (a docs caption,
+ * `.dp-states span` at 0,1,1) never repaints the label or the icons. Inheriting is not enough: a rule that matches the
+ * span itself beats an inherited colour.
+ */
+.al-button .al-button-label {
+  color: var(--_fg);
+}
+
+.al-button .al-button-icon {
+  color: var(--_icon);
+}
+
+.al-button-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Sizes: the height is the padding plus the 20 px icon or line. */
+.al-button[data-size='medium'] {
+  --_pad-block: var(--spacing-10);
+  --_pad-inline: var(--spacing-10);
+  --_gap: var(--spacing-4);
+  --_radius: var(--radius-10);
+}
+
+.al-button[data-size='small'] {
+  --_pad-block: var(--spacing-8);
+  --_pad-inline: var(--spacing-8);
+  --_gap: var(--spacing-4);
+  --_radius: var(--radius-8);
+}
+
+.al-button[data-size='x-small'] {
+  --_pad-block: var(--spacing-6);
+  --_pad-inline: var(--spacing-6);
+  --_gap: var(--spacing-2);
+  --_radius: var(--radius-8);
+}
+
+.al-button[data-size='2x-small'] {
+  --_pad-block: var(--spacing-4);
+  --_pad-inline: var(--spacing-6);
+  --_gap: var(--spacing-2);
+  --_radius: var(--radius-8);
+}
+
+.al-button[data-size='2x-small'][data-icon-only] {
+  --_pad-inline: var(--spacing-4);
+}
+
+/* Kinds: solid (Filled), on (its text), tone (text on a light fill), strong (the same at hover and focus), soft (light fill), edge (stroke). */
+.al-button[data-kind='primary'] {
+  --_solid: var(--primary-base);
+  --_solid-hover: var(--primary-dark);
+  --_on: var(--static-static-white);
+  --_on-icon: var(--static-static-white);
+  --_tone: var(--primary-base);
+  --_tone-icon: var(--primary-base);
+  --_strong: var(--primary-base);
+  --_strong-icon: var(--primary-base);
+  --_soft: var(--alpha-primary-alpha-10);
+  --_edge: var(--primary-base);
+  --_edge-focus: var(--primary-base);
+  --_lift: var(--_none);
+  --_ring: var(--box-shadow-components-buttons-primary-focus);
+}
+
+.al-button[data-kind='error'] {
+  --_solid: var(--state-error-base);
+  --_solid-hover: var(--red-700);
+  --_on: var(--static-static-white);
+  --_on-icon: var(--static-static-white);
+  --_tone: var(--state-error-base);
+  --_tone-icon: var(--state-error-base);
+  --_strong: var(--state-error-base);
+  --_strong-icon: var(--state-error-base);
+  --_soft: var(--alpha-red-alpha-10);
+  --_edge: var(--state-error-base);
+  --_edge-focus: var(--state-error-base);
+  --_lift: var(--_none);
+  --_ring: var(--box-shadow-components-buttons-error-focus);
+}
+
+.al-button[data-kind='neutral'] {
+  --_solid: var(--bg-surface-800);
+  --_solid-hover: var(--bg-strong-950);
+  --_on: var(--text-white-0);
+  --_on-icon: var(--icon-white-0);
+  --_tone: var(--text-sub-600);
+  --_tone-icon: var(--icon-sub-600);
+  --_strong: var(--text-strong-950);
+  --_strong-icon: var(--icon-strong-950);
+  --_soft: var(--bg-weak-50);
+  --_edge: var(--stroke-soft-200);
+  --_edge-focus: var(--stroke-strong-950);
+  --_lift: var(--box-shadow-regular-shadow-x-small);
+  --_ring: var(--box-shadow-components-buttons-important-focus);
+}
+
+/* Variants: the default set, the hover set (-h) and the focus set (-f). Stroke, Lighter and Ghost share their focus look. */
+.al-button[data-variant] {
+  --_bg-f: var(--bg-white-0);
+  --_fg-f: var(--_strong);
+  --_icon-f: var(--_strong-icon);
+  --_stroke-f: var(--_edge-focus);
+  --_shadow-f: var(--_ring);
+}
+
+.al-button[data-variant='filled'] {
+  --_bg: var(--_solid);
+  --_fg: var(--_on);
+  --_icon: var(--_on-icon);
+  --_stroke: transparent;
+  --_shadow: var(--_none);
+  --_bg-h: var(--_solid-hover);
+  --_fg-h: var(--_on);
+  --_icon-h: var(--_on-icon);
+  --_stroke-h: transparent;
+  --_shadow-h: var(--_none);
+  --_bg-f: var(--_solid);
+  --_fg-f: var(--_on);
+  --_icon-f: var(--_on-icon);
+  --_stroke-f: transparent;
+}
+
+.al-button[data-variant='stroke'] {
+  --_bg: var(--bg-white-0);
+  --_fg: var(--_tone);
+  --_icon: var(--_tone-icon);
+  --_stroke: var(--_edge);
+  --_shadow: var(--_lift);
+  --_bg-h: var(--_soft);
+  --_fg-h: var(--_strong);
+  --_icon-h: var(--_strong-icon);
+  --_stroke-h: transparent;
+  --_shadow-h: var(--_none);
+}
+
+.al-button[data-variant='lighter'] {
+  --_bg: var(--_soft);
+  --_fg: var(--_tone);
+  --_icon: var(--_tone-icon);
+  --_stroke: transparent;
+  --_shadow: var(--_none);
+  --_bg-h: var(--bg-white-0);
+  --_fg-h: var(--_strong);
+  --_icon-h: var(--_strong-icon);
+  --_stroke-h: var(--_edge);
+  --_shadow-h: var(--_lift);
+}
+
+.al-button[data-variant='ghost'] {
+  --_bg: transparent;
+  --_fg: var(--_tone);
+  --_icon: var(--_tone-icon);
+  --_stroke: transparent;
+  --_shadow: var(--_none);
+  --_bg-h: var(--_soft);
+  --_fg-h: var(--_strong);
+  --_icon-h: var(--_strong-icon);
+  --_stroke-h: transparent;
+  --_shadow-h: var(--_none);
+}
+
+/* States. Hover only where there is a pointer that hovers, so a tap never leaves a button looking hovered. */
+@media (hover: hover) {
+  .al-button:hover:not([data-disabled], [data-pending]) {
+    --_bg: var(--_bg-h);
+    --_fg: var(--_fg-h);
+    --_icon: var(--_icon-h);
+    --_stroke: var(--_stroke-h);
+    --_shadow: var(--_shadow-h);
+  }
+}
+
+.al-button[data-preview='hover'] {
+  --_bg: var(--_bg-h);
+  --_fg: var(--_fg-h);
+  --_icon: var(--_icon-h);
+  --_stroke: var(--_stroke-h);
+  --_shadow: var(--_shadow-h);
+}
+
+.al-button:is(:focus-visible, [data-preview='focus']):not([data-disabled]) {
+  --_bg: var(--_bg-f);
+  --_fg: var(--_fg-f);
+  --_icon: var(--_icon-f);
+  --_stroke: var(--_stroke-f);
+  --_shadow: var(--_shadow-f);
+}
+
+.al-button[data-disabled] {
+  --_bg: var(--bg-weak-25);
+  --_fg: var(--text-disabled-300);
+  --_icon: var(--icon-disabled-300);
+  --_stroke: transparent;
+  --_shadow: var(--_none);
+}
+
+/*
+ * Focusable when disabled: Figma draws no focus for a disabled button, so it keeps its disabled colours and adds its
+ * kind's focus ring only (Added beyond Figma, team answer 2026-12-04). data-preview="focus" shows it in a docs picture.
+ */
+.al-button[data-disabled]:is(:focus-visible, [data-preview='focus']) {
+  --_shadow: var(--_ring);
+}
+
+/*
+ * Forced colours drop box-shadow (the stroke and the ring), so an outline in the system colours draws the edge, and a
+ * thicker one the focus (Added beyond Figma: the button can't show its edge or focus there without it, WCAG 2.4.7).
+ */
+@media (forced-colors: active) {
+  .al-button {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
+
+  .al-button:focus-visible {
+    outline-width: var(--spacing-2);
+    outline-offset: 0;
+  }
+}
+
+/*
+ * Pending (Added beyond Figma; team, 2026-12-04: "Spinner + label"). While UI SDK's Button is pending (data-pending), a
+ * spinner shows before the label, in the icon's colour and size (20 px). It takes the leading icon's place when there is
+ * one, so that button keeps its width; a button with no leading icon grows by the spinner and its gap. Icon only and
+ * 2X-Small show the spinner alone, over the icon or label, which go invisible but stay laid out (opacity, not visibility
+ * or display), so those keep their width, and every button keeps its label as its accessible name. It replaces web.css's
+ * 60% fade.
+ *
+ * Timing: the spinner waits 150 ms (web.css's own threshold), so a quick action shows nothing; once shown it stays 300 ms
+ * after the action ends (web.css's fade held as long), so an action that ends just after 150 ms doesn't flash it. Every
+ * change is a step (0 s), never a tween of width. One turn per 800 ms, linear (constant motion); 2.4 s with reduced
+ * motion, a slow turn that still says it's working. No motion token exists in the AlignUI file.
+ */
+.al-button {
+  position: relative;
+}
+
+.al-button[data-pending] {
+  filter: none;
+}
+
+/* At rest: in the row before the label, with no width and its gap cancelled, so the button is exactly as Figma draws it. */
+.al-button-spinner {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 0;
+  block-size: 1.25rem;
+  margin-inline-end: calc(var(--_gap) * -1);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.al-button .al-button-spinner {
+  color: var(--_icon);
+}
+
+.al-button-spinner > svg {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+/* Leaving pending: everything comes back 300 ms after the action ends. */
+.al-button :is(.al-button-spinner, .al-button-label, .al-button-icon) {
+  transition:
+    inline-size 0s linear 0.3s,
+    margin 0s linear 0.3s,
+    opacity 0s linear 0.3s;
+}
+
+/* Entering pending: 150 ms after the press. */
+.al-button[data-pending] :is(.al-button-spinner, .al-button-label, .al-button-icon) {
+  transition:
+    inline-size 0s linear 0.15s,
+    margin 0s linear 0.15s,
+    opacity 0s linear 0.15s;
+}
+
+/* Spinner + label: the spinner opens before the label; a leading icon closes, so the spinner stands in its place. */
+.al-button[data-pending]:not([data-size='2x-small'], [data-icon-only]) .al-button-spinner {
+  inline-size: 1.25rem;
+  margin-inline-end: 0;
+  opacity: 1;
+}
+
+.al-button[data-pending]:not([data-size='2x-small'], [data-icon-only]) .al-button-icon[data-side='leading'] {
+  inline-size: 0;
+  margin-inline-end: calc(var(--_gap) * -1);
+  overflow: hidden;
+  opacity: 0;
+}
+
+/* Icon only and 2X-Small: the spinner alone, centred over the content, which keeps the button's width. */
+.al-button:is([data-size='2x-small'], [data-icon-only]) .al-button-spinner {
+  position: absolute;
+  inset: 0;
+  inline-size: auto;
+  block-size: auto;
+  margin: 0;
+  transition: opacity 0s linear 0.3s;
+}
+
+.al-button[data-pending]:is([data-size='2x-small'], [data-icon-only]) .al-button-spinner {
+  opacity: 1;
+  transition: opacity 0s linear 0.15s;
+}
+
+.al-button[data-pending]:is([data-size='2x-small'], [data-icon-only]) :is(.al-button-label, .al-button-icon) {
+  opacity: 0;
+}
+
+.al-button[data-pending] .al-button-spinner > svg {
+  animation: al-button-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-button[data-pending] .al-button-spinner > svg {
+    animation-duration: 2.4s;
+  }
+}
+
+@keyframes al-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
