@@ -14,10 +14,15 @@ const openAt = (path: string) => {
 }
 const title = () => screen.getByRole('heading', { level: 1 }).textContent
 
-test('renders the home with a UI SDK button', () => {
-  const { container } = openAt('/')
-  expect(screen.getByRole('heading', { name: 'AlignUI' })).toBeTruthy()
-  expect(container.querySelector('[data-slot="button"]')?.textContent).toBe('AlignUI')
+test('opening / or another non-docs address replaces it with the Overview', () => {
+  for (const path of ['/', '/design-systems']) {
+    const length = history.length
+    const { unmount } = openAt(path)
+    expect(location.pathname).toBe('/design-system')
+    expect(title()).toBe('AlignUI design system')
+    expect(history.length).toBe(length)
+    unmount()
+  }
 })
 
 test('/design-system opens the Overview in the docs shell, with its rail of every page', () => {
@@ -128,11 +133,6 @@ test('any other address under /design-system opens Not found in the shell, with 
 test('a malformed section in the address opens the page instead of failing', () => {
   openAt('/design-system/colours#%E0%A4%A')
   expect(title()).toBe('Colours')
-})
-
-test('an address that only starts like the docs is not the docs', () => {
-  openAt('/design-systems')
-  expect(screen.getByRole('heading', { name: 'AlignUI' })).toBeTruthy()
 })
 
 test('a rail link moves in the page: the address, title and marked page change, focus lands on the title, Back returns', async () => {
