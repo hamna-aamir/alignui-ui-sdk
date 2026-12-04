@@ -33,3 +33,5 @@
 - A walk over 5 pages × widths × text sizes runs past Bash's 120 s timeout → start long walks with run_in_background (or timeout 600000) from the start (T-003)
 - A direct link to a row with no heading in it (#token-…) left focus on the page title → let headingOf take the row's own control too, and measure activeElement on every direct link (T-003)
 - A labelled stacked table of short numbers (shadow layers) ran to hundreds of rows at 390 → under the narrow break, put each row's numbers on one wrapped line (T-003)
+- An inventory of a big Figma file (get_local_components per page) overflows the MCP reply → run it in a figwright-run script that writes JSON to spikes; its call() returns parsed objects, not JSON strings (T-007)
+- A build order of components → read which sets each set instances (walk get_node for INSTANCE.mainComponent, as spikes/T-007/check/deps.mjs) and give every holder a Needs line before reporting (T-007)

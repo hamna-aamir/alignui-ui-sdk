@@ -41,6 +41,9 @@ Fill the profile from it (the shape is `<skill>/templates/profile.md`):
   `components.json` on a web stack is `shadcn`; `@react-native-reusables` or
   `@rn-primitives` in an Expo app's `package.json` is `react-native-reusables`;
   a repo with both apps on those is `shadcn + react-native-reusables`; else ask.
+  `ui base` on a shadcn web app: `ui-sdk` when its `package.json` lists
+  `@ui-sdk/react`, else the `base` from `npx shadcn@latest info --json`. Record
+  what is there: init never changes an existing app's base.
 - **Commands** from `package.json` scripts, run through the package manager
   (`pnpm lint`, `npm run typecheck`). A command with no script is `none`. Other
   stacks: the usual one when its tool is there (`flutter test`, `cargo test`).
@@ -66,7 +69,11 @@ be (Mobile app / Website / Web app / Web and mobile app / Something else), then 
 options for that kind, recommended first: mobile Expo / React Native CLI /
 Flutter / Swift; website Next.js / Astro / Vite + React; web app Next.js /
 Vite + React / Remix; web and mobile Next.js + Expo with `ui kit: shadcn +
-react-native-reusables` (Recommended). Commands and folders are `none` until the code exists;
+react-native-reusables` (Recommended). For anything with a web side, also ask the
+base for shadcn's components: **UI SDK (Recommended, beta)**, Vercel's new
+primitives, whose APIs may still change / **Base UI**, shadcn's stable default /
+**Radix**; write it as `ui base:` (Build sets the app up with it at the first
+build). Commands and folders are `none` until the code exists;
 Nova fills them in after the first build (by re-running init's
 step a).
 

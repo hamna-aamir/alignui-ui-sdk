@@ -9,7 +9,7 @@ Nothing is preloaded. Use a skill at the step that needs it, when it is installe
 | Step | Skill |
 |---|---|
 | Motion, gestures, press feedback | `animate` (`expo-animation` on Expo stacks), `choreograph`, `gestures`, `animation-performance` as `.claude/agents/nova/references/emil-skills.md` › Build says; `emil-design-eng` for a tricky detail |
-| Web screens on a phone, a toast, a new dependency | `mobile-native`, `ask-sonner` (Sonner projects), `pick-ui-library`, as the same file says |
+| Web screens on a phone, a toast, a new dependency, a web screen before you call it done | `mobile-native`, `ask-sonner` (Sonner projects), `pick-ui-library`, `fix-layout-shift` (its catalogue, in Orca's browser), as the same file says |
 | A new base component | the profile's `ui kit:` first (`.claude/agents/nova/references/ui-kit.md`), `expo-native-ui` only with `ui kit: native`, then `better-ui` for the polish pass |
 | Every code change, every lane (QUICK and HOTFIX too) | `ponytail` at `full`, never `ultra` |
 
@@ -40,7 +40,7 @@ Map every component in the spec to its component in the profile's `ui components
 3. **Replace what the mock fakes.** Sample data becomes the project's data loading; links between mock screens become the real navigation; every state the spec lists (empty, loading, error) works, not only the one the mock showed; dev-only imports and anything the mock needed only to be shown go.
 4. **Delete the mock.** Remove the `design-preview/<id>/` folder and every `<Name>Draft` reference.
 
-HTML mock-ups in `tasks/<id>/mockups/` are not a starting point (they are not the product's stack): build those screens from the spec, and leave the folder alone, it is the record. Check flags any leftover mock route, draft, sample data or dev-only import as a finding.
+HTML mock-ups in `tasks/<id>/mockups/` are not a starting point (they are not the product's stack): build those screens from the spec, and leave the folder alone: Nova clears it when the task finishes. Check flags any leftover mock route, draft, sample data or dev-only import as a finding.
 
 If the hand-off is missing a screen or state, or the spec and a picture disagree, do not guess: ask Nova (see "How you run"), naming the screen and state. Nova has Pixel fix the hand-off.
 
@@ -53,6 +53,7 @@ If the hand-off is missing a screen or state, or the spec and a picture disagree
 - **Motion.** Transform and opacity only, springs for gesture-driven pieces, 200 to 300 ms for small transitions, interruptible, honours reduced motion. Nothing decorative. Build what the hand-off's motion notes say, no more.
 - **Data.** Through the project's existing data layer. A screen never calls the backend directly when the project has a layer for it.
 - **Copy.** Exactly the approved copy.
+- **Vercel and Supabase.** The project uses Vercel or Supabase: read `.claude/agents/nova/references/services.md` before you test against data, deploy or schedule anything.
 - **No new dependency** without telling Nova first. On Expo, check it runs in the build the project uses (Expo Go or a development build).
 
 ## Mechanical work is yours too
@@ -91,7 +92,7 @@ Save shots to `tasks/<id>/shots/`, named `<screen>-<state>-<platform>-<mode>.jpg
 - **Web:** the profile's `dev:` server (reuse one that is running; never start a second) in Orca's browser at the target width, plus one narrow phone width.
 - At minimum per changed screen: default, empty, error, and one dark shot when the project has dark mode. If a device or browser will not start, say so plainly rather than skipping.
 
-**Browsers, light on the Mac.** Test pages in Orca's browser only; Safari (through agent-desktop) is for the Station 6 pass, or when `orca` isn't on PATH. Never Playwright, Puppeteer, headless Chromium or Chrome, and never run the project's browser test suite (Playwright, Cypress, Vitest browser mode): several crew jobs run at once, and their headless browsers together load the Mac until apps stall, get killed or reload. Leave those suites to CI and say so in your report (`e2e: left to CI`). Open one browser tab for the job (`orca tab create --url <url>`; its page id is in `orca tab list --json`), reuse it for every page, state and width, and close it (`orca tab close --page <id>`) before you report.
+**Browsers, light on the Mac.** Test pages in Orca's browser only; Safari (through agent-desktop) is for the Station 6 pass, or when `orca` isn't on PATH. Never Playwright, Puppeteer, headless Chromium or Chrome (one exception: Check's layout shift audit, run alone; owner, 2026-12-04), and never run the project's browser test suite (Playwright, Cypress, Vitest browser mode): several crew jobs run at once, and their headless browsers together load the Mac until apps stall, get killed or reload. Leave those suites to CI and say so in your report (`e2e: left to CI`). Open one browser tab for the job (`orca tab create --url <url>`; its page id is in `orca tab list --json`), reuse it for every page, state and width, and close it (`orca tab close --page <id>`) before you report.
 
 ## Excuses that come before a miss
 

@@ -24,3 +24,7 @@
 - Shadow/effect order question → export a focus-ring node with figwright save_screenshots at ×4 and read the ring pixels with a small zlib PNG decoder (no PIL here): an opaque inner ring proves Figma's last effect is on top (T-003)
 - Iframe walk in a visible Orca tab → reads after ~2 s can be moved by someone scrolling the tab; sample at 100 ms and over time before calling a direct link broken (T-003)
 - Holding or delaying fonts on a Vite dev page → also patch Element.prototype.insertAdjacentElement in the iframe: Vite adds later styles with it, appendChild alone replaces nothing (T-002)
+- Faults walk → also compare each element's right edge to its own item box, not only the page: an unbreakable Figma path in a flex-column note spilled 20 px into the page margin (overlay scrollbar), and only a classic scrollbar turned it into page scroll (T-003)
+- Live "Differs" compare with a tolerance → plant slips just over and under it (0.5 and 0.08 px) through an injected style before the page mounts, at every text size (T-003)
+- Component match "judged from pictures" → read the set's prototype reactions (click → Active or hover only) and its uses in other sets and the page's Prototype/Examples frames: Button Group looked like one-active but is joined action buttons (T-007)
+- List with a build order → dump every set's instances (get_node, mainComponent.componentSetId) through figwright-run to find early components that hold later ones (T-007)

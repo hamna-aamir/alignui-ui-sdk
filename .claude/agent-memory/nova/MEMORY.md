@@ -1,1 +1,2 @@
 - [Token design gate waived](feedback_token_design_gate.md) — token cards: Nova approves design after QA, no wait for Hamna
+- [No PRD without a go](feedback_no_prd_without_go.md) — new PRDs only when Hamna says so; say it needs one and wait

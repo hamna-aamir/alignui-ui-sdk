@@ -13,9 +13,18 @@ so one design and one hand-off serve both.
 | `native` | Expo with platform-native controls (`expo-native-ui`: SF Symbols, Apple HIG styling); no shared look with a web app |
 | `other: <name>` or `none` | The project's own kit, or none: its `ui components:` folder is the kit |
 
+## The base (`ui base:`)
+
+The primitives under shadcn's web components: `ui-sdk` (Vercel's UI SDK, the default for a new
+project; beta, so its APIs may still change), `base` (Base UI), `radix` or `aria`. With `ui-sdk`:
+load the `ui-sdk` skill, read `rules/ui-sdk.md` in the shadcn skill and the installed docs
+(`node_modules/@ui-sdk/react/docs/`) before using a prop, never memory, and keep `@layer ui-sdk;` the
+first line of the global CSS. It is web only: the Expo app stays on React Native Reusables, same
+tokens. Changing an existing app's base is never part of a task: it is its own task, on request.
+
 ## Setting it up (Build, the first time a project needs it)
 
-- **Web:** `npx shadcn@latest init`, then `npx shadcn@latest add <component>`.
+- **Web:** `npx shadcn@latest init --base <the profile's ui base>` (no `ui base:` line, or `none`: plain `npx shadcn@latest init`), then `npx shadcn@latest add <component>`.
 - **Expo:** a new app starts from `npx @react-native-reusables/cli@latest init` (templates `minimal`,
   `minimal-uniwind`); an existing one follows the manual installation on reactnativereusables.com.
   Components come from `npx @react-native-reusables/cli@latest add <component>` (it runs the shadcn

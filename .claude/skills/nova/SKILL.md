@@ -2,7 +2,7 @@
 name: nova
 description: Commands for Nova, the design-to-code crew (the lead is started with `claude --agent nova`, or `/nova up` in any Orca tab). Use for "/nova init" (first run, or to change the answers), "up" (checks Orca can run the crew's jobs, each in its own tab, and opens Nova in a new tab) and "down", "run" a task, a PRD, a new request (a small, clear change is done at once as a quick job) or the backlog, a "hotfix" with no PRD or design, the "board" (opens the Kanban), "stats" (where the crew's time goes), "pause", "resume" and "revert".
 argument-hint: "[init | up [account] | down | run <id or requirement> | hotfix <change> | board | stats | pause | resume [id | --auto] | revert <id>]"
-version: 2.1.0
+version: 2.2.0
 includes: agents/nova tools/nova-board
 ---
 
@@ -37,6 +37,7 @@ them type the rest through "Other".
 | `hotfix <change>` | **Hotfix** |
 | `board` | **Board** |
 | `stats [--since YYYY-MM-DD]` | **Stats** |
+| `tidy` | **Tidy** |
 | `pause` | **Pause** |
 | `resume [id \| --auto]` | **Resume** |
 | `revert <id>` | **Revert** |
@@ -101,7 +102,9 @@ own session: start it with `claude --agent nova`." and stop.
    still starts: desktop checks are marked not verified until it is ready.
    As Nova (`--check`), with `tool: figma` find the Figma path first (Nova's
    `references/figma.md` › Which path) and add one line, `Figma: figwright` or
-   `Figma: official (open the Figwright plugin in Figma desktop)`; then say
+   `Figma: official (open the Figwright plugin in Figma desktop)`; run
+   `node <skill>/engine/quota.mjs check --daily` and add each line that is not
+   `ok` (Vercel and Supabase usage); then say
    "Ready: tell me what you need."
 
 Running it again only checks again. If Orca can't open the tab, the launcher
@@ -235,6 +238,16 @@ does about it, so you never suggest what is in place:
 
 Change nothing. Compare with an earlier run only when the person asks;
 `--json` gives the figures for that.
+
+## Tidy
+
+Clears what finished tasks left behind: mock-ups, proof files and spike folders
+(a finished task keeps its task file, hand-off and cited pictures). Run
+`node <skill>/engine/clean.mjs sweep project-management/nova --dry`, show its lines and the total,
+and ask "Clear these?". On a yes run it without `--dry`, with `--commit` unless
+the profile says `git: none`. It never touches an open task, a file that was
+never committed, or a `spikes/` folder at the project root: say so when it
+reports one.
 
 ## Pause
 

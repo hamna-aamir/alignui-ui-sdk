@@ -15,3 +15,8 @@
 - a copy hook whose effect listens for selectionchange → it must read the latest status (setState updater), else a second refused copy loses its note; use it twice on two different rows (T-002)
 - `orca viewport` set before `orca goto` doesn't hold (innerWidth stayed 952) → goto first, then viewport, and assert innerWidth in every walk row (T-002)
 - sizing a fallback face with fontTools → pangram advance widths read ~0.5% high against the browser; scale by a face already measured in the browser (factor 0.995 here), then measure the new one (T-002)
+- a long walk in one `orca eval` → runtime_timeout; start it async (window.__walk = result) and poll with short evals; `orca viewport` also resets on every reload (T-003)
+- trusting the design job's "0 inner scrollers" walk → walk again after the move; a 96 px sample beside a stacked-cell label overflowed at 320@200% (T-003)
+- comparing a measured box (getBoundingClientRect) to a token's px → round to 0.1 px, a fresh tab can read 3.99 for 4 (T-003)
+- a walk that reads scrollWidth - innerWidth → negative is the scrollbar, not a fault; test > 0 (T-003)
+- a walk that checks only the page box → also check each flagged/quoted note against its own item; a note with Figma paths spilled 20 px into the margin at 320@200 (T-003)

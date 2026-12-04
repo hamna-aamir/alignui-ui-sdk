@@ -55,7 +55,7 @@ test("each role keeps its own few things", () => {
   assert.deepEqual(profile("scout").plugins, []);
   assert.deepEqual(profile("pixel").plugins, ["figma", "frontend-design", "impeccable"]);
   assert.deepEqual(profile("check").skills, ["orca-cli", "orchestration", "agent-desktop", "impeccable", "better-ui", "ponytail-review",
-    "review-animations", "break-ui", "animation-performance", "improve-animations"]);
+    "review-animations", "break-ui", "animation-performance", "improve-animations", "fix-layout-shift"]);
   assert.deepEqual(profile("check").plugins, ["figma", "impeccable"]); // no frontend-design: Check judges, Pixel makes
   assert.ok(profile("pixel").skills.includes("design-taste-frontend") && profile("pixel").plugins.includes("frontend-design"));
   assert.deepEqual(profile("build").mcp, ["graft"]);
@@ -86,6 +86,9 @@ test("Emil Kowalski's skills go to the roles references/emil-skills.md names", (
     for (const role of ROLES) assert.ok(!profile(role).skills.includes(n), `${role} ${n}`);
   }
   assert.ok(has("nova", "learn-taste"));
+  // layout shift: Build looks for it, Check judges it; ask-emil (a signpost for people) and write-swift stay on the shelf
+  assert.ok(has("build", "fix-layout-shift") && has("check", "fix-layout-shift"));
+  for (const n of ["ask-emil", "write-swift"]) for (const role of ROLES) assert.ok(!profile(role).skills.includes(n), `${role} ${n}`);
   assert.deepEqual(profile("note").skills, ["orca-cli", "orchestration"]);
   assert.ok(!profile("check").skills.includes("animate") && !profile("build").skills.includes("review-animations")); // Check judges, Build makes
   // every name here is a skill on the shelf and in the reference file
@@ -266,12 +269,12 @@ test("Pixel's direction skills and Build's native look follow the project", (t) 
   // unknown project: nothing dropped
   assert.ok(profile("pixel").skills.includes("design-taste-frontend") && profile("pixel").plugins.includes("frontend-design"));
   assert.ok(profile("build").skills.includes("expo-native-ui"));
-  assert.deepEqual(readProject(s.root), { designMd: false, kind: undefined, uiKit: undefined });
+  assert.deepEqual(readProject(s.root), { designMd: false, kind: undefined, uiKit: undefined, uiBase: undefined });
   writeFileSync(path.join(s.root, "project-management", "nova", "profile.md"),
     ["# Nova profile", "kind: mobile", "ui kit: shadcn + react-native-reusables", ""].join("\n"));
   writeFileSync(path.join(s.root, "DESIGN.md"), "# Design\n");
   const project = readProject(s.root);
-  assert.deepEqual(project, { designMd: true, kind: "mobile", uiKit: "shadcn + react-native-reusables" });
+  assert.deepEqual(project, { designMd: true, kind: "mobile", uiKit: "shadcn + react-native-reusables", uiBase: undefined });
   assert.ok(!profile("pixel", project).skills.includes("design-taste-frontend")); // not a web project
   assert.ok(!profile("pixel", project).plugins.includes("frontend-design")); // DESIGN.md sets the direction
   assert.ok(profile("pixel", project).plugins.includes("impeccable"));
@@ -280,5 +283,29 @@ test("Pixel's direction skills and Build's native look follow the project", (t) 
   assert.ok(profile("pixel", { kind: "web" }).skills.includes("design-taste-frontend"));
   // a template placeholder counts as unset
   writeFileSync(path.join(s.root, "project-management", "nova", "profile.md"), "kind: <mobile | web>\nui kit: <shadcn | native>\n");
-  assert.deepEqual({ ...readProject(s.root), designMd: undefined }, { designMd: undefined, kind: undefined, uiKit: undefined });
+  assert.deepEqual({ ...readProject(s.root), designMd: undefined }, { designMd: undefined, kind: undefined, uiKit: undefined, uiBase: undefined });
+});
+
+test("ui base: ui-sdk gives Pixel, Build and Check the ui-sdk skill; no line changes nothing", (t) => {
+  const s = setup(t);
+  const file = path.join(s.root, "project-management", "nova", "profile.md");
+  writeFileSync(file, "ui kit: shadcn + react-native-reusables\nui base: ui-sdk\n");
+  assert.equal(readProject(s.root).uiBase, "ui-sdk");
+  writeFileSync(file, "ui kit: shadcn\nui base: <ui-sdk | base | radix | aria | none>\n");
+  assert.equal(readProject(s.root).uiBase, undefined);
+  for (const r of ["pixel", "build", "check"]) assert.ok(profile(r, { uiKit: "shadcn", uiBase: "ui-sdk" }).skills.includes("ui-sdk"), r);
+  for (const r of ["nova", "scout", "note"]) assert.ok(!profile(r, { uiKit: "shadcn", uiBase: "ui-sdk" }).skills.includes("ui-sdk"), r);
+  for (const r of ["pixel", "build", "check"]) assert.ok(!profile(r, { uiKit: "shadcn", uiBase: "base" }).skills.includes("ui-sdk"), r);
+  // an existing project, with no ui base line, starts every member exactly as before
+  for (const r of ROLES)
+    assert.deepEqual(profile(r, { uiKit: "shadcn" }).skills.filter((n) => n !== "shadcn"), profile(r, {}).skills.filter((n) => n !== "expo-native-ui"), r);
+});
+
+test("a shadcn kit keeps the shadcn skill for Pixel, Build and Check", () => {
+  for (const r of ["pixel", "build", "check"]) {
+    assert.ok(profile(r, { uiKit: "shadcn" }).skills.includes("shadcn"), r);
+    assert.ok(profile(r, { uiKit: "shadcn + react-native-reusables" }).skills.includes("shadcn"), r);
+    assert.ok(!profile(r, { uiKit: "native" }).skills.includes("shadcn") && !profile(r).skills.includes("shadcn"), r);
+  }
+  assert.ok(!profile("nova", { uiKit: "shadcn" }).skills.includes("shadcn"));
 });

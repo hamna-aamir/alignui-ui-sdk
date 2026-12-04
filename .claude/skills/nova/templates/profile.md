@@ -16,6 +16,7 @@ language: <typescript | ...>
 package manager: <npm | pnpm | yarn | bun | ...>
 docs: <versioned docs URL(s) Scout should prefer>
 ui kit: <shadcn + react-native-reusables | shadcn | react-native-reusables | native | other: <name> | none>
+ui base: <ui-sdk | base | radix | aria | none>
 
 ## Commands
 dev: <cmd or none>
@@ -47,6 +48,7 @@ build jobs: three
 skills scope: <global | project>
 dispatch: <orca | subagents>
 hosting: <the hosted board's URL, or none>
+usage limits: warn 60, stop 80
 keep nova: <optional, one line per member: plugins, MCP servers, global skills or connectors it starts with>
 
 <!-- approval gates: design = a teammate approves each design before it is built. Team review of the
@@ -56,6 +58,8 @@ keep nova: <optional, one line per member: plugins, MCP servers, global skills o
      kept for people) and Nova starts no official-path Figma job with fewer than floor left; a crew job asks Nova
      before more than job official calls.
      ui kit: the component kit, and for web plus phones one set of tokens on both: agents/nova/references/ui-kit.md.
+     ui base: the primitives under shadcn's web components (the same file); none without shadcn.
+     usage limits: the share of the Vercel and Supabase plans at which Nova warns and stops (agents/nova/references/services.md).
      shots: how Build and Check prove a screen. full = a picture of every state; one = one picture per
      changed screen, the rest checked as text (the page's structure, exact values, faults); none = text only.
      Pixel's design pictures are taken in every mode. No line means full.

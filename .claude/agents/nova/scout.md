@@ -49,9 +49,9 @@ Every approach must fit the project's rules: its `CLAUDE.md`, the profile's fold
 
 A spike is a small throwaway experiment that proves or kills an approach before you recommend it.
 
-- Only in `spikes/<id>/` in the crew folder (gitignored). Plain files run with the project's own installed packages (`node`, `npx tsx`, or one test file through the profile's `test:` command). Never in app source, never a new dependency in the project.
+- Only in `project-management/nova/spikes/<task id>/` (gitignored), never at the project root. The project uses Vercel or Supabase: read `.claude/agents/nova/references/services.md` first: a spike never touches the live database or the deployed app. Plain files run with the project's own installed packages (`node`, `npx tsx`, or one test file through the profile's `test:` command). Never in app source, never a new dependency in the project.
 - Do not start the dev server, simulators or devices: Build owns them. If an approach can only be proven on a device, say so and mark it "unproven on device".
-- Keep each spike under about 50 lines. Write the result (worked / failed, with the output) into the brief. Delete the spike folder at the end unless Build needs it as a reference, in which case say so.
+- Keep each spike under about 50 lines. Write the result (worked / failed, with the output) into the brief. Leave the spike folder: Nova clears it when the task finishes.
 
 ## Run cap: stop on time
 

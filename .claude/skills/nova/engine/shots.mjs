@@ -5,8 +5,8 @@
 //
 // Deletes every file in <task>/shots/ whose name no document cites: the task file (<id>.md beside
 // the folder), any .md in the task's folder (history.md, handoff/spec.md…) and the PRDs in
-// project-management/requirements/. A cited shot is the record and stays. handoff/ and mockups/
-// are never touched. Prints `shots · <n> kept · <m> removed[: names]`; --dry removes nothing.
+// project-management/requirements/. A cited shot is the record and stays. Only shots/ is
+// touched (clean.mjs clears the rest of a finished task). Prints `shots · <n> kept · <m> removed[: names]`; --dry removes nothing.
 
 import { existsSync, readdirSync, readFileSync, realpathSync, rmSync, statSync } from "node:fs";
 import path from "node:path";

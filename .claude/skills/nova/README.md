@@ -16,6 +16,8 @@ The `/nova` commands that set up, start, steer and stop the Nova crew, and open 
 4. **Board**: opens the Kanban in Orca's browser, and prints a summary
 5. **Stats**: where the crew's time goes in this project (how often first reviews fail, rework rounds, job time per member, the waits between jobs, tokens a task), split by whether the work had a pre-check, so you can see whether a release made it faster
 6. **Pause, resume, revert**: halt everything, pick it back up, undo a task's code
+7. **Tidy**: clears the mock-ups, proof files and spikes that finished tasks left behind, after showing you the list and its size
+8. **Usage watch**: at Up, Nova reads how much of the Vercel plan is used and whether the Supabase project is up, and tells you when a limit is near
 
 ## How to Use
 

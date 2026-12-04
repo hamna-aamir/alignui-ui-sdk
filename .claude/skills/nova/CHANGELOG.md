@@ -2,6 +2,35 @@
 
 What changed in each release of `nova`, newest first. Versions follow [Semantic Versioning](https://semver.org/); each release is tagged `nova-vX.Y.Z` in the stack.
 
+## 2.2.0 - 2026-12-04
+
+**Finished tasks clean up after themselves, Nova watches your Vercel and Supabase accounts and stops before a limit, the crew looks for layout shift, and new web projects start on shadcn's UI SDK base.**
+
+Get it with `aistack update` (or the `Nova 2.1.0 → 2.2.0` row in the app), then restart Nova. Run `/nova tidy` once in each project to clear what older tasks left behind; it shows the list and asks first.
+
+### Added
+
+- **Clean-up at Finish.** When a task is done, `clean.mjs` deletes its mock-ups, proof files and spike folder and commits just those deletions. The task file, its history, the hand-off, the saved Figma reads and every picture a document cites stay. It deletes only what git can give back: a file that was never committed, is ignored or has changed since is left and named. It works on one task folder only and refuses anything else. The task file's Log says which commit still has what was cleared. Nothing is cleared while a task is open.
+- **`/nova tidy`** does the same for tasks finished before this release: it lists what would go with sizes, and clears only after a yes.
+- **A usage watch for Vercel and Supabase.** `quota.mjs check` reads the period's Vercel usage against the Hobby plan's included amounts, and whether the Supabase project is up. Nova runs it at Up (once a day) and before a deploy or a database job: from 60% it tells you, from 80% (or a blocked account, or a paused project) it stops those jobs and asks. Change the two numbers with `usage limits: warn 60, stop 80` in the profile. When it can't read a number it says so and asks; it never guesses and never starts a login.
+- **Rules for spending little** (`references/services.md`), read in projects that use either service: no tests against the live database, nothing left running, one deploy per round, measuring on the local server, no open-ended loops.
+- **Layout shift.** In web projects Build and Check look for content that jumps while a page loads or after a click, using Emil Kowalski's `fix-layout-shift` catalogue in Orca's browser. Ask Nova to "audit layout shift" for the full recorded run: one Check job, run alone, that proposes a card per shift.
+- **UI SDK.** `/nova init` asks the base for shadcn's components in a new web project and recommends [UI SDK](https://ui-sdk.dev) (beta). It is recorded as `ui base:` in the profile, and Pixel, Build and Check then load Vercel's `ui-sdk` skill. Phones stay on React Native Reusables with the same tokens.
+
+### Changed
+
+- **Spikes live in one place.** Every member's scratch code goes only in `project-management/nova/spikes/<task id>/`, never at the project root, and stays there until the task finishes.
+- **Mock-ups are no longer kept for ever.** After Finish a task's mock-ups are in git history, not in the folder.
+- **Existing projects keep their UI base.** Nova reads it from the project and never changes it; moving a project to UI SDK is its own task, on request.
+- **One exception to the browser rule.** The layout shift audit may use headless Chrome through Playwright, installed in the task's spike folder. Every other job still tests in Orca's browser and Safari only.
+- Emil Kowalski's `pick-ui-library` and `gestures` now point to Base UI's Drawer instead of Vaul.
+- `AGENT.md`'s line budget goes from 960 to 975 for the usage watch and the clean-up.
+
+### Good to know
+
+- Supabase gives scripts no usage numbers, only whether a project is up. Its figures are on the dashboard (Organization › Usage), so there the rules are the protection.
+- The Vercel percentages are for Hobby teams; on other plans the line is `ok vercel plan <name>`.
+
 ## 2.1.0 - 2026-11-29
 
 **Fewer review jobs and lighter starts: Nova checks a notes-only rework itself instead of sending it back to Check, a Figma design re-check no longer runs the code checks, each job reads only the part of its instructions it needs, and `build jobs: one` in the profile tries a build as a single job.**

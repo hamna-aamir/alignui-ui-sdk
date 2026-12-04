@@ -17,7 +17,7 @@ const skill = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const crew = path.join(skill, "..", "..", "agents", "nova");
 
 const BUDGET = {
-  [path.join(crew, "AGENT.md")]: 960, // 1100 until the Figma, desktop and setup-problem rules moved to references/
+  [path.join(crew, "AGENT.md")]: 975, // 960 until the clean-up at Finish and the Vercel and Supabase watch (2.2.0)
   [path.join(crew, "build.md")]: 120, // 275 until everything but quick jobs and the commit moved to references/build-full.md
   [path.join(crew, "check.md")]: 160, // 175 until station 6 moved to references/check-build.md
   [path.join(crew, "pixel.md")]: 225, // 260 until the Figma rules moved to references/pixel-figma.md
@@ -30,6 +30,8 @@ const BUDGET = {
   [path.join(crew, "references", "desktop.md")]: 50,
   [path.join(crew, "references", "setup-problems.md")]: 45,
   [path.join(crew, "references", "ui-kit.md")]: 55,
+  [path.join(crew, "references", "services.md")]: 45,
+  [path.join(crew, "references", "ui-sdk-proof.md")]: 45,
   [path.join(crew, "references", "build-full.md")]: 175,
   [path.join(crew, "references", "check-build.md")]: 30,
   [path.join(crew, "references", "pixel-figma.md")]: 50,

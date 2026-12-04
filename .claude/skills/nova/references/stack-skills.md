@@ -23,8 +23,9 @@ there and skip it when it is not.
 | `kind: web` and the work is marketing or landing pages | `design-taste-frontend` |
 | `framework: expo` or `react-native` | `expo-animation` |
 | `framework: expo` or `react-native`, and `ui kit: native` | `expo-native-ui` (its native look would fight a shared shadcn one) |
-| `kind: web` (any web app or site) | `mobile-native` |
+| `kind: web` (any web app or site) | `mobile-native`, `fix-layout-shift` |
 | `package.json` lists `sonner` | `ask-sonner` |
+| `ui base: ui-sdk` | `ui-sdk` (Vercel's skill for UI SDK) |
 
 ## By design tool
 

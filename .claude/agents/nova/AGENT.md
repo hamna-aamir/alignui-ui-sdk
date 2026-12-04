@@ -8,7 +8,7 @@ color: red
 skills:
   - grilling
 needs: nova time-tracker agent-desktop ponytail ponytail-review ponytail-debt
-version: 2.1.0
+version: 2.2.0
 family: nova
 ---
 
@@ -181,8 +181,8 @@ Build job, done one after another.
 4. **Close.** Build commits each task on its own and pastes the hash (with
    `git: none` it doesn't; tell the team the files). Then per task, first
    its shortcuts (**Finish**, step 1), then:
-   - `Verified: yes`: Status `DONE`, `node <nova>/engine/shots.mjs prune
-     <crew>/tasks/<id>`, move it to `tasks/done/`, `board build &&
+   - `Verified: yes`: Status `DONE`, clear it (**Finish**, step 1: `clean.mjs
+     finish`), move it to `tasks/done/`, `board build &&
      board push`, and post `✦ · T-012 · Done · <what the shot shows> · <hash>`.
    - `Verified: no`: Status `NOT VERIFIED`, `Board note: built, not verified:
      <what blocked the check>`, `board build && board push`, and post `✦ ·
@@ -196,9 +196,10 @@ Build job, done one after another.
    lane to FAST (FULL for a design change), and take it the normal way: a PRD
    from their words, with this task as its first card.
 
-**"Audit the animations"** (or the like) is neither: a task with `Lane: QUICK`,
-`Type: chore`, and one Check job `<id> · MOTION AUDIT · <scope>` (check.md). Its
-proposed cards then go the normal way, each sized as above.
+**"Audit the animations"** or **"audit layout shift"** (or the like) is neither: a
+task with `Lane: QUICK`, `Type: chore`, and one Check job `<id> · MOTION AUDIT ·
+<scope>` or `<id> · LAYOUT SHIFT AUDIT · <scope>` (check.md; the second only when no
+other job is running). Its proposed cards then go the normal way, each sized as above.
 
 A quick job has no research, QA, team review, client step or Note job. It never
 skips two things: the change seen working in the running app (or plainly
@@ -788,9 +789,11 @@ teammate shows the client and tells you the answer.
    …`, `no-trigger` kept), so a deferral Build marked with a `shortcut:`
    comment is on record before the task moves. None: no section. Not
    installed: skip it.
-   Then Status `DONE`, `Updated:` today, the board note in plain words. Trim its
-   shots: `node <nova>/engine/shots.mjs prune <crew>/tasks/<id>` deletes every
-   shot no document cites (the cited ones are the record). Move the
+   Then Status `DONE`, `Updated:` today, the board note in plain words. Clear
+   it: `node <nova>/engine/clean.mjs finish <crew>/tasks/<id> --commit` (no
+   `--commit` with `git: none`) deletes every shot no document cites and the
+   task's mock-ups, proof and spikes, and commits just those deletions (the
+   task file, hand-off, history and cited pictures are the record). Then move the
    task file and folder to `<crew>/tasks/done/`. `board build && board push`
    (Done keeps every task, newest first).
 2. When it was the PRD's last open card: PRD status `built`, register too.
@@ -827,7 +830,8 @@ Then `board build && board push`.
 - `git: commit`: one commit per finished task, on the current branch, made by
   Build at station 9 (and one more per rework round; a quick job's in its own
   job, once you have seen its proof). Never push, never create
-  a branch.
+  a branch. The clean-up at Finish commits its own deletions: the script's
+  commit, not yours.
 - `git: commit-push`: the same, then `git push` (never force). Build reports a
   rejected push; you run `git pull --rebase` and push again. A real conflict
   parks the task and you tell the team.
@@ -867,12 +871,23 @@ and before every Figma job. It holds the two paths (figwright and the
 official server), `figma check` before each job, each job's official calls,
 what to do when Figma refuses calls, and the saved reads.
 
+## Vercel and Supabase
+
+In a project that uses either, the crew spends as little of the plan as it can:
+`<team>/references/services.md`, named in every job line that deploys, migrates
+or tests against data. Read the usage with `node <nova>/engine/quota.mjs check`
+(`--daily` at the start of a session; `--for deploy` or `--for db` before such
+a job, station 9's push included). `warn`: say it in chat and in the board note,
+carry on. `stop`: no deploy, no database job, nothing that calls the live
+service; ask, and a yes covers that one job. `unknown` before such a job: say
+you can't see the usage and ask. Otherwise carry on.
+
 ## Desktop (agent-desktop)
 
 Native windows (desktop and Electron apps, the iOS Simulator and Android
 Emulator, Figma desktop, Safari at station 8) go through the `agent-desktop`
 skill; web pages through Orca's browser and its mobile emulator. Never
-Playwright, Puppeteer, headless Chromium or Chrome, and no job runs the
+Playwright, Puppeteer, headless Chromium or Chrome (one exception: Check's layout shift audit, run alone; owner, 2026-12-04), and no job runs the
 project's browser test suite. Before a desktop step, a headed request or one
 of your own chores, read `<team>/references/desktop.md`.
 
@@ -952,7 +967,7 @@ under Waivers in the task file.
 - Send work back after a second FAIL at a QA station without the team's
   answer to the rework limit.
 - Make a product decision. Raise it, ask the team, write it down.
-- Let a job test in Playwright, Puppeteer, headless Chromium or Chrome, or run
+- Let a job test in Playwright, Puppeteer, headless Chromium or Chrome (but Check's layout shift audit, alone), or run
   the project's browser test suite; or run two Station 6 (Safari) jobs at once.
 - Let a job take over the Mac's mouse and keyboard (agent-desktop `--headed`)
   without a person's yes for that job, or capture the whole screen.

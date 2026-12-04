@@ -20,6 +20,7 @@
 //   build              the skills build.md names (better-ui, emil-design-eng, expo-animation,
 //                      ponytail, expo-native-ui unless the profile's `ui kit:` is another kit) and
 //                      graft (skill, MCP server and hooks)
+//   pixel, build, check   shadcn with a shadcn `ui kit:`, ui-sdk with `ui base: ui-sdk`
 //   pixel, build, check, scout, nova   Emil Kowalski's skills, as references/emil-skills.md
 //                      in agents/nova hands them out (EMIL below)
 //   nova               grilling (its agent file preloads it), ponytail-debt (Finish), a global
@@ -78,8 +79,8 @@ const DESIGN_SKILLS = ["better-ui", "emil-design-eng", "impeccable"];
 const EMIL = {
   pixel: ["apple-design", "choreograph", "prototype", "pick-ui-library"],
   build: ["animate", "choreograph", "gestures", "mobile-native", "animation-performance", "apple-design",
-    "pick-ui-library", "ask-sonner"],
-  check: ["review-animations", "break-ui", "animation-performance", "improve-animations"],
+    "pick-ui-library", "ask-sonner", "fix-layout-shift"],
+  check: ["review-animations", "break-ui", "animation-performance", "improve-animations", "fix-layout-shift"],
   scout: ["pick-ui-library"],
   nova: ["learn-taste"],
 };
@@ -113,6 +114,12 @@ export function profile(role, project = {}) {
     p.mcp.push("graft");
   }
   if (role === "check") p.skills.push("ponytail-review");
+  // the project's UI kit: shadcn's own skill when a member has it globally, and Vercel's ui-sdk
+  // skill when the kit's base is UI SDK (the profile's `ui base:`, references/ui-kit.md)
+  if (["pixel", "build", "check"].includes(role)) {
+    if (project.uiKit?.includes("shadcn")) p.skills.push("shadcn");
+    if (project.uiBase === "ui-sdk") p.skills.push("ui-sdk");
+  }
   if (role === "nova") {
     p.skills.push("grilling", "ponytail-debt", "time-tracker"); // a global time-tracker: aistack then leaves it out of the project
     p.statusLine = true;
@@ -175,8 +182,8 @@ export function leanSettings(user, role, extra = {}) {
   return { ...s, ...extra };
 }
 
-// What decides a member's optional skills: a DESIGN.md at the root, and the profile's `kind:` and
-// `ui kit:` (a template placeholder counts as unset).
+// What decides a member's optional skills: a DESIGN.md at the root, and the profile's `kind:`,
+// `ui kit:` and `ui base:` (a template placeholder counts as unset).
 export function readProject(root) {
   let text = "";
   try {
@@ -186,7 +193,7 @@ export function readProject(root) {
     const v = text.match(new RegExp(`^${key}\\s*:\\s*(.*)$`, "im"))?.[1].trim().toLowerCase();
     return v && !v.startsWith("<") ? v : undefined;
   };
-  return { designMd: existsSync(path.join(root, "DESIGN.md")), kind: line("kind"), uiKit: line("ui kit") };
+  return { designMd: existsSync(path.join(root, "DESIGN.md")), kind: line("kind"), uiKit: line("ui kit"), uiBase: line("ui base") };
 }
 
 // The profile's `keep <member>: <names>` lines, as { member: [names] }. A missing profile, `none`

@@ -15,6 +15,7 @@ language: typescript
 package manager: pnpm
 docs: https://vite.dev/guide/ · https://react.dev/reference/react · node_modules/@ui-sdk/react/docs/llms.txt (https://ui-sdk.dev/docs)
 ui kit: other: ui-sdk
+ui base: ui-sdk
 
 ## Commands
 dev: pnpm dev

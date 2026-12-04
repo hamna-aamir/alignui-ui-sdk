@@ -8,7 +8,7 @@ before the first use): desktop and Electron apps, the iOS Simulator and
 Android Emulator for native builds, Figma desktop when the Figma tools can't,
 and Safari for the browser pass at station 8. Web pages are otherwise tested
 in Orca's browser, and web or responsive views in Orca's mobile emulator:
-never Playwright, Puppeteer, headless Chromium or Chrome, and no job runs the
+never Playwright, Puppeteer, headless Chromium or Chrome (one exception: Check's layout shift audit, run alone; owner, 2026-12-04), and no job runs the
 project's browser test suite (several jobs run at once, and their headless
 browsers together load the Mac until apps stall, get killed or reload; those
 suites are for CI). Each job opens one Orca browser tab and closes it before
