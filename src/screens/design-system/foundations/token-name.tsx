@@ -2,9 +2,9 @@ import { useRef, type ReactNode } from 'react'
 import type { Copy } from './use-copy.ts'
 
 /*
- * T-003 draft: the copyable token name every foundation page row starts with, as on Colours (shows --name, copies
+ * The copyable token name every foundation page row starts with, as on Colours (shows --name, copies
  * var(--name)) and Typography (couldn't copy → the name is selected, a note until the selection moves or Esc).
- * Build: Colours, Typography and these pages each carry a copy of this; it could become one part in docs-parts.tsx.
+ * Colours, Typography and these pages each carry a copy of this; it could become one part in docs-parts.tsx.
  */
 
 

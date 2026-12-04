@@ -19,6 +19,11 @@ components, then screens made from them (`rules/design-system-first.md`).
 | What | Where |
 |---|---|
 | Colour tokens | `src/theme/colors.css` |
+| Spacing tokens | `src/theme/spacing.css` |
+| Radius tokens | `src/theme/radius.css` |
+| Shadow tokens | `src/theme/shadows.css` |
+| Gradient tokens | `src/theme/gradients.css` |
+| Layout grid tokens | `src/theme/layout-grids.css` |
 | Components | `src/components/ui` (AlignUI components on UI SDK) |
 | Screens | `src/screens` |
 | The docs site | `src/screens/design-system` (the shell, its pages, and one page registry, `docs-pages.ts`) |
@@ -40,9 +45,24 @@ AlignUI tokens replace its defaults, its components keep UI SDK's own look.
   `<html>` pick the values: `data-mode` (light, dark), `data-neutral` (gray,
   slate) and `data-theme` (blue, purple, orange, green). Dark mode is the same
   tokens under `data-mode="dark"`, so no rule is written twice for it.
-- **Spacing, radius and shadow** use UI SDK's variables (`--ui-spacing`,
-  `--ui-radius`) and the shadow colour tokens until AlignUI's own spacing,
-  radius and shadow tokens land; then they move to those, in one change.
+- **Spacing, radius, shadows, gradients and layout grids** follow the same
+  rule: `--` plus the Figma path, lower-cased, `/` and spaces turned into `-`
+  (`spacing-8` is `--spacing-8`). Effect, paint and grid styles take a kind
+  prefix, since their Figma names carry none: `--box-shadow-` (effect styles),
+  `--gradient-` (paint styles) and `--grid-<name>-{columns,gutter,column-width,offset,sidebar-width}`
+  (grid styles; Topbar has `-margin` in place of `-offset`). In style names,
+  brackets are dropped, `&` becomes `and`, and ` (1440)` is dropped.
+- **Units.** Spacing and radius are in `rem` (`--radius-full` stays `999px`),
+  so they grow with the reader's text size; shadows are in `px`, as Figma
+  draws them.
+- **Layer order.** Shadow and gradient lists are Figma's reversed (top layer
+  first, the order CSS draws them). A layer bound to a Figma colour variable
+  uses that colour token, so it follows the mode and the theme; a plain colour
+  stays the same in both modes. Hidden Figma layers are left out.
+- **Spacing, radius and shadow on screens** use UI SDK's variables
+  (`--ui-spacing`, `--ui-radius`) and the shadow colour tokens until UI SDK is
+  wired to AlignUI's own tokens; then they move to those, in one change. The
+  AlignUI tokens already exist in the files above.
 - No hex, `rgb()` or hand-written pixel size on a screen where a token
   exists. A value with no token is a token to add first.
 

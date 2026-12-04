@@ -1,4 +1,4 @@
-/** The foundation pages' sections, for the docs shell's On this page list and search (T-003 draft). */
+/** The foundation pages' sections, for the docs shell's On this page list and search. */
 import { GRIDS } from './figma-tokens.ts'
 
 export const SPACING_OUTLINE = [

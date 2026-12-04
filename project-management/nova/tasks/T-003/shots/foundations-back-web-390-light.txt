@@ -1,0 +1,5 @@
+T-003 · Back with each overlay open · 390 mobile, the real site (the shell's overlays; these pages add none)
+/design-system/radius, Menu open (orca click) → link Shadows in the Menu → /design-system/shadows, Menu closed
+Menu open on Shadows → history.back() → /design-system/radius, Menu closed (the layer closes with the page it was over, as route.ts useOnBack says)
+On this page open on Radius → history.back() → /design-system/spacing, layer closed, h1 Spacing
+Second visits (rail, no reload): shadows 27 / gradients 17 / layout-grids 19 / radius 12 / spacing 13 / shadows 27 copy buttons, 0 differs, no sideways scroll, focus on each h1

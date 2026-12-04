@@ -1,5 +1,5 @@
 /*
- * AlignUI radius tokens (T-003 draft, goes to src/theme). Values are the AlignUI Figma file's, as they are;
+ * AlignUI radius tokens. Values are the AlignUI Figma file's, as they are;
  * generated from the Figma read by project-management/nova/tasks/T-003/spikes/gen.mjs.
  * rem like spacing, so corners keep their proportion at larger text; radius-full stays 999 px, a cap.
  */

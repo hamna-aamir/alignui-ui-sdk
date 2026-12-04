@@ -1,5 +1,5 @@
 /*
- * The Spacing, Radius, Shadows, Gradients and Layout grids pages (T-003 draft). Page and section metrics come from
+ * The Spacing, Radius, Shadows, Gradients and Layout grids pages. Page and section metrics come from
  * docs-page.css, like every docs page; page text uses the docs roles. Page spacing stays on --s (UI SDK's 4 px step),
  * as on Colours and Typography; only the samples use the tokens they show.
  */
@@ -81,6 +81,11 @@
 .fp-flag b {
   color: var(--text-strong-950);
   font-weight: 500;
+}
+
+/* The note quotes Figma paths with no break point; let them wrap inside the item (no sideways scroll at 320@200%). */
+.fp-flag span {
+  overflow-wrap: anywhere;
 }
 
 .fp-value {
@@ -370,6 +375,21 @@
 
   .fp-page .fp-layers[data-stack] td[data-label='Type']::before {
     content: none;
+  }
+
+  /* A spacing bar keeps its true length: when it is wider than the room beside its label (320 px at 200% text), it goes under it. */
+  .fp-page .dp-table[data-stack] td:has(> .fp-bar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+  }
+
+  .fp-page .dp-table[data-stack] td:has(> .fp-bar)::before {
+    flex: 0 0 calc(var(--s) * 16);
+  }
+
+  .fp-page .fp-bar {
+    flex-shrink: 0;
   }
 }
 

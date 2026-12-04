@@ -1,0 +1,10 @@
+CHECK · T-003 · Back on the foundation pages, 390 mobile, 2026-12-04
+
+Behaviour (bridge):
+snapshot /design-system/spacing and /shadows → Menu (drawer) open false, Search docs (dialog) open false, On this page (popover) open false; the five pages add no UI SDK component (copy buttons are plain buttons)
+act Menu setOpen true → {"path":"/design-system/shadows","open":["Search docs:false","Mode:undefined","Neutral:false","Theme:false","On this page:false"]} ; Back → {"path":"/design-system/spacing","open":["Search docs:false","Mode:undefined","Neutral:false","Theme:false","On this page Spacing tokens:false"]}
+act Search docs setOpen true → {"path":"/design-system/shadows","open":["Search the docs:true","Search pages and sections:undefined","Mode:undefined","Neutral:false","Theme:false","On this page:false"]} ; Back → {"path":"/design-system/spacing","open":["Search docs:false","Mode:undefined","Neutral:false","Theme:false","On this page Spacing tokens:false","Search pages and sections:undefined"]}
+act On this page setOpen true → {"path":"/design-system/shadows","open":["Search docs:false","Mode:undefined","Neutral:false","Theme:false","On this page:true"]} ; Back → {"path":"/design-system/spacing","open":["Search docs:false","Mode:undefined","Neutral:false","Theme:false","On this page Spacing tokens:false"]}
+dev: window.__uiAgent object · production build (vite build to a scratch dir): __uiAgent absent
+
+Walked for real (orca click on the button, then history.back(), read after 3 s): Menu, On this page, Search docs → each closed, page back on Spacing, no layer left

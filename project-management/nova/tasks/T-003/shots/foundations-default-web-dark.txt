@@ -1,0 +1,21 @@
+T-003 · the five pages in dark (?mode=dark), 1440: the same tokens under data-mode="dark"; values read live (see foundations-default-web-light.txt for structure and light)
+dark spacing page: color rgb(255, 255, 255) bg rgb(23, 23, 23)
+dark spacing .fp-bar:not([data-zero]): 2x16 color rgb(255, 255, 255) bg rgb(77, 130, 255)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark spacing .fp-copy: 116.4x24 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark spacing .fp-value: 45x15 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark radius page: color rgb(255, 255, 255) bg rgb(23, 23, 23)
+dark radius .fp-corner: 64x64 color rgb(255, 255, 255) bg rgb(38, 38, 38)  fs 13px fw 400 radius 0px border 1px rgb(92, 92, 92) shadow none
+dark radius .fp-copy: 109.2x24 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark shadows page: color rgb(255, 255, 255) bg rgb(23, 23, 23)
+dark shadows .fp-card: 160x80 color rgb(92, 92, 92) bg rgb(255, 255, 255)  fs 13px fw 400 radius 12px border 1px rgba(0, 0, 0, 0) shadow rgba(10, 13, 20, 0.03) 0px 1px 2px 0px
+dark shadows .fp-chip: 16x16 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0) img linear-gradient(rgba(10, 13, 20, 0.03), rgba(10, 13, 20, 0.0 fs 11.96px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow rgb(92, 92, 92) 0px 0px 0px 1px
+dark shadows .fp-flag: 603.6x80 color rgb(163, 163, 163) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(163, 163, 163) shadow none
+dark shadows .fp-layers td: 102.3x42.4 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0)  fs 11.96px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark shadows .fp-copy: 289.2x24 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark gradients page: color rgb(255, 255, 255) bg rgb(23, 23, 23)
+dark gradients .fp-swatch: 230.3x56 color rgb(92, 92, 92) bg rgba(0, 0, 0, 0) img linear-gradient(rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, fs 13px fw 400 radius 10px border 0px rgb(92, 92, 92) shadow none
+dark gradients .fp-surface-label: 28.4x17.9 color rgb(92, 92, 92) bg rgba(0, 0, 0, 0)  fs 11.96px fw 400 radius 0px border 0px rgb(92, 92, 92) shadow none
+dark layout-grids page: color rgb(255, 255, 255) bg rgb(23, 23, 23)
+dark layout-grids .fp-grid: 817x92.6 color rgb(255, 255, 255) bg rgb(23, 23, 23)  fs 13px fw 400 radius 0px border 1px rgb(38, 38, 38) shadow none
+dark layout-grids .fp-grid-col: 48.7x90.6 color rgb(255, 255, 255) bg rgba(71, 108, 255, 0.16)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark layout-grids .fp-small: 817x17.9 color rgb(163, 163, 163) bg rgba(0, 0, 0, 0)  fs 11.96px fw 400 radius 0px border 0px rgb(163, 163, 163) shadow none

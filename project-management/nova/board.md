@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-03 13:36 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-04 08:33 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,13 +10,13 @@ Written by `board.mjs build` from the task files and PRDs at 2026-12-03 13:36 UT
 
 ## In progress
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-003 | Spacing, radius, shadow and other tokens | Hamna Amir | feature | R-001 | 2026-12-03 | Waiting on team: Design approved, hand-off written; build starts next session |
+_Nothing here._
 
 ## In review
 
-_Nothing here._
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-003 | Spacing, radius, shadow and other tokens | Hamna Amir | feature | R-001 | 2026-12-04 | Approved; being committed |
 
 ## Client approval
 

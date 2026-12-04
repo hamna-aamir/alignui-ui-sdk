@@ -62,3 +62,11 @@ export function useOnBack(close: () => void) {
     return () => removeEventListener('popstate', close)
   }, [close])
 }
+
+/** The heading a jump to a section lands on (made focusable), or a token row's copy button, or null. */
+export function headingOf(id: string): HTMLElement | null {
+  const section = id ? document.getElementById(id) : null
+  const target = section?.matches('h1, h2, h3, th') ? section : (section?.querySelector<HTMLElement>('h2, h3, .fp-copy') ?? null)
+  if (target && !target.hasAttribute('tabindex')) target.tabIndex = -1
+  return target
+}

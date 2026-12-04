@@ -15,6 +15,8 @@ work to them.
 
 ## Standing rules
 
+- **no-sideways-scroll** · at 320, 390 and the width just above each breakpoint, at 125, 150 and 200% text, light and dark, with a classic (always-shown) scrollbar: document scrollWidth equals clientWidth and no element ends past its container; grep the CSS for px media queries (rem or em only), and give every unbroken string (a path, a token name, a URL) `overflow-wrap: anywhere` (T-001, T-005, T-003)
+
 ## Lessons
 
 - 2026-12-03 · T-002 · build hand-in had no proof for two hand-off states (On this page open, Copied) and no test for the success path → before the pre-check, tick every state the hand-off lists, one proof line each, and test both the success and the refused path
@@ -22,9 +24,5 @@ work to them.
 - 2026-12-03 · T-002 · Figma's Inter Display was served as Inter at opsz 32 and the team asked for the real family → use each font family Figma names under that name in code (own files, own fallback), never fold one into another
 
 - 2026-12-03 · T-005 · browser Back with the Menu or search sheet open changed the page under the open layer → every overlay closes on popstate; walk Back (and the phone back gesture) with each overlay open
-
-- 2026-12-02 · T-005 · the docs shell repeated T-001's miss: px breakpoints around rem sizes, so 125–200% text scrolled sideways from 1024 up → before the pre-check, grep the CSS for px media queries and walk every breakpoint at 125, 150 and 200% text
-
-- 2026-12-02 · T-001 · at 390 with text at 200% the page scrolled sideways: a rem minimum met px breakpoints → write breakpoints in rem (or em) when sizes inside are rem, and walk 390 at 200% text
 
 - 2026-12-02 · T-001 · copy buttons fell under 24 px between the 720 px breakpoint and ~900 px, unseen because only 1440 and 390 were walked → also walk the widths just above each breakpoint (and with a docs sidebar) before the pre-check

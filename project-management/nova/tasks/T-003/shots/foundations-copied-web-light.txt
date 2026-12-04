@@ -1,0 +1,5 @@
+T-003 · copied · /design-system/radius, 1440 light · stand-in clipboard (Orca's tab never settles a real one)
+real pointer: orca click on "Copy var(--radius-8)" → clipboard got var(--radius-8) · status "Copied var(--radius-8)"
+eval click "Copy var(--radius-6)" → clipboard var(--radius-6) · hint "Copied" · status "Copied var(--radius-6)" · after 1.7 s: hint "Copy", status ""
+second visit (rail Shadows → Gradients → Layout grids → Radius → Spacing → Shadows, no reload) → "Copy var(--box-shadow-card-shadow-large)" → status "Copied var(--box-shadow-card-shadow-large)"
+Unit test: pages.test.tsx "a copy that succeeds copies var(--name) … leave after 1.6 s" (fake timers, 1599 ms still Copied, 1600 ms gone)

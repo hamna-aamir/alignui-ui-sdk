@@ -1,3 +1,10 @@
+## 2026-12-04
+
+- New Spacing, Radius, Shadows, Gradients and Layout grids pages on the design system site, in light and dark.
+- The 88 AlignUI tokens behind them are now in the theme.
+- Select a token's name to copy it.
+- Values are kept as Figma has them; two that look like slips are flagged on the Shadows page.
+
 ## 2026-12-03
 
 - New Typography page at /design-system/typography: all 34 AlignUI text styles, shown with their names and values, in light and dark.

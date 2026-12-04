@@ -1,0 +1,90 @@
+T-003 · Spacing, Radius, Shadows, Gradients, Layout grids · default, 1440, light and dark
+
+Structure (orca snapshot, /design-system/radius, top of page):
+        - heading "Radius" [level=1, ref=e2905]
+        - paragraph
+          - StaticText "All 12 AlignUI corner radius tokens, with the values the browser gives them. Select a token's name to copy it."
+      - region "How radius works" [ref=e2893]
+        - sectionheader
+          - heading "How radius works" [level=2, ref=e2908]
+        - paragraph
+          - StaticText "A radius token is named after its Figma value in pixels: "
+          - code
+            - StaticText "radius-8"
+          - StaticText " is 8 px. The code writes it in "
+          - code
+            - StaticText "rem"
+          - StaticText ", like spacing, so a corner keeps its proportion when text grows. "
+          - code
+            - StaticText "radius-full"
+          - StaticText " is 999 px in Figma and in the code, the same in every size: it rounds any end fully."
+      - region "Radius tokens" [ref=e2894]
+        - sectionheader
+          - heading "Radius tokens" [level=2, ref=e2909]
+          - paragraph
+            - StaticText "Each sample is a 64 px box with the token on all four corners."
+        - table "Radius tokens"
+          - caption
+            - StaticText "Radius tokens"
+          - rowgroup
+            - row
+              - columnheader "Token" [ref=e2946]
+              - columnheader "Value" [ref=e2947]
+              - columnheader "Sample" [ref=e2948]
+          - row
+            - rowheader "Copy var(--radius-0)" [ref=e2910]
+              - button "Copy var(--radius-0)" [ref=e2949]
+                - code
+                  - StaticText "--radius-0"
+            - cell "0 px · 0" [ref=e2911]
+              - StaticText "0 px · 0"
+            - cell [ref=e2912]
+          - row
+            - rowheader "Copy var(--radius-2)" [ref=e2913]
+
+Copy buttons per page (live): spacing 13, radius 12, shadows 27, gradients 17, layout-grids 19 · 'Differs from Figma': 0 on every page at 1440 light and dark, and on second visits without a reload
+Rail: Overview|Colours|Typography|Spacing|Radius|Shadows|Gradients|Layout grids|UI SDK theming (Soon)|Component page template
+
+Values (computed, first element of each kind; the shadow card and chip sit on the Light surface, so they read the same on both pages):
+light spacing page: color rgb(23, 23, 23) bg rgb(255, 255, 255)
+light spacing .fp-bar:not([data-zero]): 2x16 color rgb(23, 23, 23) bg rgb(51, 92, 255)  fs 13px fw 400 radius 0px border 0px rgb(23, 23, 23) shadow none
+light spacing .fp-copy: 116.4x24 color rgb(23, 23, 23) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(23, 23, 23) shadow none
+light spacing .fp-value: 45x15 color rgb(23, 23, 23) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(23, 23, 23) shadow none
+light radius page: color rgb(23, 23, 23) bg rgb(255, 255, 255)
+light radius .fp-corner: 64x64 color rgb(23, 23, 23) bg rgb(247, 247, 247)  fs 13px fw 400 radius 0px border 1px rgb(209, 209, 209) shadow none
+light radius .fp-copy: 109.2x24 color rgb(23, 23, 23) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(23, 23, 23) shadow none
+light shadows page: color rgb(23, 23, 23) bg rgb(255, 255, 255)
+light shadows .fp-card: 160x80 color rgb(92, 92, 92) bg rgb(255, 255, 255)  fs 13px fw 400 radius 12px border 1px rgba(0, 0, 0, 0) shadow rgba(10, 13, 20, 0.03) 0px 1px 2px 0px
+light shadows .fp-chip: 16x16 color rgb(23, 23, 23) bg rgba(0, 0, 0, 0) img linear-gradient(rgba(10, 13, 20, 0.03), rgba(10, 13, 20, 0.0 fs 11.96px fw 400 radius 0px border 0px rgb(23, 23, 23) shadow rgb(209, 209, 209) 0px 0px 0px 1px
+light shadows .fp-flag: 603.6x80 color rgb(92, 92, 92) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(92, 92, 92) shadow none
+light shadows .fp-layers td: 102.3x42.4 color rgb(23, 23, 23) bg rgba(0, 0, 0, 0)  fs 11.96px fw 400 radius 0px border 0px rgb(23, 23, 23) shadow none
+light shadows .fp-copy: 289.2x24 color rgb(23, 23, 23) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(23, 23, 23) shadow none
+light gradients page: color rgb(23, 23, 23) bg rgb(255, 255, 255)
+light gradients .fp-swatch: 230.3x56 color rgb(92, 92, 92) bg rgba(0, 0, 0, 0) img linear-gradient(rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, fs 13px fw 400 radius 10px border 0px rgb(92, 92, 92) shadow none
+light gradients .fp-surface-label: 28.4x17.9 color rgb(92, 92, 92) bg rgba(0, 0, 0, 0)  fs 11.96px fw 400 radius 0px border 0px rgb(92, 92, 92) shadow none
+light layout-grids page: color rgb(23, 23, 23) bg rgb(255, 255, 255)
+light layout-grids .fp-grid: 817x92.6 color rgb(23, 23, 23) bg rgb(255, 255, 255)  fs 13px fw 400 radius 0px border 1px rgb(235, 235, 235) shadow none
+light layout-grids .fp-grid-col: 48.7x90.6 color rgb(23, 23, 23) bg rgba(71, 108, 255, 0.16)  fs 13px fw 400 radius 0px border 0px rgb(23, 23, 23) shadow none
+light layout-grids .fp-small: 817x17.9 color rgb(92, 92, 92) bg rgba(0, 0, 0, 0)  fs 11.96px fw 400 radius 0px border 0px rgb(92, 92, 92) shadow none
+dark spacing page: color rgb(255, 255, 255) bg rgb(23, 23, 23)
+dark spacing .fp-bar:not([data-zero]): 2x16 color rgb(255, 255, 255) bg rgb(77, 130, 255)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark spacing .fp-copy: 116.4x24 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark spacing .fp-value: 45x15 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark radius page: color rgb(255, 255, 255) bg rgb(23, 23, 23)
+dark radius .fp-corner: 64x64 color rgb(255, 255, 255) bg rgb(38, 38, 38)  fs 13px fw 400 radius 0px border 1px rgb(92, 92, 92) shadow none
+dark radius .fp-copy: 109.2x24 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark shadows page: color rgb(255, 255, 255) bg rgb(23, 23, 23)
+dark shadows .fp-card: 160x80 color rgb(92, 92, 92) bg rgb(255, 255, 255)  fs 13px fw 400 radius 12px border 1px rgba(0, 0, 0, 0) shadow rgba(10, 13, 20, 0.03) 0px 1px 2px 0px
+dark shadows .fp-chip: 16x16 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0) img linear-gradient(rgba(10, 13, 20, 0.03), rgba(10, 13, 20, 0.0 fs 11.96px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow rgb(92, 92, 92) 0px 0px 0px 1px
+dark shadows .fp-flag: 603.6x80 color rgb(163, 163, 163) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(163, 163, 163) shadow none
+dark shadows .fp-layers td: 102.3x42.4 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0)  fs 11.96px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark shadows .fp-copy: 289.2x24 color rgb(255, 255, 255) bg rgba(0, 0, 0, 0)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark gradients page: color rgb(255, 255, 255) bg rgb(23, 23, 23)
+dark gradients .fp-swatch: 230.3x56 color rgb(92, 92, 92) bg rgba(0, 0, 0, 0) img linear-gradient(rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, fs 13px fw 400 radius 10px border 0px rgb(92, 92, 92) shadow none
+dark gradients .fp-surface-label: 28.4x17.9 color rgb(92, 92, 92) bg rgba(0, 0, 0, 0)  fs 11.96px fw 400 radius 0px border 0px rgb(92, 92, 92) shadow none
+dark layout-grids page: color rgb(255, 255, 255) bg rgb(23, 23, 23)
+dark layout-grids .fp-grid: 817x92.6 color rgb(255, 255, 255) bg rgb(23, 23, 23)  fs 13px fw 400 radius 0px border 1px rgb(38, 38, 38) shadow none
+dark layout-grids .fp-grid-col: 48.7x90.6 color rgb(255, 255, 255) bg rgba(71, 108, 255, 0.16)  fs 13px fw 400 radius 0px border 0px rgb(255, 255, 255) shadow none
+dark layout-grids .fp-small: 817x17.9 color rgb(163, 163, 163) bg rgba(0, 0, 0, 0)  fs 11.96px fw 400 radius 0px border 0px rgb(163, 163, 163) shadow none
+
+Spec: card 10rem×5rem r12 transparent 1px border ✓ · box 4rem with --stroke-sub-300 1px ✓ · swatch 3.5rem r10 ✓ · chip 1rem with 1px ring ✓ · copy targets 24px ✓ · grid columns --alpha-primary-alpha-16 ✓

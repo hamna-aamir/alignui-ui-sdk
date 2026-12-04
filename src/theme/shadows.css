@@ -1,5 +1,5 @@
 /*
- * AlignUI shadow tokens (T-003 draft, goes to src/theme). Values are the AlignUI Figma file's, as they are;
+ * AlignUI shadow tokens. Values are the AlignUI Figma file's, as they are;
  * generated from the Figma read by project-management/nova/tasks/T-003/spikes/gen.mjs.
  * One box-shadow per Figma effect style, layer for layer, in px as Figma draws them. Figma lists the bottom layer
  * first; CSS draws the first shadow on top, so each list is Figma's reversed. A layer bound to a colour token takes

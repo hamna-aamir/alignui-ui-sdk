@@ -1,5 +1,5 @@
 /*
- * AlignUI spacing tokens (T-003 draft, goes to src/theme). Values are the AlignUI Figma file's, as they are;
+ * AlignUI spacing tokens. Values are the AlignUI Figma file's, as they are;
  * generated from the Figma read by project-management/nova/tasks/T-003/spikes/gen.mjs.
  * Sizes in rem (Figma px / 16) so layout grows with the reader's text size.
  */

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "nova": "2.1.0",
-  "generatedAt": "2026-12-03T13:36:18.067Z",
+  "nova": "2.2.0",
+  "generatedAt": "2026-12-04T08:33:08.904Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -236,14 +236,14 @@
       "title": "Spacing, radius, shadow and other tokens",
       "type": "feature",
       "lane": "FULL",
-      "status": "DESIGN GATE",
-      "column": "in-progress",
-      "badge": "Waiting on team",
+      "status": "COMMIT",
+      "column": "in-review",
+      "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-001",
       "opened": "2026-12-02",
-      "updated": "2026-12-03",
-      "note": "Design approved, hand-off written; build starts next session",
+      "updated": "2026-12-04",
+      "note": "Approved; being committed",
       "summary": "Requirement 3 of R-001. Every remaining variable collection or style in the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK): spacing, radius, shadows/effects, borders and any others, as tokens, in light and dark where they differ. Adds its page to the /design-system docs site (R-002, shell from T-005).",
       "brief": "Requirement 3 of R-001. Every remaining variable collection or style in the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK): spacing, radius, shadows/effects, borders and any others, as tokens, in light and dark where they differ. Adds its page to the /design-system docs site (R-002, shell from T-005).\n\nIncludes the fancy/* and linear/* gradient paint styles (answered 2026-12-02, questions.md). For the team and anyone building AlignUI screens, when they need the right spacing, radius, shadow or gradient. Each group gets its page (or section) in the T-005 docs shell like Colours and Typography: every token shown with its name, value and a visual sample (a spacing bar, a radiused box, a shadowed card, a gradient swatch), copyable name first, in light and dark, at 1440 and 390, holding at 100–200% text with no sideways scroll. States: default, dark, a direct link to a section, copy done/refused. Values are Figma's as they are; a value that looks like a slip is copied and flagged, as in T-001. Wiring these tokens into UI SDK is T-004, not this card. Answered 2026-12-03 by Hamna Amir: the 20 Template/* image paints are left out (\"Leave them out\"); the 4 layout grid styles are tokens on their own Layout grids page (\"thier own page\"); gradients get their own Gradients page in Foundations after Shadows.",
       "acceptance": [
@@ -260,8 +260,37 @@
           "done": false
         }
       ],
-      "whereToSee": [],
-      "approvals": [],
+      "whereToSee": [
+        {
+          "label": "Spacing (run pnpm dev)",
+          "url": "http://localhost:3400/design-system/spacing"
+        },
+        {
+          "label": "Radius (run pnpm dev)",
+          "url": "http://localhost:3400/design-system/radius"
+        },
+        {
+          "label": "Shadows (run pnpm dev)",
+          "url": "http://localhost:3400/design-system/shadows"
+        },
+        {
+          "label": "Gradients (run pnpm dev)",
+          "url": "http://localhost:3400/design-system/gradients"
+        },
+        {
+          "label": "Layout grids (run pnpm dev)",
+          "url": "http://localhost:3400/design-system/layout-grids"
+        }
+      ],
+      "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-04",
+          "name": "Hamna Amir",
+          "notes": "Approve, done",
+          "route": "done"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-03",
@@ -289,6 +318,10 @@
         {
           "date": "2026-12-03",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-04",
+          "to": "in-review"
         }
       ],
       "doneAt": ""

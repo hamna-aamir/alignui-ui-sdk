@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import { DocsPageHeader, DocsSection, SpecTable } from '../../../design-system/docs-parts.tsx'
+import { DocsPageHeader, DocsSection, SpecTable } from '../docs-parts.tsx'
 import { GRADIENTS, GRIDS, RADIUS, SHADOWS, SPACING, type FloatToken, type Gradient, type Grid, type Paint, type Shadow, type ShadowLayer } from './figma-tokens.ts'
 import { FLAGS } from './flags.ts'
 import { SHADOW_GROUPS } from './outlines.ts'
@@ -8,7 +8,7 @@ import { useCopy, type Copy } from './use-copy.ts'
 import './foundations-page.css'
 
 /*
- * T-003 draft pages: Spacing, Radius, Shadows, Gradients and Layout grids. Every value printed is read
+ * The foundation pages: Spacing, Radius, Shadows, Gradients and Layout grids. Every value printed is read
  * from the running CSS and compared with the Figma read (figma-tokens.ts); a value that differs says so in its row.
  */
 
@@ -24,7 +24,8 @@ function useLength(token: string) {
     probe.style.cssText = `position:absolute;visibility:hidden;inline-size:var(--${token})`
     document.body.append(probe)
     const root = parseFloat(getComputedStyle(document.documentElement).fontSize)
-    const px = round((probe.getBoundingClientRect().width * 16) / root)
+    // One decimal: a fresh tab can lay a 4 px box out at 3.99 px; Figma's values are whole or half px.
+    const px = round((probe.getBoundingClientRect().width * 16) / root, 1)
     probe.remove()
     return { px, css: getComputedStyle(document.documentElement).getPropertyValue(`--${token}`).trim() }
   })
@@ -33,7 +34,6 @@ function useLength(token: string) {
 
 function LengthValue({ t }: { t: FloatToken }) {
   const live = useLength(t.figma)
-  if (!live) return null
   // radius-full is a 999 px cap; a box is never that wide, so the probe reads its px straight from the CSS.
   const px = live.css.endsWith('px') ? parseFloat(live.css) : live.px
   return (
@@ -121,7 +121,6 @@ function gridTokens(g: Grid) {
 /** A grid token's value from the running CSS: a length in Figma px (and its rem), or the column count. Negative figma = a count. */
 function GridValue({ token, figma }: { token: string; figma: number }) {
   const live = useLength(token)
-  if (!live) return null
   if (figma < 0) {
     const n = Number(live.css)
     return <span className="fp-value">{n}{n !== -figma && <b className="fp-differs"> Differs from Figma ({-figma})</b>}</span>
@@ -214,7 +213,7 @@ export function RadiusPage() {
 
 
 /** Splits a computed box-shadow into its layers: "rgba(0, 0, 0, 0.1) 0px 1px 2px 0px inset" each. */
-const layersOf = (css: string) => (css === 'none' ? [] : css.split(/,(?![^(]*\))/).map((s) => s.trim()))
+const layersOf = (css: string) => (css === 'none' || !css ? [] : css.split(/,(?![^(]*\))/).map((s) => s.trim()))
 
 /** Each visible Figma layer against the drawn one, top first: offsets, blur, spread, inner or not, and raw colours. */
 function shadowDiffs(s: Shadow, computed: string) {
@@ -228,7 +227,7 @@ function shadowDiffs(s: Shadow, computed: string) {
     const inner = drawn[i].includes('inset')
     if (x !== l.x || y !== l.y || blur !== l.blur || spread !== l.spread || inner !== (l.type === 'inner')) out.push(`layer ${i + 1}: ${drawn[i]}`)
     if (!l.variable) {
-      const [r, g, b, a = 1] = (drawn[i].match(/rgba?\(([^)]*)\)/)?.[1] ?? '').split(/[ ,/]+/).map(Number)
+      const [r = 0, g = 0, b = 0, a = 1] = (drawn[i].match(/rgba?\(([^)]*)\)/)?.[1] ?? '').split(/[ ,/]+/).map(Number)
       const hex = '#' + [r, g, b].map((n) => n.toString(16).padStart(2, '0')).join('').toUpperCase()
       if (hex !== l.hex || Math.abs(a - l.alpha) > 0.005) out.push(`layer ${i + 1} colour ${hex} ${round(a * 100)}% (Figma ${l.hex} ${round(l.alpha * 100)}%)`)
     }

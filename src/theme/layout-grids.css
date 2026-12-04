@@ -1,5 +1,5 @@
 /*
- * AlignUI layout grid tokens (T-003 draft, goes to src/theme). Values are the AlignUI Figma file's, as they are;
+ * AlignUI layout grid tokens. Values are the AlignUI Figma file's, as they are;
  * generated from the Figma read by project-management/nova/tasks/T-003/spikes/gen.mjs.
  * One group per Figma grid style, all drawn at 1440; sizes in rem like spacing. Hidden Figma layers are not tokens.
  */

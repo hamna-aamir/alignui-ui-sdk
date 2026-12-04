@@ -14,6 +14,6 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['./src/test/setup.ts'],
     // Pages and tests read src/theme CSS as text (?raw); Vitest blanks CSS unless it is included.
-    css: { include: [/colors\.css/, /typography\.css/, /fonts\.css/] },
+    css: { include: [/colors\.css/, /typography\.css/, /fonts\.css/, /spacing\.css/, /radius\.css/, /shadows\.css/, /gradients\.css/, /layout-grids\.css/] },
   },
 })

@@ -1,0 +1,5 @@
+T-003 · couldn't copy · /design-system/radius, 1440 light · clipboard.writeText rejects
+"Copy var(--radius-12)" → selection "--radius-12" · status "Couldn't copy. The name is selected: press ⌘C or Ctrl+C."
+then "Copy var(--radius-full)" (second refused copy, another row) → selection "--radius-full" · after 2.2 s the note is still there
+Esc → status ""
+Unit tests: pages.test.tsx "a refused copy selects the name and keeps its note; a second one on another row keeps it too; Esc clears it", "with no clipboard at all, the copy is refused the same way"

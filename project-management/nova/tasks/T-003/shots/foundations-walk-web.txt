@@ -1,0 +1,10 @@
+T-003 build job 1 · five pages × widths × text sizes, after the move to the real site (/design-system/<page>), Orca tab, same-origin iframes, width and root font size read back each run
+Runs: 1440/1281/1025/721/390/360/320 × 100/125/150/200% light; 1440/390/320 × 100/200% dark; just above breakpoints 321@100, 401@125, 901@125, 481@150, 1081@150, 641@200. Columns: page width text mode innerWidth rootFontSize data-mode sideways pastEdge innerScrollers targets<24 differs copyCount
+Text size is set on html (?text=), so it drives rem sizes but not the em media queries (those use the browser default).
+
+First run: 200 runs, 2 faults: spacing 320@200 light and dark, 1 inner scroller (the 48 bar, 96 px, wider than the room beside its label; .dp-table-wrap 248 > 241). Fixed in foundations-page.css: the bar cell wraps the bar under its label only when it does not fit; the bar keeps its length (320@200: 96 px, wrapped; 390@200: 96 px, not wrapped; 320@100, 360@150: not wrapped).
+Second run:
+runs 200 · bad 0
+
+sample: spacing 1440 100 light 1440 16px light 0 0 0 0 0 ok | radius 1440 100 light 1440 16px light 0 0 0 0 0 ok | shadows 1440 100 light 1440 16px light 0 0 0 0 0 ok
+faults: none

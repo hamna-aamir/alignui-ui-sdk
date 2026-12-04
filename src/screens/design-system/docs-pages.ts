@@ -1,4 +1,5 @@
 import { COLOURS_OUTLINE } from './colours/colours-outline.ts'
+import { GRADIENTS_OUTLINE, GRIDS_OUTLINE, RADIUS_OUTLINE, SHADOWS_OUTLINE, SPACING_OUTLINE } from './foundations/outlines.ts'
 import { TYPOGRAPHY_OUTLINE } from './typography/typography-outline.ts'
 
 /*
@@ -54,9 +55,11 @@ export const DOCS_PAGES: DocsPage[] = [
   { slug: 'overview', label: 'Overview', group: 'start', written: true, summary: 'What the system holds and how to use it.', outline: OVERVIEW_OUTLINE },
   { slug: 'colours', label: 'Colours', group: 'foundations', written: true, summary: 'Every colour token, light and dark, with its Figma name and value.', outline: COLOURS_OUTLINE, keywords: ['color', 'palette', 'tokens'] },
   { slug: 'typography', label: 'Typography', group: 'foundations', written: true, summary: 'Every text style, rendered, with its family, size, weight, line height and letter spacing.', outline: TYPOGRAPHY_OUTLINE, keywords: ['type', 'font', 'text styles', 'inter', 'dm mono', 'fallback'] },
-  { slug: 'spacing', label: 'Spacing', group: 'foundations', written: false, summary: 'Every spacing token, with its name and value.', outline: [], arrives: 'with the spacing tokens' },
-  { slug: 'radius', label: 'Radius', group: 'foundations', written: false, summary: 'Every radius token, with its name and value.', outline: [], keywords: ['corner'], arrives: 'with the radius tokens' },
-  { slug: 'shadows', label: 'Shadows', group: 'foundations', written: false, summary: 'Every shadow, layer for layer, in light and dark.', outline: [], keywords: ['elevation', 'effects'], arrives: 'with the shadow tokens' },
+  { slug: 'spacing', label: 'Spacing', group: 'foundations', written: true, summary: 'Every spacing token, with its name and value.', outline: SPACING_OUTLINE, keywords: ['space', 'padding', 'gap', 'margin', 'tokens'] },
+  { slug: 'radius', label: 'Radius', group: 'foundations', written: true, summary: 'Every radius token, with its name and value.', outline: RADIUS_OUTLINE, keywords: ['corner', 'rounded', 'border radius', 'tokens'] },
+  { slug: 'shadows', label: 'Shadows', group: 'foundations', written: true, summary: 'Every shadow, layer for layer, in light and dark.', outline: SHADOWS_OUTLINE, keywords: ['elevation', 'effects', 'box-shadow', 'focus ring', 'tokens'] },
+  { slug: 'gradients', label: 'Gradients', group: 'foundations', written: true, summary: 'Every gradient paint style, fancy and linear, in light and dark.', outline: GRADIENTS_OUTLINE, keywords: ['fancy', 'linear', 'background', 'tokens'] },
+  { slug: 'layout-grids', label: 'Layout grids', group: 'foundations', written: true, summary: 'The four 1440 layout grids: columns, gutters and the space for a sidebar.', outline: GRIDS_OUTLINE, keywords: ['grid', 'columns', 'gutter', 'layout', 'tokens'] },
   { slug: 'ui-sdk-theming', label: 'UI SDK theming', group: 'foundations', written: false, summary: "How UI SDK's components take the AlignUI look, in light and dark.", outline: [], keywords: ['theme'], arrives: 'when UI SDK takes the AlignUI look' },
   { slug: 'component-page-template', label: 'Component page template', group: 'contributing', written: true, summary: 'The sections every component page has, in order.', outline: TEMPLATE_OUTLINE, keywords: ['template', 'writing'] },
 ]

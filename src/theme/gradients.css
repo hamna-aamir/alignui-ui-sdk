@@ -1,5 +1,5 @@
 /*
- * AlignUI gradient tokens (T-003 draft, goes to src/theme). Values are the AlignUI Figma file's, as they are;
+ * AlignUI gradient tokens. Values are the AlignUI Figma file's, as they are;
  * generated from the Figma read by project-management/nova/tasks/T-003/spikes/gen.mjs.
  * One background-image per Figma paint style, top layer first (Figma lists the bottom first). A solid layer is
  * written as a flat gradient so the value works as a background-image; paint opacity is multiplied into the stops.

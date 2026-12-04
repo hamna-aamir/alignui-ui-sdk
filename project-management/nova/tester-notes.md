@@ -1,3 +1,12 @@
+## 2026-12-04
+
+- Open /design-system/spacing, /radius, /shadows, /gradients and /layout-grids: every token shows its name, value and a sample, in light and dark.
+- Select a token's name: it is copied and "Copied" shows briefly.
+- Follow a flag link on Shadows: it lands on the flagged token.
+- Open a direct link to a section: it lands on that section.
+- Search "elevation", "corner", "gutter", "fancy" or "padding": the matching page is found.
+- Check at desktop and phone width, by keyboard, and at 200% text: no sideways scrolling.
+
 ## 2026-12-03
 
 - Open /design-system/typography: 34 text styles with their values, in light and dark.

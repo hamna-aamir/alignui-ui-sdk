@@ -1,5 +1,6 @@
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from '@ui-sdk/react/drawer'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { GradientsPage, LayoutGridsPage, RadiusPage, ShadowsPage, SpacingPage } from './foundations/pages.tsx'
 import { ColoursPage } from './colours/ColoursPage.tsx'
 import { TypographyPage } from './typography/TypographyPage.tsx'
 import { AppearanceControls } from './AppearanceControls.tsx'
@@ -9,7 +10,7 @@ import { DocsSearch } from './DocsSearch.tsx'
 import { DocsToc, DocsTocBar } from './DocsToc.tsx'
 import { Icon } from './icons.tsx'
 import { NotFoundPage, NotWrittenPage, OverviewPage, TemplatePage } from './pages.tsx'
-import { hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
+import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
 import './docs-shell.css'
 import './docs-page.css'
 
@@ -18,6 +19,11 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   overview: OverviewPage,
   colours: ColoursPage,
   typography: TypographyPage,
+  spacing: SpacingPage,
+  radius: RadiusPage,
+  shadows: ShadowsPage,
+  gradients: GradientsPage,
+  'layout-grids': LayoutGridsPage,
   'component-page-template': TemplatePage,
 }
 
@@ -25,14 +31,6 @@ function PageContent({ page }: { page: DocsPage | undefined }) {
   if (!page) return <NotFoundPage />
   const Written = CONTENT[page.slug]
   return Written ? <Written /> : <NotWrittenPage page={page} />
-}
-
-/** The heading a jump to a section lands on (made focusable), or null. */
-function headingOf(id: string): HTMLElement | null {
-  const section = id ? document.getElementById(id) : null
-  const target = section?.matches('h1, h2, h3, th') ? section : (section?.querySelector<HTMLElement>('h2, h3') ?? null)
-  if (target && !target.hasAttribute('tabindex')) target.tabIndex = -1
-  return target
 }
 
 /** Where focus lands after moving to a page or section: the section's heading, or the page title. */

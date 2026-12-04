@@ -28,6 +28,8 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/spacing',
     '/design-system/radius',
     '/design-system/shadows',
+    '/design-system/gradients',
+    '/design-system/layout-grids',
     '/design-system/ui-sdk-theming',
     '/design-system/component-page-template',
   ])
@@ -52,9 +54,18 @@ test('/design-system/overview and a trailing slash open the Overview too', () =>
 })
 
 test('a page not written yet opens its empty state', () => {
-  openAt('/design-system/spacing')
-  expect(title()).toBe('Spacing')
-  expect(screen.getByRole('status').textContent).toContain('It arrives with the spacing tokens.')
+  openAt('/design-system/ui-sdk-theming')
+  expect(title()).toBe('UI SDK theming')
+  expect(screen.getByRole('status').textContent).toContain('It arrives when UI SDK takes the AlignUI look.')
+})
+
+test('Spacing, Radius, Shadows, Gradients and Layout grids open in the shell, written', () => {
+  for (const [slug, name] of [['spacing', 'Spacing'], ['radius', 'Radius'], ['shadows', 'Shadows'], ['gradients', 'Gradients'], ['layout-grids', 'Layout grids']]) {
+    const { unmount } = openAt(`/design-system/${slug}`)
+    expect(title()).toBe(name)
+    expect(document.querySelectorAll('#content .fp-copy').length).toBeGreaterThan(0)
+    unmount()
+  }
 })
 
 test('/design-system/typography shows the Typography page in the shell', () => {

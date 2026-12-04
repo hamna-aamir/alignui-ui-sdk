@@ -1,0 +1,42 @@
+T-003 · Spacing and Radius · fresh tab (orca tab create straight onto the page, read as soon as the rows exist) · 1440 class (innerWidth 1396), light · 2026-12-04T07:47Z
+Fix: measured px compared at 0.1 px (pages.tsx useLength, round(…, 1)); test pages.test.tsx: 3.99 vs 4 equal, 3.9 vs 4 differs (red with 2 places, green with 1)
+
+== spacing fresh tab
+url : /design-system/spacing
+innerWidth : 1396
+rootFont : 16px
+tokens : 13
+differs : 0
+   var(--spacing-0) = 0 px · 0
+   var(--spacing-2) = 2 px · 0.125rem
+   var(--spacing-4) = 4 px · 0.25rem
+   var(--spacing-6) = 6 px · 0.375rem
+   var(--spacing-8) = 8 px · 0.5rem
+   var(--spacing-10) = 10 px · 0.625rem
+   var(--spacing-12) = 12 px · 0.75rem
+   var(--spacing-14) = 14 px · 0.875rem
+   var(--spacing-16) = 16 px · 1rem
+   var(--spacing-24) = 24 px · 1.5rem
+   var(--spacing-32) = 32 px · 2rem
+   var(--spacing-40) = 40 px · 2.5rem
+   var(--spacing-48) = 48 px · 3rem
+== radius fresh tab
+url : /design-system/radius
+innerWidth : 1396
+rootFont : 16px
+tokens : 12
+differs : 0
+   var(--radius-0) = 0 px · 0
+   var(--radius-2) = 2 px · 0.125rem
+   var(--radius-4) = 4 px · 0.25rem
+   var(--radius-6) = 6 px · 0.375rem
+   var(--radius-8) = 8 px · 0.5rem
+   var(--radius-10) = 10 px · 0.625rem
+   var(--radius-12) = 12 px · 0.75rem
+   var(--radius-16) = 16 px · 1rem
+   var(--radius-20) = 20 px · 1.25rem
+   var(--radius-24) = 24 px · 1.5rem
+   var(--radius-28) = 28 px · 1.75rem
+   var(--radius-full) = 999 px · 999px
+
+Faults: none read here (values only); the whole-task walk is foundations-walk-web.txt

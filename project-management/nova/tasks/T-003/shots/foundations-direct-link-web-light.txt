@@ -1,0 +1,12 @@
+T-003 · direct link · the real site, 1440 and 390 at 100 and 200% text · focus after load; "top" is the target's top in the viewport
+1440@100 #token-box-shadow-colored-shadows-blue → focus BUTTON.fp-copy "Copy var(--box-shadow-colored-shadows-blue)" · top 81 (24 px under the 57 px header)
+1440@100 #shadows-card → focus H2 "Card" · top 81
+1440@100 #token-radius-8 → focus BUTTON.fp-copy "Copy var(--radius-8)" · top 150 (the page ends; it cannot scroll further)
+1440@100 #grid-topbar → focus H2 "Topbar" · top 363 (last section, page ends)
+1440@100 #gradients-linear → focus H2 "Linear" · top 264 (last section, page ends)
+1440@100 #spacing-tokens → focus H2 "Spacing tokens" · top 116 (page ends)
+1440@200 all six → focus as above · top 250
+390@100 #token-box-shadow-colored-shadows-blue, #shadows-card, #token-radius-8, #gradients-linear, #spacing-tokens → focus as above · top 126 (24 px under the On this page bar); #grid-topbar top 194 (page ends)
+390@200 all six → focus as above · top 250
+Hostile hashes on /design-system/radius: #%E0, #token-nope, #token-radius-8%20, #..%2F..%2Fx, #<img> → page renders (12 copy buttons), focus on h1 "Radius", no error
+Unit test: pages.test.tsx "a link to a token row lands on its copy button; a link to a section on its heading"
