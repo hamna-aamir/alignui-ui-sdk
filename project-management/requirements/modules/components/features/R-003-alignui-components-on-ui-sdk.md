@@ -59,9 +59,11 @@ Each component has its page on the design system site, from the component page t
 Acceptance:
 - [ ] The page shows every variant, size and state, live, in light and dark, with how to use it.
 - [ ] The page says what the component is built on: the UI SDK component it uses, or, when built from UI SDK core, each behaviour it takes from it (for example focus handling, keyboard navigation, open and close), in plain words (asked 2026-12-04).
+- [ ] When the Figma file is missing a behaviour or state the component needs (a loading look, focus on a disabled control), the crew adds it, and the page lists each one under "Added beyond Figma" (asked 2026-12-04).
+- [ ] The page has a Playground: a live component with a control for each of its props (kind, style, size, icons, label, disabled, loading and the like) and the code below it, which changes with the controls. It takes the place of separate example blocks, and stays simple (asked 2026-12-04).
 
 ## States
-Every component in light and dark, with the site's neutral and theme colour; each interactive state the Figma file defines (default, hover, focus, pressed, disabled, error, loading where it exists).
+Every component in light and dark, with the site's neutral and theme colour; each interactive state the Figma file defines (default, hover, focus, pressed, disabled, error, loading where it exists), plus any state it lacks that the component needs, listed on its page as added beyond Figma.
 
 ## Edge cases
 Long labels and values, right-to-left text, 200% text size, narrow screens (320 px), many items in lists and menus, an overlay opened on a phone.
@@ -80,10 +82,14 @@ A screen can be built from AlignUI components alone, with no restyling and no ra
 ## Cards
 - T-004 · UI SDK themed with the AlignUI foundations (dropped 2026-12-04)
 - T-007 · AlignUI component list matched to UI SDK
-- T-008 · AlignUI buttons
+- T-008 · AlignUI Button
+- T-009 · AlignUI Compact, Link, Fancy, Social buttons and Button Group
 - The other component groups get their cards once the T-007 list is approved
 
 ## History
+- 2026-12-04 · team · Hamna Amir: one playground instead of separate examples: "give apkyagorund and the code belwo will chnage accoidngly simple"
+- 2026-12-04 · team · Hamna Amir added to requirement 4: "add a playground as well in docs if you havenot added for each component doc"
+- 2026-12-04 · team · Hamna Amir added to requirement 4: "if you think any behavior is missing add taht and mention"
 - 2026-12-04 · drafted from chat for Hamna Amir; R-001 requirement 4 (UI SDK theming) and its card T-004 moved here at her request ("Fold it into the PRD")
 - 2026-12-04 · team · Hamna Amir approved it (client: none); split into T-004, T-007, T-008
 - 2026-12-04 · team · Hamna Amir dropped requirement 1 (UI SDK theming, T-004): "Drop it, go to components"; colours stay Figma exact, low-contrast pairs flagged

@@ -19,6 +19,9 @@ work to them.
 
 ## Lessons
 
+- 2026-12-04 · T-008 · Build deleted src/screens/design-preview/ as hand-off cleanup while T-009's Pixel job had just started its mock there. A job deletes only paths its own task made, never a shared parent folder; Nova names a parallel job's folders in each job line.
+- 2026-12-04 · T-008 · A long-label ellipsis was added that neither Figma, UI SDK nor the team asked for, and the team had it removed. Add a behaviour beyond Figma only when the team asked for it or the component cannot work without it; otherwise keep UI SDK's behaviour, and ask.
+- 2026-12-04 · T-008 · A docs caption rule (.dp-states span) repainted the live buttons' labels grey, because the component set no colour on its label. Each component sets every colour on its own parts, and a docs page's rules never reach inside a live component (check computed colours on the live samples, not only the pictures).
 - 2026-12-04 · T-007 · design QA of a list found 3 wrong matches judged from pictures and unstated dependencies between components → when matching to a kit, read each component's parts (menu triggers, badges, inner pieces) and list what it depends on, not only its look
 
 - 2026-12-04 · T-004 · a whole theming card was designed before anyone asked whether a global theme was needed once every AlignUI component would be built → at intake, ask whether a card is still needed when a broader PRD covers the same ground

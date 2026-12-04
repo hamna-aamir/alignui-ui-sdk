@@ -11,6 +11,19 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 
 
 ## Answered
+- 2026-12-04 · T-009 · Compact Button Modifiable colour · Hamna: "decide". Changeable, as Figma's Guidelines note says ("tailor the button's color"): it takes the colour of the text around it, white by default; the Playground gets a colour control.
+- 2026-12-04 · T-008/T-009 · Hover only where there is a mouse · Hamna: "Keep, list it". Kept on Button and Compact Button, listed under Added beyond Figma on both pages.
+- 2026-12-04 · T-008 · Playground code must be copy-paste · Hamna: "is it complete code taht developer can copy pate to put button?", then "decide of it needs fixing and fix". Fixed: the project gets an @/ import path (src/), and every snippet imports from '@/components/ui/<Component>' so it works from any file.
+- 2026-12-04 · T-009 · Compact Button "Active" · Hamna: "Pressed + focus". The Active look shows while pressed and on keyboard focus.
+- 2026-12-04 · T-009 · Compact Button "Modifiable" colour · Hamna: "see what we haev in figma". Follow the Figma file: as drawn, and as its own guideline note for Modifiable says.
+- 2026-12-04 · T-009 · Compact Button disabled-but-focusable · Hamna: "Same as Button". Disabled look plus Button's neutral focus ring, listed under Added beyond Figma.
+- 2026-12-04 · T-008 · Forced colours outline on Button · Hamna: "decide". Kept: it only shows in Windows contrast themes, where the edges and focus ring would otherwise vanish.
+- 2026-12-04 · T-008 · Long labels · Hamna: "if ui sdk deosnot do this then why are you doing it?", then "Remove it". The Button keeps UI SDK's behaviour: one line, grows with its label, no ellipsis; it leaves Added beyond Figma. Added beyond Figma is for what the team asks for or a component plainly needs, not the crew's own habits.
+- 2026-12-04 · T-008 · Spinner with the label · Hamna: "Spinner + label". While pending, a spinner shows before the label (e.g. a spinner then "Save"); icon-only and the smallest buttons show the spinner alone. Replaces "spinner takes the label's place".
+- 2026-12-04 · T-008 · Button loading look · Hamna: "Add a spinner". While pending, a spinner takes the label's place and the button keeps its width; listed under Added beyond Figma. (Replaces the earlier "keep UI SDK's dim".)
+- 2026-12-04 · T-008 · Playground on every component page · Hamna: "add a playground as well in docs if you havenot added for each component doc". Each page and the component page template get a Playground section: the live component, a control per prop, and its code.
+- 2026-12-04 · T-008 · Playground replaces the separate examples · Hamna (on a shot of the Lighter example block): "yeah intead if these speratly give apkyagorund and the code belwo will chnage accoidngly simple". So the per-style example blocks (Filled, Stroke, Lighter, Ghost, sizes, icons, icon-only) become one simple Playground: the live component, its controls, and one code block below it that follows the controls.
+- 2026-12-04 · T-008 · Behaviours Figma doesn't draw (all components) · Hamna: "it culd be possible that algn ui is not perfect acorng to behaviour so you can add tha behvaiours that are missing like loading state but mention it in doc like you added that" and "align ui is not [erfect it could be missing some behvaiors so yes if you think any behavior is missing add taht and mention". So the crew adds a missing behaviour or state, and every docs page lists each one under "Added beyond Figma". For Button: pending keeps UI SDK's dim, and a disabled button that keeps focus shows the kind's focus ring.
 
 - 2026-12-03 · T-003, T-004 · Design gate for token cards? → Hamna Amir: "you can build tokens directly without me approving it"
 - 2026-12-03 · T-003 · Template/* image paint styles as tokens? → Hamna Amir: "Leave them out"

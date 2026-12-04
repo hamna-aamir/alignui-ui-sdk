@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-04 09:26 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-04 13:17 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,7 +10,8 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-008 | AlignUI buttons | Hamna Amir | feature | R-003 | 2026-12-04 | Designing the AlignUI buttons and their pages |
+| T-008 | AlignUI buttons | Hamna Amir | feature | R-003 | 2026-12-04 | Button built; review of the build next |
+| T-009 | AlignUI Compact, Link, Fancy, Social buttons and Button Group | Hamna Amir | feature | R-003 | 2026-12-04 | Compact Button desktop design passed review; phone size and the other four next |
 
 ## In review
 
@@ -38,5 +39,5 @@ _Nothing here._
 |---|---|---|---|---|---|---|
 | R-001 | AlignUI tokens and text styles in code | Approved (built) | Hamna Amir | foundations | 2026-12-04 | T-001, T-002, T-003, T-004 |
 | R-002 | AlignUI design system documentation site | Approved (building) | Hamna Amir | foundations | 2026-12-02 | T-005, T-001, T-004 |
-| R-003 | AlignUI components built on UI SDK | Approved (building) | Hamna Amir | components | 2026-12-04 | T-004, T-007, T-008 |
+| R-003 | AlignUI components built on UI SDK | Approved (building) | Hamna Amir | components | 2026-12-04 | T-004, T-007, T-008, T-009 |
 
