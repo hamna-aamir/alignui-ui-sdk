@@ -19,7 +19,6 @@ skills	prototype	.claude/skills/prototype	c0adeee	2026-12-02T07:42:10Z
 skills	remove-animations	.claude/skills/remove-animations	c0adeee	2026-12-02T07:42:10Z
 skills	review-animations	.claude/skills/review-animations	c0adeee	2026-12-02T07:42:10Z
 skills	changelog-generator	.claude/skills/changelog-generator	c0adeee	2026-12-02T07:42:10Z
-skills	nova	.claude/skills/nova	c0adeee	2026-12-02T07:42:11Z
 skills	ponytail	.claude/skills/ponytail	c0adeee	2026-12-02T07:42:11Z
 skills	ponytail-audit	.claude/skills/ponytail-audit	c0adeee	2026-12-02T07:42:11Z
 skills	ponytail-debt	.claude/skills/ponytail-debt	c0adeee	2026-12-02T07:42:11Z
@@ -28,7 +27,6 @@ skills	ponytail-help	.claude/skills/ponytail-help	c0adeee	2026-12-02T07:42:11Z
 skills	ponytail-review	.claude/skills/ponytail-review	c0adeee	2026-12-02T07:42:11Z
 skills	rooter	.claude/skills/rooter	c0adeee	2026-12-02T07:42:11Z
 skills	time-tracker	.claude/skills/time-tracker	c0adeee	2026-12-02T07:42:11Z
-agents	nova	.claude/agents/nova	c0adeee	2026-12-02T07:42:11Z
 plugins	impeccable	.claude/settings.json#impeccable	c0adeee	2026-12-02T07:52:43Z
 plugins	frontend-design	.claude/settings.json#frontend-design	c0adeee	2026-12-02T07:52:47Z
 skills	design-taste-frontend	.claude/skills/design-taste-frontend	c0adeee	2026-12-03T06:34:06Z
@@ -36,3 +34,8 @@ skills	grilling	.claude/skills/grilling	c0adeee	2026-12-03T06:34:08Z
 skills	gestures	.claude/skills/gestures	c0adeee	2026-12-03T06:34:11Z
 skills	pick-ui-library	.claude/skills/pick-ui-library	c0adeee	2026-12-03T06:34:14Z
 skills	better-ui	.claude/skills/better-ui	c0adeee	2026-12-03T06:34:17Z
+skills	nova	.claude/skills/nova	8dfbecd	2026-12-04T08:04:56Z
+skills	ui-sdk	.claude/skills/ui-sdk	8dfbecd	2026-12-04T08:04:56Z
+agents	nova	.claude/agents/nova	8dfbecd	2026-12-04T08:04:56Z
+skills	ask-emil	.claude/skills/ask-emil	8dfbecd	2026-12-04T08:05:04Z
+skills	write-swift	.claude/skills/write-swift	8dfbecd	2026-12-04T08:05:04Z

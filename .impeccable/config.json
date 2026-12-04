@@ -56,6 +56,18 @@
         ],
         "createdAt": "2026-12-02T14:11:26.939Z",
         "reason": "Nova: generated, gitignored time-tracker PDF source written by the tracker engine (report.mjs), not product UI; the engine must not be hand-edited"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-04T06:45:49.907Z",
+        "reason": "AlignUI's own type family per its Figma file; T-002 brief pins Inter, Inter Display and DM Mono, approved by the team"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter display",
+        "createdAt": "2026-12-04T06:45:49.926Z",
+        "reason": "AlignUI's Title face per its Figma file; team change in T-002"
       }
     ]
   }
