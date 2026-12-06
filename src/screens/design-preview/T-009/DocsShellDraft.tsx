@@ -1,4 +1,4 @@
-/* DRAFT (T-009) of DocsShell: the real DocsShell, with the Compact Button page in CONTENT. Build adds the compact-button line (and its import) to DocsShell. */
+/* DRAFT (T-009) of DocsShell: the real DocsShell, with the Compact Button and Link Button pages in CONTENT. Build adds the compact-button and link-button lines (and their imports) to DocsShell. */
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from '@ui-sdk/react/drawer'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { GradientsPage, LayoutGridsPage, RadiusPage, ShadowsPage, SpacingPage } from '../../design-system/foundations/pages.tsx'
@@ -13,6 +13,7 @@ import { Icon } from '../../design-system/icons.tsx'
 import { NotFoundPage, NotWrittenPage, OverviewPage, TemplatePage } from '../../design-system/pages.tsx'
 import { ButtonPage } from '../../design-system/button/ButtonPage.tsx'
 import { CompactButtonPage } from './compact-page/CompactButtonPage.tsx'
+import { LinkButtonPage } from './link-page/LinkButtonPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from '../../design-system/route.ts'
 import '../../design-system/docs-shell.css'
 import '../../design-system/docs-page.css'
@@ -29,6 +30,7 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   'layout-grids': LayoutGridsPage,
   button: ButtonPage,
   'compact-button': CompactButtonPage,
+  'link-button': LinkButtonPage,
   'component-page-template': TemplatePage,
 }
 
