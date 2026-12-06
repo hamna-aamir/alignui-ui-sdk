@@ -1,0 +1,42 @@
+T-010 · / opens the docs · web · dark (the tab's saved mode) · 1440 desktop tab · 2026-12-04T14:07:44Z
+
+Walk (orca eval after each step):
+1 open /:
+{"path":"/design-system","len":3,"h1":"AlignUI design system","title":"Overview | AlignUI design system","placeholder":false,"rail":true}
+2 at colours:
+{"path":"/design-system/colours","len":4,"h1":"Colours","title":"Colours | AlignUI design system","placeholder":false,"rail":true}
+3 opened / from colours:
+{"path":"/design-system","len":5,"h1":"AlignUI design system","title":"Overview | AlignUI design system","placeholder":false,"rail":true}
+4 after one Back:
+{"path":"/design-system/colours","len":5,"h1":"Colours","title":"Colours | AlignUI design system","placeholder":false,"rail":true}
+5 open /design-systems:
+{"path":"/design-system","len":5,"h1":"AlignUI design system","title":"Overview | AlignUI design system","placeholder":false,"rail":true}
+faults:
+faults: none
+
+Structure (orca snapshot, top of page after step 5):
+page: 7e475f56-ff58-4d4a-87cb-36a15e36e6c9
+Overview | AlignUI design system — http://localhost:3400/design-system
+- generic [ref=e1] clickable [onclick]
+  - link "Skip to content" [ref=e2]
+  - banner
+    - link "AlignUI Design system" [ref=e5]
+      - StaticText "AlignUI"
+      - StaticText "Design system"
+    - button "Search docs" [ref=e6]
+      - StaticText "Search docs"
+    - radiogroup "Mode"
+      - radio "Light" [checked=false, ref=e11]
+      - radio "Dark" [checked=true, ref=e12]
+    - generic [ref=e7] clickable [onclick]
+      - StaticText "Neutral"
+    - combobox "Neutral" [expanded=false, ref=e8]: Gray
+      - StaticText "Gray"
+    - generic [ref=e9] clickable [onclick]
+      - StaticText "Theme"
+    - combobox "Theme" [expanded=false, ref=e10]: Blue
+      - StaticText "Blue"
+  - navigation "Docs pages" [ref=e3]
+    - list
+      - listitem [level=1]
+        - link "Overview" [ref=e16]

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-04T13:17:39.452Z",
+  "generatedAt": "2026-12-04T14:13:20.027Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -627,14 +627,14 @@
       "title": "AlignUI buttons",
       "type": "feature",
       "lane": "FULL",
-      "status": "BUILD QA",
-      "column": "in-progress",
+      "status": "TEAM REVIEW",
+      "column": "in-review",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-04",
       "updated": "2026-12-04",
-      "note": "Button built; review of the build next",
+      "note": "waiting on team: review of the built Button",
       "summary": "Requirement 3 and 4 of R-003, first group: the AlignUI button components in the Figma file (every variant, size and state), built on UI SDK's Button, using tokens and text styles only (colours Figma exact; a pair below WCAG AA is flagged on its page, answered 2026-12-04), light and dark, following the site's neutral and theme colour switch. Its page on /design-system from the component page template (R-002, T-005). This card is no. 1 of the approved list (project-management/requirements/modules/components/component-list.md): Button, with its docs page. Nos. 2-6 (Compact Button, Link Button, Fancy Button, Social Button, Button Group) moved to T-009 on 2026-12-04, so Button can be built while they are designed.",
       "brief": "Requirement 3 and 4 of R-003, first group: the AlignUI button components in the Figma file (every variant, size and state), built on UI SDK's Button, using tokens and text styles only (colours Figma exact; a pair below WCAG AA is flagged on its page, answered 2026-12-04), light and dark, following the site's neutral and theme colour switch. Its page on /design-system from the component page template (R-002, T-005). This card is no. 1 of the approved list (project-management/requirements/modules/components/component-list.md): Button, with its docs page. Nos. 2-6 (Compact Button, Link Button, Fancy Button, Social Button, Button Group) moved to T-009 on 2026-12-04, so Button can be built while they are designed.",
       "acceptance": [
@@ -680,6 +680,10 @@
         {
           "date": "2026-12-04",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-04",
+          "to": "in-review"
         }
       ],
       "doneAt": ""
@@ -696,7 +700,7 @@
       "prd": "R-003",
       "opened": "2026-12-04",
       "updated": "2026-12-04",
-      "note": "Compact Button desktop design passed review; phone size and the other four next",
+      "note": "Compact Button design passed review; Link, Fancy, Social and Button Group next",
       "summary": "Requirements 3 and 4 of R-003, nos. 2-6 of the approved list (project-management/requirements/modules/components/component-list.md): Compact Button, Link Button, Fancy Button, Social Button, Button Group (on Button, Toggle and Menu). Split from T-008 on 2026-12-04. Each on UI SDK (per the list's match), from the Figma component, every variant, size and state, tokens and text styles only, colours Figma exact (a pair below WCAG AA flagged on its page), light and dark, following the neutral and theme switch. Each gets its own page from the component page template as T-008 left it: Playground (replaces example blocks, code below follows the controls), states, variant table, usage, do and don't, accessibility, Built on, Added beyond Figma, API reference. Reuse T-008's Button where a component is built on it (pending = spinner + label, as Button). Team rules (questions.md Answered, 2026-12-04): add a behaviour beyond Figma only when the team asked for it or the component cannot work without it, and list each on the page; keep UI SDK's behaviour otherwise; ask when unsure.",
       "brief": "Requirements 3 and 4 of R-003, nos. 2-6 of the approved list (project-management/requirements/modules/components/component-list.md): Compact Button, Link Button, Fancy Button, Social Button, Button Group (on Button, Toggle and Menu). Split from T-008 on 2026-12-04. Each on UI SDK (per the list's match), from the Figma component, every variant, size and state, tokens and text styles only, colours Figma exact (a pair below WCAG AA flagged on its page), light and dark, following the neutral and theme switch. Each gets its own page from the component page template as T-008 left it: Playground (replaces example blocks, code below follows the controls), states, variant table, usage, do and don't, accessibility, Built on, Added beyond Figma, API reference. Reuse T-008's Button where a component is built on it (pending = spinner + label, as Button).\nTeam rules (questions.md Answered, 2026-12-04): add a behaviour beyond Figma only when the team asked for it or the component cannot work without it, and list each on the page; keep UI SDK's behaviour otherwise; ask when unsure.",
       "acceptance": [
@@ -738,6 +742,53 @@
         }
       ],
       "doneAt": ""
+    },
+    {
+      "id": "T-010",
+      "title": "Home page opens the design system docs",
+      "type": "chore",
+      "lane": "QUICK",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-04",
+      "updated": "2026-12-04",
+      "note": "/ now opens the design system docs; placeholder button removed (a6cc9db)",
+      "summary": "Hamna, 2026-12-04, asked whether the placeholder UI SDK button on / (src/App.tsx:10, a `shortcut:` that proved the install) should go now the real Button is built: \"Send / to the docs (Recommended)\" — remove the placeholder and open /design-system from the home page.",
+      "brief": "Hamna, 2026-12-04, asked whether the placeholder UI SDK button on / (src/App.tsx:10, a `shortcut:` that proved the install) should go now the real Button is built: \"Send / to the docs (Recommended)\" — remove the placeholder and open /design-system from the home page.",
+      "acceptance": [
+        {
+          "text": "Opening / lands on /design-system (the docs), and Back does not loop back to /.",
+          "done": true
+        },
+        {
+          "text": "The placeholder `<Button>AlignUI</Button>` and its `shortcut:` comment are gone from src/App.tsx.",
+          "done": true
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/done/T-010.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-04",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-04",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-04",
+          "to": "done"
+        }
+      ],
+      "doneAt": "2026-12-04"
     }
   ],
   "prds": [

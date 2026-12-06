@@ -27,3 +27,5 @@
 - testing that a docs snippet's import works → Vitest resolves `await import(/* @vite-ignore */ spec)` through Vite's alias: extract the string from the rendered code block and import it; a hover read on a button still keyboard-focused shows the focus look, blur first (T-008)
 - handing in the last build job → grep src for `shortcut:` comments whose upgrade condition the task now meets (App.tsx's UI SDK proof button came due with Button); flag it to Nova, don't change an unrelated screen (T-008)
 - testing a CSS media guard in Vitest → import the file `?raw` (add it to test.css.include), parse with `new CSSStyleSheet().replaceSync()`, walk CSSMediaRule/CSSStyleRule; jsdom supports it (T-008)
+- breaking a line to see a test go red → put it back with the reverse edit, never `git checkout <file>` (it also dropped my uncommitted change in that file); and break one character at a time, a case like `<b>` still passed on its `>` (T-008)
+- renaming a label so a bare agent ref names one part → UI SDK's bridge matches label and row (<li>/<tr> text) by whole words, exact gets no priority; "Table size" still matches "Size". Check live before promising (T-008)
