@@ -3,10 +3,9 @@ import { useState } from 'react'
 import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, SpecTable, StateGrid, UsageLists } from './docs-parts.tsx'
 import { DOCS_PAGES, type DocsPage } from './docs-pages.ts'
 import { hrefFor, onLinkClick, openSearch } from './route.ts'
-import { jsxText } from './playground-code.ts'
+import { jsxText, wait } from './playground-code.ts'
 
 /* Sample content lives here, in one place: the template page fills each block in for UI SDK's own Button. */
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 const Link = ({ slug, section, children }: { slug: string; section?: string; children: React.ReactNode }) => (
   <a href={hrefFor(slug, section)} onClick={onLinkClick}>{children}</a>

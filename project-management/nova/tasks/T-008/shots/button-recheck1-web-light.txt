@@ -1,0 +1,20 @@
+T-008 · Check · build QA re-check 1 · Orca tab, Vite dev :3400, light, 2026-12-04
+
+Back (real orca click on the list, then orca back; read 3 s later; hash #playground -> "")
+  1440 Button: Kind, Style, Size, Icons: 1 listbox -> 0, expanded 1 -> 0
+  1440 template: Variant: 1 -> 0
+  360 (mobile) Button: Kind, Size: 1 -> 0 · template Variant: 1 -> 0
+  Escape closes Kind; Enter, ArrowDown, ArrowDown, Enter picks Error -> <Button kind="error">Save</Button>, live data-kind=error
+
+Table size (bridge, act({steps}))
+  label "Table size" (radiogroup), 60/60 px, not cut; 360: head 33-327 of 360, segments not cut
+  Size expect -> "Size" names 6 components (c11, c24, c31, c32, …)
+  Table size setValue/expect ok · States > Size ok · Button playground controls > Size set/expect ok
+
+/design-system/button at 1440, text 200%
+  html font-size 200% alone:  scrollWidth 1720 / 1425 · .ds-appearance shown, right 1720 (em media queries stay at 16 px)
+  ?text=200 (root + em queries, as the browser's text-size setting): 1425 / 1425 · .ds-appearance hidden, tables right 1393
+  720 px wide (200% zoom): 705 / 705
+
+no-sideways-scroll (spikes/T-008/check4/walk.js)
+  Button, Overview, template x 320…1440 (9) x 100/125/150/200% x light/dark, classic 15 px scrollbar: 216/216 clean, cut 0, text past its box 0

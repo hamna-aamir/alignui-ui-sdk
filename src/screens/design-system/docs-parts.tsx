@@ -3,8 +3,9 @@ import { Field, FieldLabel } from '@ui-sdk/react/field'
 import { Input } from '@ui-sdk/react/input'
 import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
 import { Switch, SwitchThumb } from '@ui-sdk/react/switch'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from './icons.tsx'
+import { useOnBack } from './route.ts'
 
 /*
  * The building blocks every docs page is made of. A component page uses all of them, in the order the
@@ -82,10 +83,12 @@ export function Playground({ live, controls, code, label }: { live: ReactNode; c
 
 export type Option<T extends string> = { value: T; label: string }
 
-/** A prop with a few values: UI SDK's Select, its label above it. */
+/** A prop with a few values: UI SDK's Select, its label above it. Back closes its list with the page. */
 export function PlaygroundSelect<T extends string>({ label, value, options, onChange, disabled }: { label: string; value: T; options: Option<T>[]; onChange: (v: T) => void; disabled?: boolean }) {
+  const [open, setOpen] = useState(false)
+  useOnBack(useCallback(() => setOpen(false), []))
   return (
-    <Select items={options} value={value} onValueChange={(v) => v !== null && onChange(v as T)} disabled={disabled}>
+    <Select open={open} onOpenChange={setOpen} items={options} value={value} onValueChange={(v) => v !== null && onChange(v as T)} disabled={disabled}>
       <div className="dp-control">
         <SelectLabel>{label}</SelectLabel>
         <SelectTrigger>

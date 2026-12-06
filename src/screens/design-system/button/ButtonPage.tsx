@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAppearance } from '../appearance.ts'
 import { hrefFor, onLinkClick } from '../route.ts'
 import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, SpecTable, StateGrid, UsageLists, type Option } from '../docs-parts.tsx'
-import { jsxAttr, jsxText } from '../playground-code.ts'
+import { jsxAttr, jsxText, wait } from '../playground-code.ts'
 import { Button, ButtonPicture, type ButtonKind, type ButtonSize, type ButtonVariant } from '../../../components/ui/Button.tsx'
 import { coloursIn, over, ratio } from './contrast.ts'
 import { ArrowLeftIcon, ArrowRightIcon, CopyIcon } from './sample-icons.tsx'
@@ -34,8 +34,6 @@ const STATES = [
   { value: 'disabled', label: 'Disabled' },
 ] as const
 type State = (typeof STATES)[number]['value']
-
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 type Icons = 'none' | 'leading' | 'trailing' | 'both'
 const ICONS: Option<Icons>[] = [
@@ -114,7 +112,7 @@ function StateTable() {
   return (
     <div className="bp-matrix">
       <div className="bp-matrix-head">
-        <p id="bp-size-label">Size</p>
+        <p id="bp-size-label">Table size</p>
         <SegmentedControl className="bp-size" aria-labelledby="bp-size-label" value={size} onValueChange={(v) => setSize(v as ButtonSize)}>
           <SegmentedControlIndicator />
           {SIZES.map((s) => (

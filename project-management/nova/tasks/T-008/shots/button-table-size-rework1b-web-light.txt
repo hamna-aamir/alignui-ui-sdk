@@ -1,0 +1,28 @@
+T-008 · rework 1b · B-Y1 · /design-system/button, light, Orca tab, 2026-12-04T14:05:50Z
+
+1. Structure (orca snapshot, the two size controls)
+  - combobox "Size" [expanded=false]: Medium (40)   (Playground)
+  - StaticText "Table size"
+  - radiogroup "Table size"   (States table)
+
+2. Bridge (window.__uiAgent)
+  label: Table size
+  query Size → c11 Size (select), c24 Table size (segmented-control), c31 Save (button), c32 Copy (button), c33 Copy link (button), c34 Save (button)
+  Size · expect ["medium"] → error: "Size" names 6 components: c11 Size (in Button playground controls), c24 Table size (in States), c31 Save (Copy link Save Pending Figma has 
+  Table size · setValue ["small"] → ok
+  Table size · expect ["small"] → ok
+  States > Size · setValue ["medium"] → ok
+  Button playground controls > Size · setValue ["small"] → ok
+  Button playground controls > Size · expect ["small"] → ok
+  Button playground controls > Size · setValue ["medium"] → ok
+
+  Bare "Size" stays ambiguous: UI SDK's bridge matches a label or row text by whole words (registry.js rowOf, agent.js find tier 1) and gives an exact label no priority, so "Table size" and the four Pending samples (row = their <li>, whose paragraph says "colour and size") still match. Nova chose to keep the team's word and change no other copy; the section paths name each one (Acceptance 2).
+
+3. Faults (states-table head, html font-size 100/200%)
+  w 320 @100%: page overflow 0 · label 60x20 cut false · head inside true
+  w 320 @200%: page overflow 0 · label 109x39 cut false · head inside true
+  w 390 @100%: page overflow 0 · label 60x20 cut false · head inside true
+  w 390 @200%: page overflow 0 · label 109x39 cut false · head inside true
+  w 1440 @100%: page overflow 0 · label 60x20 cut false · head inside true
+  w 1440 @200%: page overflow 280 · label 79x78 cut false · head inside false
+  1440 @200%: the overflow is the shell header (.ds-appearance, right 1720) and the API table (right 1679), not the states head; the same 1720 reads with the old label "Size", so it predates this change.

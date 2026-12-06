@@ -1,0 +1,10 @@
+BUILD · T-008 · rework 1 · B-R1 proof (shots: none, text) · Orca's browser, dev server :3400, light, 2026-12-04
+
+Structure: the Button page's Playground (Kind, Style, Size, Icons are PlaygroundSelect; now controlled, open held in state, closed by useOnBack).
+Walk and values (each read with orca eval after the action):
+- 1440 (innerWidth 1410), /design-system/button#states. On this page "Playground" clicked → #playground, history.length 2. orca click Kind → 1 visible listbox, Kind aria-expanded true. history.back() → hash #states, 0 visible listboxes, Kind aria-expanded false.
+- Same again without a reload (used twice): Playground link → open Kind → Back → #states, 0 listboxes, expanded false.
+- Pick for real: orca click Kind, orca click option Error → code line `<Button kind="error">Save</Button>`, live button data-kind error.
+- Template /design-system/component-page-template: Playground link → #playground, orca click Variant → 1 listbox; Back → #states, 0 listboxes, expanded false.
+- 390 (orca viewport --mobile): /design-system/button, #playground pushed, orca click Size → 1 listbox; Back → hash '', 0 listboxes, all four expanded false.
+Faults: none.

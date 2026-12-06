@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 import { Button } from '@/components/ui/Button'
 import { Button as UiButton } from '@ui-sdk/react/button'
@@ -171,4 +171,34 @@ test('Back with the Menu or the search open closes it with the page, and focus l
     expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1 }))
     unmount()
   }
+})
+
+/** Opens one of the Button Playground's lists by its label. */
+const openList = async (label: string) => {
+  const controls = screen.getByRole('group', { name: 'Button playground controls' })
+  const trigger = within(controls).getByRole('combobox', { name: label })
+  await act(async () => trigger.click())
+  return screen.findByRole('listbox')
+}
+
+test("Back with a Playground list open closes it with the page", async () => {
+  openAt('/design-system/button')
+  act(() => history.pushState(null, '', '/design-system/button#playground'))
+  await openList('Kind')
+  await back()
+  expect(location.hash).toBe('')
+  expect(screen.queryByRole('listbox')).toBeNull()
+  expect(within(screen.getByRole('group', { name: 'Button playground controls' })).getByRole('combobox', { name: 'Kind' }).getAttribute('aria-expanded')).toBe('false')
+})
+
+test("the Button Playground's code follows its controls", async () => {
+  openAt('/design-system/button')
+  const code = () => within(screen.getByRole('group', { name: 'Button playground code' })).getByRole('code').textContent
+  expect(code()).toContain('<Button>Save</Button>')
+  const list = await openList('Kind')
+  await act(async () => within(list).getByRole('option', { name: 'Error' }).click())
+  expect(code()).toContain('<Button kind="error">Save</Button>')
+  const controls = screen.getByRole('group', { name: 'Button playground controls' })
+  await act(async () => within(controls).getByRole('switch', { name: 'Icon only' }).click())
+  expect(code()).toContain('<Button kind="error" icon={<CopyIcon />} aria-label="Save" />')
 })
