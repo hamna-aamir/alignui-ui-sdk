@@ -1,0 +1,23 @@
+# social-button · build proof · 2026-12-07 · Orca browser, http://localhost:3400/design-system/social-button (real route, mock deleted)
+
+## Structure
+h1 Social Button · rail: Button, Compact Button, Link Button, Fancy Button, Social Button, Button Group, Component page template · 22 live button.al-social-button in #content
+
+## Values, light Gray Blue (computed)
+Playground Apple Filled labelled: 164.4x40 pad 10 16 10 10 gap 8 r 10 fill linear-gradient(#000) c rgb(255,255,255) no shadow · font 14/20 500 ls -0.084px
+Google Filled icon only: 40x40 pad 10 · Stroke icon only: bg rgb(255,255,255) c rgb(23,23,23) sh inset 1px rgb(235,235,235) + regular-shadow/x-small
+Disabled Filled and Stroke: bg rgb(247,247,247) c rgb(209,209,209) no edge, no shadow
+Hover pictures: Stroke bg rgb(247,247,247) no edge · Focus pictures: important-focus ring layers
+Filled fills: apple #000 · x #000 · github #24292F · google #F14336 · facebook #1977F3 · linkedin #0077B5 · dropbox #3984FF
+## Values, dark Gray Blue
+Stroke Apple: bg rgb(23,23,23) edge rgb(38,38,38) label rgb(255,255,255) logo rgb(255,255,255) (social/apple turns white)
+
+## Pending, by DOM click (el.click(), not a bridge press)
+States › Pending ×2 (Google icon only, Filled and Stroke): data-pending true, aria-busy true, spinner 20x20, width 40 → 40; none pending 2.6 s later
+Playground, Pending on press: code shows "// signIn() returns a Promise…" and onClick={signIn}; live "Login with Apple" pending, spinner 20x20 at 10,10, width 164.4 → 164.4, name kept; settled read (transitions off): logo opacity 0, spinner opacity 1
+
+## No sideways scroll: 320, 390, 721, 1025, 1281, 1440 × text 100/125/150/200 × light/dark, 15 px classic scrollbar forced (iframe walk, spikes/T-009/build2/walk.js)
+social-button 320/390/721/1025/1281/1440: innerWidth as asked, 8 rows each, scrollWidth - clientWidth 0, no element past the viewport outside a scroller: faults none (48/48)
+
+## Agent bridge
+window.__uiAgent.snapshot({component:'button'}) lists 46 named entries on the page

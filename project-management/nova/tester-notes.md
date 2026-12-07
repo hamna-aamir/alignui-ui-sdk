@@ -1,5 +1,11 @@
 ## 2026-12-07
 
+- Open /design-system/compact-button, /link-button, /fancy-button, /social-button and /button-group, in light and dark.
+- On each, change the Playground's controls: the preview and its code follow; copy the code.
+- Press a sample that shows pending: a spinner shows, then it returns to normal.
+- In Button Group, switch Bold and Italic on and off, and open the font menu; browser Back closes it.
+- Use the buttons by keyboard: each shows its focus look.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways (some wide samples scroll inside their own box).
 - Open /design-system/button: the Playground, every state, usage and accessibility notes, in light and dark.
 - Change the Playground's controls: the button and its code follow; copy the code.
 - Turn on Pending on press and press the button: a spinner shows, a second press is ignored.

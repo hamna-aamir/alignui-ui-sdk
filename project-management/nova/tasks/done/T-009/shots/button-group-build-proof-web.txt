@@ -1,0 +1,29 @@
+# button-group · build proof · 2026-12-07 · Orca browser, http://localhost:3400/design-system/button-group (real route, mock deleted)
+
+## Structure
+h1 Button Group · 13 live div.al-button-group[role=group] · no `p div` / `span div` in #content (D-Y6 kept)
+
+## Values, light Gray Blue (computed)
+Small item "Day": 57.6x36 pad 8 16 gap 8 r 8 0 0 8 (first) bg rgb(255,255,255) c rgb(92,92,92) line inset 1px rgb(235,235,235) · 14/20 500 ls -0.084px
+Small one icon pad 8 14 · both icons pad 8 8 · icon only 36x36 pad 8
+Toggle pressed (Bold): bg rgb(247,247,247) c rgb(23,23,23) · Disabled: bg rgb(247,247,247) c rgb(209,209,209)
+X-Small: h 32 pad 6 14 gap 6 14/20 · 2X-Small: h 24 pad 4 12 gap 4 12/16 ls 0, group r 6
+Group: r 8, ::after 1px solid rgb(235,235,235) r 8 z-index 1 pointer-events none
+End corners: 13/13 live groups round only their first and last item (D-Y7)
+## Values, dark Gray Blue
+item bg rgb(23,23,23) c rgb(163,163,163) line rgb(38,38,38) · pressed bg rgb(38,38,38) c rgb(255,255,255)
+
+## Pending, by DOM click
+States › Pending, Previous and Next (icon only): data-pending true, aria-busy true, width 36 → 36, name kept; settled read (transitions off): icon opacity 0, spinner centred (offset 0,0), colour rgb(92,92,92); spinner svg box reads 28.2 because it is mid-turn (20 px rotated); none pending 2.6 s later
+
+## Menu and Back
+Do and don't › Inter menu: click → menu open, aria-expanded true; history.back() → menu gone, aria-expanded false, page still Button Group
+
+## Playground code, Icons = Left and right
+"// ArrowLeftIcon and ArrowRightIcon stand for your own icon components (AlignUI's icons are Remix Icon)." above <ButtonGroup aria-label="Period">, items with leadingIcon/trailingIcon
+
+## No sideways scroll: 320, 390, 721, 1025, 1281, 1440 × text 100/125/150/200 × light/dark, 15 px classic scrollbar forced
+button-group 320/390/721/1025/1281/1440: 8 rows each, faults none (48/48)
+
+## Agent bridge
+window.__uiAgent.snapshot({component:'button'}) lists 70 named entries on the page

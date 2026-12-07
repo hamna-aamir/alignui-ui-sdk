@@ -13,6 +13,8 @@ import { NotFoundPage, NotWrittenPage, OverviewPage, TemplatePage } from './page
 import { ButtonPage } from './button/ButtonPage.tsx'
 import { CompactButtonPage } from './compact-button/CompactButtonPage.tsx'
 import { FancyButtonPage } from './fancy-button/FancyButtonPage.tsx'
+import { SocialButtonPage } from './social-button/SocialButtonPage.tsx'
+import { ButtonGroupPage } from './button-group/ButtonGroupPage.tsx'
 import { LinkButtonPage } from './link-button/LinkButtonPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
 import './docs-shell.css'
@@ -32,6 +34,8 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   'compact-button': CompactButtonPage,
   'link-button': LinkButtonPage,
   'fancy-button': FancyButtonPage,
+  'social-button': SocialButtonPage,
+  'button-group': ButtonGroupPage,
   'component-page-template': TemplatePage,
 }
 

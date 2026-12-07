@@ -1,5 +1,7 @@
 ## 2026-12-07
 
+- Five more buttons are here: Compact Button, Link Button, Fancy Button, Social Button and Button Group.
+- Each has its own page on the design system site: a Playground whose code you can copy, every state in light and dark, and what was added beyond Figma.
 - The Button is here: AlignUI's three kinds, four styles and four sizes, with icons, a loading spinner and keyboard focus.
 - It has its own page on the design system site: a Playground whose code you can copy, every state in light and dark, and what was added beyond Figma.
 

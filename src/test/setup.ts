@@ -11,6 +11,8 @@ window.matchMedia ??= (query: string) =>
 HTMLElement.prototype.showPopover ??= function () {}
 HTMLElement.prototype.hidePopover ??= function () {}
 Element.prototype.getAnimations ??= () => []
+// The Menu scrolls its highlighted item into view.
+Element.prototype.scrollIntoView ??= function () {}
 document.head.append(Object.assign(document.createElement('style'), { textContent: '[popover] { display: block !important }' }))
 globalThis.ResizeObserver ??= class {
   observe() {}

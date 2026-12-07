@@ -1,0 +1,65 @@
+# T-009 · whole-task pre-check (build job 3/3) · 2026-12-07 · Orca browser, http://localhost:3400/design-system/<slug>, real routes
+
+## No sideways scroll: 5 pages × 320, 321, 360, 390, 721, 1025, 1281, 1440 × text 100/125/150/200 × light/dark, 15 px classic scrollbar forced (iframe per row, innerWidth asserted)
+Breakpoints in the CSS: media 20em, 45em, 64em, 80em (no px); container queries 11-47.5rem
+compact-button 320: iw 320 cw 305 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+compact-button 321: iw 321 cw 306 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+compact-button 360: iw 360 cw 345 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+compact-button 390: iw 390 cw 375 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+compact-button 721: iw 721 cw 706 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+compact-button 1025: iw 1025 cw 1010 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+compact-button 1281: iw 1281 cw 1266 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+compact-button 1440: iw 1440 cw 1425 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+link-button 320: iw 320 cw 305 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+link-button 321: iw 321 cw 306 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+link-button 360: iw 360 cw 345 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+link-button 390: iw 390 cw 375 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+link-button 721: iw 721 cw 706 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+link-button 1025: iw 1025 cw 1010 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+link-button 1281: iw 1281 cw 1266 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+link-button 1440: iw 1440 cw 1425 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+fancy-button 320: iw 320 cw 305 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+fancy-button 321: iw 321 cw 306 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+fancy-button 360: iw 360 cw 345 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+fancy-button 390: iw 390 cw 375 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+fancy-button 721: iw 721 cw 706 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+fancy-button 1025: iw 1025 cw 1010 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+fancy-button 1281: iw 1281 cw 1266 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+fancy-button 1440: iw 1440 cw 1425 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+social-button 320: iw 320 cw 305 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+social-button 321: iw 321 cw 306 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+social-button 360: iw 360 cw 345 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+social-button 390: iw 390 cw 375 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+social-button 721: iw 721 cw 706 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+social-button 1025: iw 1025 cw 1010 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+social-button 1281: iw 1281 cw 1266 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+social-button 1440: iw 1440 cw 1425 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+button-group 320: iw 320 cw 305 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+button-group 321: iw 321 cw 306 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+button-group 360: iw 360 cw 345 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+button-group 390: iw 390 cw 375 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+button-group 721: iw 721 cw 706 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+button-group 1025: iw 1025 cw 1010 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+button-group 1281: iw 1281 cw 1266 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+button-group 1440: iw 1440 cw 1425 · 8 rows (100/125/150/200 × light/dark) · max over 0 · bad 0
+Total 320/320 rows: document scrollWidth = clientWidth, no element past the page outside a scroller
+Inside their own scrollers only (as on the approved pages): code blocks (PRE); Playground and picture stages (dp-stage) at 320-390 from 125-200%; Social state-table cells at 320-390 @150-200% (one-line 40 px buttons, 362 px in 326); Button Group 'Every group' rows at 320-390 (6 Small items 427 px), and state-table cells at 320-321 @200%
+
+## Phone look, Social Button and Button Group (390@100, 360@100, 320@200, light, every section, 70 screenshots in spikes/T-009/build3/phone/, not kept as proof)
+Single column at all three; Playground controls two across at 390/360, one at 320@200; state tables as labelled rows; wide pictures cut at the stage edge and scroll inside it; nothing overlaps or is cut at the page edge
+
+## Hostile input in each Playground label (320, light), page overflow after each
+Social: 120 x 'W' → button 1768 px, stage scrolls (1800/286), page over 0 · '<b>Hi</b> {x} & "q"' → shown as text, code {"<b>Hi</b> {x} & \"q\""} · tab kept as typed · spaces only → 'Login with Apple'
+Button Group: same; first item shows the text, stage 2115/286, page over 0, code as a JS string
+Compact, Link, Fancy: same two inputs, page over 0, Compact's aria-label as {"…"}
+FIXED: Social and Button Group icon-only aria-label used a hand-made &quot; escape; typed 'R&amp;D "1"' copied as 'R&D "1"'. Now the shared jsxAttr → aria-label={"R&amp;D \"1\""} (App.test.tsx, red 2/2 with the old line)
+
+## Used twice (rail navigation, no reload; each page visited twice)
+Every page: no duplicate id, Playground opens on its defaults on the second visit
+Pending on press, pressed twice: Compact, Fancy, Social, Button Group each pending (data-pending, aria-busy) and idle again, twice; Link n.a. while Renders as = Link (switch off by design)
+Button Group Pending 'Day' timeline: 58 px → 86 px (spinner 20 + gap 8) after UI SDK's show delay, held its minimum, back to 58: same three times
+Button Group font Menu: open → Back → closed with the page (shell's popstate rule); toggle pressed twice true → false → true
+
+## Agent bridge
+snapshot on each page after rail navigation: no entry from a page left behind (79 on Button Group); act setPressed(false) on 'Bold' → aria-pressed false
+Seen: act()'s returned 'values' still lists 9 Playground controls of pages left behind (UI SDK internals, snapshot clean); not changed
