@@ -1,12 +1,12 @@
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { useEffect, useRef, useState } from 'react'
-import { useAppearance } from '../../../design-system/appearance.ts'
-import { hrefFor, onLinkClick } from '../../../design-system/route.ts'
-import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, SpecTable, StateGrid, UsageLists, type Option } from '../../../design-system/docs-parts.tsx'
-import { coloursIn, over, ratio, type Rgba } from '../../../design-system/button/contrast.ts'
-import { ArrowLeftIcon, ArrowRightIcon } from '../../../design-system/button/sample-icons.tsx'
-import { jsxText, wait } from '../../../design-system/playground-code.ts'
-import { FancyButtonDraft as FancyButton, FancyButtonPicture, type FancyButtonKind, type FancyButtonSize } from '../components/FancyButtonDraft.tsx'
+import { useAppearance } from '../appearance.ts'
+import { hrefFor, onLinkClick } from '../route.ts'
+import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, SpecTable, StateGrid, UsageLists, type Option } from '../docs-parts.tsx'
+import { coloursIn, over, ratio, type Rgba } from '../button/contrast.ts'
+import { ArrowLeftIcon, ArrowRightIcon } from '../button/sample-icons.tsx'
+import { jsxText, wait } from '../playground-code.ts'
+import { FancyButton, FancyButtonPicture, type FancyButtonKind, type FancyButtonSize } from '../../../components/ui/FancyButton.tsx'
 import './fancy-page.css'
 
 /* Sample content, in one place. Figma: "Fancy Buttons [1.1]" (181:5291), Base Components › Button. */
@@ -102,17 +102,17 @@ function StateTable() {
   const [size, setSize] = useState<FancyButtonSize>('medium')
   const sizeLabel = SIZES.find((s) => s.value === size)!.label
   return (
-    <div className="fp-matrix">
-      <div className="fp-matrix-head">
-        <p id="fp-size-label">Table size</p>
-        <SegmentedControl className="fp-size" aria-labelledby="fp-size-label" value={size} onValueChange={(v) => setSize(v as FancyButtonSize)}>
+    <div className="fbp-matrix">
+      <div className="fbp-matrix-head">
+        <p id="fbp-size-label">Table size</p>
+        <SegmentedControl className="fbp-size" aria-labelledby="fbp-size-label" value={size} onValueChange={(v) => setSize(v as FancyButtonSize)}>
           <SegmentedControlIndicator />
           {SIZES.map((s) => (
             <SegmentedControlItem key={s.value} value={s.value}>{s.label} ({s.px})</SegmentedControlItem>
           ))}
         </SegmentedControl>
       </div>
-      <table className="fp-table">
+      <table className="fbp-table">
         <caption className="ds-visually-hidden">Fancy Buttons, {sizeLabel}, every kind in every state</caption>
         <thead>
           <tr>
@@ -126,7 +126,7 @@ function StateTable() {
               <th scope="row">{st.label}</th>
               {KINDS.map((k) => (
                 <td key={k.value} data-label={k.label}>
-                  <span className="fp-picture" role="img" aria-label={`${k.label}, ${st.label.toLowerCase()}`}>
+                  <span className="fbp-picture" role="img" aria-label={`${k.label}, ${st.label.toLowerCase()}`}>
                     <FancyButtonPicture kind={k.value} size={size} state={st.value} leadingIcon={<ArrowLeftIcon />} trailingIcon={<ArrowRightIcon />}>Button</FancyButtonPicture>
                   </span>
                 </td>
@@ -237,8 +237,8 @@ function ContrastFlags() {
   const probes = useRef<HTMLDivElement>(null)
   const { result, mode, neutral, theme } = useFlags(probes)
   return (
-    <div className="fp-contrast">
-      <div ref={probes} className="fp-probes dp-stage" aria-hidden="true">
+    <div className="fbp-contrast">
+      <div ref={probes} className="fbp-probes dp-stage" aria-hidden="true">
         {KINDS.map((k) =>
           (['default', 'hover', 'focus'] as const).map((st) => (
             <span key={`${k.value}-${st}`} data-probe className="al-fancy-button" data-size="medium" data-kind={k.value} data-preview={st === 'default' ? undefined : st}>
@@ -247,7 +247,7 @@ function ContrastFlags() {
           )),
         )}
       </div>
-      <p className="fp-contrast-summary" role="status">
+      <p className="fbp-contrast-summary" role="status">
         {result
           ? `${cap(mode)}, ${cap(neutral)}, ${cap(theme)}: ${result.flags.length === 0 ? `all ${result.checked} pairs pass AA.` : `${result.flags.length} of ${result.checked} pairs are below AA.`}`
           : 'Reading the colours…'}
@@ -257,20 +257,20 @@ function ContrastFlags() {
           caption="Fancy Button colour pairs below WCAG AA"
           columns={['Fancy Button', 'Colour', 'On', 'Contrast']}
           rows={result.flags.map((f) => [
-            <span className="fp-flag-name">
-              <span className="fp-flag-specimen" aria-hidden="true">
+            <span className="fbp-flag-name">
+              <span className="fbp-flag-specimen" aria-hidden="true">
                 <FancyButtonPicture kind={f.kinds[0]} size="x-small" state={f.states[0]}>Button</FancyButtonPicture>
               </span>
               <span>{f.kinds.map(cap).join(' and ')}, {f.what === 'Label' ? f.states[0] : 'focus'}</span>
             </span>,
-            <span className="fp-flag-colour">{f.what}<code>{f.token}</code></span>,
+            <span className="fbp-flag-colour">{f.what}<code>{f.token}</code></span>,
             <code>{f.on}</code>,
-            <span className="fp-ratio"><b>{f.value.toFixed(2)}:1</b> · AA needs {f.needs}:1</span>,
+            <span className="fbp-ratio"><b>{f.value.toFixed(2)}:1</b> · AA needs {f.needs}:1</span>,
           ])}
         />
       )}
       {result?.alike.map((a) => (
-        <p key={a.kind} className="fp-contrast-alike" data-kind={a.kind}>
+        <p key={a.kind} className="fbp-contrast-alike" data-kind={a.kind}>
           <b>{cap(a.kind)}: hover and focus look the same as its default here.</b> Its fills read {a.value.toFixed(2)}:1 against the default’s: its colour, {a.kind === 'neutral' ? <code>bg/strong-950</code> : <code>{fillName(a.kind, 'default')}</code>}, is white in this mode, and so is the sheen. So pointing at it shows nothing, and keyboard focus shows only its ring{a.ring != null ? `, at ${a.ring.toFixed(2)}:1` : ''}. These are Figma’s colours, kept exactly.
         </p>
       ))}
@@ -280,7 +280,7 @@ function ContrastFlags() {
 
 export function FancyButtonPage() {
   return (
-    <article className="dp-page fp-page">
+    <article className="dp-page fbp-page">
       <DocsPageHeader title="Fancy Button" lede="The Button with a fancy look, a soft sheen, an edge and a shadow, for the action that should stand out: four kinds, three sizes, an icon on either side. It looks like AlignUI and behaves like UI SDK's Button.">
         <CodeBlock code="import { FancyButton } from '@/components/ui/FancyButton'" label="Import" />
       </DocsPageHeader>
@@ -307,7 +307,7 @@ export function FancyButtonPage() {
       </DocsSection>
 
       <DocsSection id="usage" title="Usage" lede="When to use it, which kind and size to pick, and what to use instead.">
-        <dl className="fp-pick">
+        <dl className="fbp-pick">
           {KINDS.map((k) => (
             <div key={k.value}>
               <dt>{k.label}</dt>
@@ -327,7 +327,7 @@ export function FancyButtonPage() {
             <dd>The Fancy Button is for the one action a page or dialog leads to. For every other action, and wherever many buttons sit together, use the <a href={hrefFor('button')} onClick={onLinkClick}>Button</a>.</dd>
           </div>
         </dl>
-        <figure className="fp-figma-note">
+        <figure className="fbp-figma-note">
           <blockquote>
             <p>“Regular buttons with a fancy appearance.”</p>
             <p>“The Button and Fancy Button components share same properties because the Fancy Buttons are the remarkable versions of the regular buttons.”</p>
@@ -343,10 +343,10 @@ export function FancyButtonPage() {
       <DocsSection id="do-and-dont" title="Do and don't" lede="Right and wrong uses side by side, each with the reason.">
         <Guidance
           items={[
-            { tone: 'do', specimen: <span className="fp-row"><FancyButton kind="basic">Cancel</FancyButton><FancyButton kind="primary">Upgrade plan</FancyButton></span>, text: 'One fancy main action, with Basic beside it for the way out, so the next step is obvious.' },
-            { tone: 'dont', specimen: <span className="fp-row"><FancyButton kind="primary">Start trial</FancyButton><FancyButton kind="primary">Upgrade plan</FancyButton></span>, text: 'Two fancy Primary buttons side by side. Neither reads as the main action.' },
-            { tone: 'do', specimen: <span className="fp-row"><FancyButton kind="basic">Cancel</FancyButton><FancyButton kind="destructive">Delete account</FancyButton></span>, text: 'In a confirm dialog, Destructive for the action and Basic for Cancel, so the choice is plain.' },
-            { tone: 'dont', specimen: <span className="fp-row"><FancyButton>Cancel</FancyButton><FancyButton kind="destructive">Delete account</FancyButton></span>, text: 'Cancel in a loud kind too. Two loud buttons pull the eye equally, and Cancel looks like an action of its own.' },
+            { tone: 'do', specimen: <span className="fbp-row"><FancyButton kind="basic">Cancel</FancyButton><FancyButton kind="primary">Upgrade plan</FancyButton></span>, text: 'One fancy main action, with Basic beside it for the way out, so the next step is obvious.' },
+            { tone: 'dont', specimen: <span className="fbp-row"><FancyButton kind="primary">Start trial</FancyButton><FancyButton kind="primary">Upgrade plan</FancyButton></span>, text: 'Two fancy Primary buttons side by side. Neither reads as the main action.' },
+            { tone: 'do', specimen: <span className="fbp-row"><FancyButton kind="basic">Cancel</FancyButton><FancyButton kind="destructive">Delete account</FancyButton></span>, text: 'In a confirm dialog, Destructive for the action and Basic for Cancel, so the choice is plain.' },
+            { tone: 'dont', specimen: <span className="fbp-row"><FancyButton>Cancel</FancyButton><FancyButton kind="destructive">Delete account</FancyButton></span>, text: 'Cancel in a loud kind too. Two loud buttons pull the eye equally, and Cancel looks like an action of its own.' },
           ]}
         />
       </DocsSection>
@@ -361,7 +361,7 @@ export function FancyButtonPage() {
             [<kbd>Tab</kbd>, 'Moves focus to it, and shows its focus look. A disabled button is skipped, unless focusableWhenDisabled is set.'],
           ]}
         />
-        <ul className="fp-notes">
+        <ul className="fbp-notes">
           <li>A screen reader hears its label and “button”. Its icons are hidden from screen readers.</li>
           <li>While its action runs it is busy and ignores presses. After a second it announces its <code>pendingAnnouncement</code> (“Loading” when none is set).</li>
           <li>Every size is at least 32 px tall, above the 24 px target WCAG 2.2 asks for (2.5.8).</li>
@@ -374,7 +374,7 @@ export function FancyButtonPage() {
       </DocsSection>
 
       <DocsSection id="built-on" title="Built on" lede="What comes from UI SDK, and what AlignUI adds.">
-        <div className="fp-built">
+        <div className="fbp-built">
           <p>
             <b>UI SDK's Button</b> (<code>@ui-sdk/react/button</code>), the same base as the AlignUI <a href={hrefFor('button')} onClick={onLinkClick}>Button</a>. The Fancy Button is UI SDK's Button with AlignUI's fancy look: every behaviour below is UI SDK's, unchanged.
           </p>
@@ -393,10 +393,10 @@ export function FancyButtonPage() {
       </DocsSection>
 
       <DocsSection id="added-beyond-figma" title="Added beyond Figma" lede="What the Fancy Button does that the AlignUI Figma file doesn't draw or do, what each looks like here, and how to see it.">
-        <ul className="fp-added">
+        <ul className="fbp-added">
           <li>
             <div className="dp-stage" data-size="small">
-              <span className="fp-added-picture" role="img" aria-label="Neutral, Primary, Destructive and Basic, with focus">
+              <span className="fbp-added-picture" role="img" aria-label="Neutral, Primary, Destructive and Basic, with focus">
                 {KINDS.map((k) => <FancyButtonPicture key={k.value} kind={k.value} state="focus">Button</FancyButtonPicture>)}
               </span>
             </div>
@@ -406,14 +406,14 @@ export function FancyButtonPage() {
               <p>
                 That ring is faint: it uses the Button's focus ring tokens, kept exactly, so against the page it falls below the 3:1 AA asks for. In dark mode it is all Neutral's focus shows: there Neutral's colour and its sheen are both white, so its focus fill looks the same as its default, and so does its hover. See <a href={hrefFor('fancy-button', 'contrast')} onClick={onLinkClick}>Colour pairs below AA</a>.
               </p>
-              <p className="fp-added-how">
-                Tab to these to see it: <span className="fp-row"><FancyButton kind="primary" size="x-small">Upgrade plan</FancyButton><FancyButton kind="basic" size="x-small">Cancel</FancyButton></span>
+              <p className="fbp-added-how">
+                Tab to these to see it: <span className="fbp-row"><FancyButton kind="primary" size="x-small">Upgrade plan</FancyButton><FancyButton kind="basic" size="x-small">Cancel</FancyButton></span>
               </p>
             </div>
           </li>
           <li>
             <div className="dp-stage" data-size="small">
-              <span className="fp-row">
+              <span className="fbp-row">
                 <FancyButton kind="primary" onClick={() => wait(2000)} pendingAnnouncement="Upgrading">Upgrade plan</FancyButton>
                 <FancyButton leadingIcon={<ArrowLeftIcon />} onClick={() => wait(2000)} pendingAnnouncement="Going back">Back</FancyButton>
               </span>
@@ -421,12 +421,12 @@ export function FancyButtonPage() {
             <div>
               <h3>Pending</h3>
               <p>Figma has no loading look. While its action runs, a spinner shows before the label, at the icon's size and in its colour, as on the Button: “Upgrade plan” becomes a spinner then “Upgrade plan”. It takes the leading icon's place when there is one, so that button keeps its width; one with no leading icon grows by the spinner. It ignores more presses, and a screen reader still hears its label and that it's busy. The spinner waits a moment before it shows, so a quick action doesn't flicker, and once shown it stays a moment longer. With reduced motion it turns slowly. It replaces UI SDK's own pending look, a fade.</p>
-              <p className="fp-added-how">Press them to see it: each waits 2 seconds.</p>
+              <p className="fbp-added-how">Press them to see it: each waits 2 seconds.</p>
             </div>
           </li>
           <li>
             <div className="dp-stage" data-size="small">
-              <span className="fp-added-picture" role="img" aria-label="Primary and Basic, disabled, with focus">
+              <span className="fbp-added-picture" role="img" aria-label="Primary and Basic, disabled, with focus">
                 <FancyButtonPicture kind="primary" state="disabled-focus">Button</FancyButtonPicture>
                 <FancyButtonPicture kind="basic" state="disabled-focus">Button</FancyButtonPicture>
               </span>
@@ -434,24 +434,24 @@ export function FancyButtonPage() {
             <div>
               <h3>Focus on a disabled Fancy Button</h3>
               <p>Figma has no focus look for a disabled button. With <code>focusableWhenDisabled</code> it can keep focus, so it can say why it's unavailable: point <code>aria-describedby</code> at the reason, and a screen reader reads it after the name. It then keeps its disabled look and gets its kind's focus ring, as a disabled Button does; that ring is as faint as the one above.</p>
-              <p className="fp-added-how">
-                Tab to this one to see it: <FancyButton kind="primary" size="x-small" disabled focusableWhenDisabled aria-describedby="fp-upgrade-why">Upgrade plan</FancyButton>{' '}
-                <span id="fp-upgrade-why">You're on the top plan already.</span>
+              <p className="fbp-added-how">
+                Tab to this one to see it: <FancyButton kind="primary" size="x-small" disabled focusableWhenDisabled aria-describedby="fbp-upgrade-why">Upgrade plan</FancyButton>{' '}
+                <span id="fbp-upgrade-why">You're on the top plan already.</span>
               </p>
             </div>
           </li>
-          <li className="fp-added-text">
+          <li className="fbp-added-text">
             <div>
               <h3>Forced colours</h3>
               <p>Figma draws the button's edge and the focus ring as shadows, and forced colours (Windows contrast themes) remove shadows. So there the button gets an outline in the system's colours for its edge, and a thicker one when it has focus, so it stays visible and people using a keyboard can see where they are. Everywhere else it looks exactly as Figma draws it.</p>
-              <p className="fp-added-how">To see it, turn on a contrast theme in Windows, or emulate forced colours in the browser's developer tools.</p>
+              <p className="fbp-added-how">To see it, turn on a contrast theme in Windows, or emulate forced colours in the browser's developer tools.</p>
             </div>
           </li>
-          <li className="fp-added-text">
+          <li className="fbp-added-text">
             <div>
               <h3>Hover on a mouse only</h3>
               <p>The hover look shows only on devices with a mouse, so on a phone a tapped button doesn't stay looking hovered. UI SDK shows hover on every device.</p>
-              <p className="fp-added-how">To see it, point at a button with a mouse; on a phone, tap one: it keeps its default look.</p>
+              <p className="fbp-added-how">To see it, point at a button with a mouse; on a phone, tap one: it keeps its default look.</p>
             </div>
           </li>
         </ul>

@@ -78,13 +78,16 @@
   --_divider: inset -1px 0 0 var(--stroke-soft-200);
 }
 
-/* The end items take the group's corners. */
-.al-button-group-item:first-of-type {
+/*
+ * The end items take the group's corners. Counted by class, not by tag (:first-of-type would count an item rendered as a
+ * link apart from the buttons) or by any child (a Menu's popup or other non-item can sit among the items).
+ */
+.al-button-group-item:nth-child(1 of .al-button-group-item) {
   border-start-start-radius: var(--_radius);
   border-end-start-radius: var(--_radius);
 }
 
-.al-button-group-item:last-of-type {
+.al-button-group-item:nth-last-child(1 of .al-button-group-item) {
   border-start-end-radius: var(--_radius);
   border-end-end-radius: var(--_radius);
 }
@@ -194,9 +197,9 @@
 }
 
 /*
- * Focus: Figma draws none. Proposed (asked): the AlignUI Button's Neutral Stroke focus ring, components/buttons/important-
- * focus, round the item, lifted over its neighbours and the group's edge so the whole ring shows. Disabled items that keep
- * focus (focusableWhenDisabled) show it too, over their disabled look.
+ * Focus: Figma draws none. The team's answer (2026-12-07, "Keep the ring"): the AlignUI Button's Neutral Stroke focus
+ * ring, components/buttons/important-focus, round the item, lifted over its neighbours and the group's edge so the whole
+ * ring shows. Disabled items that keep focus (focusableWhenDisabled) show it too, over their disabled look.
  */
 .al-button-group-item:is(:focus-visible, [data-preview='focus']) {
   --_ring: var(--box-shadow-components-buttons-important-focus);

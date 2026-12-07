@@ -1,6 +1,9 @@
 import { act, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 import { Button } from '@/components/ui/Button'
+import { CompactButton } from '@/components/ui/CompactButton'
+import { FancyButton } from '@/components/ui/FancyButton'
+import { LinkButton } from '@/components/ui/LinkButton'
 import { Button as UiButton } from '@ui-sdk/react/button'
 import App from './App'
 import type { DocsPage } from './screens/design-system/docs-pages.ts'
@@ -40,6 +43,9 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/gradients',
     '/design-system/layout-grids',
     '/design-system/button',
+    '/design-system/compact-button',
+    '/design-system/link-button',
+    '/design-system/fancy-button',
     '/design-system/component-page-template',
   ])
   expect(rail.querySelector('[aria-current="page"]')?.textContent).toBe('Overview')
@@ -201,4 +207,56 @@ test("the Button Playground's code follows its controls", async () => {
   const controls = screen.getByRole('group', { name: 'Button playground controls' })
   await act(async () => within(controls).getByRole('switch', { name: 'Icon only' }).click())
   expect(code()).toContain('<Button kind="error" icon={<CopyIcon />} aria-label="Save" />')
+})
+
+const PAGES = [
+  { slug: 'compact-button', title: 'Compact Button', name: 'CompactButton', component: CompactButton, live: 'button.al-compact-button', hover: "a tapped button doesn't stay looking hovered" },
+  { slug: 'link-button', title: 'Link Button', name: 'LinkButton', component: LinkButton, live: '.al-link-button:is(button, a)', hover: "a tapped Link Button doesn't stay underlined" },
+  { slug: 'fancy-button', title: 'Fancy Button', name: 'FancyButton', component: FancyButton, live: 'button.al-fancy-button', hover: "a tapped button doesn't stay looking hovered" },
+]
+
+test.each(PAGES)('/design-system/$slug opens its page in the shell, live, listing hover on a mouse only', ({ slug, title: name, live, hover }) => {
+  const { container } = openAt(`/design-system/${slug}`)
+  expect(title()).toBe(name)
+  expect(screen.getByRole('group', { name: `${name} playground controls` })).toBeTruthy()
+  expect(container.querySelectorAll(`#content ${live}`).length).toBeGreaterThan(0)
+  expect(container.querySelector('#added-beyond-figma')?.textContent).toContain(hover)
+})
+
+test.each(PAGES)('every code block on the $title page imports it from @/components/ui/$name, and that import resolves', async ({ slug, name, component }) => {
+  const { container } = openAt(`/design-system/${slug}`)
+  const code = [...container.querySelectorAll('#content .dp-code code')].map((c) => c.textContent ?? '')
+  const from = code.flatMap((c) => [...c.matchAll(/from '([^']+)'/g)].map((m) => m[1]))
+  expect(from.length).toBeGreaterThanOrEqual(2)
+  expect(new Set(from)).toEqual(new Set([`@/components/ui/${name}`]))
+  const mod = await import(/* @vite-ignore */ from[0])
+  expect(mod[name]).toBe(component)
+})
+
+test.each([
+  { slug: 'compact-button', title: 'Compact Button', control: 'Full radius', before: '<CompactButton icon={<CloseIcon />} aria-label="Close" />', after: '<CompactButton fullRadius icon={<CloseIcon />} aria-label="Close" />' },
+  { slug: 'link-button', title: 'Link Button', control: 'Underline', before: '<LinkButton leadingIcon', after: '<LinkButton underline leadingIcon' },
+  { slug: 'fancy-button', title: 'Fancy Button', control: 'Disabled', before: 'trailingIcon={<ArrowRightIcon />}>Button</FancyButton>', after: 'trailingIcon={<ArrowRightIcon />} disabled>Button</FancyButton>' },
+])("the $title Playground's code follows its controls", async ({ slug, title: name, control, before, after }) => {
+  openAt(`/design-system/${slug}`)
+  const code = () => within(screen.getByRole('group', { name: `${name} playground code` })).getByRole('code').textContent
+  expect(code()).toContain(before)
+  await act(async () => within(screen.getByRole('group', { name: `${name} playground controls` })).getByRole('switch', { name: control }).click())
+  expect(code()).toContain(after)
+})
+
+test.each(PAGES)("the $title Playground, with Pending on, goes pending on a click and keeps its name", async ({ slug, title: name }) => {
+  openAt(`/design-system/${slug}`)
+  const controls = screen.getByRole('group', { name: `${name} playground controls` })
+  if (slug === 'link-button') {
+    await act(async () => within(controls).getByRole('combobox', { name: 'Renders as' }).click())
+    await act(async () => within(await screen.findByRole('listbox')).getByRole('option', { name: /^Button/ }).click())
+  }
+  await act(async () => within(controls).getByRole('switch', { name: 'Pending on press' }).click())
+  const stage = document.querySelector<HTMLElement>('#playground .dp-playground-stage')!
+  const live = within(stage).getByRole('button')
+  const label = live.getAttribute('aria-label') ?? live.textContent
+  act(() => live.click())
+  expect([live.hasAttribute('data-pending'), live.getAttribute('aria-busy')]).toEqual([true, 'true'])
+  expect(within(stage).getByRole('button', { name: label! })).toBe(live)
 })

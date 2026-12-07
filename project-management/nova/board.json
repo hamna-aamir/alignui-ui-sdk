@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T10:44:15.944Z",
+  "generatedAt": "2026-12-07T11:49:18.388Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -704,14 +704,14 @@
       "title": "AlignUI Compact, Link, Fancy, Social buttons and Button Group",
       "type": "feature",
       "lane": "FULL",
-      "status": "BUILD",
+      "status": "DESIGN GATE",
       "column": "in-progress",
-      "badge": "",
+      "badge": "Waiting on team",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-04",
       "updated": "2026-12-07",
-      "note": "Compact, Link and Fancy Button components built; their docs pages next",
+      "note": "Compact, Link and Fancy Button live in the docs; hand-off for Social Button and Button Group",
       "summary": "Requirements 3 and 4 of R-003, nos. 2-6 of the approved list (project-management/requirements/modules/components/component-list.md): Compact Button, Link Button, Fancy Button, Social Button, Button Group (on Button, Toggle and Menu). Split from T-008 on 2026-12-04. Each on UI SDK (per the list's match), from the Figma component, every variant, size and state, tokens and text styles only, colours Figma exact (a pair below WCAG AA flagged on its page), light and dark, following the neutral and theme switch. Each gets its own page from the component page template as T-008 left it: Playground (replaces example blocks, code below follows the controls), states, variant table, usage, do and don't, accessibility, Built on, Added beyond Figma, API reference. Reuse T-008's Button where a component is built on it (pending = spinner + label, as Button). Team rules (questions.md Answered, 2026-12-04): add a behaviour beyond Figma only when the team asked for it or the component cannot work without it, and list each on the page; keep UI SDK's behaviour otherwise; ask when unsure.",
       "brief": "Requirements 3 and 4 of R-003, nos. 2-6 of the approved list (project-management/requirements/modules/components/component-list.md): Compact Button, Link Button, Fancy Button, Social Button, Button Group (on Button, Toggle and Menu). Split from T-008 on 2026-12-04. Each on UI SDK (per the list's match), from the Figma component, every variant, size and state, tokens and text styles only, colours Figma exact (a pair below WCAG AA flagged on its page), light and dark, following the neutral and theme switch. Each gets its own page from the component page template as T-008 left it: Playground (replaces example blocks, code below follows the controls), states, variant table, usage, do and don't, accessibility, Built on, Added beyond Figma, API reference. Reuse T-008's Button where a component is built on it (pending = spinner + label, as Button).\nTeam rules (questions.md Answered, 2026-12-04): add a behaviour beyond Figma only when the team asked for it or the component cannot work without it, and list each on the page; keep UI SDK's behaviour otherwise; ask when unsure.",
       "acceptance": [
@@ -758,6 +758,16 @@
         }
       ],
       "history": [
+        {
+          "date": "2026-12-07",
+          "stage": "team",
+          "text": "Hamna Amir: \"next time do build directly build all the componenst directly without my apporval and then sebd to build\" (no design gate on components; profile says approval gates: none)"
+        },
+        {
+          "date": "2026-12-07",
+          "stage": "team",
+          "text": "Hamna Amir: \"this is just for this time\" (T-009 only; later cards wait for her design approval again)"
+        },
         {
           "date": "2026-12-07",
           "stage": "team",

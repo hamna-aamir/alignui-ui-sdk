@@ -1,0 +1,18 @@
+# fancy-button · build proof · 2026-12-07 · Orca browser, http://localhost:3400/design-system/fancy-button, 1440
+
+## Pending, by DOM click (el.click(), not a bridge press); read 400 ms after; after = data-pending 2.4 s later
+width = [before, while pending]; hiddenPart = opacity/visibility of the icon or label the spinner sits over
+{"slug":"fancy-button","pending":true,"busy":"true","spinner":[20,20],"spinnerOpacity":"1","width":[84.7,84.7],"name":"Back","hiddenPart":"0/visible","after":false}
+{"slug":"fancy-button","pending":true,"busy":"true","spinner":[20,20],"spinnerOpacity":"1","width":[117.1,141.1],"name":"Upgrade plan","hiddenPart":"1/visible","after":false}
+
+## No sideways scroll: 320, 390, 721, 1025, 1281, 1440 × text 100/125/150/200 × light/dark (8 rows each), 15 px classic scrollbar forced
+faults [] = scrollWidth - clientWidth = 0 and no element past the viewport outside a scroller, in every row
+fancy-button 320 innerWidth 320 rows 8 faults []
+fancy-button 390 innerWidth 390 rows 8 faults []
+fancy-button 721 innerWidth 721 rows 8 faults []
+fancy-button 1025 innerWidth 1025 rows 8 faults []
+fancy-button 1281 innerWidth 1281 rows 8 faults []
+fancy-button 1440 innerWidth 1440 rows 8 faults []
+
+## Agent bridge (window.__uiAgent.snapshot(), component=button; live = this component's buttons and links in #content)
+fancy-button live=19 bridgeButtons=21 labels=Copy|Button|Copy|Get started|Get started|Get started|Get started|Upgrade plan|Cancel|Upgrade plan|Start trial|Upgrade plan|Cancel|Delete account|Cancel|Delete account|Upgrade plan|Cancel|Upgrade plan|Back|Upgrade plan

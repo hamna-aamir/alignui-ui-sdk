@@ -11,6 +11,9 @@ import { DocsToc, DocsTocBar } from './DocsToc.tsx'
 import { Icon } from './icons.tsx'
 import { NotFoundPage, NotWrittenPage, OverviewPage, TemplatePage } from './pages.tsx'
 import { ButtonPage } from './button/ButtonPage.tsx'
+import { CompactButtonPage } from './compact-button/CompactButtonPage.tsx'
+import { FancyButtonPage } from './fancy-button/FancyButtonPage.tsx'
+import { LinkButtonPage } from './link-button/LinkButtonPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
 import './docs-shell.css'
 import './docs-page.css'
@@ -26,6 +29,9 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   gradients: GradientsPage,
   'layout-grids': LayoutGridsPage,
   button: ButtonPage,
+  'compact-button': CompactButtonPage,
+  'link-button': LinkButtonPage,
+  'fancy-button': FancyButtonPage,
   'component-page-template': TemplatePage,
 }
 

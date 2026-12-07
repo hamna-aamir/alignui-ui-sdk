@@ -1,13 +1,13 @@
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useAppearance } from '../../../design-system/appearance.ts'
-import { hrefFor, onLinkClick } from '../../../design-system/route.ts'
-import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, SpecTable, StateGrid, UsageLists, type Option } from '../../../design-system/docs-parts.tsx'
-import { coloursIn, over, ratio } from '../../../design-system/button/contrast.ts'
-import { ArrowLeftIcon, ArrowRightIcon } from '../../../design-system/button/sample-icons.tsx'
-import { jsxAttr, jsxText } from '../../../design-system/playground-code.ts'
-import { Button } from '../../../../components/ui/Button.tsx'
-import { LinkButtonDraft as LinkButton, LinkButtonPicture, type LinkButtonSize, type LinkButtonVariant } from '../components/LinkButtonDraft.tsx'
+import { useAppearance } from '../appearance.ts'
+import { hrefFor, onLinkClick } from '../route.ts'
+import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, SpecTable, StateGrid, UsageLists, type Option } from '../docs-parts.tsx'
+import { coloursIn, over, ratio } from '../button/contrast.ts'
+import { ArrowLeftIcon, ArrowRightIcon } from '../button/sample-icons.tsx'
+import { jsxAttr, jsxText, wait } from '../playground-code.ts'
+import { Button } from '../../../components/ui/Button.tsx'
+import { LinkButton, LinkButtonPicture, type LinkButtonSize, type LinkButtonVariant } from '../../../components/ui/LinkButton.tsx'
 import './link-page.css'
 
 /* Sample content, in one place. Figma: "Link Buttons [1.1]" (168:4889), Base Components › Button. */
@@ -47,8 +47,6 @@ const KINDS: Option<Kind>[] = [
 ]
 /** Where the sample link in the code goes. The live one goes to this Playground (an in-page link, so pressing it keeps you on this page). */
 const SAMPLE_HREF = '/pricing'
-
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 /** What the Playground shows when it opens: Figma's own defaults (Gray, Medium (20), both arrows, Underline off, "Link Button"). */
 const START = { variant: 'gray' as LinkButtonVariant, size: 'medium' as LinkButtonSize, kind: 'link' as Kind, colour: 'white' as ColourPick, label: 'Link Button', leading: true, trailing: true, underline: false, disabled: false, pending: false }

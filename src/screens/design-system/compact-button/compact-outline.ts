@@ -1,4 +1,4 @@
-import type { OutlineEntry } from '../../../design-system/docs-pages.ts'
+import type { OutlineEntry } from '../docs-pages.ts'
 
 export const COMPACT_BUTTON_OUTLINE = [
   { id: 'playground', title: 'Playground' },

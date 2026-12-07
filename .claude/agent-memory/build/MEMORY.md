@@ -29,3 +29,5 @@
 - testing a CSS media guard in Vitest → import the file `?raw` (add it to test.css.include), parse with `new CSSStyleSheet().replaceSync()`, walk CSSMediaRule/CSSStyleRule; jsdom supports it (T-008)
 - breaking a line to see a test go red → put it back with the reverse edit, never `git checkout <file>` (it also dropped my uncommitted change in that file); and break one character at a time, a case like `<b>` still passed on its `>` (T-008)
 - renaming a label so a bare agent ref names one part → UI SDK's bridge matches label and row (<li>/<tr> text) by whole words, exact gets no priority; "Table size" still matches "Size". Check live before promising (T-008)
+- moving a mock page into the real docs → grep its class prefix (`.xx-page`) against every other page CSS; all page CSS loads on every docs page, so cp-/fp- collided with Colours/Foundations unseen (page-css.test.ts now guards) (T-009)
+- `:focus-visible` read in Orca's tab → false while the Orca window lacks focus (document.hasFocus() false), even after a real Tab keypress; prove reach by activeElement, say the ring wasn't read live (T-009)

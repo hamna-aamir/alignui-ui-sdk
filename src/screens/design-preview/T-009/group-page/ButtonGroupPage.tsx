@@ -497,16 +497,16 @@ export function ButtonGroupPage() {
             <div>
               <h3>Focus on a disabled item</h3>
               <p>Disabled items leave the tab order, as UI SDK's do. With <code>focusableWhenDisabled</code> one stays reachable, so it can say why it's unavailable: point <code>aria-describedby</code> at the reason. It keeps Figma's disabled look and adds the focus ring.</p>
-              <p className="gp-added-how">
+              <div className="gp-added-how">
                 Tab to this one to see it:{' '}
-                <span className="gp-row gp-why">
+                <div className="gp-row gp-why">
                   <ButtonGroup aria-label="Report">
                     <ButtonGroupItem disabled focusableWhenDisabled aria-describedby="gp-export-why">Export</ButtonGroupItem>
                     <ButtonGroupItem>Print</ButtonGroupItem>
                   </ButtonGroup>
                   <span id="gp-export-why">Export is off while the report loads.</span>
-                </span>
-              </p>
+                </div>
+              </div>
             </div>
           </li>
           <li className="gp-added-text">

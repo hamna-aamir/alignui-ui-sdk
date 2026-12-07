@@ -1,4 +1,7 @@
 import { BUTTON_OUTLINE } from './button/button-outline.ts'
+import { COMPACT_BUTTON_OUTLINE } from './compact-button/compact-outline.ts'
+import { FANCY_BUTTON_OUTLINE } from './fancy-button/fancy-outline.ts'
+import { LINK_BUTTON_OUTLINE } from './link-button/link-outline.ts'
 import { COLOURS_OUTLINE } from './colours/colours-outline.ts'
 import { GRADIENTS_OUTLINE, GRIDS_OUTLINE, RADIUS_OUTLINE, SHADOWS_OUTLINE, SPACING_OUTLINE } from './foundations/outlines.ts'
 import { TYPOGRAPHY_OUTLINE } from './typography/typography-outline.ts'
@@ -61,6 +64,9 @@ export const DOCS_PAGES: DocsPage[] = [
   { slug: 'gradients', label: 'Gradients', group: 'foundations', written: true, summary: 'Every gradient paint style, fancy and linear, in light and dark.', outline: GRADIENTS_OUTLINE, keywords: ['fancy', 'linear', 'background', 'tokens'] },
   { slug: 'layout-grids', label: 'Layout grids', group: 'foundations', written: true, summary: 'The four 1440 layout grids: columns, gutters and the space for a sidebar.', outline: GRIDS_OUTLINE, keywords: ['grid', 'columns', 'gutter', 'layout', 'tokens'] },
   { slug: 'button', label: 'Button', group: 'components', written: true, summary: 'Runs an action: three kinds, four styles and four sizes, with or without icons.', outline: BUTTON_OUTLINE, keywords: ['buttons', 'action', 'submit', 'icon button', 'primary', 'neutral', 'error', 'filled', 'stroke', 'lighter', 'ghost'] },
+  { slug: 'compact-button', label: 'Compact Button', group: 'components', written: true, summary: 'A small icon button, 24 or 20 px, for tight spots like closing a card or clearing a field.', outline: COMPACT_BUTTON_OUTLINE, keywords: ['compact', 'icon button', 'close', 'dismiss', 'small button', 'stroke', 'ghost', 'white', 'modifiable', 'full radius'] },
+  { slug: 'link-button', label: 'Link Button', group: 'components', written: true, summary: 'A button that looks like a link, for going to a page or a small action beside text, as a real link when it goes to a page.', outline: LINK_BUTTON_OUTLINE, keywords: ['link', 'text button', 'hyperlink', 'anchor', 'underline', 'gray', 'black', 'primary', 'error', 'modifiable', 'view all', 'learn more'] },
+  { slug: 'fancy-button', label: 'Fancy Button', group: 'components', written: true, summary: 'The Button with a fancy look, a soft sheen, an edge and a shadow, for the one action a page or dialog leads to.', outline: FANCY_BUTTON_OUTLINE, keywords: ['fancy', 'gradient', 'sheen', 'call to action', 'cta', 'main action', 'neutral', 'primary', 'destructive', 'basic'] },
   { slug: 'component-page-template', label: 'Component page template', group: 'contributing', written: true, summary: 'The sections every component page has, in order.', outline: TEMPLATE_OUTLINE, keywords: ['template', 'writing'] },
 ]
 

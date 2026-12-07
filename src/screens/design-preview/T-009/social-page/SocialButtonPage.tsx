@@ -403,7 +403,7 @@ export function SocialButtonPage() {
           <li className="sp-added-text">
             <div>
               <h3>Forced colours</h3>
-              <p>Figma draws the Stroke edge and the focus ring as shadows, and forced colours (Windows contrast themes) remove shadows. So there the button gets an outline in the system's colours for its edge, and a thicker one when it has focus, so it stays visible and people using a keyboard can see where they are. Everywhere else it looks exactly as Figma draws it.</p>
+              <p>Here the Stroke edge and the focus ring are drawn as shadows, and forced colours (Windows contrast themes) remove shadows. So there the button gets an outline in the system's colours for its edge, and a thicker one when it has focus, so it stays visible and people using a keyboard can see where they are. Everywhere else it looks exactly as Figma draws it.</p>
               <p className="sp-added-how">To see it, turn on a contrast theme in Windows, or emulate forced colours in the browser's developer tools.</p>
             </div>
           </li>

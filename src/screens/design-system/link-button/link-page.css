@@ -1,7 +1,7 @@
-/* The Compact Button docs page's own parts, on the template's metrics (docs-page.css), as the Button page's. */
+/* The Link Button docs page's own parts, on the template's metrics (docs-page.css), as the Button page's. */
 
-/* Modifiable is white with no fill, so every sample of it sits on black, to be seen. */
-.cp-on-colour {
+/* Modifiable is white by default, so every sample of it sits on black, to be seen. */
+.lp-on-colour {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -12,69 +12,75 @@
 }
 
 /* Every style in every state */
-.cp-matrix {
+.lp-matrix {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 6);
-  padding: calc(var(--s) * 6) calc(var(--s) * 8);
+  padding: calc(var(--s) * 6);
   border: 1px solid var(--stroke-soft-200);
   background: var(--bg-white-0);
 }
 
-.cp-matrix-head {
+.lp-matrix-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: calc(var(--s) * 2) calc(var(--s) * 3);
 }
 
-.cp-matrix-head p {
+.lp-matrix-head p {
   margin: 0;
   color: var(--text-sub-600);
 }
 
-.cp-size {
+.lp-size {
   flex-wrap: wrap;
   max-inline-size: 100%;
 }
 
-.cp-table {
+.lp-table {
   border-collapse: collapse;
 }
 
-.cp-table :is(th, td) {
-  padding: calc(var(--s) * 3) calc(var(--s) * 8) calc(var(--s) * 3) 0;
+.lp-table :is(th, td) {
+  padding: calc(var(--s) * 3) calc(var(--s) * 3) calc(var(--s) * 3) 0;
   text-align: start;
   vertical-align: middle;
 }
 
-.cp-table thead th,
-.cp-table tbody th {
+.lp-table thead th,
+.lp-table tbody th {
   color: var(--text-sub-600);
   font-weight: var(--font-weight-500);
   white-space: nowrap;
 }
 
-/* Soft and full radius side by side, at their own heights. */
-.cp-pair {
+/* The Playground's Link Button stays one line, so at 320 px with 200% text it scrolls inside its stage, as code blocks do. */
+.lp-page .dp-playground-stage {
+  overflow-x: auto;
+}
+
+/* Underline off and on side by side. */
+.lp-pair {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: calc(var(--s) * 3);
 }
 
-/* Narrower than the table (rem: a container query's em is the docs' 13 px text): each state becomes a row of labelled cells that wraps. */
-@container (width < 34rem) {
-  .cp-table,
-  .cp-table tbody {
+/* Narrower than the table (47.5rem: five columns of a two-line pair; rem, as a container query's em is the docs' 13 px text): each state becomes a row of labelled cells that wraps. */
+@container (width < 47.5rem) {
+  .lp-table,
+  .lp-table tbody {
     display: block;
   }
 
-  .cp-table thead {
+  .lp-table thead {
     display: none;
   }
 
-  .cp-table tr {
+  .lp-table tr {
     display: flex;
     flex-wrap: wrap;
     gap: calc(var(--s) * 3) calc(var(--s) * 6);
@@ -82,14 +88,14 @@
     border-block-start: 1px solid var(--stroke-soft-200);
   }
 
-  .cp-table tbody th {
+  .lp-table tbody th {
     flex-basis: 100%;
     padding: 0;
     color: var(--text-strong-950);
     font-weight: var(--font-weight-550);
   }
 
-  .cp-table td {
+  .lp-table td {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -99,20 +105,26 @@
     padding: 0;
   }
 
-  .cp-table td::before {
+  /* A Link Button stays one line (UI SDK's own behaviour), so at 320 px with 200% text the widest picture scrolls inside its cell, as code blocks do; 1 step of padding keeps the focus ring in view. */
+  .lp-table td {
+    overflow-x: auto;
+    padding: calc(var(--s) * 1);
+  }
+
+  .lp-table td::before {
     content: attr(data-label);
     color: var(--text-sub-600);
   }
 }
 
 /* Contrast */
-.cp-contrast {
+.lp-contrast {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 3);
 }
 
-.cp-probes {
+.lp-probes {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -122,12 +134,12 @@
   clip-path: inset(50%);
 }
 
-.cp-contrast-summary {
+.lp-contrast-summary {
   margin: 0;
   font-weight: var(--font-weight-550);
 }
 
-.cp-flag-name {
+.lp-flag-name {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -135,7 +147,7 @@
   white-space: normal;
 }
 
-.cp-flag-colour {
+.lp-flag-colour {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -143,22 +155,22 @@
   overflow-wrap: anywhere;
 }
 
-.cp-page .dp-table code {
+.lp-page .dp-table code {
   overflow-wrap: anywhere;
 }
 
-.cp-flag-specimen {
+.lp-flag-specimen {
   display: inline-flex;
   flex: none;
 }
 
-.cp-ratio {
+.lp-ratio {
   white-space: nowrap;
 }
 
 /* Accessibility notes, Built on */
-.cp-notes,
-.cp-built ul {
+.lp-notes,
+.lp-built ul {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 2);
@@ -166,23 +178,23 @@
   padding-inline-start: calc(var(--s) * 5);
 }
 
-.cp-notes {
+.lp-notes {
   margin-block-start: calc(var(--s) * 4);
 }
 
-.cp-built {
+.lp-built {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 4);
   max-inline-size: 48rem;
 }
 
-.cp-built p {
+.lp-built p {
   margin: 0;
 }
 
-/* Samples: a row of buttons, each at its own height. */
-.cp-row {
+/* Samples: a row of Link Buttons, each at its own height. */
+.lp-row {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -190,41 +202,21 @@
   gap: calc(var(--s) * 3);
 }
 
-.cp-row[data-gap='roomy'] {
-  gap: var(--spacing-4);
-}
 
-.cp-row[data-gap='none'] {
-  gap: 0;
-}
-
-/* Do: a dialog's header line, its title and the close button at the end. */
-.cp-header-sample {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(var(--s) * 3);
-  inline-size: min(100%, calc(var(--s) * 70));
-  padding: calc(var(--s) * 3) calc(var(--s) * 4);
-  border: 1px solid var(--stroke-soft-200);
-  border-radius: var(--radius-12);
-  background: var(--bg-white-0);
-}
-
-.cp-header-sample b {
-  min-inline-size: 0;
-  color: var(--text-strong-950);
-  font-weight: var(--font-weight-550);
-  overflow-wrap: anywhere;
+/* Do and don't: a line of text with a link in it, at the docs' body size. */
+.lp-sentence {
+  margin: 0;
+  color: var(--text-sub-600);
+  text-align: center;
 }
 
 /* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
-.cp-page .dp-guidance {
+.lp-page .dp-guidance {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* Usage › which style, size and radius: a term beside its line, stacked under the narrow break. */
-.cp-pick {
+.lp-pick {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--s) * 2);
@@ -232,23 +224,23 @@
   margin: 0 0 calc(var(--s) * 6);
 }
 
-.cp-pick > div {
+.lp-pick > div {
   display: grid;
   grid-template-columns: calc(var(--s) * 24) minmax(0, 1fr);
   gap: calc(var(--s) * 4);
 }
 
-.cp-pick dt {
+.lp-pick dt {
   font-weight: var(--font-weight-550);
 }
 
-.cp-pick dd {
+.lp-pick dd {
   margin: 0;
   color: var(--text-sub-600);
 }
 
-/* Figma's own note on Modifiable, quoted. */
-.cp-figma-note {
+/* Figma's own guideline, quoted. */
+.lp-figma-note {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 2);
@@ -258,17 +250,23 @@
   border-inline-start: 2px solid var(--stroke-soft-200);
 }
 
-.cp-figma-note blockquote,
-.cp-figma-note p {
+.lp-figma-note blockquote {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
   margin: 0;
 }
 
-.cp-figma-note figcaption {
+.lp-figma-note p {
+  margin: 0;
+}
+
+.lp-figma-note figcaption {
   color: var(--text-sub-600);
 }
 
 /* Added beyond Figma: the sample on the leading side, what was added beside it. */
-.cp-added {
+.lp-added {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 6);
@@ -277,33 +275,33 @@
   list-style: none;
 }
 
-.cp-added > li {
+.lp-added > li {
   display: grid;
   grid-template-columns: minmax(0, calc(var(--s) * 60)) minmax(0, 1fr);
   gap: calc(var(--s) * 6);
   align-items: start;
 }
 
-.cp-added > li > div:last-child {
+.lp-added > li > div:last-child {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 2);
   max-inline-size: 48rem;
 }
 
-.cp-added p {
+.lp-added p {
   margin: 0;
 }
 
-.cp-added-how {
+.lp-added-how {
   color: var(--text-sub-600);
 }
 
-.cp-added > li.cp-added-text {
+.lp-added > li.lp-added-text {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.cp-added-picture {
+.lp-added-picture {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -312,20 +310,20 @@
 
 /* The page's narrow break (45em, as docs-page.css). */
 @media (width < 45em) {
-  .cp-page .dp-guidance,
-  .cp-added > li {
+  .lp-page .dp-guidance,
+  .lp-added > li {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .cp-ratio {
+  .lp-ratio {
     white-space: normal;
   }
 
-  .cp-matrix {
+  .lp-matrix {
     padding: calc(var(--s) * 4);
   }
 
-  .cp-pick > div {
+  .lp-pick > div {
     grid-template-columns: minmax(0, 1fr);
     gap: calc(var(--s) * 0.5);
   }
@@ -333,7 +331,7 @@
 
 /* The shell's narrowest break (20em): the table's frame gives its side padding and border to the pictures. */
 @media (width < 20em) {
-  .cp-matrix {
+  .lp-matrix {
     padding-inline: 0;
     border-inline: 0;
   }

@@ -1,7 +1,7 @@
 /* The Fancy Button docs page's own parts, on the template's metrics (docs-page.css), as the Button page's. */
 
 /* Every kind in every state */
-.fp-matrix {
+.fbp-matrix {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -11,63 +11,63 @@
   background: var(--bg-white-0);
 }
 
-.fp-matrix-head {
+.fbp-matrix-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: calc(var(--s) * 2) calc(var(--s) * 3);
 }
 
-.fp-matrix-head p {
+.fbp-matrix-head p {
   margin: 0;
   color: var(--text-sub-600);
 }
 
-.fp-size {
+.fbp-size {
   flex-wrap: wrap;
   max-inline-size: 100%;
 }
 
-.fp-table {
+.fbp-table {
   border-collapse: collapse;
 }
 
-.fp-table :is(th, td) {
+.fbp-table :is(th, td) {
   padding: calc(var(--s) * 3) calc(var(--s) * 3) calc(var(--s) * 3) 0;
   text-align: start;
   vertical-align: middle;
 }
 
-.fp-table thead th,
-.fp-table tbody th {
+.fbp-table thead th,
+.fbp-table tbody th {
   color: var(--text-sub-600);
   font-weight: var(--font-weight-500);
   white-space: nowrap;
 }
 
 /* The Playground's Fancy Button stays one line (UI SDK's behaviour), so at 320 px with 200% text it scrolls inside its stage, as code blocks do. */
-.fp-page .dp-playground-stage {
+.fbp-page .dp-playground-stage {
   overflow-x: auto;
 }
 
 /* One picture per cell; 1 step of padding keeps the focus ring and shadow in view. */
-.fp-picture {
+.fbp-picture {
   display: inline-flex;
   padding: calc(var(--s) * 1);
 }
 
 /* Narrower than the table (42rem: four columns of a 121 px button and the row names; rem, as a container query's em is the docs' 13 px text): each state becomes a row of labelled cells that wraps. */
 @container (width < 42rem) {
-  .fp-table,
-  .fp-table tbody {
+  .fbp-table,
+  .fbp-table tbody {
     display: block;
   }
 
-  .fp-table thead {
+  .fbp-table thead {
     display: none;
   }
 
-  .fp-table tr {
+  .fbp-table tr {
     display: flex;
     flex-wrap: wrap;
     gap: calc(var(--s) * 3) calc(var(--s) * 6);
@@ -75,14 +75,14 @@
     border-block-start: 1px solid var(--stroke-soft-200);
   }
 
-  .fp-table tbody th {
+  .fbp-table tbody th {
     flex-basis: 100%;
     padding: 0;
     color: var(--text-strong-950);
     font-weight: var(--font-weight-550);
   }
 
-  .fp-table td {
+  .fbp-table td {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -93,25 +93,25 @@
   }
 
   /* A Fancy Button stays one line (UI SDK's own behaviour), so at 320 px with 200% text the widest picture scrolls inside its cell, as code blocks do. */
-  .fp-table td {
+  .fbp-table td {
     overflow-x: auto;
     padding: calc(var(--s) * 1);
   }
 
-  .fp-table td::before {
+  .fbp-table td::before {
     content: attr(data-label);
     color: var(--text-sub-600);
   }
 }
 
 /* Contrast */
-.fp-contrast {
+.fbp-contrast {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 3);
 }
 
-.fp-probes {
+.fbp-probes {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -121,27 +121,27 @@
   clip-path: inset(50%);
 }
 
-.fp-contrast-summary {
+.fbp-contrast-summary {
   margin: 0;
   font-weight: var(--font-weight-550);
 }
 
 /* A kind whose hover and focus can't be told from its default in this mode (dark Neutral), read live. */
-.fp-contrast-alike {
+.fbp-contrast-alike {
   margin: 0;
   color: var(--text-sub-600);
 }
 
-.fp-contrast-alike b {
+.fbp-contrast-alike b {
   color: var(--text-strong-950);
   font-weight: var(--font-weight-550);
 }
 
-.fp-contrast-alike code {
+.fbp-contrast-alike code {
   overflow-wrap: anywhere;
 }
 
-.fp-flag-name {
+.fbp-flag-name {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -149,7 +149,7 @@
   white-space: normal;
 }
 
-.fp-flag-colour {
+.fbp-flag-colour {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -157,22 +157,22 @@
   overflow-wrap: anywhere;
 }
 
-.fp-page .dp-table code {
+.fbp-page .dp-table code {
   overflow-wrap: anywhere;
 }
 
-.fp-flag-specimen {
+.fbp-flag-specimen {
   display: inline-flex;
   flex: none;
 }
 
-.fp-ratio {
+.fbp-ratio {
   white-space: nowrap;
 }
 
 /* Accessibility notes, Built on */
-.fp-notes,
-.fp-built ul {
+.fbp-notes,
+.fbp-built ul {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 2);
@@ -180,23 +180,23 @@
   padding-inline-start: calc(var(--s) * 5);
 }
 
-.fp-notes {
+.fbp-notes {
   margin-block-start: calc(var(--s) * 4);
 }
 
-.fp-built {
+.fbp-built {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 4);
   max-inline-size: 48rem;
 }
 
-.fp-built p {
+.fbp-built p {
   margin: 0;
 }
 
 /* Samples: a row of Fancy Buttons, each at its own height. */
-.fp-row {
+.fbp-row {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -206,12 +206,12 @@
 
 
 /* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
-.fp-page .dp-guidance {
+.fbp-page .dp-guidance {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* Usage › which kind, size and icons: a term beside its line, stacked under the narrow break. */
-.fp-pick {
+.fbp-pick {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--s) * 2);
@@ -219,23 +219,23 @@
   margin: 0 0 calc(var(--s) * 6);
 }
 
-.fp-pick > div {
+.fbp-pick > div {
   display: grid;
   grid-template-columns: calc(var(--s) * 24) minmax(0, 1fr);
   gap: calc(var(--s) * 4);
 }
 
-.fp-pick dt {
+.fbp-pick dt {
   font-weight: var(--font-weight-550);
 }
 
-.fp-pick dd {
+.fbp-pick dd {
   margin: 0;
   color: var(--text-sub-600);
 }
 
 /* Figma's own guideline, quoted. */
-.fp-figma-note {
+.fbp-figma-note {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 2);
@@ -245,23 +245,23 @@
   border-inline-start: 2px solid var(--stroke-soft-200);
 }
 
-.fp-figma-note blockquote {
+.fbp-figma-note blockquote {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 2);
   margin: 0;
 }
 
-.fp-figma-note p {
+.fbp-figma-note p {
   margin: 0;
 }
 
-.fp-figma-note figcaption {
+.fbp-figma-note figcaption {
   color: var(--text-sub-600);
 }
 
 /* Added beyond Figma: the sample on the leading side, what was added beside it. */
-.fp-added {
+.fbp-added {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 6);
@@ -270,33 +270,33 @@
   list-style: none;
 }
 
-.fp-added > li {
+.fbp-added > li {
   display: grid;
   grid-template-columns: minmax(0, calc(var(--s) * 60)) minmax(0, 1fr);
   gap: calc(var(--s) * 6);
   align-items: start;
 }
 
-.fp-added > li > div:last-child {
+.fbp-added > li > div:last-child {
   display: flex;
   flex-direction: column;
   gap: calc(var(--s) * 2);
   max-inline-size: 48rem;
 }
 
-.fp-added p {
+.fbp-added p {
   margin: 0;
 }
 
-.fp-added-how {
+.fbp-added-how {
   color: var(--text-sub-600);
 }
 
-.fp-added > li.fp-added-text {
+.fbp-added > li.fbp-added-text {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.fp-added-picture {
+.fbp-added-picture {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -305,33 +305,28 @@
 
 /* The page's narrow break (45em, as docs-page.css). */
 @media (width < 45em) {
-  .fp-page .dp-guidance,
-  .fp-added > li {
+  .fbp-page .dp-guidance,
+  .fbp-added > li {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .fp-ratio {
+  .fbp-ratio {
     white-space: normal;
   }
 
-  .fp-matrix {
+  .fbp-matrix {
     padding: calc(var(--s) * 4);
   }
 
-  .fp-pick > div {
+  .fbp-pick > div {
     grid-template-columns: minmax(0, 1fr);
     gap: calc(var(--s) * 0.5);
-  }
-
-  /* A stacked docs row is a grid that stretches its value to the label's height, so a token chip beside a two-line label grew an empty block under it: keep each value its own height. */
-  .fp-page .dp-table[data-stack] td {
-    align-items: start;
   }
 }
 
 /* The shell's narrowest break (20em): the table's frame gives its side padding and border to the pictures. */
 @media (width < 20em) {
-  .fp-matrix {
+  .fbp-matrix {
     padding-inline: 0;
     border-inline: 0;
   }

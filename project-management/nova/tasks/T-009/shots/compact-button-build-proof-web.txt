@@ -1,0 +1,18 @@
+# compact-button · build proof · 2026-12-07 · Orca browser, http://localhost:3400/design-system/compact-button, 1440
+
+## Pending, by DOM click (el.click(), not a bridge press); read 400 ms after; after = data-pending 2.4 s later
+width = [before, while pending]; hiddenPart = opacity/visibility of the icon or label the spinner sits over
+{"slug":"compact-button","pending":true,"busy":"true","spinner":[18,18],"spinnerOpacity":"1","width":[20,20],"name":"Remove","hiddenPart":"0/visible","after":false}
+{"slug":"compact-button","pending":true,"busy":"true","spinner":[20,20],"spinnerOpacity":"1","width":[24,24],"name":"Copy","hiddenPart":"0/visible","after":false}
+
+## No sideways scroll: 320, 390, 721, 1025, 1281, 1440 × text 100/125/150/200 × light/dark (8 rows each), 15 px classic scrollbar forced
+faults [] = scrollWidth - clientWidth = 0 and no element past the viewport outside a scroller, in every row
+compact-button 320 innerWidth 320 rows 8 faults []
+compact-button 390 innerWidth 390 rows 8 faults []
+compact-button 721 innerWidth 721 rows 8 faults []
+compact-button 1025 innerWidth 1025 rows 8 faults []
+compact-button 1281 innerWidth 1281 rows 8 faults []
+compact-button 1440 innerWidth 1440 rows 8 faults []
+
+## Agent bridge (window.__uiAgent.snapshot(), component=button; live = this component's buttons and links in #content)
+compact-button live=18 bridgeButtons=21 labels=Copy|Close|Copy|Close|Close|Close|Close|Copy|Close|Cancel|Continue|Copy|Remove|Copy|Remove|Close|Close|Close|Copy|Remove|Close

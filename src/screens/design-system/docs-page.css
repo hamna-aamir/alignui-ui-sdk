@@ -583,10 +583,12 @@
     font-weight: 600;
   }
 
+  /* align-items: a token chip beside a two-line label keeps its own height instead of stretching to the label's. */
   .dp-table[data-stack] td {
     display: grid;
     grid-template-columns: calc(var(--s) * 16) minmax(0, 1fr);
     justify-items: start;
+    align-items: start;
     gap: calc(var(--s) * 3);
   }
 

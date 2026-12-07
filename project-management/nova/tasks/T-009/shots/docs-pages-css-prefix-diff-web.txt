@@ -1,0 +1,78 @@
+# docs pages · computed styles before and after the class-prefix rename · 2026-12-07 · Orca browser
+Every element in #content, 21 properties + box size, 11 pages × 1440 and 390, before (cp-/fp- shared) and after (Compact cbp-, Fancy fbp-) plus the shared docs-table align-items rule.
+Counted as rect-changes (boxes that moved or resized) and the property changes, most common first.
+
+base-1440-button.json rect-changes 0
+base-1440-colours.json rect-changes 1294
+    1082 ('white-space', 'nowrap', 'normal')
+    708 ('inline-size', '226.562px', '234.562px')
+    648 ('color', 'rgb(92, 92, 92)', 'rgb(23, 23, 23)')
+    486 ('border', '0px none rgb(92, 92, 92)', '0px none rgb(23, 23, 23)')
+    324 ('padding', '12px 32px 12px 0px', '10px 16px')
+    162 ('padding', '12px 32px 12px 0px', '10px 16px 10px 0px')
+    162 ('font-weight', '500', '700')
+    60 ('padding', '8px 32px 8px 0px', '8px 16px')
+    60 ('inline-size', '182.562px', '190.562px')
+    30 ('padding', '8px 32px 8px 0px', '8px 16px 8px 0px')
+    30 ('inline-size', '182.562px', '187.219px')
+    3 ('inline-size', '749.383px', '268.875px')
+base-1440-compact-button.json rect-changes 107
+    27 ('padding', '0px', '1px 4px')
+    27 ('background-color', 'rgba(0, 0, 0, 0)', 'oklch(0.967 0 0)')
+    17 ('border', '', '0px none rgb(23, 23, 23)')
+    15 ('inline-size', '121.195px', '117.953px')
+    12 ('inline-size', '151.219px', '159.219px')
+    12 ('inline-size', '139.977px', '139.945px')
+    12 ('inline-size', '492.805px', '484.836px')
+    8 ('border', '', '0px none rgb(92, 92, 92)')
+    5 ('inline-size', '121.195px', '108.094px')
+    5 ('inline-size', '121.219px', '144.047px')
+    4 ('padding', '8px 32px 8px 0px', '12px 32px 12px 0px')
+    3 ('font-size', '11.96px', '11.7px')
+base-1440-fancy-button.json rect-changes 0
+base-1440-gradients.json rect-changes 0
+base-1440-layout-grids.json rect-changes 0
+base-1440-link-button.json rect-changes 0
+base-1440-radius.json rect-changes 0
+base-1440-shadows.json rect-changes 0
+base-1440-spacing.json rect-changes 0
+base-1440-typography.json rect-changes 0
+base-390-button.json rect-changes 0
+base-390-colours.json rect-changes 1679
+    1082 ('white-space', 'nowrap', 'normal')
+    324 ('padding', '0px', '10px 12px')
+    324 ('gap', '4px', '6px')
+    324 ('align-items', 'flex-start', 'normal')
+    192 ('display', 'flex', 'grid')
+    192 ('padding', '12px 0px', '0px')
+    192 ('gap', '12px 24px', 'normal')
+    162 ('grid-template-columns', '1fr 1fr', '179px 179px')
+    162 ('padding', '0px', '10px 0px')
+    162 ('font-weight', '550', '700')
+    88 ('inline-size', '123.211px', '155px')
+    87 ('inline-size', '180.016px', '111px')
+base-390-compact-button.json rect-changes 70
+    27 ('padding', '0px', '1px 4px')
+    27 ('background-color', 'rgba(0, 0, 0, 0)', 'oklch(0.967 0 0)')
+    5 ('grid-template-columns', '1fr 1fr', 'none')
+    4 ('padding', '8px 32px 8px 0px', '12px 32px 12px 0px')
+    4 ('border', '', '0px none rgb(92, 92, 92)')
+    3 ('font-size', '11.96px', '11.7px')
+    3 ('line-height', '17.94px', '17.55px')
+    2 ('inline-size', '64px', '56px')
+    1 ('background-color', 'rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)')
+    1 ('table-layout', 'fixed', 'auto')
+    1 ('inline-size', '282px', '274px')
+base-390-fancy-button.json rect-changes 0
+base-390-gradients.json rect-changes 0
+base-390-layout-grids.json rect-changes 0
+base-390-link-button.json rect-changes 0
+base-390-radius.json rect-changes 0
+base-390-shadows.json rect-changes 0
+base-390-spacing.json rect-changes 0
+base-390-typography.json rect-changes 0
+
+Reading it:
+- Fancy, Link, Button, Typography and every Foundations page: 0 boxes changed (the shared align-items: start rule changes no box today).
+- Colours: compact-page.css's .cp-table and .cp-page rules had been reaching into the Colours page; with cbp- they stop, so Colours is back to its own CSS.
+- Compact Button: colours-page.css's .cp-page and .cp-table rules had been reaching into it (in the approved mock too). Without them: 27 inline <code> get the docs chip (bg weak, 1px 4px), as on the Link, Fancy and Button pages; the states table loses table-layout: fixed and Colours' cell padding; the article loses Colours' bg-white-0 (the shell's background shows, same token).

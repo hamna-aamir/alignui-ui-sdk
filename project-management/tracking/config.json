@@ -22,6 +22,7 @@
     "Other"
   ],
   "budgetExceptions": [
-    { "from": "2026-11-30", "to": "2026-12-06", "weeklyHours": 60, "note": "Budget raised for the week of 30 Nov, with extra hours on Friday 4 Dec, to finish the design system work." }
+    { "from": "2026-11-30", "to": "2026-12-06", "weeklyHours": 60, "note": "Budget raised for the week of 30 Nov, with extra hours on Friday 4 Dec, to finish the design system work." },
+    { "from": "2026-12-07", "to": "2026-12-13", "weeklyHours": 60, "note": "Budget raised for the week of 7 December to finish the Button components." }
   ]
 }

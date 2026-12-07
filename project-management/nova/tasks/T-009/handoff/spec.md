@@ -1,6 +1,6 @@
 # T-009 hand-off 1 · Compact, Link and Fancy Button
 
-Designs approved 2026-12-07 by Hamna Amir. This hand-off covers these three only; Social Button and Button Group get a second hand-off later (with D-O6, D-Y6, D-Y7).
+Designs approved 2026-12-07 by Hamna Amir. This hand-off covers these three only; Social Button and Button Group are hand-off 2, at the end of this file (with D-O6, D-Y6, D-Y7).
 
 Build from this spec. Start each component and page from the approved mock's code (src/screens/design-preview/T-009/), but where the mock and this spec differ, follow the spec. Mock: `pnpm dev`, then http://localhost:3400/src/screens/design-preview/T-009/index.html?page=<compact-button|link-button|fancy-button>, plus `&mode=dark&neutral=slate&theme=purple`, `&text=125|150|200` and a `#section`.
 
@@ -137,5 +137,4 @@ Copy and page details:
 - Added beyond Figma lists: Focus; Pending; Focus on a disabled one; Forced colours; Hover on a mouse only.
 - Width differs from Figma by about 2 px (119 vs 121 at Medium). That is Inter's text width, the same as on the approved Button, and needs no fix.
 
-## Not in this hand-off
-Social Button and Button Group (second hand-off, with D-O6, D-Y6, D-Y7). Phone sizes for those two are checked at build QA (team 2026-12-07).
+@@PART2@@

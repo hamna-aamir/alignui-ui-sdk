@@ -1,13 +1,13 @@
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useAppearance } from '../../../design-system/appearance.ts'
-import { hrefFor, onLinkClick } from '../../../design-system/route.ts'
-import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, SpecTable, StateGrid, UsageLists, type Option } from '../../../design-system/docs-parts.tsx'
-import { coloursIn, over, ratio } from '../../../design-system/button/contrast.ts'
-import { ArrowRightIcon, CopyIcon } from '../../../design-system/button/sample-icons.tsx'
-import { jsxAttr } from '../../../design-system/playground-code.ts'
-import { Button } from '../../../../components/ui/Button.tsx'
-import { CompactButtonDraft as CompactButton, CompactButtonPicture, type CompactButtonSize, type CompactButtonVariant } from '../components/CompactButtonDraft.tsx'
+import { useAppearance } from '../appearance.ts'
+import { hrefFor, onLinkClick } from '../route.ts'
+import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, SpecTable, StateGrid, UsageLists, type Option } from '../docs-parts.tsx'
+import { coloursIn, over, ratio } from '../button/contrast.ts'
+import { ArrowRightIcon, CopyIcon } from '../button/sample-icons.tsx'
+import { jsxAttr, wait } from '../playground-code.ts'
+import { Button } from '../../../components/ui/Button.tsx'
+import { CompactButton, CompactButtonPicture, type CompactButtonSize, type CompactButtonVariant } from '../../../components/ui/CompactButton.tsx'
 import { CloseIcon } from './sample-icons.tsx'
 import './compact-page.css'
 
@@ -47,14 +47,12 @@ const COLOURS: (Option<ColourPick> & { css?: string })[] = [
 ]
 const colourOf = (pick: ColourPick) => COLOURS.find((c) => c.value === pick)!.css
 
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
-
 /** What the Playground shows when it opens. */
 const START = { variant: 'stroke' as CompactButtonVariant, size: 'large' as CompactButtonSize, icon: 'close' as IconPick, colour: 'white' as ColourPick, label: 'Close', fullRadius: false, disabled: false, pending: false }
 type Props = typeof START
 
 /** Modifiable is white with no fill by default (as Figma draws it), so on this page every white sample of it sits on black, to be seen. */
-const OnColour = ({ on, children }: { on: boolean; children: ReactNode }) => (on ? <span className="cp-on-colour">{children}</span> : <>{children}</>)
+const OnColour = ({ on, children }: { on: boolean; children: ReactNode }) => (on ? <span className="cbp-on-colour">{children}</span> : <>{children}</>)
 
 /** The code for what the Playground shows, written from the same props, so the two can't drift apart. */
 function codeOf(p: Props) {
@@ -121,17 +119,17 @@ function StateTable() {
   const [size, setSize] = useState<CompactButtonSize>('large')
   const sizeLabel = SIZES.find((s) => s.value === size)!.label
   return (
-    <div className="cp-matrix">
-      <div className="cp-matrix-head">
-        <p id="cp-size-label">Size</p>
-        <SegmentedControl className="cp-size" aria-labelledby="cp-size-label" value={size} onValueChange={(v) => setSize(v as CompactButtonSize)}>
+    <div className="cbp-matrix">
+      <div className="cbp-matrix-head">
+        <p id="cbp-size-label">Size</p>
+        <SegmentedControl className="cbp-size" aria-labelledby="cbp-size-label" value={size} onValueChange={(v) => setSize(v as CompactButtonSize)}>
           <SegmentedControlIndicator />
           {SIZES.map((s) => (
             <SegmentedControlItem key={s.value} value={s.value}>{s.label} ({s.px})</SegmentedControlItem>
           ))}
         </SegmentedControl>
       </div>
-      <table className="cp-table">
+      <table className="cbp-table">
         <caption className="ds-visually-hidden">Compact Buttons, {sizeLabel}, every style in every state, soft and full radius</caption>
         <thead>
           <tr>
@@ -146,7 +144,7 @@ function StateTable() {
               {VARIANTS.map((v) => (
                 <td key={v.value} data-label={v.label}>
                   <OnColour on={v.value === 'modifiable'}>
-                    <span className="cp-pair" role="img" aria-label={`${v.label}, ${st.label.toLowerCase()}: soft radius, and full radius`}>
+                    <span className="cbp-pair" role="img" aria-label={`${v.label}, ${st.label.toLowerCase()}: soft radius, and full radius`}>
                       <CompactButtonPicture variant={v.value} size={size} state={st.value} icon={<CloseIcon />} />
                       <CompactButtonPicture variant={v.value} size={size} state={st.value} icon={<CloseIcon />} fullRadius />
                     </span>
@@ -194,7 +192,7 @@ function useFlags(probes: React.RefObject<HTMLDivElement | null>) {
       for (const el of root.querySelectorAll<HTMLElement>('[data-probe]')) {
         const variant = el.dataset.variant as CompactButtonVariant
         const state = (el.dataset.preview ?? 'default') as State
-        const holder = el.closest<HTMLElement>('.cp-on-colour')
+        const holder = el.closest<HTMLElement>('.cbp-on-colour')
         const behind = holder ? over(coloursIn(getComputedStyle(holder).backgroundColor)[0], page) : page
         const fill = over(coloursIn(getComputedStyle(el).backgroundColor)[0] ?? [0, 0, 0, 0], behind)
         const icon = over(coloursIn(getComputedStyle(el.firstElementChild as HTMLElement).color)[0], fill)
@@ -221,8 +219,8 @@ function ContrastFlags() {
   const probes = useRef<HTMLDivElement>(null)
   const { result, mode, neutral, theme } = useFlags(probes)
   return (
-    <div className="cp-contrast">
-      <div ref={probes} className="cp-probes dp-stage" aria-hidden="true">
+    <div className="cbp-contrast">
+      <div ref={probes} className="cbp-probes dp-stage" aria-hidden="true">
         {VARIANTS.map((v) =>
           (['default', 'hover', 'active'] as const).map((st) => (
             <OnColour key={`${v.value}-${st}`} on={v.value === 'modifiable'}>
@@ -233,7 +231,7 @@ function ContrastFlags() {
           )),
         )}
       </div>
-      <p className="cp-contrast-summary" role="status">
+      <p className="cbp-contrast-summary" role="status">
         {result
           ? `${cap(mode)}, ${cap(neutral)}, ${cap(theme)}: ${result.flags.length === 0 ? `all ${result.checked} pairs pass AA.` : `${result.flags.length} of ${result.checked} pairs are below AA.`}`
           : 'Reading the colours…'}
@@ -243,17 +241,17 @@ function ContrastFlags() {
           caption="Compact Button colour pairs below WCAG AA"
           columns={['Compact Button', 'Colour', 'On', 'Contrast']}
           rows={result.flags.map((f) => [
-            <span className="cp-flag-name">
-              <span className="cp-flag-specimen" aria-hidden="true">
+            <span className="cbp-flag-name">
+              <span className="cbp-flag-specimen" aria-hidden="true">
                 <OnColour on={f.variant === 'modifiable'}>
                   <CompactButtonPicture variant={f.variant} state={f.states[0]} icon={<CloseIcon />} />
                 </OnColour>
               </span>
               <span>{cap(f.variant)}, {f.states.join(' and ')}</span>
             </span>,
-            <span className="cp-flag-colour">{f.what === 'Icon' ? 'Icon' : 'Active fill (also its focus)'}<code>{f.token}</code></span>,
+            <span className="cbp-flag-colour">{f.what === 'Icon' ? 'Icon' : 'Active fill (also its focus)'}<code>{f.token}</code></span>,
             <code>{f.on}</code>,
-            <span className="cp-ratio"><b>{f.value.toFixed(2)}:1</b> · AA needs {f.needs}:1</span>,
+            <span className="cbp-ratio"><b>{f.value.toFixed(2)}:1</b> · AA needs {f.needs}:1</span>,
           ])}
         />
       )}
@@ -263,7 +261,7 @@ function ContrastFlags() {
 
 export function CompactButtonPage() {
   return (
-    <article className="dp-page cp-page">
+    <article className="dp-page cbp-page">
       <DocsPageHeader title="Compact Button" lede="A small icon button, 24 or 20 px, for tight spots like closing a card or clearing a field: four styles, two sizes, soft or full radius. It looks like AlignUI and behaves like UI SDK's Button.">
         <CodeBlock code="import { CompactButton } from '@/components/ui/CompactButton'" label="Import" />
       </DocsPageHeader>
@@ -290,7 +288,7 @@ export function CompactButtonPage() {
       </DocsSection>
 
       <DocsSection id="usage" title="Usage" lede="When to use it, which style and size to pick, and what to use instead.">
-        <dl className="cp-pick">
+        <dl className="cbp-pick">
           {VARIANTS.map((v) => (
             <div key={v.value}>
               <dt>{v.label}</dt>
@@ -310,7 +308,7 @@ export function CompactButtonPage() {
             <dd>One icon whose meaning is plain to everyone, like Close or Copy. Its <code>aria-label</code> is the name people and screen readers get.</dd>
           </div>
         </dl>
-        <figure className="cp-figma-note">
+        <figure className="cbp-figma-note">
           <blockquote>
             <p>“You can choose from 4 styles: stroke, ghost, white, and modifiable, where the "modifiable" property functions similarly to the link button style, enabling you to tailor the button's color to your preferences.”</p>
           </blockquote>
@@ -325,10 +323,10 @@ export function CompactButtonPage() {
       <DocsSection id="do-and-dont" title="Do and don't" lede="Right and wrong uses side by side, each with the reason.">
         <Guidance
           items={[
-            { tone: 'do', specimen: <span className="cp-header-sample"><b>Invite members</b><CompactButton variant="ghost" icon={<CloseIcon />} aria-label="Close" /></span>, text: 'Close a dialog or card from its header line, with an icon everyone knows.' },
-            { tone: 'dont', specimen: <span className="cp-row"><Button kind="neutral" variant="stroke">Cancel</Button><CompactButton icon={<ArrowRightIcon />} aria-label="Continue" /></span>, text: 'Use it for the main action. At 24 px it is too small and too quiet to be the next step: use a Button.' },
-            { tone: 'do', specimen: <span className="cp-row" data-gap="roomy"><CompactButton size="medium" variant="ghost" icon={<CopyIcon />} aria-label="Copy" /><CompactButton size="medium" variant="ghost" icon={<CloseIcon />} aria-label="Remove" /></span>, text: 'Keep Medium buttons 4 px or more apart, so a finger or a shaky pointer hits the one it means.' },
-            { tone: 'dont', specimen: <span className="cp-row" data-gap="none"><CompactButton size="medium" variant="ghost" icon={<CopyIcon />} aria-label="Copy" /><CompactButton size="medium" variant="ghost" icon={<CloseIcon />} aria-label="Remove" /></span>, text: 'Put Medium buttons edge to edge. At 20 px each, a press easily lands on the wrong one.' },
+            { tone: 'do', specimen: <span className="cbp-header-sample"><b>Invite members</b><CompactButton variant="ghost" icon={<CloseIcon />} aria-label="Close" /></span>, text: 'Close a dialog or card from its header line, with an icon everyone knows.' },
+            { tone: 'dont', specimen: <span className="cbp-row"><Button kind="neutral" variant="stroke">Cancel</Button><CompactButton icon={<ArrowRightIcon />} aria-label="Continue" /></span>, text: 'Use it for the main action. At 24 px it is too small and too quiet to be the next step: use a Button.' },
+            { tone: 'do', specimen: <span className="cbp-row" data-gap="roomy"><CompactButton size="medium" variant="ghost" icon={<CopyIcon />} aria-label="Copy" /><CompactButton size="medium" variant="ghost" icon={<CloseIcon />} aria-label="Remove" /></span>, text: 'Keep Medium buttons 4 px or more apart, so a finger or a shaky pointer hits the one it means.' },
+            { tone: 'dont', specimen: <span className="cbp-row" data-gap="none"><CompactButton size="medium" variant="ghost" icon={<CopyIcon />} aria-label="Copy" /><CompactButton size="medium" variant="ghost" icon={<CloseIcon />} aria-label="Remove" /></span>, text: 'Put Medium buttons edge to edge. At 20 px each, a press easily lands on the wrong one.' },
           ]}
         />
       </DocsSection>
@@ -343,7 +341,7 @@ export function CompactButtonPage() {
             [<kbd>Tab</kbd>, 'Moves focus to it, and shows its Active look. A disabled button is skipped, unless focusableWhenDisabled is set.'],
           ]}
         />
-        <ul className="cp-notes">
+        <ul className="cbp-notes">
           <li>A screen reader hears its <code>aria-label</code> and “button”. The label is required, as the icon is all it shows; the icon is hidden from screen readers.</li>
           <li>While its action runs it is busy and ignores presses. After a second it announces its <code>pendingAnnouncement</code> (“Loading” when none is set).</li>
           <li>Large is 24 px, the target size WCAG 2.2 asks for (2.5.8). Medium is 20 px, under it, so it passes only with space around it: keep at least 4 px between it and anything else you can press, so a 24 px circle around each never touches another.</li>
@@ -356,7 +354,7 @@ export function CompactButtonPage() {
       </DocsSection>
 
       <DocsSection id="built-on" title="Built on" lede="What comes from UI SDK, and what AlignUI adds.">
-        <div className="cp-built">
+        <div className="cbp-built">
           <p>
             <b>UI SDK's Button</b> (<code>@ui-sdk/react/button</code>), the same base as the AlignUI <a href={hrefFor('button')} onClick={onLinkClick}>Button</a>. The Compact Button is UI SDK's Button with AlignUI's look and an icon in place of a label: every behaviour below is UI SDK's, unchanged.
           </p>
@@ -374,10 +372,10 @@ export function CompactButtonPage() {
       </DocsSection>
 
       <DocsSection id="added-beyond-figma" title="Added beyond Figma" lede="What the Compact Button does that the AlignUI Figma file doesn't draw or do, what each looks like here, and how to see it.">
-        <ul className="cp-added">
+        <ul className="cbp-added">
           <li>
             <div className="dp-stage" data-size="small">
-              <span className="cp-row">
+              <span className="cbp-row">
                 <CompactButton icon={<CloseIcon />} aria-label="Close" />
                 <CompactButton variant="ghost" icon={<CloseIcon />} aria-label="Close" fullRadius />
                 <CompactButton variant="white" size="medium" icon={<CloseIcon />} aria-label="Close" />
@@ -386,12 +384,12 @@ export function CompactButtonPage() {
             <div>
               <h3>Focus</h3>
               <p>Figma has no focus look for the Compact Button, only Active. So keyboard focus shows the Active look (bg/surface-800 behind an icon/white-0 icon; Modifiable adds its white edge), the same as while it is pressed, so people using a keyboard can see where they are.</p>
-              <p className="cp-added-how">Tab to these to see it.</p>
+              <p className="cbp-added-how">Tab to these to see it.</p>
             </div>
           </li>
           <li>
             <div className="dp-stage" data-size="small">
-              <span className="cp-row">
+              <span className="cbp-row">
                 <CompactButton icon={<CopyIcon />} aria-label="Copy" onClick={() => wait(2000)} pendingAnnouncement="Copying" />
                 <CompactButton variant="ghost" size="medium" icon={<CloseIcon />} aria-label="Remove" onClick={() => wait(2000)} pendingAnnouncement="Removing" />
               </span>
@@ -399,12 +397,12 @@ export function CompactButtonPage() {
             <div>
               <h3>Pending</h3>
               <p>Figma has no loading look. While its action runs, a spinner takes the icon's place, at the icon's size and in its colour, as on an icon-only Button, so the button keeps its size. It ignores more presses, and a screen reader still hears its label and that it's busy. The spinner waits a moment before it shows, so a quick action doesn't flicker, and once shown it stays a moment longer. With reduced motion it turns slowly. It replaces UI SDK's own pending look, a fade.</p>
-              <p className="cp-added-how">Press them to see it: each waits 2 seconds.</p>
+              <p className="cbp-added-how">Press them to see it: each waits 2 seconds.</p>
             </div>
           </li>
           <li>
             <div className="dp-stage" data-size="small">
-              <span className="cp-added-picture" role="img" aria-label="Stroke and Ghost, disabled, with focus">
+              <span className="cbp-added-picture" role="img" aria-label="Stroke and Ghost, disabled, with focus">
                 <CompactButtonPicture state="disabled-focus" icon={<CloseIcon />} />
                 <CompactButtonPicture variant="ghost" state="disabled-focus" icon={<CloseIcon />} />
               </span>
@@ -412,24 +410,24 @@ export function CompactButtonPage() {
             <div>
               <h3>Focus on a disabled button</h3>
               <p>Figma has no focus look for a disabled button. With <code>focusableWhenDisabled</code> it can keep focus, so it can say why it's unavailable: point <code>aria-describedby</code> at the reason, and a screen reader reads it after the name. It then keeps its disabled look and gets the Button's neutral focus ring, as a disabled Button does.</p>
-              <p className="cp-added-how">
-                Tab to this one to see it: <CompactButton icon={<CloseIcon />} aria-label="Close" disabled focusableWhenDisabled aria-describedby="cp-close-why" />{' '}
-                <span id="cp-close-why">Nothing to close yet.</span>
+              <p className="cbp-added-how">
+                Tab to this one to see it: <CompactButton icon={<CloseIcon />} aria-label="Close" disabled focusableWhenDisabled aria-describedby="cbp-close-why" />{' '}
+                <span id="cbp-close-why">Nothing to close yet.</span>
               </p>
             </div>
           </li>
-          <li className="cp-added-text">
+          <li className="cbp-added-text">
             <div>
               <h3>Forced colours</h3>
               <p>Here the edge is drawn as an inset shadow, and forced colours (Windows contrast themes) remove shadows and fills. So there the button gets an outline in the system's colours for its edge, and a thicker one when it has focus, so it stays visible and people using a keyboard can see where they are. Everywhere else it looks exactly as Figma draws it.</p>
-              <p className="cp-added-how">To see it, turn on a contrast theme in Windows, or emulate forced colours in the browser's developer tools.</p>
+              <p className="cbp-added-how">To see it, turn on a contrast theme in Windows, or emulate forced colours in the browser's developer tools.</p>
             </div>
           </li>
-          <li className="cp-added-text">
+          <li className="cbp-added-text">
             <div>
               <h3>Hover on a mouse only</h3>
               <p>The hover look shows only on devices with a mouse, so on a phone a tapped button doesn't stay looking hovered. UI SDK shows hover on every device.</p>
-              <p className="cp-added-how">To see it, point at a button with a mouse; on a phone, tap one: it keeps its default look.</p>
+              <p className="cbp-added-how">To see it, point at a button with a mouse; on a phone, tap one: it keeps its default look.</p>
             </div>
           </li>
         </ul>
