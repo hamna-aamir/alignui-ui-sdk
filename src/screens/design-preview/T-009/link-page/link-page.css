@@ -327,6 +327,11 @@
     grid-template-columns: minmax(0, 1fr);
     gap: calc(var(--s) * 0.5);
   }
+
+  /* A stacked docs row is a grid that stretches its value to the label's height, so a token chip beside a two-line label ("Label colour") grew an empty block under it: keep each value its own height. */
+  .lp-page .dp-table[data-stack] td {
+    align-items: start;
+  }
 }
 
 /* The shell's narrowest break (20em): the table's frame gives its side padding and border to the pictures. */

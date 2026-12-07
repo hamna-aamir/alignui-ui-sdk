@@ -16,7 +16,7 @@ const VARIANTS: { value: LinkButtonVariant; label: string; note: string }[] = [
   { value: 'black', label: 'Black', note: 'A link with the weight of the text around it, like “Edit” beside a heading.' },
   { value: 'primary', label: 'Primary', note: 'The link people are most likely to want, like “View all” or “Learn more”.' },
   { value: 'error', label: 'Error', note: 'A link that removes or undoes something, like “Remove” or “Cancel subscription”.' },
-  { value: 'modifiable', label: 'Modifiable', note: 'A link in a colour you choose (color), as Figma’s guideline says: white by default, for a dark or coloured surface, or "inherit" to take the colour of the text around it. This page shows the white one on black so it can be seen.' },
+  { value: 'modifiable', label: 'Modifiable', note: 'A link in a colour you choose: Figma’s guideline says Modifiable takes other colours. Here it is white by default, as the Figma file draws it, for a dark or coloured surface; color sets any other colour, and "inherit" takes the colour of the text around it. This page shows the white one on black so it can be seen.' },
 ]
 const SIZES: { value: LinkButtonSize; label: string; px: number }[] = [
   { value: 'medium', label: 'Medium', px: 20 },
@@ -178,13 +178,17 @@ function nameOf(variant: LinkButtonVariant, state: Exclude<State, 'disabled'>) {
   return 'neutral/slate/0 (its default colour)'
 }
 const onName = (variant: LinkButtonVariant) => (variant === 'modifiable' ? 'static/static-black (this page’s backdrop)' : 'bg/white-0 (the page)')
+/* The focus ring's two layers, as components/buttons/*-focus draw them: 2 px of bg/white-0, then 2 px of the style's alpha. */
+const ringNames = (variant: LinkButtonVariant) => ['bg/white-0', variant === 'primary' ? 'alpha/primary-alpha-10' : variant === 'error' ? 'alpha/red/alpha-10' : 'alpha/slate/alpha-16']
 
-type Flag = { id: string; variant: LinkButtonVariant; states: State[]; token: string; on: string; value: number }
+type Flag = { id: string; variants: LinkButtonVariant[]; states: State[]; what: 'Label' | 'Focus ring'; token: string; on: string; value: number; needs: number }
 
 /**
  * Reads every label from the running CSS and keeps those below AA: the label is text (14 and 12 px, not large), so it
- * needs 4.5:1 against what it sits on (WCAG 1.4.3), at rest, on hover and on focus. Disabled is left out: WCAG asks no
- * contrast of a control that can't be used.
+ * needs 4.5:1 against what it sits on (WCAG 1.4.3), at rest, on hover and on focus. Then each style's focus ring, which
+ * needs 3:1 against what it sits on (1.4.11), as the Button page reads its own: the ring's stronger layer counts (on this
+ * page's white or dark surface that is the outer alpha; the inner layer is the page's own colour). Styles that share a
+ * ring and a surface share a row. Disabled is left out: WCAG asks no contrast of a control that can't be used.
  */
 function useFlags(probes: React.RefObject<HTMLDivElement | null>) {
   const { mode, neutral, theme } = useAppearance()
@@ -205,13 +209,24 @@ function useFlags(probes: React.RefObject<HTMLDivElement | null>) {
         const value = ratio(text, behind)
         const token = nameOf(variant, state)
         checked++
-        if (value >= 4.5) continue
-        const id = `${variant}-${token}`
+        if (value < 4.5) {
+          const id = `${variant}-${token}`
+          const same = flags.find((f) => f.id === id)
+          if (same) same.states.push(state)
+          else flags.push({ id, variants: [variant], states: [state], what: 'Label', token, on: onName(variant), value, needs: 4.5 })
+        }
+        if (state !== 'focus') continue
+        const layers = coloursIn(getComputedStyle(el).boxShadow).map((c, i) => ({ token: ringNames(variant)[i], value: ratio(over(c, behind), behind) }))
+        if (layers.length === 0) continue
+        const ring = layers.reduce((a, b) => (b.value > a.value ? b : a))
+        checked++
+        if (ring.value >= 3) continue
+        const id = `ring-${ring.token}-${onName(variant)}`
         const same = flags.find((f) => f.id === id)
-        if (same) same.states.push(state)
-        else flags.push({ id, variant, states: [state], token, on: onName(variant), value })
+        if (same) same.variants.push(variant)
+        else flags.push({ id, variants: [variant], states: [state], what: 'Focus ring', token: ring.token, on: onName(variant), value: ring.value, needs: 3 })
       }
-      setResult({ checked, flags })
+      setResult({ checked, flags: [...flags.filter((f) => f.what === 'Label'), ...flags.filter((f) => f.what !== 'Label')] })
     })
     return () => cancelAnimationFrame(frame)
   }, [probes, mode, neutral, theme])
@@ -244,19 +259,19 @@ function ContrastFlags() {
       {result && result.flags.length > 0 && (
         <SpecTable
           caption="Link Button colour pairs below WCAG AA"
-          columns={['Link Button', 'Label colour', 'On', 'Contrast']}
+          columns={['Link Button', 'Colour', 'On', 'Contrast']}
           rows={result.flags.map((f) => [
             <span className="lp-flag-name">
               <span className="lp-flag-specimen" aria-hidden="true">
-                <OnColour on={f.variant === 'modifiable'}>
-                  <LinkButtonPicture variant={f.variant} state={f.states[0]}>Link</LinkButtonPicture>
+                <OnColour on={f.variants[0] === 'modifiable'}>
+                  <LinkButtonPicture variant={f.variants[0]} state={f.states[0]}>Link</LinkButtonPicture>
                 </OnColour>
               </span>
-              <span>{cap(f.variant)}, {f.states.join(' and ')}</span>
+              <span>{f.variants.map(cap).join(' and ')}, {f.states.join(' and ')}</span>
             </span>,
-            <code>{f.token}</code>,
+            <span className="lp-flag-colour">{f.what}<code>{f.token}</code></span>,
             <code>{f.on}</code>,
-            <span className="lp-ratio"><b>{f.value.toFixed(2)}:1</b> · AA needs 4.5:1</span>,
+            <span className="lp-ratio"><b>{f.value.toFixed(2)}:1</b> · AA needs {f.needs}:1</span>,
           ])}
         />
       )}
@@ -359,7 +374,7 @@ export function LinkButtonPage() {
         </ul>
         <div className="dp-example" id="contrast">
           <h3>Colour pairs below AA</h3>
-          <p>AlignUI's Figma colours are kept exactly (team decision, 2026-12-04), so some pairs may fall below WCAG 2.2 AA: 4.5:1 for the label against the page, at rest, on hover and on focus, as it is text (1.4.3). Modifiable is read in its default white on black, as this page shows it; where it sits and the colour you give it decide its contrast. Read live in the mode, neutral and theme you have picked; switch them in the header to check the others.</p>
+          <p>AlignUI's Figma colours are kept exactly (team decision, 2026-12-04), so some pairs fall below WCAG 2.2 AA: 4.5:1 for the label against the page, at rest, on hover and on focus, as it is text (1.4.3), and 3:1 for the focus ring (1.4.11). Modifiable is read in its default white on black, as this page shows it; where it sits and the colour you give it decide its contrast. Read live in the mode, neutral and theme you have picked; switch them in the header to check the others.</p>
           <ContrastFlags />
         </div>
       </DocsSection>
@@ -395,6 +410,9 @@ export function LinkButtonPage() {
             <div>
               <h3>Focus ring</h3>
               <p>Figma's Focus look underlines the label (and turns Gray darker). With the underline already on, Black, Primary, Error and Modifiable look the same focused as not, so people using a keyboard couldn't see where they are. So keyboard focus also shows the style's focus ring, as on the Button: neutral for Gray, Black and Modifiable, primary for Primary, red for Error.</p>
+              <p>
+                That ring is faint: it uses the Button's focus ring tokens, kept exactly, so against the page it falls below the 3:1 AA asks for. See <a href={hrefFor('link-button', 'contrast')} onClick={onLinkClick}>Colour pairs below AA</a>.
+              </p>
               <p className="lp-added-how">Tab to these to see it.</p>
             </div>
           </li>
@@ -420,7 +438,7 @@ export function LinkButtonPage() {
             </div>
             <div>
               <h3>Focus on a disabled Link Button</h3>
-              <p>Figma has no focus look for a disabled one. With <code>focusableWhenDisabled</code> it can keep focus, so it can say why it's unavailable: point <code>aria-describedby</code> at the reason, and a screen reader reads it after the name. It then keeps its disabled look and gets the Button's neutral focus ring, as a disabled Button does.</p>
+              <p>Figma has no focus look for a disabled one. With <code>focusableWhenDisabled</code> it can keep focus, so it can say why it's unavailable: point <code>aria-describedby</code> at the reason, and a screen reader reads it after the name. It then keeps its disabled look and gets the Button's neutral focus ring, as a disabled Button does; that ring is as faint as the one above.</p>
               <p className="lp-added-how">
                 Tab to this one to see it: <LinkButton disabled focusableWhenDisabled aria-describedby="lp-resend-why" onClick={() => undefined}>Resend code</LinkButton>{' '}
                 <span id="lp-resend-why">You can ask again in 30 seconds.</span>

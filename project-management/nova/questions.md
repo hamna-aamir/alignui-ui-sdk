@@ -11,6 +11,12 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 
 
 ## Answered
+- 2026-12-07 · T-009 · Approve the Button Group design? · Hamna: "Approve".
+- 2026-12-07 · T-009 · Button Group item focus (Figma draws none)? · Hamna: "Keep the ring". The Button's Neutral Stroke focus ring around the focused item, raised over its neighbours.
+- 2026-12-07 · T-009 · Approve Compact, Link and Fancy Button designs? · Hamna: "Approve". Social Button? · Hamna: "Approve now" (before its review; ask again if the review changes its look).
+- 2026-12-07 · T-009 · Social Button disabled (Figma draws none)? · Hamna: "Button's disabled look". Disabled Social Buttons use the AlignUI Button's disabled colours. Plain Filled brand values stay plain, as social/* on 2026-12-02.
+- 2026-12-07 · T-009 · Phone-size design pass for Social Button and Button Group? · Hamna: "Faster: skip phone pass". Designed at 1440 only; phone sizes checked at build QA.
+- 2026-12-07 · T-009 · Fancy Button focus (Figma has no Focus state)? · Hamna: "Focus fills + ring". The file's unused fancy/*/focus fills plus the kind's Button focus ring; Basic takes the Neutral Stroke focus.
 - 2026-12-07 · T-009 · Link Button focus ring (Figma shows only an underline)? · Hamna: "Ring on all". Every Link Button shows its style's focus ring on keyboard focus.
 - 2026-12-04 · T-008 · Two "Size" controls on the Button page · Hamna: "decide". The states table's switch is renamed "Table size"; a bare "Size" means the Playground's picker (B-Y1).
 - 2026-12-04 · App · Placeholder button on / · Hamna: "Send / to the docs". The placeholder goes; / opens /design-system (quick job).

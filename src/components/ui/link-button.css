@@ -1,0 +1,281 @@
+/*
+ * The AlignUI Link Button, Figma "Link Buttons [1.1]" (168:4889),
+ * read 2026-12-04. Unlayered on purpose: it must beat UI SDK's layered web.css (its button box and its link underline).
+ * Tokens and the Label/Small and Label/X Small text styles only. Each style sets its default, hover (-h) and focus (-f)
+ * colours; the state rules swap them in. data-preview="hover" or "focus" shows a state without a person causing it (the
+ * docs' state table); it is not for product screens.
+ */
+.al-link-button {
+  --_none: 0 0 transparent;
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  box-sizing: border-box;
+  height: auto;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  /* No corners in Figma; only the focus ring (Added beyond Figma) shows this radius. */
+  border-radius: var(--radius-4);
+  outline: none;
+  opacity: 1;
+  background: none;
+  box-shadow: var(--_shadow);
+  font-family: var(--font-family-inter);
+  font-weight: var(--font-weight-500);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+
+  --_shadow: var(--_none);
+}
+
+/* Its own colour, which the spinner follows. Modifiable's own colour is set below, so a color prop or "inherit" can change it. */
+.al-link-button:not([data-variant='modifiable']) {
+  color: var(--_text);
+}
+
+/* Label and icons set their own colours at two classes, so no page rule on a span repaints them. */
+.al-link-button .al-link-button-label {
+  color: var(--_text);
+  text-decoration-line: var(--_line, none);
+}
+
+.al-link-button .al-link-button-icon {
+  color: var(--_icon);
+}
+
+.al-link-button-icon {
+  display: flex;
+  flex: none;
+  inline-size: var(--_icon-size);
+  block-size: var(--_icon-size);
+}
+
+.al-link-button-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Sizes: Medium (20) is Label/Small beside 20 px icons; Small (16) Label/X Small beside 16 px icons. 4 px apart in both. */
+.al-link-button[data-size='medium'] {
+  --_icon-size: 1.25rem;
+
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+}
+
+.al-link-button[data-size='small'] {
+  --_icon-size: 1rem;
+
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  letter-spacing: var(--letter-spacing-0);
+}
+
+/* Styles: text and icon colours at rest, on hover (-h) and on focus (-f), as Figma's variables name them. */
+.al-link-button[data-variant='gray'] {
+  --_text: var(--text-sub-600);
+  --_icon: var(--icon-sub-600);
+  --_text-h: var(--text-sub-600);
+  --_icon-h: var(--icon-sub-600);
+  --_text-f: var(--text-strong-950);
+  --_icon-f: var(--icon-strong-950);
+  --_ring: var(--box-shadow-components-buttons-important-focus);
+}
+
+.al-link-button[data-variant='black'] {
+  --_text: var(--text-strong-950);
+  --_icon: var(--icon-strong-950);
+  --_text-h: var(--text-strong-950);
+  --_icon-h: var(--icon-strong-950);
+  --_text-f: var(--text-strong-950);
+  --_icon-f: var(--icon-strong-950);
+  --_ring: var(--box-shadow-components-buttons-important-focus);
+}
+
+.al-link-button[data-variant='primary'] {
+  --_text: var(--primary-base);
+  --_icon: var(--primary-base);
+  --_text-h: var(--primary-dark);
+  --_icon-h: var(--primary-dark);
+  --_text-f: var(--primary-base);
+  --_icon-f: var(--primary-base);
+  --_ring: var(--box-shadow-components-buttons-primary-focus);
+}
+
+.al-link-button[data-variant='error'] {
+  --_text: var(--state-error-base);
+  --_icon: var(--state-error-base);
+  --_text-h: var(--red-700);
+  --_icon-h: var(--red-700);
+  --_text-f: var(--state-error-base);
+  --_icon-f: var(--state-error-base);
+  --_ring: var(--box-shadow-components-buttons-error-focus);
+}
+
+/*
+ * Modifiable, in a colour you choose. Figma draws it in neutral/slate/0 and its guideline says it "allows you to apply
+ * different colors using Selection Colors" (as the Compact Button's Modifiable, team 2026-12-04). So label and icons draw
+ * in the button's own colour, currentColor: white unless the color prop sets one ("inherit" takes the text colour around
+ * it). Hover and focus change only the underline, as Figma draws them. :where() keeps the default below a className's
+ * own color.
+ */
+:where(.al-link-button[data-variant='modifiable']) {
+  color: var(--neutral-slate-0);
+}
+
+.al-link-button[data-variant='modifiable'] {
+  --_text: currentColor;
+  --_icon: currentColor;
+  --_text-h: currentColor;
+  --_icon-h: currentColor;
+  --_text-f: currentColor;
+  --_icon-f: currentColor;
+  --_ring: var(--box-shadow-components-buttons-important-focus);
+}
+
+/* Underline (Figma: Underline = On): the label only, never the icons; the line's thickness and offset are the font's own (Figma: auto). */
+.al-link-button[data-underline] {
+  --_line: underline;
+}
+
+/*
+ * States. Hover and focus underline the label in every style, as Figma draws them. Hover only where there is a mouse, so a
+ * tapped link never stays looking hovered on a phone; UI SDK shows hover on every device (team, 2026-12-04: kept, listed
+ * under Added beyond Figma, as the Button).
+ */
+@media (hover: hover) {
+  .al-link-button:hover:not([data-disabled], [data-pending]) {
+    --_text: var(--_text-h);
+    --_icon: var(--_icon-h);
+    --_line: underline;
+  }
+}
+
+.al-link-button[data-preview='hover'] {
+  --_text: var(--_text-h);
+  --_icon: var(--_icon-h);
+  --_line: underline;
+}
+
+/*
+ * Focus, as Figma draws it (underline; Gray turns strong-950), plus the style's focus ring, as the Button's: with
+ * Underline on, Figma's Focus looks the same as Default for four styles, so keyboard focus would not show (WCAG 2.4.7).
+ * Added beyond Figma; see the T-009 question on it.
+ */
+.al-link-button:is(:focus-visible, [data-preview='focus']):not([data-disabled]) {
+  --_text: var(--_text-f);
+  --_icon: var(--_icon-f);
+  --_line: underline;
+  --_shadow: var(--_ring);
+}
+
+.al-link-button[data-disabled] {
+  --_text: var(--text-disabled-300);
+  --_icon: var(--icon-disabled-300);
+  --_line: none;
+
+  cursor: not-allowed;
+}
+
+/*
+ * Focusable when disabled: Figma draws no focus for a disabled one, so it keeps its disabled look and gets the Button's
+ * neutral focus ring (Added beyond Figma, as the Button and the Compact Button).
+ */
+.al-link-button[data-disabled]:is(:focus-visible, [data-preview='focus']) {
+  --_shadow: var(--box-shadow-components-buttons-important-focus);
+}
+
+/* Forced colours drop box-shadow, so the focus ring becomes an outline in the system's colours (as the Button). */
+@media (forced-colors: active) {
+  .al-link-button:focus-visible {
+    outline: var(--spacing-2) solid;
+    outline-offset: var(--spacing-2);
+  }
+}
+
+/*
+ * Pending (Added beyond Figma, as the Button: "Spinner + label"). While UI SDK's Button is pending (data-pending), a
+ * spinner shows before the label, at the icon's size and in its colour; it takes the leading icon's place when there is
+ * one, so the Link Button keeps its width. The label stays visible and stays its name. Same timing as the Button: in
+ * 150 ms after the press, out 300 ms after pending ends, every change a step; one turn per 800 ms, 2.4 s with reduced
+ * motion. It replaces web.css's 60% fade.
+ */
+.al-link-button[data-pending] {
+  filter: none;
+  cursor: progress;
+}
+
+.al-link-button-spinner {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 0;
+  block-size: var(--_icon-size);
+  margin-inline-end: calc(var(--spacing-4) * -1);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.al-link-button .al-link-button-spinner {
+  color: var(--_icon);
+}
+
+.al-link-button-spinner > svg {
+  flex: none;
+  inline-size: var(--_icon-size);
+  block-size: var(--_icon-size);
+}
+
+.al-link-button :is(.al-link-button-spinner, .al-link-button-icon) {
+  transition:
+    inline-size 0s linear 0.3s,
+    margin 0s linear 0.3s,
+    opacity 0s linear 0.3s;
+}
+
+.al-link-button[data-pending] :is(.al-link-button-spinner, .al-link-button-icon) {
+  transition:
+    inline-size 0s linear 0.15s,
+    margin 0s linear 0.15s,
+    opacity 0s linear 0.15s;
+}
+
+.al-link-button[data-pending] .al-link-button-spinner {
+  inline-size: var(--_icon-size);
+  margin-inline-end: 0;
+  opacity: 1;
+}
+
+.al-link-button[data-pending] .al-link-button-icon[data-side='leading'] {
+  inline-size: 0;
+  margin-inline-end: calc(var(--spacing-4) * -1);
+  overflow: hidden;
+  opacity: 0;
+}
+
+.al-link-button[data-pending] .al-link-button-spinner > svg {
+  animation: al-link-button-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-link-button[data-pending] .al-link-button-spinner > svg {
+    animation-duration: 2.4s;
+  }
+}
+
+@keyframes al-link-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

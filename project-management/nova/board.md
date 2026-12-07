@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-07 07:19 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-07 10:44 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,7 +10,7 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-009 | AlignUI Compact, Link, Fancy, Social buttons and Button Group | Hamna Amir | feature | R-003 | 2026-12-07 | Compact Button design passed review; Link, Fancy, Social and Button Group next |
+| T-009 | AlignUI Compact, Link, Fancy, Social buttons and Button Group | Hamna Amir | feature | R-003 | 2026-12-07 | Compact, Link and Fancy Button components built; their docs pages next |
 
 ## In review
 

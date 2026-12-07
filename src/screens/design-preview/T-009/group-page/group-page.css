@@ -1,0 +1,386 @@
+/* The Button Group docs page's own parts, on the template's metrics (docs-page.css), as the Button page's. */
+
+/* Every item in every state, every group */
+.gp-matrix {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.gp-table {
+  border-collapse: collapse;
+}
+
+.gp-table :is(th, td) {
+  padding: calc(var(--s) * 3) calc(var(--s) * 3) calc(var(--s) * 3) 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.gp-table thead th,
+.gp-table tbody th {
+  color: var(--text-sub-600);
+  font-weight: var(--font-weight-500);
+  white-space: nowrap;
+}
+
+/*
+ * A Button Group stays one row of one-line items (UI SDK's behaviour), so on narrow screens with large text every sample
+ * stage, the Playground's included, scrolls inside itself, as code blocks do. The stage's padding keeps the focus ring in
+ * view.
+ */
+.gp-page .dp-stage:not(.gp-probes),
+.gp-added-how {
+  overflow-x: auto;
+}
+
+/* The disabled sample and its reason, on a line of their own under "Tab to this one". */
+.gp-why {
+  display: flex;
+  justify-content: flex-start;
+  margin-block-start: calc(var(--s) * 2);
+}
+
+/* Room round the inline sample for its focus ring, now that the line can scroll. */
+.gp-added-how {
+  padding-block: calc(var(--s) * 1);
+}
+
+/* One picture per cell; 1 step of padding keeps the focus ring and shadow in view. */
+.gp-picture {
+  display: inline-flex;
+  padding: calc(var(--s) * 1);
+}
+
+/* Narrower than the table (46rem: five columns of pictures up to 117 px and the state names; rem, as a container query's em is the docs' 13 px text): each state becomes a row of labelled cells that wraps. */
+@container (width < 46rem) {
+  .gp-table,
+  .gp-table tbody {
+    display: block;
+  }
+
+  .gp-table thead {
+    display: none;
+  }
+
+  .gp-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--s) * 3) calc(var(--s) * 6);
+    padding-block: calc(var(--s) * 3);
+    border-block-start: 1px solid var(--stroke-soft-200);
+  }
+
+  .gp-table tbody th {
+    flex-basis: 100%;
+    padding: 0;
+    color: var(--text-strong-950);
+    font-weight: var(--font-weight-550);
+  }
+
+  .gp-table td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--s) * 1);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: 0;
+  }
+
+  /* An item stays one line (UI SDK's own behaviour), so on a narrow screen with large text the widest picture scrolls inside its cell, as code blocks do. */
+  .gp-table td {
+    overflow-x: auto;
+    padding: calc(var(--s) * 1);
+  }
+
+  .gp-table td::before {
+    content: attr(data-label);
+    color: var(--text-sub-600);
+  }
+}
+
+/* The table's size switch, as the Fancy Button page's. */
+.gp-matrix-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 2) calc(var(--s) * 3);
+}
+
+.gp-matrix-head p {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+.gp-size {
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+}
+
+/* Every group: each size under its name, six items down to two, as the Figma set. */
+.gp-groups section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+  min-inline-size: 0;
+}
+
+.gp-groups h4 {
+  margin: 0;
+  color: var(--text-strong-950);
+  font-weight: var(--font-weight-550);
+}
+
+.gp-groups ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gp-groups li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 1) calc(var(--s) * 4);
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+.gp-count {
+  color: var(--text-sub-600);
+}
+
+/* Contrast */
+.gp-contrast {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+}
+
+.gp-probes {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  min-block-size: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.gp-contrast-summary {
+  margin: 0;
+  font-weight: var(--font-weight-550);
+}
+
+
+.gp-flag-name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 2) calc(var(--s) * 3);
+  white-space: normal;
+}
+
+.gp-flag-colour {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--s) * 1);
+  overflow-wrap: anywhere;
+}
+
+.gp-page .dp-table code {
+  overflow-wrap: anywhere;
+}
+
+.gp-flag-specimen {
+  display: inline-flex;
+  flex: none;
+}
+
+.gp-ratio {
+  white-space: nowrap;
+}
+
+/* Accessibility notes, Built on */
+.gp-notes,
+.gp-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.gp-notes {
+  margin-block-start: calc(var(--s) * 4);
+}
+
+.gp-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.gp-built p {
+  margin: 0;
+}
+
+/* Samples: a list of Button Groups, one under another, each its own width. */
+.gp-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--s) * 3);
+}
+
+/* Samples: a row of Button Groups, each at its own height. */
+.gp-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--s) * 3);
+}
+
+
+/* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
+.gp-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Usage › which kind, size and icons: a term beside its line, stacked under the narrow break. */
+.gp-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.gp-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 24) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.gp-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.gp-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+/* Figma's own guideline, quoted. */
+.gp-figma-note {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 8);
+  padding-inline-start: calc(var(--s) * 4);
+  border-inline-start: 2px solid var(--stroke-soft-200);
+}
+
+.gp-figma-note blockquote {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+}
+
+.gp-figma-note p {
+  margin: 0;
+}
+
+.gp-figma-note figcaption {
+  color: var(--text-sub-600);
+}
+
+/* Added beyond Figma: the sample on the leading side, what was added beside it. */
+.gp-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gp-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 60)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.gp-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.gp-added p {
+  margin: 0;
+}
+
+.gp-added-how {
+  color: var(--text-sub-600);
+}
+
+.gp-added > li.gp-added-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gp-added-picture {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--s) * 3);
+}
+
+/* The page's narrow break (45em, as docs-page.css). */
+@media (width < 45em) {
+  .gp-page .dp-guidance,
+  .gp-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gp-ratio {
+    white-space: normal;
+  }
+
+  .gp-matrix {
+    padding: calc(var(--s) * 4);
+  }
+
+  .gp-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+
+  /* A stacked docs row is a grid that stretches its value to the label's height, so a token chip beside a two-line label grew an empty block under it: keep each value its own height. */
+  .gp-page .dp-table[data-stack] td {
+    align-items: start;
+  }
+}
+
+/* The shell's narrowest break (20em): the table's frame gives its side padding and border to the pictures. */
+@media (width < 20em) {
+  .gp-matrix {
+    padding-inline: 0;
+    border-inline: 0;
+  }
+}

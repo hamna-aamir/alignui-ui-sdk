@@ -32,3 +32,93 @@ Unverified:
 - The impeccable browser overlay was not run.
 - shots: none · I looked at 3 of Pixel's pictures for visual-only items.
 - Outside this card: the shell's Mode, Neutral and Theme controls report ok:false on bridge act and apply late. URL parameters work.
+
+## Design QA · 2026-12-04
+CHECK · T-009 · Compact Button and its page, 390, light and dark
+Mode: PARTIAL (re-check 1, since full pass 2026-12-04)
+Verdict: PASS
+Findings re-verified:
+| id | was | now |
+|---|---|---|
+| D-O1 | 🟠 | fixed · live at 390 through the bridge: Primary gives button and icon rgb(51,92,255), code `color="var(--primary-base)"`; Text around it gives the parent's rgb(23,23,23), code `color="inherit"`; API row `color` present |
+| D-O2 | 🟠 | fixed · CompactButtonPage.tsx:424 "Here the edge is drawn as an inset shadow, …" |
+| D-O3 | 🟠 | fixed · "Hover on a mouse only" listed, same words as button/ButtonPage.tsx:415-417 (team kept it) |
+| D-Y1 | 🟡 | fixed · snippet opens with "// CloseIcon stands for your own icon component …" (read live) |
+| D-Y2 | 🟡 | fixed · no raw font-weight number left in compact-page.css |
+| D-Y3 | 🟡 | fixed · CompactButtonPage.tsx:416-417 aria-describedby="cp-close-why"; focusableWhenDisabled API row says to point it at the reason |
+🔴 Blocking (0)
+🟠 Important (0)
+🟡 Polish (0)
+Evidence (390):
+- no-sideways-scroll: own walk 320, 321, 360, 390, 430, 721, 1025, 1281 × 100/125/150/200% text × light/dark, classic 15 px scrollbar: 64/64 scrollWidth = clientWidth, nothing past the page edge, no text out of a control. Only code blocks scroll inside themselves (as on the Button page); the only box wider than its parent is the shell's full-bleed contents bar. CSS queries are em and rem only (spikes/T-009/check/walk390-check.txt).
+- Selects open inside the screen: Style and Icon at 390 100% light, and Style, Size, Icon at 200% dark; no inner sideways scroll.
+- Targets: only the 20 px Medium samples (spacing exception, stated on the page) and the 32 × 18 switch tracks, whose labels are 152 × 36, are under 24 px.
+- Pictures: 12 of the 24 shots opened, every section once, light or dark: nothing clipped or overlapping; the state table reads as labelled rows.
+- Checks: `pnpm lint` 0, `pnpm typecheck` 0, `pnpm test` 0 (12 files, 79 tests).
+Checklist: B6 ✓ B9 ✓ C10 ✓ C11 ✓ (targets re-read; contrast carried, the dark 390 shot reads 15/15 pass) · others carried
+Unverified:
+- A real phone and the browser's own text-size setting: 390 was an emulated width and text size the preview's `?text` aid.
+- Keyboard focus look and forced colours: as in the full pass (Orca can't show them).
+- Pending on press was not pressed again at 390 (no file changed since the full pass; Pixel's 390 pre-check covers it).
+- The Size select at 390 100% did not open on one Orca click (it opens at 200%); not treated as a fault.
+
+
+## Design QA · 2026-12-07
+CHECK · T-009 · Link Button and its page, 1440 and 390 (360, 320), light and dark
+Mode: FULL
+Verdict: PASS WITH NOTES (live Figma compare not done: see Unverified)
+🔴 Blocking (0)
+🟠 Important (1)
+- D-O4 · The focus ring is below 3:1 and the page does not say so. Outer ring against the page: light neutral 1.14, primary 1.13, error 1.15:1; dark (Slate Purple) 1.28, 1.08, 1.08:1; the inner 2 px is the page colour. With underline on, Black, Primary and Error show only this ring on focus, while "Focus ring" says it lets keyboard users see where they are. "Colour pairs below AA" reads labels only. Brief: a pair below AA is flagged on its page; the Button page flags its ring (ButtonPage.tsx:202-207, 345, 397) · evidence: computed box-shadow on the Focus pictures; LinkButtonPage.tsx:189-215, 362, 397 · fix: keep the ring as approved ("Ring on all"); add the ring to the live contrast read (3:1, 1.4.11) and its lede, and say in "Focus ring" that it is faint, as the Button page does.
+🟡 Polish (1)
+- D-Y4 · (subjective) Usage › Modifiable reads as if Figma's guideline says "white by default … or inherit"; the guideline only says other colours can be applied · LinkButtonPage.tsx:19 · fix: attribute only the changeable colour to the guideline.
+Evidence:
+- 40 Medium pictures, computed styles, light Gray Blue and dark Slate Purple, against the saved read: 20 px, 14/20 -0.6% weight 500, gap 4, icons 20, colours and underline per state, ring on Focus only.
+- Live: pending holds 122 px with a leading icon, grows 98 to 122 px without, spinner 20 px, label kept; code follows the controls and escapes quotes, braces and <; Modifiable Primary = --primary-base; disabled link aria-disabled and tabindex -1; Style select open, browser Back closes it, page kept.
+- no-sideways-scroll: 320, 360, 390, 721, 1025, 1281, 1440 x 100/200% x light/dark: no page overflow, nothing past the edge; only code blocks and, at 320-360 @200%, the one-line stage and cells scroll inside themselves. Overlay scrollbar only.
+- 6 of the 44 shots opened: nothing clipped or overlapping. pnpm lint 0, typecheck 0, test 0 (82).
+Checklist: A1 ✓ A2 ✗ (D-O4) A3 ✓ (new page) A4 ✓ A5 ✓ B6 ✓ (icon sizes raw, declared) B7 ✓ B8 ✓ B9 ✓ C10 ✓ C11 ✗ (D-O4; 20/16 px targets use the inline or spacing exception, said on the page) C12 ✓ D13 ✓ D14 ✓
+Unverified:
+- Figma live: every get_node, screenshot and navigate_to_page call timed out (page not loaded; only get_metadata answered). Asked; the coordinator had stopped, so judged against the saved read of 2026-12-04. Any change made in Figma since, annotations, Small pictures against the file, and the page's first quoted guideline sentence (not in the saved read) are unchecked. To check: open Base Components > Button in Figma desktop and re-read 168:4889 and 2972:34659.
+- Small (16) pictures not re-measured; keyboard focus on live controls (Orca cannot trigger :focus-visible) and forced colours: from CSS only.
+- Agent bridge: live buttons listed; presses in this pass were DOM clicks.
+- impeccable critique not run (checked by hand); classic scrollbar and 125/150% text not walked (Pixel's walk covers them); a real phone.
+
+## Design QA · 2026-12-07 · Link Button PARTIAL re-check 1
+CHECK · T-009 · Link Button rework 1 and the live Figma compare
+Mode: PARTIAL (re-check 1, since full pass 2026-12-07)
+Verdict: PASS
+Findings re-verified:
+| id | was | now |
+| D-O4 | 🟠 | fixed · live: the ring is in "Colour pairs below AA" at 3:1 (light 1.14, 1.13, 1.15; dark Slate Purple 1.28, 1.08, 1.08, Modifiable 1.28), the lede names 1.4.11, "Focus ring" says it is faint and its link lands on #contrast without a reload, focus on the heading |
+| D-Y4 | 🟡 | fixed · LinkButtonPage.tsx:19 gives the guideline only the changeable colour; matches the live guideline text |
+🔴 Blocking (0)
+🟠 Important (0)
+🟡 Polish (0)
+Evidence:
+- Figma live (figwright, 0 official calls), 168:4889: all 80 variants match the saved read (20/16 high, gap 4, icons 20/16, text and icon variables, underline per state, no fill, stroke, effect or radius); properties and defaults match; no annotations. 2972:34659: both quoted guideline passages are in the file.
+- Small (16) pictures, light: 40/40 are 16 px, 12/16 weight 500, gap 4, icons 16.
+- Change list: 320, 390, 721, 1440 x 100/200% x light/dark: 16/16 no page overflow, nothing in #contrast, #added-beyond-figma or the Usage figure past the edge. No CSS or value changed for D-O4/D-Y4. lint 0, typecheck 0, test 0.
+Checklist: A2 ✓ B6 ✓ B9 ✓ C10 ✓ C11 ✓ (ring below 3:1, kept by team decision and now flagged); other items carried
+Unverified: keyboard focus on live controls (Orca cannot trigger :focus-visible) and forced colours: from CSS only; classic scrollbar not walked this pass; a real phone; Small colours measured at Medium only in the full pass (Figma's variables are identical across sizes).
+
+
+## Design QA · 2026-12-07 · Fancy Button (D-O5, D-Y5 since fixed)
+CHECK · T-009 · Fancy Button, 1440 and 390 (360, 320)
+Mode: FULL
+Verdict: PASS WITH NOTES
+🔴 Blocking (0)
+🟠 Important (1)
+- D-O5 · In dark mode the Neutral kind's Hover and Focus fills look the same as Default: its fill is bg/strong-950 (#FFFFFF in dark) and the sheen is white, so hover shows nothing and keyboard focus is only the ring (1.30:1 Dark Gray, 1.28:1 Dark Slate). The page says "the sheen brightens" / "sheen turned upside down, brighter at the bottom" and never says this; "Focus fills + ring" was answered with no note of it (WCAG 2.4.7). · evidence: handoff/fancy-button-state-table-web-dark.jpg (Neutral column), computed --bg-strong-950 #FFFFFF, fancy-button-draft.css:109-125 · fix: keep Figma's colours; say it under Added beyond Figma › Focus and in the Neutral usage note, and Nova asks the team whether dark Neutral focus needs something more visible.
+🟡 Polish (1)
+- D-Y5 · (subjective) the second Don't reads as an instruction ("Give Cancel a loud kind too."), unlike the first, which describes the picture · evidence: FancyButtonPage.tsx Guidance item 4 · fix: "Cancel in a loud kind too. …".
+Evidence:
+- Figma live (figwright, 0 official calls): set 181:5291 (36 variants), intro and Guidelines identical to the saved read; no annotations; both quotes are in the file.
+- Table pictures, Medium in 4 appearances, Small and X-Small in Dark Gray Blue: height, padding, radius, gap, icons, text style, fill, stroke, shadow and colours match; width 119/115/111 vs 121/117/113 is text rendering.
+- Contrast read live: 9 of 16 below AA in the 4 appearances, all listed on the page. Focus = file's focus fill + kind ring; Basic = strong edge + neutral ring, as answered.
+- 390: 19 live buttons; DOM press on Pending → data-pending, aria-busy, spinner 20 px, width 119 held, ends after 2 s; Back closes the Kind select, page kept; Table size X-Small → 32 px; contrast link no reload.
+- no-sideways-scroll ✓ 320, 321, 390, 721, 1025, 1281, 1440 x 100-200% x light/dark, classic scrollbar: 56/56; only code blocks and, at 320/321 @200%, the Playground stage and a table cell scroll inside; no px queries. lint 0, typecheck 0, test 0.
+- Note, not a finding of this page (Pixel's report, not re-run): the agent bridge's press does not start UI SDK's pending, here and on Link Button.
+Checklist: A1 ✓ A2 ✓ A3 ✓ (new page) A4 ✓ A5 ✓ B6 ✓ B7 ✓ B8 ✓ B9 ✓ C10 ✗ D-O5 C11 ✓ (below-AA pairs Figma exact and flagged) C12 ✓ D13 ✓ D14 ✓
+Unverified: keyboard focus on live controls (Orca cannot trigger :focus-visible) and forced colours: from CSS and pictures only; a real phone; 390 shots sampled (2 of 22 opened), 1440 sampled (4 of 22); impeccable critique not run, craft judged by hand.
+

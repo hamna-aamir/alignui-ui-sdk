@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T07:19:22.853Z",
+  "generatedAt": "2026-12-07T10:44:15.944Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -704,14 +704,14 @@
       "title": "AlignUI Compact, Link, Fancy, Social buttons and Button Group",
       "type": "feature",
       "lane": "FULL",
-      "status": "DESIGN",
+      "status": "BUILD",
       "column": "in-progress",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-04",
       "updated": "2026-12-07",
-      "note": "Compact Button design passed review; Link, Fancy, Social and Button Group next",
+      "note": "Compact, Link and Fancy Button components built; their docs pages next",
       "summary": "Requirements 3 and 4 of R-003, nos. 2-6 of the approved list (project-management/requirements/modules/components/component-list.md): Compact Button, Link Button, Fancy Button, Social Button, Button Group (on Button, Toggle and Menu). Split from T-008 on 2026-12-04. Each on UI SDK (per the list's match), from the Figma component, every variant, size and state, tokens and text styles only, colours Figma exact (a pair below WCAG AA flagged on its page), light and dark, following the neutral and theme switch. Each gets its own page from the component page template as T-008 left it: Playground (replaces example blocks, code below follows the controls), states, variant table, usage, do and don't, accessibility, Built on, Added beyond Figma, API reference. Reuse T-008's Button where a component is built on it (pending = spinner + label, as Button). Team rules (questions.md Answered, 2026-12-04): add a behaviour beyond Figma only when the team asked for it or the component cannot work without it, and list each on the page; keep UI SDK's behaviour otherwise; ask when unsure.",
       "brief": "Requirements 3 and 4 of R-003, nos. 2-6 of the approved list (project-management/requirements/modules/components/component-list.md): Compact Button, Link Button, Fancy Button, Social Button, Button Group (on Button, Toggle and Menu). Split from T-008 on 2026-12-04. Each on UI SDK (per the list's match), from the Figma component, every variant, size and state, tokens and text styles only, colours Figma exact (a pair below WCAG AA flagged on its page), light and dark, following the neutral and theme switch. Each gets its own page from the component page template as T-008 left it: Playground (replaces example blocks, code below follows the controls), states, variant table, usage, do and don't, accessibility, Built on, Added beyond Figma, API reference. Reuse T-008's Button where a component is built on it (pending = spinner + label, as Button).\nTeam rules (questions.md Answered, 2026-12-04): add a behaviour beyond Figma only when the team asked for it or the component cannot work without it, and list each on the page; keep UI SDK's behaviour otherwise; ask when unsure.",
       "acceptance": [
@@ -737,8 +737,38 @@
         }
       ],
       "whereToSee": [],
-      "approvals": [],
-      "history": [],
+      "approvals": [
+        {
+          "kind": "design",
+          "date": "2026-12-07",
+          "name": "Hamna Amir: \"Approve\" (Button Group, after design QA)",
+          "notes": ""
+        },
+        {
+          "kind": "design",
+          "date": "2026-12-07",
+          "name": "Hamna Amir: \"Approve\" (Compact, Link and Fancy Button, each after design QA)",
+          "notes": ""
+        },
+        {
+          "kind": "design",
+          "date": "2026-12-07",
+          "name": "Hamna Amir: \"Approve now\" (Social Button, before its design QA; if the review changes how it looks, ask again)",
+          "notes": ""
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-07",
+          "stage": "team",
+          "text": "Hamna Amir chose \"Build the 3 approved now\": hand-off and build of Compact, Link and Fancy Button go ahead of Social Button and Button Group, which follow in a second build pass"
+        },
+        {
+          "date": "2026-12-07",
+          "stage": "team",
+          "text": "Hamna Amir chose \"Faster: skip phone pass\": Social Button and Button Group are designed at 1440 only; their 390/360/320 checks move to build QA (Fancy Button 390 already running, kept)"
+        }
+      ],
       "file": "project-management/nova/tasks/T-009.md",
       "shots": [],
       "prdTitle": "AlignUI components built on UI SDK",

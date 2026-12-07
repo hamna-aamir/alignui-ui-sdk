@@ -38,3 +38,6 @@
 - Timing a delayed CSS transition in Orca → `orca tab switch --page <id>` first: a hidden tab runs no 0s-with-delay transitions, so a pending spinner read 0 at 460 ms (T-008)
 - Back test on a docs page → open the layer after an On this page jump: hash links push history, so Back stays on the page and an unhooked Select stays open (T-008)
 - html font-size 200% alone leaves em media queries at 16 px and gives false overflow on wide screens → judge text size with `?text=200` (text-size.ts), which moves both (T-008)
+- figwright get_node/screenshot timing out while get_metadata answers → the node's page is not loaded and navigate_to_page times out too; ask at once to have the page opened in Figma (T-009)
+- Sheen or alpha overlay components → compare Default/Hover/Focus in dark too: a white sheen on a fill that flips to white shows nothing (T-009)
+- Orca goto/eval without --page drives whatever tab is active, maybe not yours → pass --page <id> on every call, and open the mock URL (not the /design-system path it rewrites to) (T-009)

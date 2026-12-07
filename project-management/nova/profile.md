@@ -38,7 +38,7 @@ design system: src/theme (tokens) and src/components/ui (AlignUI components on U
 target device: desktop 1440 and phone 390
 
 ## Way of working
-approval gates: design
+approval gates: none
 git: commit
 models: quality
 shots: none

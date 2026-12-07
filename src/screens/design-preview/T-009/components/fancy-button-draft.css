@@ -1,0 +1,319 @@
+/*
+ * DRAFT (T-009) of src/components/ui/fancy-button.css: the AlignUI Fancy Button, Figma "Fancy Buttons [1.1]" (181:5291),
+ * read 2026-12-07. Unlayered on purpose: it must beat UI SDK's layered web.css (its button box, border, fade and dim).
+ * Tokens and the Label/Small text style only. Each kind sets its default, hover (-h) and focus (-f) look; the state
+ * rules swap them in. data-preview="hover" or "focus" shows a state without a person causing it (the docs' state
+ * table); it is not for product screens.
+ */
+.al-fancy-button {
+  --_none: 0 0 transparent;
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  box-sizing: border-box;
+  height: auto;
+  min-inline-size: 0;
+  padding: var(--_pad);
+  border: 0;
+  border-radius: var(--_radius);
+  outline: none;
+  opacity: 1;
+  /* Figma's fill: for Neutral, Primary and Destructive a paint style of two layers, the sheen over the colour (gradients.css). */
+  background: var(--_bg);
+  /* Figma's effect style: a 1 px edge in the kind's colour and a short drop shadow (shadows.css), then the focus ring. */
+  box-shadow: var(--_shadow);
+  color: var(--_fg);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+/*
+ * Figma's 1 px inside stroke, linear/12 (white, 12% at the top to 0 at the bottom), on Neutral, Primary and Destructive.
+ * A gradient can't be a border or an inset shadow, so it is a layer over the fill, cut to a 1 px ring by a mask (a mask
+ * reads only the alpha of its images, so their colour means nothing). It ignores the pointer.
+ */
+.al-fancy-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--_stroke, none);
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(black 0 0) content-box exclude,
+    linear-gradient(black 0 0);
+}
+
+/* One line, and the button grows with its label: UI SDK's own behaviour, as the Button (team, 2026-12-04: no ellipsis). Figma's text frame has 4 px each side. */
+.al-fancy-button-label {
+  padding-inline: var(--spacing-4);
+  white-space: nowrap;
+}
+
+.al-fancy-button-icon {
+  display: flex;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+/* Label and icons set their own colours at two classes (0,2,0), so no page rule on a span repaints them. */
+.al-fancy-button .al-fancy-button-label {
+  color: var(--_fg);
+}
+
+.al-fancy-button .al-fancy-button-icon {
+  color: var(--_icon);
+}
+
+.al-fancy-button-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Sizes: the height is the padding round the 20 px icon or line. Text and icons are the same at every size; the gap is 4 px in all three. */
+.al-fancy-button[data-size='medium'] {
+  --_pad: var(--spacing-10);
+  --_radius: var(--radius-10);
+}
+
+.al-fancy-button[data-size='small'] {
+  --_pad: var(--spacing-8);
+  --_radius: var(--radius-8);
+}
+
+.al-fancy-button[data-size='x-small'] {
+  --_pad: var(--spacing-6);
+  --_radius: var(--radius-8);
+}
+
+/*
+ * Kinds, as Figma's variables and styles name them. -h is Figma's Hover. -f is the focus look, which Figma doesn't draw
+ * (Added beyond Figma; team, 2026-12-07: "Focus fills + ring"): the file's own fancy/<kind>/focus fill (the sheen turned upside down),
+ * the kind's edge and shadow kept, and the Button's focus ring for the kind.
+ */
+.al-fancy-button[data-kind='neutral'] {
+  --_bg: var(--gradient-fancy-neutral-default);
+  --_bg-h: var(--gradient-fancy-neutral-hover);
+  --_bg-f: var(--gradient-fancy-neutral-focus);
+  --_fg: var(--text-white-0);
+  --_icon: var(--icon-white-0);
+  --_fg-h: var(--text-white-0);
+  --_icon-h: var(--icon-white-0);
+  --_fg-f: var(--text-white-0);
+  --_icon-f: var(--icon-white-0);
+  --_stroke: var(--gradient-linear-12);
+  --_lift: var(--box-shadow-components-fancy-buttons-neutral);
+  --_lift-h: var(--box-shadow-components-fancy-buttons-neutral);
+  --_lift-f: var(--box-shadow-components-fancy-buttons-neutral);
+  --_ring: var(--box-shadow-components-buttons-important-focus);
+}
+
+.al-fancy-button[data-kind='primary'] {
+  --_bg: var(--gradient-fancy-primary-default);
+  --_bg-h: var(--gradient-fancy-primary-hover);
+  --_bg-f: var(--gradient-fancy-primary-focus);
+  --_fg: var(--static-static-white);
+  --_icon: var(--static-static-white);
+  --_fg-h: var(--static-static-white);
+  --_icon-h: var(--static-static-white);
+  --_fg-f: var(--static-static-white);
+  --_icon-f: var(--static-static-white);
+  --_stroke: var(--gradient-linear-12);
+  --_lift: var(--box-shadow-components-fancy-buttons-primary);
+  --_lift-h: var(--box-shadow-components-fancy-buttons-primary);
+  --_lift-f: var(--box-shadow-components-fancy-buttons-primary);
+  --_ring: var(--box-shadow-components-buttons-primary-focus);
+}
+
+.al-fancy-button[data-kind='destructive'] {
+  --_bg: var(--gradient-fancy-error-default);
+  --_bg-h: var(--gradient-fancy-error-hover);
+  --_bg-f: var(--gradient-fancy-error-focus);
+  --_fg: var(--static-static-white);
+  --_icon: var(--static-static-white);
+  --_fg-h: var(--static-static-white);
+  --_icon-h: var(--static-static-white);
+  --_fg-f: var(--static-static-white);
+  --_icon-f: var(--static-static-white);
+  --_stroke: var(--gradient-linear-12);
+  --_lift: var(--box-shadow-components-fancy-buttons-error);
+  --_lift-h: var(--box-shadow-components-fancy-buttons-error);
+  --_lift-f: var(--box-shadow-components-fancy-buttons-error);
+  --_ring: var(--box-shadow-components-buttons-error-focus);
+}
+
+/*
+ * Basic: bg/white-0 with a soft edge, no sheen and no stroke. Figma's Hover drops the edge and the shadow for bg/weak-50,
+ * as the Button's Neutral Stroke does; its focus look is therefore the Neutral Stroke's (bg/white-0, strong-950, a
+ * strong-950 edge and the neutral ring), as the Button draws it.
+ */
+.al-fancy-button[data-kind='basic'] {
+  --_bg: var(--bg-white-0);
+  --_bg-h: var(--bg-weak-50);
+  --_bg-f: var(--bg-white-0);
+  --_fg: var(--text-sub-600);
+  --_icon: var(--icon-sub-600);
+  --_fg-h: var(--text-strong-950);
+  --_icon-h: var(--icon-strong-950);
+  --_fg-f: var(--text-strong-950);
+  --_icon-f: var(--icon-strong-950);
+  --_stroke: none;
+  --_lift: var(--box-shadow-components-fancy-buttons-stroke);
+  --_lift-h: var(--_none);
+  --_lift-f: inset 0 0 0 1px var(--stroke-strong-950);
+  --_ring: var(--box-shadow-components-buttons-important-focus);
+}
+
+.al-fancy-button[data-kind] {
+  --_shadow: var(--_lift);
+}
+
+/* States. Hover only where there is a pointer that hovers, so a tap never leaves a button looking hovered (as the Button). */
+@media (hover: hover) {
+  .al-fancy-button:hover:not([data-disabled], [data-pending]) {
+    --_bg: var(--_bg-h);
+    --_fg: var(--_fg-h);
+    --_icon: var(--_icon-h);
+    --_shadow: var(--_lift-h);
+  }
+}
+
+.al-fancy-button[data-preview='hover'] {
+  --_bg: var(--_bg-h);
+  --_fg: var(--_fg-h);
+  --_icon: var(--_icon-h);
+  --_shadow: var(--_lift-h);
+}
+
+.al-fancy-button:is(:focus-visible, [data-preview='focus']):not([data-disabled]) {
+  --_bg: var(--_bg-f);
+  --_fg: var(--_fg-f);
+  --_icon: var(--_icon-f);
+  --_shadow: var(--_lift-f), var(--_ring);
+}
+
+/* Disabled, the same in every kind: bg/weak-25, disabled-300 text and icons, no stroke, edge or shadow. */
+.al-fancy-button[data-disabled] {
+  --_bg: var(--bg-weak-25);
+  --_fg: var(--text-disabled-300);
+  --_icon: var(--icon-disabled-300);
+  --_stroke: none;
+  --_shadow: var(--_none);
+}
+
+/*
+ * Focusable when disabled: Figma draws no focus for a disabled button, so it keeps its disabled look and gets its kind's
+ * focus ring only, as a disabled Button does (Added beyond Figma).
+ */
+.al-fancy-button[data-disabled]:is(:focus-visible, [data-preview='focus']) {
+  --_shadow: var(--_ring);
+}
+
+/*
+ * Forced colours drop box-shadow (the edge and the ring), so an outline in the system's colours draws the edge, and a
+ * thicker one the focus, as the Button (Added beyond Figma: it can't show its edge or focus there without it).
+ */
+@media (forced-colors: active) {
+  .al-fancy-button {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
+
+  .al-fancy-button:focus-visible {
+    outline-width: var(--spacing-2);
+    outline-offset: 0;
+  }
+}
+
+/*
+ * Pending (Added beyond Figma, as the Button: "Spinner + label"). While UI SDK's Button is pending (data-pending), a
+ * spinner shows before the label, at the icon's size (20 px) and in its colour; it takes the leading icon's place when
+ * there is one, so the button keeps its width, and the label stays its name. Same timing as the Button: in 150 ms after
+ * the press, out 300 ms after pending ends, every change a step; one turn per 800 ms, 2.4 s with reduced motion. It
+ * replaces web.css's 60% fade.
+ */
+.al-fancy-button[data-pending] {
+  filter: none;
+}
+
+.al-fancy-button-spinner {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 0;
+  block-size: 1.25rem;
+  margin-inline-end: calc(var(--spacing-4) * -1);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.al-fancy-button .al-fancy-button-spinner {
+  color: var(--_icon);
+}
+
+.al-fancy-button-spinner > svg {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.al-fancy-button :is(.al-fancy-button-spinner, .al-fancy-button-icon) {
+  transition:
+    inline-size 0s linear 0.3s,
+    margin 0s linear 0.3s,
+    opacity 0s linear 0.3s;
+}
+
+.al-fancy-button[data-pending] :is(.al-fancy-button-spinner, .al-fancy-button-icon) {
+  transition:
+    inline-size 0s linear 0.15s,
+    margin 0s linear 0.15s,
+    opacity 0s linear 0.15s;
+}
+
+.al-fancy-button[data-pending] .al-fancy-button-spinner {
+  inline-size: 1.25rem;
+  margin-inline-end: 0;
+  opacity: 1;
+}
+
+.al-fancy-button[data-pending] .al-fancy-button-icon[data-side='leading'] {
+  inline-size: 0;
+  margin-inline-end: calc(var(--spacing-4) * -1);
+  overflow: hidden;
+  opacity: 0;
+}
+
+.al-fancy-button[data-pending] .al-fancy-button-spinner > svg {
+  animation: al-fancy-button-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-fancy-button[data-pending] .al-fancy-button-spinner > svg {
+    animation-duration: 2.4s;
+  }
+}
+
+@keyframes al-fancy-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

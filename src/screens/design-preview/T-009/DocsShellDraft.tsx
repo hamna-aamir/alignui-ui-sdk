@@ -1,4 +1,4 @@
-/* DRAFT (T-009) of DocsShell: the real DocsShell, with the Compact Button and Link Button pages in CONTENT. Build adds the compact-button and link-button lines (and their imports) to DocsShell. */
+/* DRAFT (T-009) of DocsShell: the real DocsShell, with the Compact Button, Link Button, Fancy Button, Social Button and Button Group pages in CONTENT. Build adds the compact-button, link-button, fancy-button, social-button and button-group lines (and their imports) to DocsShell. */
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from '@ui-sdk/react/drawer'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { GradientsPage, LayoutGridsPage, RadiusPage, ShadowsPage, SpacingPage } from '../../design-system/foundations/pages.tsx'
@@ -14,6 +14,9 @@ import { NotFoundPage, NotWrittenPage, OverviewPage, TemplatePage } from '../../
 import { ButtonPage } from '../../design-system/button/ButtonPage.tsx'
 import { CompactButtonPage } from './compact-page/CompactButtonPage.tsx'
 import { LinkButtonPage } from './link-page/LinkButtonPage.tsx'
+import { FancyButtonPage } from './fancy-page/FancyButtonPage.tsx'
+import { SocialButtonPage } from './social-page/SocialButtonPage.tsx'
+import { ButtonGroupPage } from './group-page/ButtonGroupPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from '../../design-system/route.ts'
 import '../../design-system/docs-shell.css'
 import '../../design-system/docs-page.css'
@@ -31,6 +34,9 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   button: ButtonPage,
   'compact-button': CompactButtonPage,
   'link-button': LinkButtonPage,
+  'fancy-button': FancyButtonPage,
+  'social-button': SocialButtonPage,
+  'button-group': ButtonGroupPage,
   'component-page-template': TemplatePage,
 }
 
