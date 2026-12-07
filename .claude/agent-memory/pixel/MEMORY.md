@@ -42,3 +42,4 @@
 - figwright: get_variable_defs takes `{}` (no nodeId), search_nodes takes `{ name }` (no query); with two files open pass `--file "<name>"` to figwright-run (T-012)
 - At 390 the shell pins the header and an On this page bar (102 px; 113 at 200%), so a shot scrolled to header + 14 hid each heading → at phone widths shoot with el.scrollIntoView() (sections carry the shell's scroll margin) and give any new scroll target that margin too (T-011)
 - A Monitor waiting for an output file to reach N lines fired at once on the last run's file → remove old output files before a rerun, or wait on the process (pgrep) instead (T-011)
+- Flex boxes sharing a row with min-inline-size 0 let a digit spill, and min-content alone collapses an empty box to 0 → floor each box with grid-template-columns: minmax(1ch, auto) and read empty and filled boxes' widths at 320 @200% (T-013)
