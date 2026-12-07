@@ -11,6 +11,7 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 
 
 ## Answered
+- 2026-12-07 · T-009 · Link Button focus ring (Figma shows only an underline)? · Hamna: "Ring on all". Every Link Button shows its style's focus ring on keyboard focus.
 - 2026-12-04 · T-008 · Two "Size" controls on the Button page · Hamna: "decide". The states table's switch is renamed "Table size"; a bare "Size" means the Playground's picker (B-Y1).
 - 2026-12-04 · App · Placeholder button on / · Hamna: "Send / to the docs". The placeholder goes; / opens /design-system (quick job).
 - 2026-12-04 · T-009 · Compact Button Modifiable colour · Hamna: "decide". Changeable, as Figma's Guidelines note says ("tailor the button's color"): it takes the colour of the text around it, white by default; the Playground gets a colour control.

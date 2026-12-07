@@ -1,35 +1,103 @@
-# T-008 · AlignUI buttons
+# T-008 · history
 
-Lane: FULL
-Status: TEAM REVIEW
-Requested by: Hamna Amir
-PRD: R-003
-Type: feature
-Opened: 2026-12-04
-Updated: 2026-12-04
-Board note: waiting on team: review of the built Button
-Tokens: 2929k · 15 runs
-Screens: /design-system docs pages
-History: project-management/nova/tasks/T-008/history.md (closed findings, old QA passes, finished rescue rounds, older Log lines)
+## Design QA · 2026-12-04 · first review (moved)
+CHECK · T-008
+Mode: FULL (first review) · scope: Button component and its docs page, 1440, light and dark
+Verdict: FAIL
+🔴 Blocking (1)
+- D-R1 · In the live States row, all five buttons show their label in the docs' grey caption colour, not the button's. Default, Hover, Focus and Pending read "Save" at #5C5C5C on primary-base #335CFF in light (#A3A3A3 on #4D82FF in dark), about 1.6:1, so it can hardly be read. Disabled shows #5C5C5C instead of text/disabled-300 #D1D1D1, so it looks enabled. Every other live button and all 384 pictures are right. Cause: `.dp-states span { color: var(--text-sub-600) }` (src/screens/design-system/docs-page.css:300, the StateGrid caption rule) also hits `.al-button-label`, which sets no colour of its own (components/button-draft.css:33). Only the icons set their colour, at line 48. So any screen with a `span` colour rule above a Button will repaint its label: acceptance 1 fails. Pixel's shots button-states-web-light/dark show it too. · evidence: orca eval of `#states button.al-button .al-button-label`, light and dark (see Checks) · fix: give the label its own colour in the component, strong enough to beat a page rule (`.al-button .al-button-label { color: var(--_fg) }`, specificity 0,2,0). Also narrow the template rule to the caption (`.dp-states li > span`) on Build's change list. Then read the five live labels again in light and dark.
+🟠 Important (1)
+- D-O1 · The hand-off shots button-states-web-light.jpg and button-states-web-dark.jpg are out of date. They show the old state table: label and icon-only side by side, with the Ghost column running past the frame (to x≈1172; the frame ends at ≈1137). Pixel replaced that layout while reviewing. The live page and button-state-table-web-*.jpg show the stacked cells. The team approves from these pictures. · fix: retake both after D-R1.
+🟡 Polish (3)
+- D-Y1 · The Overview row and the sidebar still offer "UI SDK theming · Soon: How UI SDK's components take the AlignUI look". That page was R-003 requirement 1, which the team dropped on 2026-12-04 ("No global UI SDK theme"). It is an older registry entry (src/screens/design-system/docs-pages.ts:63), not this task's change, but this task redrafts the Overview. · fix: Nova decides whether the entry goes (product call). Outside this task's change.
+- D-Y2 · For the 390 job (out of scope here): short Example labels cut off with an ellipsis. "Save changes" at 320 with 150% and 200% text and at 390 with 200%; "Export" and "Delete" too at 320 with 200%; light and dark. The page itself doesn't scroll sideways. · fix: in the 390 pass, let the example stage give each button its full label (wrap the row, or a smaller sample) before it truncates.
+- D-Y3 · subjective: In Do and don't, the Do card stacks Cancel above Save changes at 1440, while the Don't card puts two buttons side by side. The pair differs in layout as well as in emphasis, which blurs the lesson. · fix: show the Do pair side by side (Cancel, then Save changes), like the Don't card.
+Not counted (with the team, as briefed):
+- Pending: the mock keeps UI SDK's default. Read live: data-pending, aria-busy and aria-disabled at 50 ms; filter opacity(0.6) from about 150 ms; same label, cursor progress; back to normal at about 2 s; hover is off while pending.
+- Focus on a disabled button that keeps focus (focusableWhenDisabled): the mock adds the kind's focus ring over the disabled look (button-draft.css:239). On Stroke, Lighter and Ghost it shows no focus stroke.
+- Team decision, not a finding: the Filled focus ring is 1.13–1.15:1 in light and 1.09–1.30:1 in dark. On Filled, a keyboard user barely sees focus outside forced colours. It is flagged live on the page, as decided.
+Checks:
+- Figma read live (figwright, 0 official calls): get_node 129:1422, variables and styles. Byte-identical to Pixel's 09:25 read.
+- All 384 variants (3 kinds × 4 styles × 4 states × 4 sizes × icon-only on/off), in light and dark (Gray, Blue), each picture against Figma: height, width (icon-only), radius, padding, gap, fill, 1 px inside stroke, effect, label colour and type (Inter 14/20, 500, −0.084 px, padding 4/4), icon colour and 20×20. All 768 match, with variables resolved per mode. 32 live buttons match too, apart from D-R1.
+- Contrast computed on its own from the Figma values: the page's list matches mine. Light: 10 pairs below AA (Error text 3.19–3.66, rings 1.13–1.15). Dark: 11 (white on primary 3.53, Error 3.95–4.32, rings 1.09–1.30). Primary text on alpha/primary-alpha-10 is 4.50, which passes.
+- Behaviour: bridge lists 45 entries (the 5 States buttons are c36–c40; Disabled reads disabled). Pressing Pending through act goes pending, then settles. The Size switch moves by ArrowRight. 40 tab stops in main; 0 of 107 pictures can take focus (pairs are role img).
+- Standing rule no-sideways-scroll ✓: 320, 390, 719, 721, 1023, 1025, 1279, 1281 and 1440 × 100, 125, 150 and 200% × light and dark, in same-origin iframes. The tab has a classic scrollbar (clientWidth = width − 15). 72/72 have scrollWidth = clientWidth; no element ends past its parent. Code blocks scroll sideways inside, as the approved template (T-005) designed. No px media or container queries; no raw colours in the mock.
+- lint exit 0 · typecheck exit 0 · test 68/68 (exit 0)
+Checklist: A1 ✗ (D-R1, acceptance 1 on the live states) A2 ✓ A3 ✓ A4 ✓ (D-Y1 is older) A5 ✓ B6 ✓ B7 ✓ B8 ✓ (mock in its task folder; src/components/ui untouched) B9 ✓ (component page: empty, loading and error n.a.; every token has a dark value) C10 ✓ C11 ✓ (28 px minimum; contrast computed, below-AA pairs flagged as decided) C12 ✓ (no motion; Figma draws none) D13 ✓ D14 ✓ · lessons ✓ · Skills used ✓ (WCAG cited)
+Unverified:
+- shots: none · visual-only items not checked beyond Pixel's pictures and one screenshot of mine.
+- Live :hover and :focus-visible were not triggered. The Orca tab has no window focus, and its pointer lands wrong under viewport emulation: a click at 1440 landed at x 1497. Both looks are proved by the CSS rule the 384 pictures share.
+- Forced colours not emulated.
+- impeccable critique ⚠️ degraded, single context (the Orca job allows no subagents). Detector `detect --json src/screens/design-preview/T-008` → []; no overlay injected.
 
-<!-- This file is the CURRENT STATE only; keep it under about 150 lines. Note moves anything finished to history.md at each station change. The top block, Brief, Acceptance, Approvals and History are what the board shows people; never name a member there. -->
+## Design QA · 2026-12-04 · re-check 1 (moved)
+CHECK · T-008
+Mode: FULL (rule 5: the component page template changed; re-check 1) · Button page, Overview, template · 1440, light and dark
+Verdict: PASS WITH NOTES
+Findings re-verified:
+| id | was | now |
+| D-R1 | 🔴 | fixed · computed, light and dark: the five State labels read rgb(255,255,255) on primary, Disabled rgb(209,209,209) / rgb(92,92,92) = text/disabled-300; all 34 live buttons match Figma (fill, shadow, label and icon colour, type), 0 mismatches |
+| D-O1 | 🟠 | fixed · handoff/button-states-web-light/dark.jpg show the stacked state table and own-colour labels, as the live page does |
+| D-Y1 | 🟡 | fixed · no "theming" in the sidebar, the Overview or any page text, light and dark |
+| D-Y3 | 🟡 | fixed · Do beside Don't; Cancel and Save changes share one row (same top) |
+| D-Y2 | 🟡 | open, with the 390 job (not re-checked) |
+🔴 Blocking (0)
+🟠 Important (1)
+- D-O2 · "Added beyond Figma" lists two of the three things the mock adds. A long label in a narrow container is cut with an ellipsis, which Figma doesn't draw (its buttons hug the label), and the page never says so. R-003 requirement 4: the page lists each one. · evidence: components/button-draft.css `.al-button { max-inline-size: 100% }` and `.al-button-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }`; a live button cloned into a 90 px box stayed 90 px, label 101 px of text in 70 px; no "truncat" or "ellips" in ButtonPage.tsx or pages-draft.tsx · fix: a third entry, "Long labels" (Figma shows no limit; in a narrower space the label ends in "…" and stays the button's full name; one narrow live sample), and "Two looks" under Built on becomes "Three".
+🟡 Polish (2)
+- D-Y4 · subjective: on a focused disabled button the team's ring is the only focus cue, in every style, and it is as faint as the Filled ring (same tokens: 1.09–1.30:1 dark, 1.13–1.15:1 light). The entry says "so people using a keyboard can see where they are"; in the dark picture the primary ring is barely visible, and the below-AA list names Filled only. The ring stays (team decision). · fix: one sentence in that entry: the ring is faint, see Colour pairs below AA.
+- D-Y2 · carried for the 390 job: short Example labels truncate at 320 to 390 with 150 and 200% text.
+Checks:
+- Figma re-read live (figwright, 0 official calls): set, variables and styles byte-identical to the first read.
+- 384 state pictures × light and dark (Gray, Blue) against Figma: height, icon-only width, radius, padding, gap, fill, stroke and effect, label colour and type, icon colour and size: 0 mismatches. Labelled widths see Unverified.
+- Added beyond Figma: Pending pressed: data-pending, aria-busy, aria-disabled at 40 ms; opacity(0.6) at 440 ms; "Saving" announced by 1.3 s; back at 2.5 s. Disabled-focus pictures: disabled colours plus each kind's ring, both modes. Tab moves focus to the live focusableWhenDisabled button (aria-disabled). The link from Built on points at the section.
+- Overview lists Button under Components; the template has Built on and Added beyond Figma in its page and On this page, light and dark.
+- Contrast list re-reads: light 10 of 39 below AA, dark 11 of 39, as before. 43 tab stops in main, none inside a picture. Bridge: 47 entries.
+- Standing rule no-sideways-scroll ✓: 3 pages × 320, 390, 719, 721, 1023, 1025, 1279, 1281, 1440 × 100/125/150/200% × light/dark, classic scrollbar (15 px): 216/216, nothing past its parent, no sideways scroller outside code blocks; no px media queries.
+- lint exit 0 · typecheck exit 0 · test 68/68 (exit 0)
+- impeccable critique ⚠️ DEGRADED: single-context (the job allows no subagents); `detect --json src/screens/design-preview/T-008` → []; no overlay, no snapshot, no scores; no craft 🔴.
+Checklist: A1 ✓ A2 ✗ (D-O2) A3 ✓ A4 ✓ A5 ✓ B6 ✓ B7 ✓ B8 ✓ B9 ✓ C10 ✓ C11 ✓ C12 ✓ D13 ✓ D14 ✓ · lessons ✓ · Skills used ✓
+Unverified:
+- Live :hover and :focus-visible: the Orca tab has no window focus (:focus-visible stayed false after Tab). Proved from the CSS the pictures share.
+- Forced colours not emulated. Neutral and theme other than Gray, Blue not re-compared.
+- Labelled buttons are 119.3 px wide against Figma's 121 (Medium, "Button"): the text itself renders 43.3 px against 45, the same in the project's `.text-label-small`, so it is not the component's CSS.
+Recommend full audit next: omit
 
-## Brief
-Requirement 3 and 4 of R-003, first group: the AlignUI button components in the Figma file (every variant, size and state), built on UI SDK's Button, using tokens and text styles only (colours Figma exact; a pair below WCAG AA is flagged on its page, answered 2026-12-04), light and dark, following the site's neutral and theme colour switch. Its page on /design-system from the component page template (R-002, T-005). This card is no. 1 of the approved list (project-management/requirements/modules/components/component-list.md): Button, with its docs page. Nos. 2-6 (Compact Button, Link Button, Fancy Button, Social Button, Button Group) moved to T-009 on 2026-12-04, so Button can be built while they are designed.
+<!-- moved by Check at build QA re-check 1 -->
+## Build QA · 2026-12-04
+CHECK · T-008
+Mode: FULL (first review; the first run was stopped by the hour limit after 2 min, nothing carried from it) · Button page, Overview, template · 1440, 390 and 320, light and dark · code as committed in f178cc8
+Verdict: FAIL
+🔴 Blocking (1)
+- B-R1 · Back test: browser Back leaves an open Playground Select behind. On /design-system/button I opened the Kind list at #playground, then pressed Back: the page moved to #states (hash history from On this page) and the list stayed open (1 visible listbox, Kind expanded), carried off-screen with its trigger (list top −162 px). The template's Playground uses the same part. Every other layer in the docs closes on Back: the header's Neutral list, opened the same way, closed (0 listboxes after Back). · evidence: docs-parts.tsx:88 `PlaygroundSelect` (UI SDK Select, uncontrolled, no useOnBack); AppearanceControls.tsx:14-18 and route.ts:55-63 `useOnBack`; lesson 2026-12-03 T-005 (every overlay closes on popstate) · fix: in PlaygroundSelect hold `open` in state, pass `open`/`onOpenChange` to Select, and `useOnBack(useCallback(() => setOpen(false), []))`, as AppearanceControls does; add a test (open, dispatch popstate, list closed).
+🟠 Important (1)
+- B-O1 · ponytail-review (Should fix): the Playground's code has no test. `codeOf` (ButtonPage.tsx:53-69), `TemplatePlayground`'s code (pages.tsx) and `jsxText`/`jsxAttr` (playground-code.ts) write the code people copy, and no test fails if they break: drop `<` from NEEDS_STRING and Copy hands out `aria-label="<b>"` (invalid JSX), or a control stops reaching the code, and 79/79 stay green. App.test only checks the controls group exists. Step 6: new behaviour has a test. · fix: one unit test of jsxText/jsxAttr (plain, quotes, braces, <, &, backslash) and one App test that sets a control (e.g. Kind Error, Icon only) and reads the code line.
+🟡 Polish (2)
+- B-Y1 · Agent bridge: "Size" names 6 components, so `act({ ref: 'Size' })` fails with an ambiguity error: the Playground's Size select (c11), the state table's Size switch (c24), and the four Pending samples under Added beyond Figma (c31–c34), matched through their row text ("…in the icon's colour and size…"). Both work with a section ("Button playground controls > Size", "States > Size": ok, set and read back), so Acceptance 2 holds; it is what Nova saw in the demo. · evidence: agent.act ref "Size" → `"Size" names 6 components: c11 … c24 … c31 … c34`; ButtonPage.tsx:93 and :117 · fix: give the state table's switch a label of its own (wording for Pixel or the team), so a bare "Size" means the Playground's.
+- B-Y2 · ponytail-review (Nice to have): `const wait` is written twice, pages.tsx:9 and button/ButtonPage.tsx:38 (and again in T-009's mock). · fix: export one from docs-parts or route.ts.
+Checks (my own reads; Build's text proof read against them):
+- Acceptance 1 ✓ the built page against the Figma read (spikes/T-008/check4/cmp-light.json, cmp-dark.json, design QA's expected values from the live Figma read of today): 384 state pictures + 17 live Buttons, light and dark (Gray, Blue): height, width, radius, padding, gap, fill, stroke, shadow, label colour and type, icon colour and size: 0 mismatches; focus on disabled: each kind's ring over the disabled look, both modes; the five State labels white on primary, Disabled text/disabled-300.
+- Acceptance 2 ✓ (B-R1 aside) 29 tab stops in #content, in reading order (0 jumps up), 0 inside pictures; Playground order button > Kind > Style > Size > Icons > Label > three switches > Copy. Bridge 32 entries; Kind, both Sizes (with their section), set and read back. Pending live (tab active): spinner at 168–190 ms; Save 60.4 → 84.4, Copy link 113.5, icon only 40, 2X-Small 52.4 keep width; aria-busy, spinner animating, name "Save" kept, second press ignored, back after. My first read (spinner opacity 0 at 460 ms) was a hidden Orca tab, which runs no delayed transitions; with transitions off the settled look was right.
+- Acceptance 3 ✓ no hex, rgb, oklch or hsl in button.css, button-page.css, docs-page.css; raw values: 1 px stroke and outline, 20 px icon, spinner timings (agreed at design QA); no px media queries.
+- Acceptance 4 ✓ Playground, live States, state table (Size switch drives all 3 tables), Usage, Do and don't; light and dark. Every one of the 67 hand-off pictures has its proof .txt in shots/ (0 missing); I read button-pending-spinner-web-dark.txt and it matches what I saw live.
+- Acceptance 5 ✓ Built on names UI SDK's Button and its six behaviours in plain words; "Four things" = four entries under Added beyond Figma.
+- Contrast list read in all 16 combos (light/dark × Gray/Slate × Blue/Purple/Orange/Green): every one settles (10/13/18/18, 10/13/18/18 light; 11/11/12/12, 8/8/9/9 dark), as the hand-off's five named.
+- Standing rule no-sideways-scroll ✓ (spikes/T-008/check4/walk-out.json): Button page, Overview, template × 320, 390, 719, 721, 1023, 1025, 1279, 1281, 1440 × 100/125/150/200% × light/dark, classic 15 px scrollbar: 216/216 scrollWidth = clientWidth, 0 elements past their parent, 0 sideways scrollers outside code blocks, 0 labels cut, 0 segment or control text past its box (?text=200 checked: html 32 px).
+- break-ui (Playground, 320 @200% and 390 @100%, through the bridge): emoji + Arabic, 120 unbroken characters, `<b>"{}"</b> & \`, only spaces (→ "Button"), one letter icon only: page never scrolls sideways (long labels scroll inside the stage), names right, code valid. Diff read: no Draft name, no design-preview/T-008 import, mock folder gone, T-009's mock untouched.
+- impeccable ⚠️ DEGRADED: single context (Orca job); `detect --json src/screens/design-system/button src/components/ui` → []; no picture critique (shots: none). review-animations not installed: by hand, the spinner animates transform only, linear 0.8 s, every layout change a 0 s step with a delay, reduced motion 2.4 s: no block. Layout shift: a pending button with no leading icon grows 24 px and moves its neighbours; that is Call 2 of the approved design, not a finding.
+- ponytail-review on f178cc8 (src, tsconfig, vite.config), load: one person reading the docs: B-O1, B-Y2; no bug, risk or scale item.
+- Commit hygiene ✓ Build committed nothing (no BUILD commit line); f178cc8 is the person's end-of-session commit (13:37Z, before this review); no new branch; working tree has no src changes.
+- lint exit 0 · typecheck exit 0 · test 79/79 (12 files, exit 0) · e2e: none in the project
+Checklist: 1 ✓ 2 ✓ (list matches f178cc8) 3 ✓ 4 ✓ (B-O1, B-Y2 from ponytail) 5 ✗ (B-R1) 6 ✗ (B-O1) 7 ✓ (impeccable degraded) 8 ✓ 9 ✓ (Back aside) · lessons ✓ (T-005 Back ✗ = B-R1) · standing rules ✓
+Unverified:
+- shots: none · visual-only items not checked.
+- Figma not re-read live: compared against design QA's values from today's live read.
+- Live :focus-visible (Orca's tab has no window focus), forced colours, reduced motion, a real screen reader, right to left, a real touch device.
+- Browsers: skipped (shots: none).
+For Nova: src/App.tsx:10 shortcut is due (Build flagged it; out of this card).
 
-## Acceptance
-- [ ] The AlignUI Button matches its Figma component in light and dark: every variant, size and state.
-- [ ] It works by keyboard and with a screen reader as UI SDK's Button does, and can be read and driven through the UI SDK agent bridge in development.
-- [ ] Tokens and text styles only, no raw values.
-- [ ] Its docs page shows every variant, size and state, live, in light and dark, with how to use it.
-- [ ] Its docs page says what it is built on: the UI SDK component it uses, or each UI SDK core behaviour it takes, in plain words (R-003 requirement 4).
+## 2026-12-07 · moved at station 9
 
-## Out of scope
-Other components; icons (R-001).
-
-## Design
-Tool: code (AlignUI Figma file as read-only reference, read through figwright: 0 official calls)
-Where: mock `pnpm dev`, then http://localhost:3400/src/screens/design-preview/T-008/index.html?page=button (opens as /design-system/button in the real shell via DocsShellDraft; add `&mode=dark&neutral=slate&theme=purple`, `&text=125|150|200`, a `#section`; `?page=overview` and `?page=component-page-template` show the drafted Overview and template). Files: src/screens/design-preview/T-008/ · components/ButtonDraft.tsx + button-draft.css (the component) · button-page/ (ButtonPage.tsx with its sample data at the top, button-outline.ts, button-page.css, contrast.ts, sample-icons.tsx) · pages-draft.tsx (Overview + template) · DocsShellDraft.tsx · main.tsx (registry entries). Figma read: tasks/T-008/figma/129-1422.md.
 Screens: web 1440 and 390, light and dark. Button page sections: header + import · Playground (live Button, a row of controls: kind, style, size, icons, label, icon only, disabled, pending; one code block that follows them, with Copy) · States (live: default, hover, focus, disabled, pending; then "Every variant in every state": a table per kind, states down, styles across, label + icon-only in each cell, with a Size switch, so all 384 Figma variants show) · Usage · Do and don't · Accessibility (keys, screen reader, 28 px minimum; "Colour pairs below AA", read live for the picked mode/neutral/theme) · Built on · Added beyond Figma (Pending: spinner + label, four live samples (Medium, icon only, leading icon, 2X-Small); Focus on a disabled button: two pictures and a live focusableWhenDisabled button; Forced colours, in words) · API reference. States of the page: default, dark, any neutral/theme (the contrast list re-reads), pending (live), direct link to any section.
 Shots: tasks/T-008/handoff/ · 66: 32 at 1440 (one of them at 1280) and 34 at 390 (button: top, playground, states, state-table, usage, guidance, accessibility, contrast, built-on, added-beyond-figma, added-forced-colours, pending-spinner, api × light/dark; state-table-at-1280 light; template-playground × 2; template-built-on, template-added-beyond-figma light; at 390 also overview-components × 2 and the template's added and built-on × 2; overview-components-web-light at 1440). 21 retaken or new in design rework 2 (see its change list). Walk logs: tasks/T-008/shots/ and spikes/T-008/ (rework 2: walk-r2-out.txt, walk-r2b-out.txt, seg2-out.txt, spinner3-out.txt, short-out.txt, code-esc-out.txt, pend-narrow-out.txt).
 Design system changes: new component Button (draft ButtonDraft → src/components/ui/Button.tsx + button.css): props kind primary|neutral|error (Figma Type), variant filled|stroke|lighter|ghost (Style), size medium|small|x-small|2x-small (Size), leadingIcon/trailingIcon (Left/Right Icon), icon + aria-label (Only Icon), and every UI SDK Button prop passed through. Tokens only: colours per the Figma read (primary-base, primary-dark, alpha-primary-alpha-10, state-error-base, red-700, alpha-red-alpha-10, bg-surface-800, bg-strong-950, bg-white-0, bg-weak-50, bg-weak-25, text/icon sub-600, strong-950, white-0, disabled-300, static-static-white, stroke-soft-200, stroke-strong-950), box-shadow-regular-shadow-x-small, box-shadow-components-buttons-{primary,important,error}-focus, spacing-2…10, radius-8/10, Label/Small via its font tokens. No token added or changed. Label and icons set their own colour at two classes (`.al-button .al-button-label { color: var(--_fg) }`, `.al-button .al-button-icon { color: var(--_icon) }`), so no page rule on a span repaints them. Pending parts: a Spinner span (aria-hidden SVG) first in every live Button, and data-side="leading|trailing" on the label's icon spans (the leading one gives way to the spinner). The label is one line and the button grows with it: no ellipsis and no max width (UI SDK's behaviour, team 2026-12-04). Also ButtonPicture (same markup and CSS as a span, data-preview hover|focus, state disabled-focus) for docs pictures only, so the 192 state pictures stay out of the tab order and the agent bridge. Docs: registry entry `button` in Components (after the foundations); the `ui-sdk-theming` entry removed (R-003 requirement 1 dropped): it leaves the sidebar, the Overview and search; Overview's Components section lists component pages (was the "No components yet" empty state); the component page template gains "Built on" and "Added beyond Figma" sections between Accessibility and API reference (R-003 req. 4), and its note no longer says a stand-in "until AlignUI's first component ships".
@@ -37,8 +105,6 @@ References: no Mobbin (not signed in here). Patterns from component docs that sh
 Skills used: ui-sdk · Button docs, rendering.md, web.css: built on UI SDK's Button unchanged (pending, focusableWhenDisabled, render as link, type, bridge); web.css's 32 px height, 1 px border, outline ring, `[data-variant=solid|destructive]` and opacity 0.5 on disabled all reset by unlayered rules; icons wrapped in a span so `[data-slot] > svg` and the icon-button square rule never fire; web.css's `white-space: nowrap` kept with no max width, so the label is one line and grows (the team's call, 2026-12-04); web.css's pending opacity(0.6) filter reset, the spinner replaces it. SegmentedControl in web.css sets its indicator's top, left, width and height from the picked item, so an item that grows with its text keeps the indicator on it (D-O3). emil-design-eng (rework 2) · spinner: constant motion so linear; a quick turn (0.8 s) makes the wait feel shorter; only transform animates, and every layout change is a step (0 s transition with a delay), never a tween of width; asymmetric timing: 150 ms in, so a quick action shows nothing, and a 300 ms hold out, so it never flashes (D-Y6); reduced motion means gentler, not none (a 2.4 s turn). impeccable critique (⚠️ degraded, single context: Orca job, no subagents; `detect --json src/screens/design-preview/T-008` → []): no 🔴; 🟠 kept by team decision: the Filled focus ring is 1.09–1.30:1 against the page (flagged live on the page). 🟡 kept: the template's Built on sample box keeps the paragraph spacing its other samples have. better-ui · hover only under (hover: hover); icons currentColor; the spinner takes the icon's colour and 20 px size, so it reads as the icon's stand-in. Guidelines per decision: spinner + label: WCAG 2.2 4.1.2 (the name stays the label: spinner aria-hidden, label never display none), 4.1.3 (busy, announced after 1 s by UI SDK), 2.3.3 and prefers-reduced-motion (slower turn), web practice: a busy button shows it in place and blocks a second submit. Playground (team ask, questions.md 2026-12-04): WCAG 1.3.1, 3.3.2 and 4.1.2 (each control a labelled UI SDK Select, Input or Switch, in a group named "Button playground controls"), 2.1.1 and 2.4.3 (everything by keyboard, Tab order = visual order), 1.4.10 reflow (controls one to a line on a phone; a label typed wider than the stage scrolls inside the stage, as code does in its block, never the page); its code is valid JSX for any label (D-Y5). Forced colours: WCAG 1.4.11 and 2.4.7 (the edge and focus stay visible when shadows drop), named under Added beyond Figma (D-Y7). Also WCAG 1.4.3 and 1.4.11 (flagged pairs), 2.5.8 (28 px minimum); design rules "Text is text", "A thing has one colour"; "Long titles truncate" set aside for Button by the team (2026-12-04: one line, grows).
 Pre-check: acceptance 5/5 design-side (1 every kind × style × state × size × icon-only against the Figma read: heights, radius, padding, gap, type, every colour and shadow measured from computed styles, light and dark via the tokens · 2 UI SDK's Button unchanged; bridge: 15 example buttons listed with a press action, press on Pending → pending, aria-busy, aria-disabled, no action, back after 2 s; Disabled reads disabled · 3 no hex/rgb in the mock CSS; the only non-token sizes are the 1 px stroke and the 20 px icon, which have no token · 4 examples, live states, the 384-variant table with its Size switch, usage, do and don't, light and dark shots · 5 Built on, plain words) · brief rules 5/5 (Figma exact; pairs below AA flagged live on the page; follows the neutral and theme switch: bridge Theme purple + Mode dark → list re-read 11 pairs, Slate + Green → 9; T-005 template, plus its new Built on section; ui-sdk docs read first) · states: default, hover, focus, disabled, pending, dark, every neutral and theme, direct link; empty, loading and error n.a. (a component page with no data) · standing rules: no-sideways-scroll ✓ (Button page at 320, 390, 719, 721, 1023, 1025, 1279, 1281, 1440 × 100/125/150/200% × light/dark: 72/72 scrollWidth = clientWidth, nothing past the column but the shell's own edge-to-edge bar; Overview and template 144/144; no px media or container queries; one miss fixed: 320 at 200% scrolled 30 px, from the table frame's padding and the size switch, now tighter under 45em with wrapping labels; classic scrollbar not settable in Orca's tab) · lessons: T-007 parts and dependencies (Button holds no other list component; its icons are sample glyphs, R-001) ✓, T-002 font family as Figma names it (Inter) ✓, T-005 overlays on Back n.a. (the page adds no overlay), T-001 widths above each break ✓ · system ✓ (tokens only; contrast computed from token values in the browser) · keyboard ✓: 44 stops in the content, in reading order; the 192 state pictures and contrast pictures take none and stay out of the bridge (spans, role img with a name); disabled skipped; focus look proved from the shared CSS rule (Orca's tab can't trigger :focus-visible) · walked ✓: Pending pressed twice (second press ignored), Size switch, mode/neutral/theme switched with the list re-reading, direct links to each section · lint 0 · typecheck 0 · test 68/68
 Handoff notes: Measured in the mock against Figma: heights 40/36/32/28, radius 10/8, padding 10/8/6/4-6, gap 4/4/2/2, label 14/20 500 −0.6%, icon 20; every kind × style × state colour and shadow read from computed styles (shots/button-behaviour-web-light.txt, focus rows). Stroke is a 1 px inset box-shadow (Figma's INSIDE stroke, so sizes match), stacked with the variant's shadow. States: hover = the variant's hover set (pointer only); focus = :focus-visible; disabled = data-disabled (also with focusableWhenDisabled); pending = UI SDK's (data-pending, aria-busy, aria-disabled, ignores presses, announces pendingAnnouncement after 1 s). Label: one line, and the button grows with it; no ellipsis, no max width (UI SDK's behaviour, team 2026-12-04): a layout gives a button room for its label. Pending look (team 2026-12-04, "Spinner + label"): a Spinner part (aria-hidden 20 px SVG in the icon's colour, --_icon) sits first in the button, closed (inline-size 0, its gap cancelled by a negative margin, opacity 0). While pending it opens before the label; a leading icon closes in the same step, so the spinner stands in its place and the width holds; with no leading icon the button grows by 20 px plus the gap (24 at Medium and Small, 22 at X-Small); a trailing icon stays. Icon only and 2X-Small: the spinner alone, absolutely over the content, the icon or label at opacity 0 (still laid out, still the name), width unchanged. Timing: every change is a step (0 s transition with a delay, never a tween): in 150 ms after the press (web.css's threshold; an action that ends sooner shows nothing), out 300 ms after pending ends (so it never flashes; web.css's fade held as long). Spin: rotate 1 turn per 0.8 s, linear; 2.4 s under prefers-reduced-motion. web.css's opacity(0.6) filter is reset to none. No motion token exists in the AlignUI file, so these three timings are raw on purpose (Check, re-check 2, agreed; a motion token is the team's call). Forced colours: a 1 px outline for the edge and a 2 px one (spacing-2) on focus-visible, since box-shadow drops there; listed under Added beyond Figma. Sample icons are Figma's Remix glyphs (arrow-left-s-line, arrow-right-s-line, file-copy-line) as page samples only; icons arrive with R-001. Agent bridge: each live Button joins with its label and a press action (33 entries on the page; pictures don't join). The contrast list reads computed colours of hidden probe spans (Text: label on its fill, alpha fills over the stage; Focus ring: the ring's outer layer over the page, Filled only, where it is the only focus cue). A pair shared by several states is one row. Light Gray Blue: 10 rows below AA (Error text 3.19–3.66, Filled focus rings 1.13–1.15); Dark Gray Blue: 11 (white on primary 3.53, Error 3.95–4.32, rings 1.09–1.30); Dark Gray Purple 11; Dark Slate Green 9. Docs: the Playground's stage scrolls sideways only when someone types a label wider than it; the Size switch of the state table is two to a row under 45em, each segment as tall as its label.
-Hand-off: tasks/T-008/handoff/ · spec.md (what moves where in src/, props, tokens per kind × style × state, the docs page, template and Overview changes, Added beyond Figma: pending spinner + label with its two calls, focus on a disabled button, forced colours; and Build's three extra jobs: docs-pages.ts:63, App.test.tsx, `.dp-states li > span`) + 67 pictures (11 gate shots reused, 55 retaken and compared with the gate copy: 48 identical, 7 replaced; 1 new: contrast list Dark Slate Purple)
-Open questions for Nova: none. Two calls made inside the team's "Spinner + label" answer, shown in the pending shots for the design gate: (1) a leading icon gives way to the spinner, so the spinner stays right before the label and that button keeps its width; (2) a button with no leading icon grows by the spinner while pending, since a spinner and the whole label can't fit in the label's width. (The two earlier questions were answered 2026-12-04, see questions.md.)
 Rework change list (design rework 1):
 - D-R1 → components/button-draft.css: `.al-button .al-button-label { color: var(--_fg) }` and `.al-button .al-button-icon { color: var(--_icon) }` (0,2,0, beats the template's `.dp-states span` at 0,1,1); the icon colour left `.al-button-icon`. For Build's change list: narrow `.dp-states span` in docs-page.css to the caption (`.dp-states li > span`). Shots: button-states-web-light/dark.
 - D-O1 → button-states-web-light/dark.jpg retaken: the stacked state table and the five live labels in the button's own colour.
@@ -133,12 +199,6 @@ Unverified:
 - Someone was scrolling and using the Orca tab during the check (trusted wheel events); the reads it touched were taken again.
 Recommend full audit next: omit
 
-## Research
-<scout: ### Pre-build (5a), ### Addendum (5a), ### BLK-n · rescue r/2; closed rounds become one line pointing to history.md>
-
-## Build
-Blockers: none
-Files touched: src/components/ui/Button.tsx, button.css, Button.test.tsx (new) · src/screens/design-system/button/ (ButtonPage.tsx, button-outline.ts, button-page.css, contrast.ts, sample-icons.tsx; new) · src/screens/design-system/playground-code.ts (new) · docs-parts.tsx (Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, Option in; DocsExample out, used nowhere) · docs-page.css (Playground rules, `.dp-table kbd`, `.dp-states li > span`) · docs-pages.ts (button entry, ui-sdk-theming out, template outline) · DocsShell.tsx (button: ButtonPage) · pages.tsx (Overview, template, TemplatePlayground) · src/App.test.tsx · src/screens/design-preview/T-008/ deleted · tsconfig.app.json, vite.config.ts (job 2: the @/ path; job 3: button.css in test.css.include) · job 3: ButtonPage.tsx, pages.tsx, Button.test.tsx, App.test.tsx
 Research used: 5a not needed (UI SDK Button and the bridge already used, T-005)
 Components added/changed: Button and ButtonPicture (new, src/components/ui); docs parts Playground*, DocsExample removed
 Token mirror: none (no token added or changed)
@@ -200,7 +260,6 @@ Deviations from the design: none (the CSS placement above keeps the approved loo
 Lean (job 2): shots: none · visual-only items not checked (no pictures taken). Existing source imports left relative; only snippets use @/.
 Lean (job 3): ponytail full · the hover entry is copy only (the CSS already had the query) plus two tests. Not checked: a real touch device, a real screen reader, reduced motion and forced colours emulated, right to left. Size: about 1,560 changed lines outside tests (Button.tsx, button.css and the Button page with its Playground, state table and contrast list are 1,304 of them): one component with 3 kinds × 4 styles × 4 sizes × 5 states and its whole docs page, as the card asks; the docs parts it needed (Playground) are shared.
 Shortcuts: none added. Due: src/App.tsx:10 (see Open questions).
-Release note: The Button is here: AlignUI's three kinds, four styles and four sizes, with icons, a loading spinner and keyboard focus, built on UI SDK's Button, with its own page on /design-system (a Playground whose code you can copy, every state in light and dark, and what was added beyond Figma).
 Rework change list (rework 1, 2026-12-04):
 - B-R1 → src/screens/design-system/docs-parts.tsx (PlaygroundSelect: `open` in state, `open`/`onOpenChange` on Select, `useOnBack(useCallback(() => setOpen(false), []))`, as AppearanceControls) · src/App.test.tsx ("Back with a Playground list open closes it with the page": push #playground, open Kind, history.back(), popstate → hash back, no listbox, Kind aria-expanded false)
 - B-O1 → src/screens/design-system/playground-code.test.ts (new: jsxText and jsxAttr with plain text, double and single quotes, braces, <, >, &, backslash) · src/App.test.tsx ("the Button Playground's code follows its controls": code `<Button>Save</Button>` → Kind Error picked from the list → `<Button kind="error">Save</Button>` → Icon only on → `<Button kind="error" icon={<CopyIcon />} aria-label="Save" />`)
@@ -212,56 +271,6 @@ Checks (rework 1): lint ✓ (0) · typecheck ✓ (0) · test ✓ 83/83 (13 files
 Checks (rework 1b): lint ✓ (0) · typecheck ✓ (0) · test ✓ 83/83 (13 files) · found, not this change: /design-system/button at 1440 with html font-size 200% is 1720 wide (shell header .ds-appearance and the API table), the same with the old label
 Lean (rework 1): ponytail full · 3 small source edits and 4 tests; B-Y1 not in this job (waits on the team's wording). Rework 1b: one word; no test added, a label rename has no logic.
 
-## Build QA
-QA passes: 2 · fails: 1 · last full: 2026-12-04 · re-checks since full: 1
-
-## Build QA · 2026-12-04 (re-check 1)
-CHECK · T-008
-Mode: PARTIAL (re-check 1, since full pass 2026-12-04) · Button page, template, Overview · working tree on a6cc9db (T-010's quick-job commit; T-008's rework uncommitted)
-Verdict: PASS
-Findings re-verified:
-| id | was | now |
-| B-R1 | 🔴 | fixed · real click then browser Back: Kind, Style, Size, Icons and the template's Variant close with the page at 1440; Kind, Size, Variant at 360; Esc and keyboard pick still work (shots/button-recheck1-web-light.txt) |
-| B-O1 | 🟠 | fixed · playground-code.test.ts (2) and the App tests for code following Kind and Icon only and for Back are in and green; live code follows (B-Y3 is a small gap left) |
-| B-Y1 | 🟡 | closed as Nova decided (option a) · switch reads "Table size"; bare "Size" still names 6; "Table size", "States > Size", "Button playground controls > Size" work |
-| B-Y2 | 🟡 | fixed · one `wait`, in playground-code.ts, imported by ButtonPage.tsx and pages.tsx; the only other copy is T-009's mock, outside this card |
-🔴 Blocking (0)
-🟠 Important (0)
-🟡 Polish (1)
-- B-Y3 · The jsx tests don't catch one brace being dropped: take `{` or `}` alone out of NEEDS_STRING and they stay green, since the only case, `{x}`, has both; a label like `a { b` would then copy as invalid JSX. The code is right today. · evidence: playground-code.test.ts; each character removed in turn, only `{` and `}` uncaught · fix: add cases `a { b` and `a } b`.
-Build's note (page 1720 px at 1440 with html font-size 200%): not a finding; the walk's 216/216 is right. Setting only html font-size grows rem but leaves em media queries at 16 px, so the desktop header stays. The browser's text-size setting moves both, which `?text=200` stands in for (text-size.ts): 1425/1425, header switched to the narrow one. Re-walked: 216/216 clean.
-Checks: lint exit 0 · typecheck exit 0 · test 83/83 before a6cc9db, 82/82 after it (T-010 removed one home-page test; T-008's tests are all still there) · e2e: none
-Change list ✓ matches git diff (App.test.tsx, ButtonPage.tsx, docs-parts.tsx, pages.tsx, playground-code.ts, playground-code.test.ts); other changes in src are T-009's mock. Build committed nothing for this rework; branch main only.
-Checklist: 1 ✓ 2 ✓ 3 carried (the one visible change, "Table size", is the team's answer) 4 ✓ 5 ✓ (Back) 6 ✓ (B-Y3) 7 carried (no CSS, motion or layout changed) 8 ✓ 9 ✓ (1440 and 360, changed parts) · standing rules no-sideways-scroll ✓
-Unverified:
-- shots: none · visual-only items not checked.
-- New tests not seen red by me (Check doesn't edit source); Build reports each seen red.
-- The browser's own text-size setting can't be set in Orca's tab; `?text=200` and the media-query rule stand in.
-- Carried from the full pass: live :focus-visible, forced colours, reduced motion, a real screen reader, right to left, a real touch device.
-- Browsers: skipped (shots: none).
-
-## Approvals
-- Design: approved 2026-12-04 by Hamna Amir: "Approve" (Button, 1440 and 390, light and dark). Forced colours outline: "decide", kept as an accessibility need.
-<one line per approval, each round kept, people's names only:>
-<- Design: approved YYYY-MM-DD by <name>: "<notes>" | not gated, checked YYYY-MM-DD>
-<- Team: approved YYYY-MM-DD by <name>, done | sent to <client>: "<notes>" (a teammate who is not the requester; on a HOTFIX the requester may approve their own; done = no client step, sent to = station 10)>
-<- Client: approved YYYY-MM-DD by <name>: "<notes>">
-<- Checked: YYYY-MM-DD by <name>: "<notes>" (a person saw it working when the crew couldn't: NOT VERIFIED)>
-Waivers: <none>
-
-## Where to see it
-<written at station 8, one line per place: - [label](url): a Figma link with its node id for each design change, the Vercel URL of each changed page for each code change>
-
-## Commit
-<Note's message draft, then the hash>
-
-## History
-<what the board shows people, oldest first: - YYYY-MM-DD · <team | client> · <name> asked for changes: "<notes>">
-
-## Log
-<the last 5 lines only; older lines move to history.md>
-- <ISO time> · INTAKE opened
-<!-- dispatch lines: <time> · station <n> · <member> · model: <opus|sonnet|haiku> · mode: <FULL|PARTIAL> -->
 - 2026-12-04 · station 0 · Nova · brief from the approved T-007 list; states per Figma (default, hover, pressed, focus, disabled, loading where drawn), light and dark, neutral and theme switch; 5a decided after the first design
 - 2026-12-04 · station 1 · Pixel · model: opus · scope: Button page · 1440
 - 2026-12-04 · station 1 · Pixel · design ready for design QA: mock src/screens/design-preview/T-008/, 23 shots at 1440, 2 open questions (pending look, focus on a focusable disabled button)
@@ -324,7 +333,3 @@ Waivers: <none>
 - 2026-12-04 · Nova · team (questions.md): B-Y1 → the states table's switch is "Table size" · Station 5 rework 1b · Build · model: opus · B-Y1
 - 2026-12-04 · Nova · B-Y1: bridge matches whole words, so no label alone makes bare "Size" unique; keep "Table size", sections tell them apart (option a)
 - 2026-12-04 · Build · rework 1b done: B-Y1 ("Table size"; bare "Size" stays ambiguous by the bridge's whole-word match, section paths name each, Nova's call) · tests 83/83
-- 2026-12-04 · Build · rework 1b done: B-Y1 · tests 83/83 · 10% · 97k context · 3.0M processed · 37 calls
-- 2026-12-04 · Nova · pre-check gate passed · Station 6 BUILD QA · Check · model: sonnet · PARTIAL re-check 1 (1 🔴 last pass, change list given, no shared design-system code) · scope B-R1 B-O1 B-Y1 B-Y2 + change list + Build's note: page 1720 px wide at 1440 with 200% text
-- 2026-12-04 · Check · build QA PARTIAL re-check 1 · PASS 🟡1 (B-Y3) · 14% · 140k context · 2.2M processed · 18 calls
-- 2026-12-04 · Nova · station 7 passed: every Acceptance item has evidence; B-Y3 (a test misses one dropped brace) left as polish, not sent back · browsers: skipped (shots: none) · team review posted

@@ -1,3 +1,12 @@
+## 2026-12-07
+
+- Open /design-system/button: the Playground, every state, usage and accessibility notes, in light and dark.
+- Change the Playground's controls: the button and its code follow; copy the code.
+- Turn on Pending on press and press the button: a spinner shows, a second press is ignored.
+- Open a Playground list and press browser Back: the list closes.
+- Use the buttons and controls by keyboard: each shows a focus ring.
+- Check at desktop and phone width and at 200% text: no sideways scrolling.
+
 ## 2026-12-04
 
 - Read project-management/requirements/modules/components/component-list.md: 74 components in 8 groups, in build order. Nothing new to try on the site for this.

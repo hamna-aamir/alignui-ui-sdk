@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-04 14:13 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-07 07:19 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,13 +10,11 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-009 | AlignUI Compact, Link, Fancy, Social buttons and Button Group | Hamna Amir | feature | R-003 | 2026-12-04 | Compact Button design passed review; Link, Fancy, Social and Button Group next |
+| T-009 | AlignUI Compact, Link, Fancy, Social buttons and Button Group | Hamna Amir | feature | R-003 | 2026-12-07 | Compact Button design passed review; Link, Fancy, Social and Button Group next |
 
 ## In review
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-008 | AlignUI buttons | Hamna Amir | feature | R-003 | 2026-12-04 | waiting on team: review of the built Button |
+_Nothing here._
 
 ## Client approval
 
@@ -26,6 +24,7 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
+| T-008 | AlignUI buttons | Hamna Amir | feature | R-003 | 2026-12-07 | The AlignUI Button is live, with its docs page, Playground and copy-paste import |
 | T-003 | Spacing, radius, shadow and other tokens | Hamna Amir | feature | R-001 | 2026-12-04 | Spacing, radius, shadow, gradient and layout grid tokens and their five pages are live |
 | T-004 | UI SDK themed with the AlignUI foundations | Hamna Amir | feature | R-003 | 2026-12-04 | Dropped at the team's request: AlignUI components style themselves from the tokens |
 | T-007 | AlignUI component list matched to UI SDK | Hamna Amir | chore | R-003 | 2026-12-04 | Component list approved and committed (6215b25) |

@@ -1,3 +1,8 @@
+## 2026-12-07
+
+- The Button is here: AlignUI's three kinds, four styles and four sizes, with icons, a loading spinner and keyboard focus.
+- It has its own page on the design system site: a Playground whose code you can copy, every state in light and dark, and what was added beyond Figma.
+
 ## 2026-12-04
 
 - The AlignUI component list is approved: 74 components in 8 groups, in build order, each matched to UI SDK or marked as built from UI SDK core. It is a page for the team; no component on it is built by this change.
