@@ -1,0 +1,52 @@
+/*
+ * DRAFT (T-012) of the AlignUI Hint Text, Figma "Hint Text [1.1]" (266:5284), read 2026-12-07. Unlayered on purpose: it
+ * must beat UI SDK's layered web.css. A 16 px icon and Paragraph/X Small, 4 px apart, the icon at the top of the first
+ * line. Default: text/sub-600, icon/soft-400. Error: state/error/base for both. Disabled: text and icon disabled-300.
+ */
+.al-hint-text {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+
+  --_text: var(--text-sub-600);
+  --_icon: var(--icon-soft-400);
+}
+
+/* Its own error part, or its field's description while the field is invalid (UI SDK marks it data-invalid). */
+.al-hint-text:is([data-error], [data-invalid]) {
+  --_text: var(--state-error-base);
+  --_icon: var(--state-error-base);
+}
+
+.al-hint-text[data-disabled] {
+  --_text: var(--text-disabled-300);
+  --_icon: var(--icon-disabled-300);
+}
+
+/* Each part sets its own colour at two classes, so no page rule on a span repaints it. */
+.al-hint-text .al-hint-text-label {
+  min-inline-size: 0;
+  color: var(--_text);
+}
+
+.al-hint-text .al-hint-text-icon {
+  display: flex;
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--_icon);
+}
+
+.al-hint-text-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}

@@ -1,0 +1,170 @@
+/*
+ * DRAFT (T-012) of the AlignUI Text Area, Figma "Text Area [1.1]" (435:5725), read 2026-12-07. Unlayered on purpose: it
+ * must beat UI SDK's layered web.css (its textarea box and focus outline). One box, radius-12, 10/10/10/12 padding, 112 px
+ * tall at least (a plain Figma value): the text (Paragraph/Small) over the Character Counter, 8 px apart.
+ *
+ * As Figma's single-box Text Input: Default bg/white-0, stroke/soft-200 and regular-shadow/x-small, placeholder
+ * text/soft-400. Hover bg/weak-50, no line, no shadow, placeholder text/sub-600. Focus stroke/strong-950 and
+ * components/buttons/important-focus. Filled the text text/strong-950. Error stroke state/error/base, no shadow (the
+ * counter stays Default). Disabled bg/weak-50, no line, text and counter disabled-300.
+ *
+ * Each state sets the variables below on the box; the parts read them. States are :where() so they all weigh one class
+ * and the later rule wins: hover, focus, error, error with focus, disabled. data-preview, data-invalid and data-disabled on
+ * a span show a state without a person causing it (the docs' pictures), not for product screens.
+ */
+.al-text-area {
+  --_none: 0 0 transparent;
+  --_bg: var(--bg-white-0);
+  --_edge: var(--stroke-soft-200);
+  --_shadow: var(--box-shadow-regular-shadow-x-small);
+  --_text: var(--text-strong-950);
+  --_ph: var(--text-soft-400);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 7rem;
+  margin: 0;
+  padding: var(--spacing-10) var(--spacing-10) var(--spacing-10) var(--spacing-12);
+  border: 0;
+  border-radius: var(--radius-12);
+  background: var(--_bg);
+  box-shadow: var(--_shadow);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  cursor: text;
+}
+
+/* Figma's 1 px inside line. */
+.al-text-area::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--_edge);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Taller by dragging the corner, where Figma draws the grip. The browser's own corner mark is hidden behind the grip. */
+.al-text-area[data-resizable] {
+  resize: vertical;
+  overflow: hidden;
+}
+
+.al-text-area::-webkit-resizer {
+  background: transparent;
+}
+
+/* The text itself (UI SDK's Textarea, or a picture's span): no box of its own; it fills the box above the counter. */
+.al-text-area .al-text-area-control {
+  display: block;
+  flex: 1;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+  block-size: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  box-shadow: none;
+  color: var(--_text);
+  font: inherit;
+  letter-spacing: inherit;
+  resize: none;
+  overflow-wrap: anywhere;
+}
+
+.al-text-area .al-text-area-control::placeholder {
+  color: var(--_ph);
+  opacity: 1;
+}
+
+.al-text-area .al-text-area-control[data-shows='placeholder'] {
+  color: var(--_ph);
+}
+
+.al-text-area .al-character-counter {
+  flex: none;
+}
+
+/* ------- States ------- */
+
+/* Hover, on a mouse only (as the Button and the Text Input: Added beyond Figma). */
+@media (hover: hover) {
+  .al-text-area:where(:hover) {
+    --_bg: var(--bg-weak-50);
+    --_edge: transparent;
+    --_shadow: var(--_none);
+    --_ph: var(--text-sub-600);
+  }
+}
+
+.al-text-area:where([data-preview='hover']) {
+  --_bg: var(--bg-weak-50);
+  --_edge: transparent;
+  --_shadow: var(--_none);
+  --_ph: var(--text-sub-600);
+}
+
+/* Focus: typing in it. An empty field keeps its placeholder text/soft-400, as on the Text Input. */
+.al-text-area:where([data-preview='focus'], :has(.al-text-area-control:focus)) {
+  --_bg: var(--bg-white-0);
+  --_edge: var(--stroke-strong-950);
+  --_shadow: var(--box-shadow-components-buttons-important-focus);
+  --_ph: var(--text-soft-400);
+}
+
+/* Error: the red line, no shadow, as Figma draws it. */
+.al-text-area:where([data-invalid], :has(.al-text-area-control:is([data-invalid], [aria-invalid='true']))) {
+  --_bg: var(--bg-white-0);
+  --_edge: var(--state-error-base);
+  --_shadow: var(--_none);
+}
+
+/* Error while typing (Added beyond Figma, as on the Text Input): the red line and the red focus ring. */
+.al-text-area:where([data-invalid], :has(.al-text-area-control:is([data-invalid], [aria-invalid='true']))):where(
+    [data-preview='focus'],
+    :has(.al-text-area-control:focus)
+  ) {
+  --_shadow: var(--box-shadow-components-buttons-error-focus);
+}
+
+/* Disabled: weak-50 and disabled-300, no line or shadow, and no resizing. */
+.al-text-area:where([data-disabled], :has(.al-text-area-control[data-disabled])) {
+  --_bg: var(--bg-weak-50);
+  --_edge: transparent;
+  --_shadow: var(--_none);
+  --_text: var(--text-disabled-300);
+  --_ph: var(--text-disabled-300);
+
+  cursor: not-allowed;
+  resize: none;
+}
+
+/* Forced colours drop box-shadow, so typing focus gets an outline in the system's colours (as the Text Input). */
+@media (forced-colors: active) {
+  .al-text-area:has(.al-text-area-control:focus) {
+    outline: var(--spacing-2) solid;
+    outline-offset: var(--spacing-2);
+  }
+}
+
+/* Label, Text Area and Hint Text, 4 px apart, as Figma's Text Area stacks them. */
+.al-text-area-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}

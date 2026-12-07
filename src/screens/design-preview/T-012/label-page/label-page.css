@@ -1,0 +1,169 @@
+/* The Label docs page's own parts (lbl-), on the template's metrics (docs-page.css), as the button pages'. */
+
+/* A field in a stage: Figma's 300 px wide, never wider than the stage. */
+.lbl-field {
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+.lbl-page .dp-playground-stage {
+  justify-content: center;
+}
+
+/* Every part in both states */
+.lbl-matrix {
+  container-type: inline-size;
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.lbl-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.lbl-table :is(th, td) {
+  padding: calc(var(--s) * 3) calc(var(--s) * 6) calc(var(--s) * 3) 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.lbl-table th {
+  color: var(--text-sub-600);
+  font-weight: var(--font-weight-500);
+  white-space: nowrap;
+}
+
+/* Each picture is a field's label row, Figma's 300 px wide, so the action sits at the row's end as it would. */
+.lbl-picture {
+  display: block;
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+@container (width < 40rem) {
+  .lbl-table,
+  .lbl-table tbody {
+    display: block;
+  }
+
+  .lbl-table thead {
+    display: none;
+  }
+
+  .lbl-table tr {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--s) * 2);
+    padding-block: calc(var(--s) * 3);
+    border-block-start: 1px solid var(--stroke-soft-200);
+  }
+
+  .lbl-table tbody th {
+    padding: 0;
+    color: var(--text-strong-950);
+    font-weight: var(--font-weight-550);
+  }
+
+  .lbl-table td {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--s) * 1);
+    padding: 0;
+  }
+
+  .lbl-table td::before {
+    content: attr(data-label);
+    color: var(--text-sub-600);
+  }
+}
+
+/* Usage › which part: a term beside its line, stacked under the narrow break. */
+.lbl-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.lbl-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 28) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.lbl-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.lbl-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+/* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
+.lbl-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Each state holds a whole field, so its stage is a field's width or more. */
+.lbl-page .dp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 80)), 1fr));
+}
+
+/* Accessibility notes, Built on, Added beyond Figma */
+.lbl-notes,
+.lbl-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.lbl-notes {
+  margin-block-end: calc(var(--s) * 4);
+}
+
+.lbl-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.lbl-built p,
+.lbl-added p {
+  margin: 0;
+}
+
+.lbl-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  max-inline-size: 48rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lbl-added > li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+}
+
+@media (width < 45em) {
+  .lbl-page .dp-guidance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lbl-matrix {
+    padding: calc(var(--s) * 4);
+  }
+
+  .lbl-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+}

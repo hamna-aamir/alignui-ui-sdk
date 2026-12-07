@@ -1,0 +1,187 @@
+/*
+ * DRAFT (T-011) of the AlignUI Tag, Figma "Tag [1.1]" (431:16147), read 2026-12-07. Tokens only. Unlayered on purpose:
+ * the Remove button must beat UI SDK's layered web.css (its 32 px box, border, padding, hover and 50% disabled fade).
+ * Each style sets its default and hover sets; the state rules at the end swap them in. data-preview="hover" or "active"
+ * shows a state without a person causing it (the docs' pictures); it is not for product screens.
+ */
+.al-tag {
+  --_bg: var(--bg-white-0);
+  --_stroke: var(--stroke-soft-200);
+  --_label: var(--text-sub-600);
+  --_close: var(--icon-soft-400);
+  --_icon: var(--icon-soft-400);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-4);
+  box-sizing: border-box;
+  block-size: 1.5rem;
+  /* Figma: 4 8 4 4 with a leading picture; 8 at the start for Basic; 4 at the end with the dismiss icon. */
+  padding: var(--spacing-4) var(--spacing-8) var(--spacing-4) var(--spacing-4);
+  border-radius: var(--radius-6);
+  overflow: hidden;
+  background: var(--_bg);
+  /* Figma's 1 px inside stroke. */
+  box-shadow: inset 0 0 0 1px var(--_stroke);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.al-tag:not([data-lead]) {
+  gap: var(--spacing-2);
+  padding-inline-start: var(--spacing-8);
+}
+
+.al-tag[data-dismiss] {
+  padding-inline-end: var(--spacing-4);
+}
+
+/* Styles (Figma: Style): Stroke is white with an edge and turns grey on hover; Gray is the other way round. */
+.al-tag[data-variant='stroke'] {
+  --_bg-h: var(--bg-weak-50);
+  --_stroke-h: transparent;
+  --_close-h: var(--icon-sub-600);
+}
+
+.al-tag[data-variant='gray'] {
+  --_bg: var(--bg-weak-50);
+  --_stroke: transparent;
+  --_bg-h: var(--bg-white-0);
+  --_stroke-h: var(--stroke-soft-200);
+  --_close-h: var(--icon-soft-400);
+}
+
+/* The label, sublabel and dismiss icon, 2 px apart, as Figma's "Text" frame. */
+.al-tag-text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+/* Each part sets its own colour at two classes, so no page rule on a span repaints it. Label/X Small. */
+.al-tag .al-tag-label {
+  color: var(--_label);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+/* Paragraph/X Small, text/soft-400 in every state. */
+.al-tag .al-tag-sublabel {
+  color: var(--text-soft-400);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+/* The leading part, 16 px. An icon takes the tag's icon colour; a picture keeps its own. */
+.al-tag .al-tag-lead {
+  display: flex;
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--_icon);
+}
+
+.al-tag-lead > svg,
+.al-tag-lead > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Figma's Avatar type: the Avatar at its 20 size, scaled to 16 as Figma's instance is. */
+.al-tag .al-tag-lead .al-avatar {
+  --_size: 1rem;
+}
+
+/* The dismiss icon: UI SDK's Button, 16 px, no box of its own; the cross is Figma's close-fill. */
+.al-tag .al-tag-remove {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 1rem;
+  block-size: 1rem;
+  height: 1rem;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-4);
+  outline: none;
+  opacity: 1;
+  background: transparent;
+  color: var(--_close);
+}
+
+.al-tag .al-tag-remove:hover {
+  background: transparent;
+}
+
+.al-tag-remove > svg {
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+/* Hover: the pointer over the tag. */
+.al-tag:is(:hover, [data-preview='hover']):not([data-disabled]) {
+  --_bg: var(--_bg-h);
+  --_stroke: var(--_stroke-h);
+  --_close: var(--_close-h);
+}
+
+/* Figma paints a Left Icon sub-600 on hover only without the dismiss icon; with it, the icon stays soft-400. */
+.al-tag:is(:hover, [data-preview='hover']):not([data-disabled], [data-dismiss]) {
+  --_icon: var(--icon-sub-600);
+}
+
+/*
+ * Active: while its Remove button is pressed, and while it has keyboard focus, since Figma draws no focus of its own (as
+ * the Compact Button's Active, team 2026-12-04; listed under Added beyond Figma).
+ */
+.al-tag:is(:has(.al-tag-remove:active), :has(.al-tag-remove:focus-visible), [data-preview='active']):not([data-disabled]) {
+  --_bg: var(--bg-white-0);
+  --_stroke: var(--stroke-strong-950);
+  --_label: var(--text-strong-950);
+  --_close: var(--icon-strong-950);
+  --_icon: var(--icon-strong-950);
+}
+
+.al-tag[data-disabled] {
+  --_bg: var(--bg-weak-50);
+  --_stroke: transparent;
+  --_label: var(--text-disabled-300);
+  --_close: var(--icon-disabled-300);
+  --_icon: var(--icon-disabled-300);
+}
+
+.al-tag[data-disabled] .al-tag-remove {
+  cursor: not-allowed;
+}
+
+/* Figma fades an avatar, flag or logo to 48% on a disabled tag. */
+.al-tag[data-disabled] .al-tag-lead:not([data-kind='icon']) {
+  opacity: 0.48;
+}
+
+/* Forced colours drop box-shadow and backgrounds: an outline draws the edge, and the Remove button an outline of its own on focus. */
+@media (forced-colors: active) {
+  .al-tag {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
+
+  .al-tag .al-tag-remove:focus-visible {
+    outline: var(--spacing-2) solid CanvasText;
+    outline-offset: 0;
+  }
+}

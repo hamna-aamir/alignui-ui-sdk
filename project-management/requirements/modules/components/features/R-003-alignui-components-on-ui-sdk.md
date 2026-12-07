@@ -84,6 +84,9 @@ A screen can be built from AlignUI components alone, with no restyling and no ra
 - T-007 · AlignUI component list matched to UI SDK
 - T-008 · AlignUI Button
 - T-009 · AlignUI Compact, Link, Fancy, Social buttons and Button Group
+- T-011 · AlignUI Avatar and Tag
+- T-012 · AlignUI Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area
+- T-013 · AlignUI Digit Input and Inline Input
 - The other component groups get their cards once the T-007 list is approved
 
 ## History

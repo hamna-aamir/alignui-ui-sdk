@@ -1,0 +1,77 @@
+/*
+ * DRAFT (T-012) of the AlignUI Label, Figma "Label [1.1]" (266:2814), read 2026-12-07. Unlayered on purpose: it must beat
+ * UI SDK's layered web.css. One row, 1 px apart (a plain Figma value, no variable): the label (Label/Small), the required
+ * mark (Label/Small, primary-base), the sublabel (Paragraph/Small, text/sub-600), the Information mark (20 px,
+ * icon/disabled-300), and an action pushed to the end. Disabled (its own prop): every part text/disabled-300.
+ */
+.al-label {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  min-inline-size: 0;
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.al-label .al-label-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: var(--font-weight-500);
+  cursor: default;
+}
+
+.al-label .al-label-name {
+  color: var(--_name, var(--text-strong-950));
+}
+
+/* Shown by the required prop, or by the field when its control is required (UI SDK marks the label data-required). */
+.al-label .al-label-required {
+  display: none;
+  color: var(--_mark, var(--primary-base));
+}
+
+.al-label :is(.al-label-required[data-shown], [data-required] > .al-label-required) {
+  display: inline;
+}
+
+.al-label .al-label-sublabel {
+  color: var(--_sub, var(--text-sub-600));
+  font-weight: var(--font-weight-400);
+}
+
+.al-label .al-label-info {
+  display: flex;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--_info, var(--icon-disabled-300));
+}
+
+.al-label-info > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.al-label-action {
+  display: flex;
+  flex: none;
+  margin-inline-start: auto;
+  padding-inline-start: var(--spacing-8);
+}
+
+/* Disabled: by its own prop only. A disabled field leaves its label Normal, as Figma's Text Input and Text Area draw it. */
+.al-label[data-disabled] {
+  --_name: var(--text-disabled-300);
+  --_mark: var(--text-disabled-300);
+  --_sub: var(--text-disabled-300);
+  --_info: var(--icon-disabled-300);
+}

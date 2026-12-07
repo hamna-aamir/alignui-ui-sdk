@@ -31,3 +31,7 @@
 - renaming a label so a bare agent ref names one part → UI SDK's bridge matches label and row (<li>/<tr> text) by whole words, exact gets no priority; "Table size" still matches "Size". Check live before promising (T-008)
 - moving a mock page into the real docs → grep its class prefix (`.xx-page`) against every other page CSS; all page CSS loads on every docs page, so cp-/fp- collided with Colours/Foundations unseen (page-css.test.ts now guards) (T-009)
 - `:focus-visible` read in Orca's tab → false while the Orca window lacks focus (document.hasFocus() false), even after a real Tab keypress; prove reach by activeElement, say the ring wasn't read live (T-009)
+- a UI SDK Menu opened in Vitest → jsdom has no Element.scrollIntoView; the stub is now in src/test/setup.ts (T-009)
+- reading a spinning svg's box mid-turn → getBoundingClientRect gives the rotated box (20 px reads 28.2); read the spinner span or computed size instead (T-009)
+- a whole-task walk of many pages × widths × text sizes → one async iframe walk (window.__out, poll every 20 s) ran 320 rows in ~8 min in Orca's visible tab; walk.js + run.sh in spikes/T-009/build3 (T-009)
+- `pnpm lint`/`typecheck` red at hand-in → check the paths first: a parallel job's new design-preview/<id>/ can break them mid-run; run eslint with --ignore-pattern on that folder and grep tsc errors outside it (T-009)

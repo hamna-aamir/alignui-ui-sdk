@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-**T-009 only:** after design QA passes and Nova's check, Nova approves the design itself and goes straight to the hand-off and the build. It is not a standing rule. From the next card on, components wait for Hamna's design approval again.
+**T-009 and T-011 (approved in advance, "t-011 apporved") only:** after design QA passes and Nova's check, Nova approves the design itself and goes straight to the hand-off and the build. It is not a standing rule. From the next card on, components wait for Hamna's design approval again.
 
 **Why:** On 2026-12-07 Hamna said "do build directly … without my apporval and then sebd to build", then "this is just for this time". The same day she turned down two clickable questions that only offered "carry on" or "look into it".
 

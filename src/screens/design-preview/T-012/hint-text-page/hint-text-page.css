@@ -1,0 +1,145 @@
+/* The Hint Text docs page's own parts (hnt-), on the template's metrics (docs-page.css), as the button pages'. */
+
+/* A field in a stage: Figma's 300 px wide, never wider than the stage. */
+.hnt-field,
+.hnt-sample {
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+.hnt-page .dp-playground-stage {
+  justify-content: center;
+}
+
+/* The error sample: the field and its submit button. */
+.hnt-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: calc(var(--s) * 3);
+  inline-size: 100%;
+}
+
+/* Every state: a state's name beside its two pictures. */
+.hnt-matrix {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--s) * 2) calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.hnt-matrix-row {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 24) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+  align-items: start;
+  padding-block: calc(var(--s) * 4);
+}
+
+.hnt-matrix-row + .hnt-matrix-row {
+  border-block-start: 1px solid var(--stroke-soft-200);
+}
+
+.hnt-matrix-row > p {
+  margin: 0;
+  color: var(--text-sub-600);
+  font-weight: var(--font-weight-500);
+}
+
+.hnt-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--s) * 3) calc(var(--s) * 10);
+}
+
+/* Usage › which part */
+.hnt-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.hnt-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 28) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.hnt-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.hnt-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+.hnt-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Each state holds a whole field, so its stage is a field's width or more. */
+.hnt-page .dp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 80)), 1fr));
+}
+
+/* Accessibility notes, Built on, Added beyond Figma */
+.hnt-notes,
+.hnt-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.hnt-notes {
+  margin-block-end: calc(var(--s) * 4);
+}
+
+.hnt-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.hnt-built p,
+.hnt-added p {
+  margin: 0;
+}
+
+.hnt-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  max-inline-size: 48rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hnt-added > li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+}
+
+@media (width < 45em) {
+  .hnt-page .dp-guidance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hnt-matrix {
+    padding-inline: calc(var(--s) * 4);
+  }
+
+  .hnt-matrix-row,
+  .hnt-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 2);
+  }
+}
