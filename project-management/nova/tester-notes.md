@@ -1,5 +1,10 @@
 ## 2026-12-08
 
+- Open /design-system/digit-input and /design-system/inline-input, in light and dark.
+- On each, change the Playground's controls: the preview and its code follow.
+- In Digit Input, type digits and a letter: only the digits fill the boxes.
+- In Inline Input, edit the text: Save or Enter keeps it, Cancel or Esc puts the old text back, and leaving the field keeps it.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways.
 - Open /design-system/avatar and /design-system/tag, in light and dark.
 - On each, change the Playground's controls: the preview and its code follow; copy the code.
 - In Avatar, turn on Picture fails to load: initials or an icon show instead.

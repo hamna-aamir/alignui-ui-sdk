@@ -1,0 +1,6 @@
+# T-013 · built pages against the hand-off pictures · web · 2026-12-08
+# 88 sections shot again on the real routes (/design-system/digit-input, /inline-input) in Orca's browser, same sections, widths, modes and scroll as Pixel's gate shots (shoot.sh), then diffed pixel by pixel with each hand-off JPG (PIL, threshold 40). Shots kept in spikes/T-013/b2/s1440 and s390, not in this folder (shots: none).
+390 (--mobile), light and dark, 44/44: SAME, no pixel past the threshold (Inline state-table light retaken once: the first shot's scroll landed on Built on, its section top read -4698).
+1440, light and dark, 44/44 differ only in the rail: x 32-103, y 651-763 on every shot, where Digit Input and Inline Input now sit after Avatar and Tag (spec.md › Registry and shell: right after Tag; "the rail order is not part of the design"). Looked at: spikes/T-013/b2/cmp-rail.jpg.
+Inline API reference (light and dark) differs a little more (bbox 32-1135 × 202-882): looked at side by side (spikes/T-013/b2/cmp-api.jpg), same rows, copy and columns; the rail and a sub-pixel shift of the table only.
+Main column otherwise identical to the approved pictures at both widths.

@@ -1,0 +1,288 @@
+/* The Inline Input docs page's own parts, on the template's metrics (docs-page.css), as the Compact Button page's. */
+
+/* A field at Figma's 300 px, never wider than its column. */
+.ilp-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  inline-size: min(100%, 18.75rem);
+}
+
+.ilp-saved {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+.ilp-error-text {
+  margin: 0;
+  color: var(--state-error-base);
+}
+
+/* Every state, live: the field, its name, how to see it, a row each. */
+.ilp-states {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--s) * 6);
+  margin: 0 0 calc(var(--s) * 8);
+  padding: 0;
+  list-style: none;
+}
+
+.ilp-states > li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 1);
+  min-inline-size: 0;
+}
+
+.ilp-states .dp-stage {
+  margin-block-end: calc(var(--s) * 2);
+}
+
+.ilp-states b {
+  color: var(--text-strong-950);
+  font-weight: var(--font-weight-550);
+}
+
+.ilp-states > li > span {
+  color: var(--text-sub-600);
+}
+
+/* Each state as a picture, at Figma's 300 px, stacked as the Figma set. */
+.ilp-pictures {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 5);
+  margin: 0;
+  padding: calc(var(--s) * 6) calc(var(--s) * 8);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  list-style: none;
+}
+
+.ilp-pictures > li {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 56) minmax(0, 18.75rem);
+  gap: calc(var(--s) * 6);
+  align-items: center;
+  color: var(--text-sub-600);
+}
+
+.ilp-pictures em {
+  font-style: normal;
+}
+
+.ilp-picture {
+  display: flex;
+  inline-size: min(100%, 18.75rem);
+}
+
+/* Usage › a term beside its line. */
+.ilp-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.ilp-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 24) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.ilp-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.ilp-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+/* Do and don't: a verification step, as Figma's example screens. */
+.ilp-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Do and don't: details edited in place, as Figma's Account Setup example. */
+.ilp-details {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 1);
+  inline-size: min(100%, 25rem);
+  margin: 0;
+}
+
+/* A term beside its field; where the two don't fit (a phone at 150-200% text), the field goes under its term. */
+.ilp-details > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--s) * 1) calc(var(--s) * 3);
+  align-items: center;
+}
+
+.ilp-details dt {
+  flex: 0 0 calc(var(--s) * 24);
+  color: var(--text-sub-600);
+}
+
+.ilp-details dd {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+/* Figma's own note on the Button property, quoted. */
+.ilp-figma-note {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 8);
+  padding-inline-start: calc(var(--s) * 4);
+  border-inline-start: 2px solid var(--stroke-soft-200);
+}
+
+.ilp-figma-note blockquote,
+.ilp-figma-note p {
+  margin: 0;
+}
+
+.ilp-figma-note figcaption {
+  color: var(--text-sub-600);
+}
+
+/* Contrast */
+.ilp-contrast {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+}
+
+.ilp-probes {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  min-block-size: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ilp-contrast-summary {
+  margin: 0;
+  font-weight: var(--font-weight-550);
+}
+
+.ilp-flag-colour {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--s) * 1);
+  overflow-wrap: anywhere;
+}
+
+.ilp-page .dp-table code {
+  overflow-wrap: anywhere;
+}
+
+.ilp-ratio {
+  white-space: nowrap;
+}
+
+/* Accessibility notes, Built on */
+.ilp-notes,
+.ilp-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.ilp-notes {
+  margin-block-start: calc(var(--s) * 4);
+}
+
+.ilp-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.ilp-built p {
+  margin: 0;
+}
+
+/* Added beyond Figma: the sample on the leading side, what was added beside it. */
+.ilp-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ilp-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 60)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.ilp-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.ilp-added p {
+  margin: 0;
+}
+
+.ilp-added-how {
+  color: var(--text-sub-600);
+}
+
+.ilp-added > li.ilp-added-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The page's narrow break (45em, as docs-page.css). */
+@media (width < 45em) {
+  .ilp-states,
+  .ilp-page .dp-guidance,
+  .ilp-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ilp-ratio {
+    white-space: normal;
+  }
+
+  .ilp-pictures {
+    padding: calc(var(--s) * 4) calc(var(--s) * 1);
+  }
+
+  /* Figma's icon, paddings and buttons are a fixed width, so at 200% text on a 320 px phone a padded stage left the
+     field no room to type in (0 px while editing). The stages give the field their whole width, keeping room for its ring. */
+  .ilp-page .dp-playground .dp-playground-stage,
+  .ilp-page .dp-stage[data-size='small'] {
+    padding-inline: calc(var(--s) * 1);
+  }
+
+  .ilp-pictures > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 2);
+  }
+
+  .ilp-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+}

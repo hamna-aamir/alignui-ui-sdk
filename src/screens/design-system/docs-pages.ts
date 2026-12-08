@@ -6,6 +6,8 @@ import { SOCIAL_BUTTON_OUTLINE } from './social-button/social-outline.ts'
 import { BUTTON_GROUP_OUTLINE } from './button-group/group-outline.ts'
 import { AVATAR_OUTLINE } from './avatar/avatar-outline.ts'
 import { TAG_OUTLINE } from './tag/tag-outline.ts'
+import { DIGIT_INPUT_OUTLINE } from './digit-input/digit-outline.ts'
+import { INLINE_INPUT_OUTLINE } from './inline-input/inline-outline.ts'
 import { COLOURS_OUTLINE } from './colours/colours-outline.ts'
 import { GRADIENTS_OUTLINE, GRIDS_OUTLINE, RADIUS_OUTLINE, SHADOWS_OUTLINE, SPACING_OUTLINE } from './foundations/outlines.ts'
 import { TYPOGRAPHY_OUTLINE } from './typography/typography-outline.ts'
@@ -75,6 +77,8 @@ export const DOCS_PAGES: DocsPage[] = [
   { slug: 'button-group', label: 'Button Group', group: 'components', written: true, summary: 'Buttons joined in one row, for a few related actions or options, like a toolbar or previous and next.', outline: BUTTON_GROUP_OUTLINE, keywords: ['button group', 'toolbar', 'joined buttons', 'toggle', 'pressed', 'active', 'menu', 'bold', 'italic', 'previous', 'next', 'pagination'] },
   { slug: 'avatar', label: 'Avatar', group: 'components', written: true, summary: 'A person’s picture, initials or a placeholder, in nine sizes, with a status in either corner.', outline: AVATAR_OUTLINE, keywords: ['avatar', 'profile', 'picture', 'photo', 'user', 'person', 'initials', 'memoji', 'illustration', 'status', 'online', 'offline', 'busy', 'away', 'verified', 'company'] },
   { slug: 'tag', label: 'Tag', group: 'components', written: true, summary: 'A short label for a filter, a choice, a person or a place, with an optional picture before it and a dismiss icon after it.', outline: TAG_OUTLINE, keywords: ['tag', 'chip', 'pill', 'label', 'filter', 'token', 'dismiss', 'remove', 'country', 'flag', 'brand', 'company', 'logo', 'avatar'] },
+  { slug: 'digit-input', label: 'Digit Input', group: 'components', written: true, summary: 'One box per digit, for a one-time code like a sign-in or verification code.', outline: DIGIT_INPUT_OUTLINE, keywords: ['digit', 'otp', 'one-time code', 'one-time password', 'verification', 'pin', 'code', 'two-factor', '2fa'] },
+  { slug: 'inline-input', label: 'Inline Input', group: 'components', written: true, summary: 'A field with no box, edited in place, with Save and Cancel while you edit.', outline: INLINE_INPUT_OUTLINE, keywords: ['inline', 'edit in place', 'editable', 'text field', 'input', 'rename', 'pencil', 'save', 'cancel'] },
   { slug: 'component-page-template', label: 'Component page template', group: 'contributing', written: true, summary: 'The sections every component page has, in order.', outline: TEMPLATE_OUTLINE, keywords: ['template', 'writing'] },
 ]
 

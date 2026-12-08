@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-08T07:58:42.227Z",
+  "generatedAt": "2026-12-08T09:51:08.292Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -968,14 +968,14 @@
       "title": "AlignUI Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area",
       "type": "feature",
       "lane": "FULL",
-      "status": "DESIGN",
+      "status": "BUILD",
       "column": "in-progress",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-07",
       "updated": "2026-12-08",
-      "note": "All six text field pieces designed at desktop; phone sizes next",
+      "note": "Building the six text field pieces",
       "summary": "Group 2 of R-003, the text field pieces (component list nos. 9 to 14 except Tag Input): Label (on UI SDK Label inside Field), Hint Text (Field's description and error), Password Strength (on Meter), Text Input (on Input inside Field; Password type on Password Input; Date type opens Date Picker), Character Counter (Field's character count) and Text Area (on Textarea inside Field). Text Input's later needs (Compact Select for Input, no. 34; Inline Select, no. 35) are not in this card: leave a place for them only if Figma's variants need it, and say so. Tag Input (no. 15) waits for T-011's Tag.",
       "brief": "Group 2 of R-003, the text field pieces (component list nos. 9 to 14 except Tag Input): Label (on UI SDK Label inside Field), Hint Text (Field's description and error), Password Strength (on Meter), Text Input (on Input inside Field; Password type on Password Input; Date type opens Date Picker), Character Counter (Field's character count) and Text Area (on Textarea inside Field). Text Input's later needs (Compact Select for Input, no. 34; Inline Select, no. 35) are not in this card: leave a place for them only if Figma's variants need it, and say so. Tag Input (no. 15) waits for T-011's Tag.\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [
@@ -1001,7 +1001,14 @@
         }
       ],
       "whereToSee": [],
-      "approvals": [],
+      "approvals": [
+        {
+          "kind": "design",
+          "date": "2026-12-08",
+          "name": "Hamna Amir",
+          "notes": "Approve"
+        }
+      ],
       "history": [],
       "file": "project-management/nova/tasks/T-012.md",
       "shots": [],
@@ -1023,14 +1030,14 @@
       "title": "AlignUI Digit Input and Inline Input",
       "type": "feature",
       "lane": "FULL",
-      "status": "DESIGN",
-      "column": "in-progress",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-07",
       "updated": "2026-12-08",
-      "note": "Digit Input and Inline Input: one last fix before approval",
+      "note": "Digit Input and Inline Input are live in the docs",
       "summary": "Group 2 of R-003, the two inputs that need no Label or Hint Text (component list nos. 17 and 18): Digit Input (on UI SDK OTP Input) and Inline Input (on Input; needs Compact Button, no. 2, built in T-009).",
       "brief": "Group 2 of R-003, the two inputs that need no Label or Hint Text (component list nos. 17 and 18): Digit Input (on UI SDK OTP Input) and Inline Input (on Input; needs Compact Button, no. 2, built in T-009).\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [
@@ -1055,10 +1062,33 @@
           "done": false
         }
       ],
-      "whereToSee": [],
-      "approvals": [],
+      "whereToSee": [
+        {
+          "label": "Digit Input",
+          "url": "http://localhost:3400/design-system/digit-input"
+        },
+        {
+          "label": "Inline Input",
+          "url": "http://localhost:3400/design-system/inline-input"
+        }
+      ],
+      "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-08",
+          "name": "Hamna Amir",
+          "notes": "Approve, done",
+          "route": "done"
+        },
+        {
+          "kind": "design",
+          "date": "2026-12-08",
+          "name": "Hamna Amir",
+          "notes": "Approve"
+        }
+      ],
       "history": [],
-      "file": "project-management/nova/tasks/T-013.md",
+      "file": "project-management/nova/tasks/done/T-013.md",
       "shots": [],
       "prdTitle": "AlignUI components built on UI SDK",
       "moves": [
@@ -1069,9 +1099,17 @@
         {
           "date": "2026-12-07",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-08",
+          "to": "in-review"
+        },
+        {
+          "date": "2026-12-08",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-08"
     }
   ],
   "prds": [

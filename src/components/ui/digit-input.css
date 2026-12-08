@@ -1,0 +1,169 @@
+/*
+ * The AlignUI Digit Input, Figma "Digit Input [1.1]" (429:5172), read 2026-12-07. Unlayered on purpose: it must beat UI SDK's layered web.css. Tokens only. Each
+ * box is one of UI SDK's OTP Input slots; the field's one native input lies over all of them, unseen. Each state sets
+ * the box's fill, edge, shadow and text; data-preview shows a state in a docs picture without a person causing it.
+ */
+.al-digit-input {
+  display: flex;
+  inline-size: 100%;
+}
+
+/* Figma's own example (four boxes in a row) spaces them 10 px apart and lets them share the row. */
+.al-digit-input .al-digit-input-group {
+  display: flex;
+  flex: 1;
+  gap: var(--spacing-10);
+  min-inline-size: 0;
+}
+
+.al-digit-input-box {
+  --_bg: var(--bg-white-0);
+  --_stroke: var(--stroke-soft-200);
+  --_shadow: var(--box-shadow-regular-shadow-x-small);
+  --_text: var(--text-strong-950);
+
+  position: relative;
+  display: grid;
+  flex: 1 1 0;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: auto;
+  block-size: auto;
+  height: auto;
+  /* Figma: 16 above and below, 8 at the sides, around one line of Title/H5 (32), so 64 tall, empty or not. */
+  min-block-size: calc(var(--line-height-32) + var(--spacing-16) * 2);
+  margin: 0;
+  /*
+   * Figma: 16 above and below, 8 at the sides. Boxes share the row, so the digit sits centred in a box wider than
+   * Figma's hug width and the side padding never shows; it only set the narrowest a box could be. Here that floor is
+   * one digit's width (1ch, empty or filled, so the boxes of a part-filled row stay equal; wider when a letter
+   * pattern's character is): in a narrow row (320 px with 150-200% text) a box narrows to its digit, rather than the
+   * digit spilling past its edge or the row past the page. Wherever a box is wider than its digit plus 16, it looks
+   * exactly as Figma's.
+   */
+  grid-template-columns: minmax(1ch, auto);
+  min-inline-size: auto;
+  padding: var(--spacing-16) 0;
+  border: 0;
+  border-radius: var(--radius-10);
+  outline: none;
+  opacity: 1;
+  background: var(--_bg);
+  /* Figma's 1 px inside stroke, then the state's shadow (x-small lift, or the focus ring). */
+  box-shadow: inset 0 0 0 1px var(--_stroke), var(--_shadow);
+  font-family: var(--font-family-inter-display);
+  font-size: var(--font-size-24);
+  line-height: var(--line-height-32);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-0);
+  font-variation-settings: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The box sets its own text colour at two classes, so no page rule repaints it. */
+.al-digit-input-box.al-digit-input-box {
+  color: var(--_text);
+}
+
+/* UI SDK joins its slots edge to edge and rounds only the ends; AlignUI's boxes stand apart, each rounded. */
+.al-digit-input-box + .al-digit-input-box {
+  margin-inline-start: 0;
+}
+
+.al-digit-input-box:is(:first-child, :last-child) {
+  border-radius: var(--radius-10);
+}
+
+/* Hover: the box under the pointer, where a mouse is (data-hover, set by the component). */
+@media (hover: hover) {
+  .al-digit-input-box[data-hover]:not([data-active], [data-disabled]) {
+    --_bg: var(--bg-weak-50);
+    --_stroke: transparent;
+    --_shadow: 0 0 transparent;
+  }
+}
+
+.al-digit-input-box[data-preview='hover'] {
+  --_bg: var(--bg-weak-50);
+  --_stroke: transparent;
+  --_shadow: 0 0 transparent;
+}
+
+/* Error: the field is invalid (aria-invalid on its input). */
+.al-digit-input:has([aria-invalid='true']) .al-digit-input-box,
+.al-digit-input-box:is([data-preview='error'], [data-preview='error-focus']) {
+  --_bg: var(--bg-white-0);
+  --_stroke: var(--state-error-base);
+  --_shadow: var(--box-shadow-regular-shadow-x-small);
+}
+
+/* Focus: the box typing goes to, while the field has focus (UI SDK's data-active). */
+.al-digit-input-box:is([data-active], [data-preview='focus']) {
+  --_bg: var(--bg-white-0);
+  --_stroke: var(--stroke-strong-950);
+  --_shadow: var(--box-shadow-components-buttons-important-focus);
+
+  z-index: 1;
+  outline: none;
+}
+
+/* Error and focus together: Figma draws neither, so the error edge keeps and the Button's error focus ring joins it (Added beyond Figma). */
+.al-digit-input:has([aria-invalid='true']) .al-digit-input-box[data-active],
+.al-digit-input-box[data-preview='error-focus'] {
+  --_stroke: var(--state-error-base);
+  --_shadow: var(--box-shadow-components-buttons-error-focus);
+}
+
+.al-digit-input-box[data-disabled] {
+  --_bg: var(--bg-weak-50);
+  --_stroke: transparent;
+  --_shadow: 0 0 transparent;
+  --_text: var(--text-disabled-300);
+
+  opacity: 1;
+}
+
+.al-digit-input:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+/*
+ * The caret, in the empty box typing goes to: Figma draws it as a "|" in the box's text style. It blinks as a text
+ * caret does (UI SDK's examples do the same), and holds still with reduced motion.
+ */
+.al-digit-input-box[data-fake-caret]:empty::after {
+  inline-size: auto;
+  block-size: auto;
+  background: none;
+  content: '|';
+  animation: al-digit-input-caret 1s step-end infinite;
+}
+
+.al-digit-input-box[data-preview]:empty::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-digit-input-box[data-fake-caret]:empty::after {
+    animation: none;
+  }
+}
+
+@keyframes al-digit-input-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Forced colours drop box-shadow and backgrounds, so an outline in the system colours draws each edge, and a thicker one the box with focus (as the Button). */
+@media (forced-colors: active) {
+  .al-digit-input-box {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
+
+  .al-digit-input-box[data-active] {
+    outline-width: var(--spacing-2);
+    outline-offset: 0;
+  }
+}

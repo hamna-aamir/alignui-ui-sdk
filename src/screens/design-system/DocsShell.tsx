@@ -18,6 +18,8 @@ import { ButtonGroupPage } from './button-group/ButtonGroupPage.tsx'
 import { LinkButtonPage } from './link-button/LinkButtonPage.tsx'
 import { AvatarPage } from './avatar/AvatarPage.tsx'
 import { TagPage } from './tag/TagPage.tsx'
+import { DigitInputPage } from './digit-input/DigitInputPage.tsx'
+import { InlineInputPage } from './inline-input/InlineInputPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
 import './docs-shell.css'
 import './docs-page.css'
@@ -40,6 +42,8 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   'button-group': ButtonGroupPage,
   avatar: AvatarPage,
   tag: TagPage,
+  'digit-input': DigitInputPage,
+  'inline-input': InlineInputPage,
   'component-page-template': TemplatePage,
 }
 

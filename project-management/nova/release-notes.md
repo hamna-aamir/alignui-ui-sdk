@@ -1,5 +1,8 @@
 ## 2026-12-08
 
+- Digit Input is here, for short codes, one digit to a box.
+- Inline Input is here: change a piece of text where it sits, then save or cancel.
+- Each has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.
 - Avatar is here: nine sizes, with a picture, initials or an icon, and badges for status.
 - Tag is here: six types in two styles, and it can be removed.
 - Each has its own page on the design system site: a Playground whose code you can copy, every state in light and dark, and what was added beyond Figma.

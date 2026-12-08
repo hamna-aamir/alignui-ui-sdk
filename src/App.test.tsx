@@ -8,6 +8,8 @@ import { SocialButton } from '@/components/ui/SocialButton'
 import { ButtonGroup } from '@/components/ui/ButtonGroup'
 import { Avatar } from '@/components/ui/Avatar'
 import { Tag } from '@/components/ui/Tag'
+import { DigitInput } from '@/components/ui/DigitInput'
+import { InlineInput } from '@/components/ui/InlineInput'
 import { Button as UiButton } from '@ui-sdk/react/button'
 import App from './App'
 import type { DocsPage } from './screens/design-system/docs-pages.ts'
@@ -54,6 +56,8 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/button-group',
     '/design-system/avatar',
     '/design-system/tag',
+    '/design-system/digit-input',
+    '/design-system/inline-input',
     '/design-system/component-page-template',
   ])
   expect(rail.querySelector('[aria-current="page"]')?.textContent).toBe('Overview')
@@ -314,19 +318,21 @@ test("Back with the Button Group page's font menu open closes it with the page",
 const PICTURE_PAGES = [
   { slug: 'avatar', title: 'Avatar', name: 'Avatar', component: Avatar, live: '.al-avatar[role="img"]', control: 'Picture fails to load', before: '<Avatar name="James Brown" src={photoUrl} />', after: '<Avatar name="James Brown" src={missingPicture} />' },
   { slug: 'tag', title: 'Tag', name: 'Tag', component: Tag, live: 'button.al-tag-remove', control: 'Dismiss icon', before: '<Tag>Design</Tag>', after: '<Tag onRemove={(text) => remove(text)}>Design</Tag>' },
+  { slug: 'digit-input', title: 'Digit Input', name: 'DigitInput', component: DigitInput, live: '.al-digit-input input', control: 'Error (invalid)', before: '<DigitInput aria-label="Verification code" onValueCommit={verify} />', after: '<DigitInput aria-label="Verification code" invalid aria-describedby="code-error" onValueCommit={verify} />' },
+  { slug: 'inline-input', title: 'Inline Input', name: 'InlineInput', component: InlineInput, live: '.al-inline-input input', control: 'Buttons', before: 'icon={<UserIcon />} onValueCommit={saveName} />', after: 'icon={<UserIcon />} buttons={false} onValueCommit={saveName} />' },
 ]
 
-test.each(PICTURE_PAGES)('/design-system/$slug opens its page in the shell, live, its code from @/components/ui/$name, and its Playground code follows its controls', async ({ slug, title: name, component, live, control, before, after }) => {
+test.each(PICTURE_PAGES)('/design-system/$slug opens its page in the shell, live, its code from @/components/ui/$name, and its Playground code follows its controls', async ({ slug, title: heading, name, component, live, control, before, after }) => {
   const { container } = openAt(`/design-system/${slug}`)
-  expect(title()).toBe(name)
+  expect(title()).toBe(heading)
   expect(container.querySelectorAll(`#content ${live}`).length).toBeGreaterThan(0)
   const from = [...container.querySelectorAll('#content .dp-code code')].flatMap((c) => [...(c.textContent ?? '').matchAll(/from '([^']+)'/g)].map((m) => m[1]))
   expect(from.length).toBeGreaterThanOrEqual(2)
   expect(new Set(from)).toEqual(new Set([`@/components/ui/${name}`]))
   expect((await import(/* @vite-ignore */ from[0]))[name]).toBe(component)
-  const code = () => within(screen.getByRole('group', { name: `${name} playground code` })).getByRole('code').textContent
+  const code = () => within(screen.getByRole('group', { name: `${heading} playground code` })).getByRole('code').textContent
   expect(code()).toContain(before)
-  await act(async () => within(screen.getByRole('group', { name: `${name} playground controls` })).getByRole('switch', { name: control }).click())
+  await act(async () => within(screen.getByRole('group', { name: `${heading} playground controls` })).getByRole('switch', { name: control }).click())
   expect(code()).toContain(after)
 })
 

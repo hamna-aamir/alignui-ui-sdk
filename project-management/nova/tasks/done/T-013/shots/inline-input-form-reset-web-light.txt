@@ -1,0 +1,10 @@
+# inline-input and digit-input · form reset · web · 2026-12-08 · spikes/T-013/b2/reset.html (the real src/components/ui/InlineInput.tsx and DigitInput.tsx in forms), real clicks and typing, then form.reset()
+# log = onValueChange/onValueCommit calls since the reset
+Uncontrolled, defaultValue "James Brown": typed, left (committed) "James BrownTyped" → reset → "James Brown", editing off, log [change "James Brown"] (no commit)
+Uncontrolled, no defaultValue: "Typed" → reset → "", log [change ""]
+Controlled, no defaultValue: "Saved nameTyped" → reset → "Saved nameTyped" kept, log [] (no onValueChange)
+Controlled, defaultValue "Start": "Saved nameTyped" → reset → "Start", log [change "Start"]
+Cancelled reset (onReset preventDefault): "StartTyped" → reset → "StartTyped" kept, log []
+Reset mid-edit, uncontrolled: "James BrownTyped" editing → reset → "James Brown", edit ended, log [change "James Brown"]
+Cancelled reset mid-edit: "StartTypedTyped" editing → reset → text kept, edit still open, log []
+Digit Input in a form: typed "1234" → reset → value "", boxes empty

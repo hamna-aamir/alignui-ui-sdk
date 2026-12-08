@@ -1,0 +1,61 @@
+# inline-input · page structure · web · light · 1440 · 2026-12-08 · orca snapshot --compact of the docs page (main column; the shell's header and rail left out)
+    - heading "Inline Input" [level=1]
+      - StaticText "A field with no box, edited in place: it looks like text until you click it, then shows its box with Cancel and Save. It looks like AlignUI and behaves like UI SDK's Input, with AlignUI's edit-in-place buttons."
+      - button "Copy"
+      - heading "Playground" [level=2]
+        - StaticText "Name it, change its placeholder, turn its icon and buttons on or off, and try Error and Disabled. The code under it follows what you pick; click it, type, then Save or Cancel."
+      - textbox "Full name"
+    - status
+      - textbox "Name (aria-label)": Full name
+      - textbox "Placeholder": Enter full name...
+        - switch "Left icon" [checked=true]
+        - switch "Buttons" [checked=true]
+        - switch "Error (invalid)" [checked=false]
+        - switch "Disabled" [checked=false]
+      - button "Copy"
+      - heading "States" [level=2]
+          - textbox "Full name, default"
+          - textbox "Full name, hover"
+          - textbox "Full name, focus": James Brown
+          - textbox "Full name, filled": James Brown
+          - textbox "Full name, disabled" [disabled]
+          - textbox "Full name, error": James Brown
+      - heading "Every state, as Figma draws it" [level=3]
+      - heading "Usage" [level=2]
+          - StaticText "buttons={false}"
+          - StaticText "“This unique property is the “Button” feature, which allows you to showcase a button on the right side of the Inline Input. You can easily toggle its visibility based on your design requirements.”"
+          - StaticText "buttons"
+    - heading "Use it to" [level=3]
+    - heading "Use something else to" [level=3]
+        - StaticText "A form filled in and sent with one button: use a Text Input, whose box shows it is a field."
+      - heading "Do and don't" [level=2]
+              - textbox "Full name": James Brown
+              - textbox "Occupation": Marketing Manager
+              - textbox "Email"
+              - textbox "Full name": James Brown
+              - textbox "Occupation": Marketing Manager
+              - textbox "Email"
+      - heading "Accessibility" [level=2]
+    - table "Inline Input keyboard"
+        - StaticText "A screen reader hears a text field with its name and its text. While editing, Cancel and Save follow it as buttons with those names."
+      - heading "Colour pairs below AA" [level=3]
+        - StaticText "AlignUI's Figma colours are kept exactly (team decision, 2026-12-04), so some pairs may fall below WCAG 2.2 AA: 4.5:1 for the text and the placeholder (1.4.3), and 3:1 for the pencil, Cancel and Save icons, for the editing and error edges against the page, and for the focus ring where it is the only sign of focus: editing in error, and after Save or Cancel (1.4.11). Read live in the mode, neutral and theme you have picked; switch them in the header to check the others."
+      - status
+      - table "Inline Input colour pairs below WCAG AA"
+      - heading "Built on" [level=2]
+      - link "Compact Buttons"
+      - link "Added beyond Figma"
+      - heading "Added beyond Figma" [level=2]
+        - heading "Focus after Save or Cancel" [level=3]
+        - heading "Error while editing" [level=3]
+          - StaticText "Figma's Error draws the x-small lift, the same as an invalid field that isn't being edited, so with its buttons off nothing would show which field has focus. While editing in error, the red edge keeps and the Button's error focus ring (components/buttons/error-focus) joins it, as a focus look Figma lacks takes the Button's matching ring."
+        - heading "Error while not editing" [level=3]
+          - textbox "Full name, read-only": James Brown
+        - heading "Read-only" [level=3]
+        - heading "An agent's change is saved" [level=3]
+        - heading "Forced colours" [level=3]
+        - heading "Hover on a mouse only" [level=3]
+      - heading "API reference" [level=2]
+    - table "Inline Input props"
+        - rowheader "buttons"
+            - StaticText "buttons"

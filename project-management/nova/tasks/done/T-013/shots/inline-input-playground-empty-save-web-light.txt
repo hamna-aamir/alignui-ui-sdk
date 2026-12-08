@@ -1,0 +1,6 @@
+B-Y2 live, Orca's browser, /design-system/inline-input at 1440, light, agent bridge on the Playground field (c8 Full name), 2026-12-08T09:43Z
+start · status: Nothing saved yet.
+act {ref:'c8',action:'setValue',args:['Ann Lee']} -> {"ok":true} · status: Saved “Ann Lee”.
+act {ref:'c8',action:'clear',args:[]} -> {"ok":true} · status: Saved empty text.
+act {ref:'c8',action:'setValue',args:['Bea Kim']} -> {"ok":true} · status: Saved “Bea Kim”.
+act {ref:'c8',action:'clear',args:[]} -> {"ok":true} · status: Saved empty text.

@@ -1,0 +1,9 @@
+# T-013 · used twice and hostile input · web · 1440 · 2026-12-08T09:15Z · Orca's browser, real routes, client navigation (no reload); text inserted through execCommand insertText and paste through a ClipboardEvent (spikes/T-013/b3/walk.js, walk2.js)
+digit 1st visit: paste "12\t34\n" (spreadsheet) → "1234" · paste "1234567890" into 4 → "1234" · paste "١٢٣٤" → "1234" (UI SDK normalises) · paste "<b>9</b>", "12a4", "4a7" at once → refused whole, "" (UI SDK's OTP Input), no <b> made · " 1 2 3 4 " → "1234" · keys 4, a, 7 → "47"
+two copies: Playground "12", the Do sample's field stays "" · 1 of 14 live Inline fields editing after a click (17 pictures excluded)
+inline: Enter "First save" → Saved “First save”; again "Second save" → Saved “Second save”; then typed and Esc → "Second save" back, not editing, focus on the field
+inline paste: tabs and new lines → one line "Ann\tLee Row 2 Row 3", saved · markup "<h1>…<script>…<img onerror>" → plain text in field and note, no script ran, still 1 h1 · 3000 chars → value 3000, field 300 wide, stage and page scroll 0 · emoji + RTL → saved as typed
+leave mid-edit: typed "Left mid edit", rail link to Digit, Back → Inline page fresh (Playground ""), no field editing, nothing stuck; typed and saved again → Saved “Second visit”
+digit 2nd visit (Forward, same document): typed "9876" → boxes 9876, the Do sample still ""
+same document all along: true
+contrast after the probe fix (Dark Slate Purple): Digit 2 of 10, Inline 3 of 22, as spec

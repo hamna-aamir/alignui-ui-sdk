@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-08 07:58 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-08 09:51 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,8 +10,7 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-012 | AlignUI Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area | Hamna Amir | feature | R-003 | 2026-12-08 | All six text field pieces designed at desktop; phone sizes next |
-| T-013 | AlignUI Digit Input and Inline Input | Hamna Amir | feature | R-003 | 2026-12-08 | Digit Input and Inline Input: one last fix before approval |
+| T-012 | AlignUI Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area | Hamna Amir | feature | R-003 | 2026-12-08 | Building the six text field pieces |
 
 ## In review
 
@@ -26,6 +25,7 @@ _Nothing here._
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
 | T-011 | AlignUI Avatar and Tag | Hamna Amir | feature | R-003 | 2026-12-08 | Avatar and Tag are live in the docs |
+| T-013 | AlignUI Digit Input and Inline Input | Hamna Amir | feature | R-003 | 2026-12-08 | Digit Input and Inline Input are live in the docs |
 | T-008 | AlignUI buttons | Hamna Amir | feature | R-003 | 2026-12-07 | The AlignUI Button is live, with its docs page, Playground and copy-paste import |
 | T-009 | AlignUI Compact, Link, Fancy, Social buttons and Button Group | Hamna Amir | feature | R-003 | 2026-12-07 | The Compact, Link, Fancy and Social Button and the Button Group are live in the docs |
 | T-003 | Spacing, radius, shadow and other tokens | Hamna Amir | feature | R-001 | 2026-12-04 | Spacing, radius, shadow, gradient and layout grid tokens and their five pages are live |
