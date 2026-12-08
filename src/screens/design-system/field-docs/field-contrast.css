@@ -1,0 +1,47 @@
+/* The "Colour pairs below AA" reader on the Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area pages (fc-), on the template's metrics. */
+.fc-contrast {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+}
+
+/* The probes are read, never seen: drawn at full size (so the colours resolve) in a 1 px clipped box, out of the flow. */
+.fc-probes {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  background: var(--bg-white-0);
+}
+
+.fc-probes > * {
+  inline-size: calc(var(--s) * 80);
+}
+
+.fc-summary {
+  margin: 0;
+  font-weight: var(--font-weight-550);
+}
+
+.fc-colour {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--s) * 1);
+  overflow-wrap: anywhere;
+}
+
+.fc-contrast .dp-table code {
+  overflow-wrap: anywhere;
+}
+
+.fc-ratio {
+  white-space: nowrap;
+}
+
+@media (width < 45em) {
+  .fc-ratio {
+    white-space: normal;
+  }
+}

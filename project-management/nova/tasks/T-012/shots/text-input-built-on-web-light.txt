@@ -1,0 +1,35 @@
+Text Input · Built on and Accessibility claims, acted on · web · light · 2026-12-08
+Reached: http://localhost:3400/design-system/text-input?mode=light&neutral=gray&theme=blue, 1440. bridge.js acts through window.__uiAgent (act setValue / setChecked / press /
+toggleVisible) and reads the page after each step. Description text is read as a screen reader computes it
+(aria-hidden parts left out). The bridge's result for each act is quoted.
+
+text-input · light
+readable by agents · bridge inputs: Full name | Full name | Email address | Card number | Website | Search | Share link | Status |  |  |  |  |  | 
+a native text field · setValue on "Full name": ok {"step":0,"ref":"c8","changes":[{"component":"input","label":"Full name","key":" → input value "Emma Wright" type=text, box data-filled=true
+a native text field · setValue on "Email address": ok {"step":0,"ref":"c25","changes":[{"component":"input","label":"Email address","k → input value "hello@alignui.com" type=email, box data-filled=true
+a native text field · setValue on "Website": ok {"step":0,"ref":"c31","changes":[{"component":"input","label":"Website","key":"v → input value "www.example.com" type=text, box data-filled=true
+a native text field · setValue on "Search": ok {"step":0,"ref":"c34","changes":[{"component":"input","label":"Search","key":"va → input value "invoices" type=search, box data-filled=true
+a native text field · setValue on "Status": ok {"step":0,"ref":"c43","changes":[{"component":"input","label":"Status","key":"va → input value "Sleeping" type=text, box data-filled=true
+default or controlled (Card, controlled) · setValue: ok {"step":0,"ref":"c28","changes":[{"component":"input","label":"Card number","key → value 5555 4444 3333 1111, card picture changed: true
+Password bridge entry · c37 actions setValue/clear/setVisible/toggleVisible
+… setValue: ok {"step":0,"ref":"c37","changes":[{"component":"password-input","label":"Password → value set true
+show and hide a password · toggleVisible on c37: ok {"step":0,"ref":"c37","changes":[{"component":"password-input","label":"Password → input type=text, toggle aria-pressed=true, toggle name "Show password"
+… toggleVisible again: ok {"step":0,"ref":"c37","changes":[{"component":"password-input","label":"Password → type=password, aria-pressed=false
+Button type · press "Copy link": ok "Pressed \"Copy link\". Its action is still running." → its status said nothing within 600 ms: the bridge's press is no user gesture, so the browser refuses the clipboard write and the sample swallows the refusal (real Enter and Space on the button, below, say "Link copied." then clear after 1.6 s)
+joins its field (invalid) · Error setChecked(true): ok {"step":0,"ref":"c19","changes":[{"component":"switch","label":"Error","key":"ch → playground input aria-invalid=true
+joins its field (disabled) · Disabled on → input disabled=true, bridge entry for it: {"ref":"c8","component":"input","actions":[],"label":"Full name","value":"Emma Wright","disabled":true}
+describes · playground input aria-describedby: "This is a hint text to help user."
+
+Real keys and presses (orca click / type / keypress):
+text-input · real click on the https:// part → types · input[text] "Website" · focus-visible=true · box rgb(255, 255, 255) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16) 0
+text-input · real click on Basic's icon → types · input[text] "Full name" · focus-visible=true · box rgb(255, 255, 255) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16)
+text-input · '/' with nothing focused → types · input[search] "Search" · focus-visible=true · box rgb(255, 255, 255) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16) 
+text-input · typing 'a/b' in Basic → value a/b · types · input[text] "Full name" · focus-visible=true · box rgb(255, 255, 255) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16)
+text-input · Password typed 'hunter-42', caret at 3
+text-input · Tab from the password → types · button[button] "Show password" · focus-visible=true · outline 2px rgb(23, 23, 23)
+text-input · Space on the eye → type text · aria-pressed true · eye struck: 1671
+text-input · Enter on the eye → type password · aria-pressed false
+text-input · Enter again → type text · caret kept at 3
+text-input · Shift+Tab back (Chrome selects the whole value on keyboard focus, so the caret reads 0) → types · input[text] "Password" · focus-visible=true · box rgb(255, 255, 255) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16)  · caret 0
+text-input · Tab from Share link → types · button[button] "Copy link" · focus-visible=true · outline 2px rgb(23, 23, 23)
+text-input · Enter on Copy link, then Space (status observed with a MutationObserver) → "Link copied." then "" then "Link copied." then "" (it clears after 1.6 s)

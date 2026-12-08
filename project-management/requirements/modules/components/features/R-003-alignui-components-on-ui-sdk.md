@@ -87,6 +87,7 @@ A screen can be built from AlignUI components alone, with no restyling and no ra
 - T-011 · AlignUI Avatar and Tag
 - T-012 · AlignUI Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area
 - T-013 · AlignUI Digit Input and Inline Input
+- T-014 · AlignUI Badge, Key Icon and Payment Icon
 - The other component groups get their cards once the T-007 list is approved
 
 ## History

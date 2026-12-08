@@ -1,0 +1,293 @@
+/* The Text Input docs page's own parts (tin-), on the template's metrics (docs-page.css), as the button pages'. */
+
+/* A field in a stage: Figma's 300 px wide, never wider than the stage. */
+.tin-field {
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+.tin-page .dp-playground-stage {
+  justify-content: center;
+}
+
+/* Every part in both states */
+.tin-matrix {
+  container-type: inline-size;
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.tin-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* The state names' column; the three sizes share the rest, so a long value shortens with an ellipsis, as typing does. */
+.tin-table thead td,
+.tin-table tbody th {
+  inline-size: calc(var(--s) * 22);
+}
+
+.tin-table :is(th, td) {
+  padding: calc(var(--s) * 3) calc(var(--s) * 3) calc(var(--s) * 3) 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.tin-table th {
+  color: var(--text-sub-600);
+  font-weight: var(--font-weight-500);
+  white-space: nowrap;
+}
+
+/* Each picture is a field's label row, Figma's 300 px wide, so the action sits at the row's end as it would. */
+.tin-picture {
+  display: block;
+  inline-size: 100%;
+}
+
+@container (width < 40rem) {
+  .tin-table,
+  .tin-table tbody {
+    display: block;
+  }
+
+  .tin-table thead {
+    display: none;
+  }
+
+  .tin-table tr {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--s) * 2);
+    padding-block: calc(var(--s) * 3);
+    border-block-start: 1px solid var(--stroke-soft-200);
+  }
+
+  .tin-table tbody th {
+    padding: 0;
+    color: var(--text-strong-950);
+    font-weight: var(--font-weight-550);
+  }
+
+  .tin-table td {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--s) * 1);
+    padding: 0;
+  }
+
+  .tin-table td::before {
+    content: attr(data-label);
+    color: var(--text-sub-600);
+  }
+}
+
+/* Usage › which part: a term beside its line, stacked under the narrow break. */
+.tin-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.tin-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 28) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.tin-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.tin-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+/* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
+.tin-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Each state holds a whole field, so its stage is a field's width or more. */
+.tin-page .dp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 80)), 1fr));
+}
+
+/* Accessibility notes, Built on, Added beyond Figma */
+.tin-notes,
+.tin-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.tin-notes {
+  margin-block-end: calc(var(--s) * 4);
+}
+
+.tin-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.tin-built p {
+  margin: 0;
+}
+
+@media (width < 45em) {
+  .tin-page .dp-guidance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tin-matrix {
+    padding: calc(var(--s) * 4);
+  }
+
+  .tin-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+}
+
+/* The Card type's 32 × 24 pictures. */
+.tin-card {
+  display: block;
+  inline-size: 2rem;
+  block-size: 1.5rem;
+}
+
+/* The Password eye while it shows: eye-line with a stroke over it. */
+.tin-eye-off {
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.tin-eye-off > svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Every type in every state: the type picker above the table. */
+.tin-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+}
+
+.tin-matrix-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 2) calc(var(--s) * 3);
+}
+
+.tin-matrix-head p {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+.tin-type {
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+}
+
+/* Types: each live type in its stage, its name and a line under it, as the states grid. */
+.tin-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 80)), 1fr));
+  gap: calc(var(--s) * 4);
+  margin: 0 0 calc(var(--s) * 8);
+  padding: 0;
+  list-style: none;
+}
+
+.tin-types li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 1);
+}
+
+.tin-types li > .dp-stage {
+  margin-block-end: calc(var(--s) * 2);
+}
+
+.tin-types li > span {
+  color: var(--text-sub-600);
+}
+
+.tin-figma-name {
+  color: var(--text-sub-600);
+}
+
+.tin-page .dp-states li > .dp-stage > .tin-field {
+  inline-size: 100%;
+}
+
+.tin-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tin-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 80)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.tin-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.tin-added > li.tin-added-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tin-added p {
+  margin: 0;
+}
+
+.tin-added-how {
+  color: var(--text-sub-600);
+}
+
+@media (width < 45em) {
+  .tin-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * A field with a fixed part ("https://") needs more than a stage holds at 320 px and 200% text: the stage scrolls inside
+ * itself and the samples keep room for a few characters of text, rather than squeeze the text to nothing. Docs only:
+ * the component keeps UI SDK's sizing.
+ */
+@media (width < 45em) {
+  .tin-page :is(.dp-states, .dp-guidance, .tin-types) li > .dp-stage {
+    overflow-x: auto;
+  }
+
+  .tin-page :is(.dp-states, .dp-guidance, .tin-types) li > .dp-stage .al-text-input-control {
+    min-inline-size: 4ch;
+  }
+}

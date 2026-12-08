@@ -1,0 +1,285 @@
+/* The Payment Icon docs page's own parts, on the template's metrics (docs-page.css), as the Badge's. Prefix pyi-. */
+
+.pyi-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: safe center;
+  gap: calc(var(--s) * 3);
+  max-inline-size: 100%;
+}
+
+.pyi-page .dp-stage {
+  overflow-x: auto;
+}
+
+.pyi-page .dp-stage[data-size='small'] {
+  justify-content: safe center;
+}
+
+.pyi-style {
+  scroll-margin-block-start: calc(var(--docs-header-offset, 0px) + var(--s) * 6);
+}
+
+.pyi-style + .pyi-style {
+  margin-block-start: calc(var(--s) * 6);
+}
+
+.pyi-style h4 {
+  margin: 0 0 calc(var(--s) * 2);
+  color: var(--text-strong-950);
+  font-weight: var(--font-weight-550);
+}
+
+.pyi-matrix {
+  container-type: inline-size;
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  overflow-x: auto;
+}
+
+.pyi-table {
+  border-collapse: collapse;
+}
+
+.pyi-table :is(th, td) {
+  padding: calc(var(--s) * 2) calc(var(--s) * 6) calc(var(--s) * 2) 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.pyi-table th {
+  color: var(--text-sub-600);
+  font-weight: var(--font-weight-500);
+  white-space: nowrap;
+}
+
+/* Narrower than the table (32rem: 31.6rem measured at 100% text; rem, as a container query's em is the docs' 13 px text): each row becomes labelled cells that wrap. */
+@container (width < 32rem) {
+  .pyi-table,
+  .pyi-table tbody {
+    display: block;
+  }
+
+  .pyi-table thead {
+    display: none;
+  }
+
+  .pyi-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: calc(var(--s) * 3) calc(var(--s) * 4);
+    padding-block: calc(var(--s) * 3);
+    border-block-start: 1px solid var(--stroke-soft-200);
+  }
+
+  .pyi-table tbody th {
+    flex-basis: 100%;
+    padding: 0;
+    color: var(--text-strong-950);
+    font-weight: var(--font-weight-550);
+  }
+
+  .pyi-table td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--s) * 1);
+    padding: 0;
+  }
+
+  .pyi-table td::before {
+    content: attr(data-label);
+    color: var(--text-sub-600);
+  }
+}
+
+
+/* An icon beside its bill's name. */
+.pyi-beside {
+  gap: calc(var(--s) * 3);
+  color: var(--text-strong-950);
+}
+
+.pyi-beside b {
+  font-weight: var(--font-weight-500);
+}
+
+/* In a list of bills: icon, name and due date, amount at the end. */
+.pyi-bills {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pyi-bills > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 3);
+  padding-block: calc(var(--s) * 3);
+}
+
+.pyi-bills > li + li {
+  border-block-start: 1px solid var(--stroke-soft-200);
+}
+
+.pyi-bill-text {
+  display: flex;
+  flex: 1 1 6rem;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.pyi-bill-text b {
+  color: var(--text-strong-950);
+  font-weight: var(--font-weight-500);
+}
+
+.pyi-bill-text span {
+  color: var(--text-sub-600);
+}
+
+.pyi-bill-amount {
+  margin-inline-start: auto;
+  color: var(--text-strong-950);
+  font-weight: var(--font-weight-500);
+  white-space: nowrap;
+}
+
+.pyi-table code {
+  overflow-wrap: anywhere;
+}
+
+/* Accessibility notes, Built on */
+.pyi-notes,
+.pyi-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.pyi-notes {
+  margin-block-end: calc(var(--s) * 6);
+}
+
+.pyi-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.pyi-built p {
+  margin: 0;
+}
+
+/* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
+.pyi-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Usage › which style, colour and size: a term beside its line, stacked under the narrow break. */
+.pyi-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 3);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 8);
+}
+
+.pyi-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 32) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.pyi-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.pyi-figma-name {
+  display: block;
+  color: var(--text-soft-400);
+  font-weight: var(--font-weight-400);
+}
+
+.pyi-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+/* Added beyond Figma: the sample on the leading side, what was added beside it. */
+.pyi-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pyi-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 60)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.pyi-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.pyi-added p {
+  margin: 0;
+}
+
+.pyi-added-how {
+  color: var(--text-sub-600);
+}
+
+.pyi-added > li.pyi-added-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The page's narrow break (45em, as docs-page.css). */
+@media (width < 45em) {
+  .pyi-page .dp-guidance,
+  .pyi-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pyi-matrix {
+    padding: calc(var(--s) * 4);
+  }
+
+  .pyi-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+
+  /* A stacked docs row is a grid that stretches its value to the label's height: keep each value its own height. */
+  .pyi-page .dp-table[data-stack] td {
+    align-items: start;
+  }
+}
+
+/* The shell's narrowest break (20em): the table's frame gives its side padding and border to the pictures. */
+@media (width < 20em) {
+  .pyi-matrix {
+    padding-inline: 0;
+    border-inline: 0;
+  }
+}

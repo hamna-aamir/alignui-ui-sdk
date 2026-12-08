@@ -1,0 +1,12 @@
+Character Counter · at the limit · web · light · 2026-12-08
+Reached: http://localhost:3400/design-system/character-counter?mode=light&neutral=gray&theme=blue, 1440, the Playground's Bio Text Area (maxLength 200).
+Team answer 2026-12-08: stop typing at the limit; Error only for a longer text set from code.
+
+Real typing (orca type) and paste (Meta+V):
+counter · typed 195 → 200 · 200 of 200 characters · data-over false
+counter · typed 9 more at the limit → length 200 · shown 200/200 · data-over false · colour rgb(163, 163, 163)
+counter · paste at the limit (Meta+V) → length 200
+
+Through the bridge (window.__uiAgent):
+the limit holds · setValue(230 chars) on maxLength=200: refused: setValue on Bio (c8) takes at most 200 characters, not 230. → value length 11, counter "11/20011 of 200 characters"
+error (set from code) · over-long sample: length 110 > maxLength 100, counter data-over, number "110/100110 of 100 characters", status "110 of 100 characters"

@@ -18,6 +18,12 @@ import { ButtonGroupPage } from './button-group/ButtonGroupPage.tsx'
 import { LinkButtonPage } from './link-button/LinkButtonPage.tsx'
 import { AvatarPage } from './avatar/AvatarPage.tsx'
 import { TagPage } from './tag/TagPage.tsx'
+import { LabelPage } from './label/LabelPage.tsx'
+import { HintTextPage } from './hint-text/HintTextPage.tsx'
+import { PasswordStrengthPage } from './password-strength/PasswordStrengthPage.tsx'
+import { TextInputPage } from './text-input/TextInputPage.tsx'
+import { CharacterCounterPage } from './character-counter/CharacterCounterPage.tsx'
+import { TextAreaPage } from './text-area/TextAreaPage.tsx'
 import { DigitInputPage } from './digit-input/DigitInputPage.tsx'
 import { InlineInputPage } from './inline-input/InlineInputPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
@@ -42,6 +48,12 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   'button-group': ButtonGroupPage,
   avatar: AvatarPage,
   tag: TagPage,
+  label: LabelPage,
+  'hint-text': HintTextPage,
+  'password-strength': PasswordStrengthPage,
+  'text-input': TextInputPage,
+  'character-counter': CharacterCounterPage,
+  'text-area': TextAreaPage,
   'digit-input': DigitInputPage,
   'inline-input': InlineInputPage,
   'component-page-template': TemplatePage,

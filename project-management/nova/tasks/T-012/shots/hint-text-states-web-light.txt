@@ -1,0 +1,96 @@
+Hint Text · every state · web · light (Gray Blue) · 2026-12-08
+Reached: http://localhost:3400/design-system/hint-text?mode=light&neutral=gray&theme=blue in Orca's browser, 1440 × 900 (390 × 844 mobile for the second faults read).
+
+1. Structure (orca snapshot of the States section, first 70 lines)
+- region "States" [ref=e17023]
+  - sectionheader
+    - heading "States" [level=2, ref=e17045]
+    - paragraph
+      - StaticText "Figma's three states, live, then a real error message, then each state as a picture."
+  - list
+    - listitem [level=1]
+      - generic [ref=e17060] hint="in:We’ll send the receipt here. Default As it fi" clickable [onclick]
+        - textbox "Email address" [ref=e17077] hint="name:hint-default; in:We’ll send the receipt here. Default As it fi"
+      - paragraph
+        - StaticText "We’ll send the receipt here."
+      - StaticText "Default"
+      - StaticText "As it first renders."
+    - listitem [level=1]
+      - generic [ref=e17061] hint="in:We’ll send the receipt here. Error Mark the f" clickable [onclick]
+        - textbox "Email address" [ref=e17078] hint="name:hint-error; in:We’ll send the receipt here. Error Mark the f"
+      - paragraph
+        - StaticText "We’ll send the receipt here."
+      - StaticText "Error"
+      - StaticText "Mark the field invalid: the hint and its icon turn red."
+    - listitem [level=1]
+      - generic [ref=e17062] hint="in:We’ll send the receipt here. Disabled Disable" clickable [onclick]
+        - textbox "Email address" [disabled, ref=e17079] hint="name:hint-disabled; in:We’ll send the receipt here. Disabled Disable"
+      - paragraph
+        - StaticText "We’ll send the receipt here."
+      - StaticText "Disabled"
+      - StaticText "Disable the field: the hint turns grey."
+  - heading "An error message" [level=3, ref=e17033]
+  - paragraph
+  - form
+    - LabelText [ref=e17046] hint="id:ui-sdk-_r_v_-label; in:Hint Text The line under a field: help to fil" clickable [onclick]
+      - StaticText "Email address"
+    - generic [ref=e17047] hint="in:Hint Text The line under a field: help to fil" clickable [onclick]
+      - textbox "Email address" [required, ref=e17063] hint="name:receipt-email; in:Hint Text The line under a field: help to fil"
+    - button "Subscribe" [ref=e17048]
+      - StaticText "Subscribe"
+  - generic
+    - heading "Every state" [level=3, ref=e17049]
+    - paragraph
+      - StaticText "Pictures of each state, with the icon and without, as Figma draws them."
+    - paragraph
+      - StaticText "Default"
+    - image "Default, with the icon, and without"
+      - StaticText "This is a hint text to help user."
+      - StaticText "This is a hint text to help user."
+    - paragraph
+      - StaticText "Error"
+    - image "Error, with the icon, and without"
+      - StaticText "This is a hint text to help user."
+      - StaticText "This is a hint text to help user."
+    - paragraph
+      - StaticText "Disabled"
+    - image "Disabled, with the icon, and without"
+      - StaticText "This is a hint text to help user."
+      - StaticText "This is a hint text to help user."
+
+2. Values (states.js: every live sample and every docs picture of the six components on the page, its state read from its
+   attributes or real focus, each value compared with the token spec.md's state table names for that state; sizes 40/36/32,
+   radius 10/8/8, padding, Text Area 112 px floor, resize. 'ok' = every value equals its token.)
+light · 1440 px · /design-system/hint-text
+TextInput: 5 read, 0 mismatched · states disabled medium, error medium, placeholder medium
+Label: 2 read, 0 mismatched · states normal
+HintText: 16 read, 0 mismatched · states default, disabled, error
+
+TextInput · live ·  · placeholder medium · ok
+TextInput · live ·  · placeholder medium · ok
+TextInput · live ·  · error medium · ok
+TextInput · live ·  · disabled medium · ok
+TextInput · live · An error message · placeholder medium · ok
+Label · live ·  · normal · ok
+Label · live · An error message · normal · ok
+HintText · live ·  · default · ok
+HintText · live ·  · default · ok
+HintText · live ·  · error · ok
+HintText · live ·  · disabled · ok
+HintText · picture · Default, with the icon, and without · default · ok
+HintText · picture · Default, with the icon, and without · default · ok
+HintText · picture · Error, with the icon, and without · error · ok
+HintText · picture · Error, with the icon, and without · error · ok
+HintText · picture · Disabled, with the icon, and without · disabled · ok
+HintText · picture · Disabled, with the icon, and without · disabled · ok
+HintText · picture ·  · error · ok
+HintText · picture ·  · error · ok
+HintText · picture ·  · default · ok
+HintText · picture ·  · disabled · ok
+HintText · picture · Colour pairs below AA · default · ok
+HintText · picture · Colour pairs below AA · error · ok
+
+3. Faults (faults.js: page wider than the viewport, cut or spilling text, a component past the edge or covered at its
+   centre, broken images)
+hint-text light 1440 1440 px · 21 components read · faults: none
+hint-text light 390 390 px · 21 components read · faults: none

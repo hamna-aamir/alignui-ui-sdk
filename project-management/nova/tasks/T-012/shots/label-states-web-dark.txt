@@ -1,0 +1,114 @@
+Label · every state · web · dark (Gray Blue) · 2026-12-08
+Reached: http://localhost:3400/design-system/label?mode=dark&neutral=gray&theme=blue in Orca's browser, 1440 × 900 (390 × 844 mobile for the second faults read).
+
+1. Structure (orca snapshot of the States section, first 70 lines)
+- region "States" [ref=e16865]
+  - sectionheader
+    - heading "States" [level=2, ref=e16890]
+    - paragraph
+      - StaticText "Both of Figma's states, live, then every part in both, as the Figma component draws them."
+  - list
+    - listitem [level=1]
+      - LabelText [ref=e16906] hint="id:ui-sdk-_r_n_-label; in:Normal As it first renders. Press it to focus" clickable [onclick]
+        - StaticText "Full name"
+        - StaticText "(Optional)"
+      - generic [ref=e16907] hint="in:Full name (Optional) Normal As it first rende" clickable [onclick]
+        - textbox "Full name (Optional)" [ref=e16943] hint="name:states-normal; in:Full name (Optional) Normal As it first rende"
+      - StaticText "Normal"
+      - StaticText "As it first renders. Press it to focus its field."
+    - listitem [level=1]
+      - LabelText [ref=e16908] hint="id:ui-sdk-_r_q_-label; in:Disabled Give it disabled: every part turns g" clickable [onclick]
+        - StaticText "Full name"
+        - StaticText "(Optional)"
+      - generic [ref=e16909] hint="in:Full name (Optional) Disabled Give it disable" clickable [onclick]
+        - textbox "Full name (Optional)" [disabled, ref=e16944] hint="name:states-disabled; in:Full name (Optional) Disabled Give it disable"
+      - StaticText "Disabled"
+      - StaticText "Give it disabled: every part turns grey. A press on a disabled field does nothing."
+  - generic
+    - heading "Every part in both states" [level=3, ref=e16891]
+    - paragraph
+    - table "Labels, every part, normal and disabled"
+      - caption
+        - StaticText "Labels, every part, normal and disabled"
+      - rowgroup
+        - row
+          - cell [ref=e16970]
+          - columnheader "Normal" [ref=e16971]
+          - columnheader "Disabled" [ref=e16972]
+      - row
+        - rowheader "Label only" [ref=e16945]
+        - cell "Label only, normal" [ref=e16946]
+          - image "Label only, normal"
+            - StaticText "Label"
+        - cell "Label only, disabled" [ref=e16947]
+          - image "Label only, disabled"
+            - StaticText "Label"
+      - row
+        - rowheader "Required" [ref=e16948]
+        - cell "Required, normal" [ref=e16949]
+          - image "Required, normal"
+            - StaticText "Label"
+        - cell "Required, disabled" [ref=e16950]
+          - image "Required, disabled"
+            - StaticText "Label"
+      - row
+        - rowheader "Sublabel" [ref=e16951]
+        - cell "Sublabel, normal" [ref=e16952]
+          - image "Sublabel, normal"
+            - StaticText "Label"
+            - StaticText "(Optional)"
+        - cell "Sublabel, disabled" [ref=e16953]
+          - image "Sublabel, disabled"
+            - StaticText "Label"
+            - StaticText "(Optional)"
+      - row
+        - rowheader "Information" [ref=e16954]
+        - cell "Information, normal" [ref=e16955]
+          - image "Information, normal"
+            - StaticText "Label"
+        - cell "Information, disabled" [ref=e16956]
+          - image "Information, disabled"
+            - StaticText "Label"
+      - row
+        - rowheader "Action" [ref=e16957]
+        - cell "Action, normal" [ref=e16958]
+
+2. Values (states.js: every live sample and every docs picture of the six components on the page, its state read from its
+   attributes or real focus, each value compared with the token spec.md's state table names for that state; sizes 40/36/32,
+   radius 10/8/8, padding, Text Area 112 px floor, resize. 'ok' = every value equals its token.)
+dark · 1440 px · /design-system/label
+TextInput: 7 read, 0 mismatched · states disabled medium, placeholder medium
+Label: 20 read, 0 mismatched · states disabled, normal
+
+TextInput · live ·  · placeholder medium · ok
+TextInput · live ·  · placeholder medium · ok
+TextInput · live ·  · disabled medium · ok
+TextInput · live ·  · placeholder medium · ok
+TextInput · live ·  · placeholder medium · ok
+TextInput · live ·  · placeholder medium · ok
+TextInput · live ·  · placeholder medium · ok
+Label · live ·  · normal · ok
+Label · live ·  · normal · ok
+Label · live ·  · disabled · ok
+Label · picture · Label only, normal · normal · ok
+Label · picture · Label only, disabled · disabled · ok
+Label · picture · Required, normal · normal · ok
+Label · picture · Required, disabled · disabled · ok
+Label · picture · Sublabel, normal · normal · ok
+Label · picture · Sublabel, disabled · disabled · ok
+Label · picture · Information, normal · normal · ok
+Label · picture · Information, disabled · disabled · ok
+Label · picture · Action, normal · normal · ok
+Label · picture · Action, disabled · disabled · ok
+Label · picture · All on, normal · normal · ok
+Label · picture · All on, disabled · disabled · ok
+Label · live ·  · normal · ok
+Label · live ·  · normal · ok
+Label · live ·  · normal · ok
+Label · live ·  · normal · ok
+Label · picture · Colour pairs below AA · normal · ok
+
+3. Faults (faults.js: page wider than the viewport, cut or spilling text, a component past the edge or covered at its
+   centre, broken images)
+label dark 1440 1440 px · 26 components read · faults: none
+label dark 390 390 px · 26 components read · faults: none

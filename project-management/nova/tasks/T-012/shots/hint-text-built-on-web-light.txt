@@ -1,0 +1,20 @@
+Hint Text · Built on and Accessibility claims, acted on · web · light · 2026-12-08
+Reached: http://localhost:3400/design-system/hint-text?mode=light&neutral=gray&theme=blue, 1440. bridge.js acts through window.__uiAgent (act setValue / setChecked / press /
+toggleVisible) and reads the page after each step. Description text is read as a screen reader computes it
+(aria-hidden parts left out). The bridge's result for each act is quoted.
+
+hint-text · light
+describes its control · playground input aria-describedby reads: "We’ll send the receipt here."
+follows its field (error) · act State setValue('error'): ok {"step":0,"ref":"c11","changes":[{"component":"select","label":"State","key":"va → hint data-invalid=true, input aria-invalid=true
+follows its field (disabled) · act State setValue('disabled'): ok {"step":0,"ref":"c11","changes":[{"component":"select","label":"State","key":"va → hint data-disabled=true, input disabled=true
+errors show when they should (none before) · HintTextError in form: 0
+… empty required, press Subscribe via bridge: ok "Pressed \"Subscribe\"." → error: "Enter your email address.", describes the input: true, focus moved to it: true, aria-invalid=true
+… setValue('hello') ok {"step":0,"ref":"c25","changes":[{"component":"input","label":"Email address","k, press Subscribe ok "Pressed \"Subscribe\"." → error: "Enter an email address like hello@alignui.com."
+… setValue('hello@alignui.com') ok {"step":0,"ref":"c25","changes":[{"component":"input","label":"Email address","k, press Subscribe ok "Pressed \"Subscribe\"." → errors shown: 0, aria-invalid=null
+icon hidden · every .al-hint-text-icon outside the hidden contrast probes aria-hidden: true
+Real clicks on the error sample (after the fix this job: Subscribe was type="button" and sent nothing; now type="submit"):
+real click Subscribe, empty → errors ["Enter your email address."], focus on the input, aria-invalid true, describedby the error
+typed 'hello' in the focused field → error turns to "Enter an email address like hello@alignui.com." as the value changes
+real click Subscribe → the same error, focus stays on the field
+form.reset() → value "", errors none, aria-invalid gone, describedby empty
+typed a valid email, real click Subscribe → errors none, aria-invalid gone

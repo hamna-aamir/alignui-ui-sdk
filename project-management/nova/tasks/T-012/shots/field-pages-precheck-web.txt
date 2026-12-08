@@ -1,0 +1,137 @@
+T-012 whole-task pre-check, job 3/3 (2026-12-08), Orca's browser, real /design-system pages, Gray Blue.
+
+== Bridge (window.__uiAgent) on every Built on and Accessibility claim, light (dark gave the same lines, refs aside) ==
+label · light
+names its control · bridge snapshot: input "Email address (Optional)" required=true (label + sublabel, no "*")
+follows its field (disabled) · act c19 setChecked(true): ok {"step":0,"ref":"c19","changes":[{"component":"switch","label":"Disabled","key": → input disabled=true, label data-disabled=true, field input in snapshot disabled=true
+follows its field (required) · act Required setChecked(false): ok {"step":0,"ref":"c13","changes":[{"component":"switch","label":"Required","key": → input required=false, mark shown=false
+… back on · input required=true, mark shown=true, mark aria-hidden=true
+info mark hidden · .al-label-info aria-hidden=true
+action keeps its own name · bridge snapshot: button "Help?" (c39); press: ok "Pressed \"Help?\"." → activeElement is the field: false; Help? inside <label>: false
+Label is no stop · label tabindex=-1, label is focusable: false
+
+hint-text · light
+describes its control · playground input aria-describedby reads: "We’ll send the receipt here."
+follows its field (error) · act State setValue('error'): ok {"step":0,"ref":"c11","changes":[{"component":"select","label":"State","key":"va → hint data-invalid=true, input aria-invalid=true
+follows its field (disabled) · act State setValue('disabled'): ok {"step":0,"ref":"c11","changes":[{"component":"select","label":"State","key":"va → hint data-disabled=true, input disabled=true
+errors show when they should (none before) · HintTextError in form: 0
+… empty required, press Subscribe via bridge: ok "Pressed \"Subscribe\"." → error: "Enter your email address.", describes the input: true, focus moved to it: true, aria-invalid=true
+… setValue('hello') ok {"step":0,"ref":"c25","changes":[{"component":"input","label":"Email address","k, press Subscribe ok "Pressed \"Subscribe\"." → error: "Enter an email address like hello@alignui.com."
+… setValue('hello@alignui.com') ok {"step":0,"ref":"c25","changes":[{"component":"input","label":"Email address","k, press Subscribe ok "Pressed \"Subscribe\"." → errors shown: 0, aria-invalid=null
+icon hidden · every .al-hint-text-icon outside the hidden contrast probes aria-hidden: true
+
+password-strength · light
+is a meter · 6 role=meter, names: Password strength=Empty(0/3), Password strength, empty sample=Empty(0/3), Password strength, weak sample=Weak(1/3), Password strength, moderate sample=Moderate(2/3), Password strength, strong sample=Strong(3/3), Password strength=Empty(0/3)
+follows your value · Strength setValue('weak'): ok {"step":0,"ref":"c9","changes":[{"component":"select","label":"Strength","key":" → meter Weak 1, bars on 1, rules: At least 1 uppercase, met / At least 1 number, not met / At least 8 characters, not met
+follows your value · Strength setValue('moderate'): ok {"step":0,"ref":"c9","changes":[{"component":"select","label":"Strength","key":" → meter Moderate 2, bars on 2, rules: At least 1 uppercase, met / At least 1 number, met / At least 8 characters, not met
+follows your value · Strength setValue('strong'): ok {"step":0,"ref":"c9","changes":[{"component":"select","label":"Strength","key":" → meter Strong 3, bars on 3, rules: At least 1 uppercase, met / At least 1 number, met / At least 8 characters, met
+follows your value · Strength setValue('empty'): ok {"step":0,"ref":"c9","changes":[{"component":"select","label":"Strength","key":" → meter Empty 0, bars on 0, rules: At least 1 uppercase, not met / At least 1 number, not met / At least 8 characters, not met
+under a password field · setValue('abc') on "Password": ok {"step":0,"ref":"c17","changes":[{"component":"password-input","label":"Password → meter Weak, rules At least 1 uppercase, not met / At least 1 number, not met / At least 8 characters, not met
+under a password field · setValue('Abcdefg') on "Password": ok {"step":0,"ref":"c17","changes":[{"component":"password-input","label":"Password → meter Weak, rules At least 1 uppercase, met / At least 1 number, not met / At least 8 characters, not met
+under a password field · setValue('Abcdefg1') on "Password": ok {"step":0,"ref":"c17","changes":[{"component":"password-input","label":"Password → meter Strong, rules At least 1 uppercase, met / At least 1 number, met / At least 8 characters, met
+rules a list · 6 ul, li per rule: 3; marks (outside the hidden probes) aria-hidden: false
+doesn't speak by itself · aria-live on the component: false
+
+text-input · light
+readable by agents · bridge inputs: Full name | Full name | Email address | Card number | Website | Search | Share link | Status |  |  |  |  |  | 
+a native text field · setValue on "Full name": ok {"step":0,"ref":"c8","changes":[{"component":"input","label":"Full name","key":" → input value "Emma Wright" type=text, box data-filled=true
+a native text field · setValue on "Email address": ok {"step":0,"ref":"c25","changes":[{"component":"input","label":"Email address","k → input value "hello@alignui.com" type=email, box data-filled=true
+a native text field · setValue on "Website": ok {"step":0,"ref":"c31","changes":[{"component":"input","label":"Website","key":"v → input value "www.example.com" type=text, box data-filled=true
+a native text field · setValue on "Search": ok {"step":0,"ref":"c34","changes":[{"component":"input","label":"Search","key":"va → input value "invoices" type=search, box data-filled=true
+a native text field · setValue on "Status": ok {"step":0,"ref":"c43","changes":[{"component":"input","label":"Status","key":"va → input value "Sleeping" type=text, box data-filled=true
+default or controlled (Card, controlled) · setValue: ok {"step":0,"ref":"c28","changes":[{"component":"input","label":"Card number","key → value 5555 4444 3333 1111, card picture changed: true
+Password bridge entry · c37 actions setValue/clear/setVisible/toggleVisible
+… setValue: ok {"step":0,"ref":"c37","changes":[{"component":"password-input","label":"Password → value set true
+show and hide a password · toggleVisible on c37: ok {"step":0,"ref":"c37","changes":[{"component":"password-input","label":"Password → input type=text, toggle aria-pressed=true, toggle name "Show password"
+… toggleVisible again: ok {"step":0,"ref":"c37","changes":[{"component":"password-input","label":"Password → type=password, aria-pressed=false
+Button type · press "Copy link": ok "Pressed \"Copy link\". Its action is still running." → its status said: nothing
+joins its field (invalid) · Error setChecked(true): ok {"step":0,"ref":"c19","changes":[{"component":"switch","label":"Error","key":"ch → playground input aria-invalid=true
+joins its field (disabled) · Disabled on → input disabled=true, bridge entry for it: {"ref":"c8","component":"input","actions":[],"label":"Full name","value":"Emma Wright","disabled":true}
+describes · playground input aria-describedby: "This is a hint text to help user."
+
+character-counter · light
+bridge textareas · Bio 62 | Bio 62 | Bio 110 | Bio(disabled) 62
+describes its control · setValue('Hello world'): ok {"step":0,"ref":"c8","changes":[{"component":"textarea","label":"Bio","key":"val → counter "11/20011 of 200 characters", describedby: "11 of 200 characters | Shown on your public profile."
+the limit holds · setValue(230 chars) on maxLength=200: refused: setValue on Bio (c8) takes at most 200 characters, not 230. → value length 11, counter "11/20011 of 200 characters"
+follows its field (disabled) · disabled textarea's counter data-disabled=true; bridge actions on it: none
+error (set from code) · over-long sample: length 110 > maxLength 100, counter data-over, number "110/100110 of 100 characters", status "110 of 100 characters"
+grip hidden · every grip (outside the hidden probes) aria-hidden: true
+
+text-area · light
+a native text area · textarea maxLength=200
+described by hint and count · setValue('Hello world'): ok {"step":0,"ref":"c8","changes":[{"component":"textarea","label":"Message (Option → counter "11/20011 of 200 characters", describedby: "11 of 200 characters | We reply within two working days."
+the limit holds · setValue(230 chars): refused: setValue on Message (Optional) (c8) takes at most 200 characters, not 230. → length 11, counter "11/20011 of 200 characters"
+an error marks it invalid · Error on → aria-invalid=true, describedby: "0 of 200 characters | Write at least 20 characters."
+joins its field (disabled) · Disabled on → disabled=true, resize=none, counter data-disabled=true
+resizable={false} · Resize off → data-resizable=false, resize=none, grip shown=false
+… Resize on → resize=vertical
+grip hidden · aria-hidden=true
+
+
+== Use it twice: rail links, no reload, two rounds ==
+round 1 · label · h1 "Label" · no reload: true · typed "Round 1" · duplicate ids 0 · radio names unique · sw 0
+round 1 · hint-text · h1 "Hint Text" · no reload: true · typed "Round 1" · duplicate ids 0 · radio names unique · sw 0
+  submit repeated: ""→Enter your email address. · "hello"→Enter an email address like hello@alignui.com. · ""→Enter your email address. · "hello@alignui.com"→none · "hello@alignui.com"→none
+round 1 · password-strength · h1 "Password Strength" · no reload: true · typed "empty" · duplicate ids 0 · radio names unique · sw 0
+round 1 · text-input · h1 "Text Input" · no reload: true · typed "Round 1" · duplicate ids 0 · radio names shared · sw 0
+round 1 · character-counter · h1 "Character Counter" · no reload: true · typed "Round 1" · duplicate ids 0 · radio names unique · sw 0
+  counter after clear + retype: "0 of 200 characters" → "5 of 200 characters"
+round 1 · text-area · h1 "Text Area" · no reload: true · typed "Round 1" · duplicate ids 0 · radio names unique · sw 0
+  counter after clear + retype: "0 of 200 characters" → "5 of 200 characters"
+round 2 · label · h1 "Label" · no reload: true · typed "Round 2" · duplicate ids 0 · radio names unique · sw 0
+round 2 · hint-text · h1 "Hint Text" · no reload: true · typed "Round 2" · duplicate ids 0 · radio names unique · sw 0
+  submit repeated: ""→Enter your email address. · "hello"→Enter an email address like hello@alignui.com. · ""→Enter your email address. · "hello@alignui.com"→none · "hello@alignui.com"→none
+round 2 · password-strength · h1 "Password Strength" · no reload: true · typed "empty" · duplicate ids 0 · radio names unique · sw 0
+round 2 · text-input · h1 "Text Input" · no reload: true · typed "Round 2" · duplicate ids 0 · radio names shared · sw 0
+round 2 · character-counter · h1 "Character Counter" · no reload: true · typed "Round 2" · duplicate ids 0 · radio names unique · sw 0
+  counter after clear + retype: "0 of 200 characters" → "5 of 200 characters"
+round 2 · text-area · h1 "Text Area" · no reload: true · typed "Round 2" · duplicate ids 0 · radio names unique · sw 0
+  counter after clear + retype: "0 of 200 characters" → "5 of 200 characters"
+
+== Hostile input, 1440 ==
+text-input · paste sheet (23) → value len 22 "Name⇥Email Emma⇥Wright", new h2/img 0/0, box 300 inside playground true, sw 0
+text-input · paste long (400) → value len 400, new h2/img 0/0, box 300 inside playground true, sw 0
+text-input · paste markup (39) → value len 39, new h2/img 0/0, box 300 inside playground true, sw 0
+text-input · paste path (32) → value len 32, new h2/img 0/0, box 300 inside playground true, sw 0
+text-input · paste emoji (14) → value len 14, new h2/img 0/0, box 300 inside playground true, sw 0
+text-input · bridge setValue markup on "Full name": ok
+text-area · paste sheet (23) → value len 23, counter "23 of 200 characters", new h2/img 0/0, box 400 inside playground true, sw 0
+text-area · paste long (400) → value len 200, counter "200 of 200 characters", new h2/img 0/0, box 400 inside playground true, sw 0
+text-area · paste markup (39) → value len 39, counter "39 of 200 characters", new h2/img 0/0, box 400 inside playground true, sw 0
+text-area · paste path (32) → value len 32, counter "32 of 200 characters", new h2/img 0/0, box 400 inside playground true, sw 0
+text-area · paste emoji (14) → value len 14, counter "14 of 200 characters", new h2/img 0/0, box 400 inside playground true, sw 0
+text-area · bridge setValue markup on "Message (Optional)": ok
+character-counter · paste sheet (23) → value len 23, counter "23 of 200 characters", new h2/img 0/0, box 400 inside playground true, sw 0
+character-counter · paste long (400) → value len 200, counter "200 of 200 characters", new h2/img 0/0, box 400 inside playground true, sw 0
+character-counter · paste markup (39) → value len 39, counter "39 of 200 characters", new h2/img 0/0, box 400 inside playground true, sw 0
+character-counter · paste path (32) → value len 32, counter "32 of 200 characters", new h2/img 0/0, box 400 inside playground true, sw 0
+character-counter · paste emoji (14) → value len 14, counter "14 of 200 characters", new h2/img 0/0, box 400 inside playground true, sw 0
+character-counter · bridge setValue markup on "Bio": ok
+
+== Hostile input, 320 @200% ==
+text-input · paste sheet (23) → value len 22 "Name⇥Email Emma⇥Wright", new h2/img 0/0, box 190 inside playground true, sw 0
+text-input · paste long (400) → value len 400, new h2/img 0/0, box 190 inside playground true, sw 0
+text-input · paste markup (39) → value len 39, new h2/img 0/0, box 190 inside playground true, sw 0
+text-input · paste path (32) → value len 32, new h2/img 0/0, box 190 inside playground true, sw 0
+text-input · paste emoji (14) → value len 14, new h2/img 0/0, box 190 inside playground true, sw 0
+text-input · bridge setValue markup on "Full name": ok
+text-area · paste sheet (23) → value len 23, counter "23 of 200 characters", new h2/img 0/0, box 190 inside playground true, sw 0
+text-area · paste long (400) → value len 200, counter "200 of 200 characters", new h2/img 0/0, box 190 inside playground true, sw 0
+text-area · paste markup (39) → value len 39, counter "39 of 200 characters", new h2/img 0/0, box 190 inside playground true, sw 0
+text-area · paste path (32) → value len 32, counter "32 of 200 characters", new h2/img 0/0, box 190 inside playground true, sw 0
+text-area · paste emoji (14) → value len 14, counter "14 of 200 characters", new h2/img 0/0, box 190 inside playground true, sw 0
+text-area · bridge setValue markup on "Message (Optional)": ok
+character-counter · paste sheet (23) → value len 23, counter "23 of 200 characters", new h2/img 0/0, box 190 inside playground true, sw 0
+character-counter · paste long (400) → value len 200, counter "200 of 200 characters", new h2/img 0/0, box 190 inside playground true, sw 0
+character-counter · paste markup (39) → value len 39, counter "39 of 200 characters", new h2/img 0/0, box 190 inside playground true, sw 0
+character-counter · paste path (32) → value len 32, counter "32 of 200 characters", new h2/img 0/0, box 190 inside playground true, sw 0
+character-counter · paste emoji (14) → value len 14, counter "14 of 200 characters", new h2/img 0/0, box 190 inside playground true, sw 0
+character-counter · bridge setValue markup on "Bio": ok
+
+== Back with a Playground Select open ==
+hint-text · Playground select "Default" expanded=true (listboxes 1) → Back → expanded=gone, listboxes open 0, still on /design-system/label
+password-strength · Playground select "Empty" expanded=true (listboxes 1) → Back → expanded=gone, listboxes open 0, still on /design-system/label
+text-input · Playground select "Basic" expanded=true (listboxes 1) → Back → expanded=gone, listboxes open 0, still on /design-system/label
+character-counter · Playground select "Default" expanded=true (listboxes 1) → Back → expanded=gone, listboxes open 0, still on /design-system/label
+
+== no-sideways-scroll: 6 pages x 320/390/721 x 100/125/150/200% x light/dark, classic 15 px scrollbar: 144 rows, max scrollWidth-clientWidth 0, elements past their container 0, inner scrollers only PRE and dp-stage ==

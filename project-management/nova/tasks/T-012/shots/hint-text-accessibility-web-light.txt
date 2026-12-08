@@ -1,0 +1,18 @@
+Hint Text · Accessibility · web · light (Gray Blue) · 2026-12-08
+Reached: http://localhost:3400/design-system/hint-text?mode=light&neutral=gray&theme=blue, 1440.
+
+Real Tab from the header's import Copy button through the Playground until focus leaves it; each stop's section,
+element, name, :focus-visible and its focus look (the box's ring for a text field):
+=== hint-text · light · start: header Copy
+Tab 1 · header · button[button] "Copy" · focus-visible=true · outline 2px rgb(23, 23, 23)
+Tab 2 · playground · input[email] "Email address" · focus-visible=true · box rgb(255, 255, 255) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16) 0px 0px 
+Tab 3 · playground · button[button][combobox] "State" · focus-visible=true · outline 2px rgb(23, 23, 23)
+Tab 4 · playground · input[text] "Hint" · focus-visible=true · outline 2px rgb(23, 23, 23)
+Tab 5 · playground · button[button][switch] "Icon" · focus-visible=true · outline 2px rgb(23, 23, 23)
+Tab 6 · playground · button[button] "Copy" · focus-visible=true · outline 2px rgb(23, 23, 23)
+Tab 7 · states · input[text] "Email address" · focus-visible=true · box rgb(255, 255, 255) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16) 0px 0px
+
+Colour pairs below AA, as the page reads them live (contrast.js):
+Light, Gray, Blue: 2 of 4 pairs are below AA.
+  - Icon, default | Icon icon/soft-400 | bg/white-0 (the page) | 2.52:1 · AA needs 3:1
+  - Hint, error | Text state/error/base | bg/white-0 (the page) | 3.66:1 · AA needs 4.5:1

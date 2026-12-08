@@ -1,0 +1,20 @@
+Text Area · Built on and Accessibility claims, acted on · web · light · 2026-12-08
+Reached: http://localhost:3400/design-system/text-area?mode=light&neutral=gray&theme=blue, 1440. bridge.js acts through window.__uiAgent (act setValue / setChecked / press /
+toggleVisible) and reads the page after each step. Description text is read as a screen reader computes it
+(aria-hidden parts left out). The bridge's result for each act is quoted.
+
+text-area · light
+a native text area · textarea maxLength=200
+described by hint and count · setValue('Hello world'): ok {"step":0,"ref":"c8","changes":[{"component":"textarea","label":"Message (Option → counter "11/20011 of 200 characters", describedby: "11 of 200 characters | We reply within two working days."
+the limit holds · setValue(230 chars): refused: setValue on Message (Optional) (c8) takes at most 200 characters, not 230. → length 11, counter "11/20011 of 200 characters"
+an error marks it invalid · Error on → aria-invalid=true, describedby: "0 of 200 characters | Write at least 20 characters."
+joins its field (disabled) · Disabled on → disabled=true, resize=none, counter data-disabled=true
+resizable={false} · Resize off → data-resizable=false, resize=none, grip shown=false
+… Resize on → resize=vertical
+grip hidden · aria-hidden=true
+
+Real keys and presses (orca click / type / keypress):
+text-area · real click on the counter → playground · textarea[textarea] "Message (Optional)" · focus-visible=true · box rgb(255, 255, 255) 0px 0px 0px 2px, rgba
+text-area · real click on the box's left padding (541 410) → playground · textarea[textarea] "Message (Optional)" · focus-visible=true · box rgb(255, 255, 255) 0px 0px 0px 2px, rgba
+text-area · typed 'Line one', Enter, 'Line two' → value "Line one
+text-area · Tab → playground · input[text] "Placeholder" · focus-visible=true · outline 2px rgb(23, 23, 23)

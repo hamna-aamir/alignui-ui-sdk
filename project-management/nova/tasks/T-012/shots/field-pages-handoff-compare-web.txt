@@ -1,0 +1,140 @@
+Six field pages · the real pages against the approved hand-off pictures · web · 2026-12-08
+Each hand-off picture's frame retaken on the real page (/design-system/<page>, 1440 × 900, the section scrolled to the
+top as Pixel's shot.sh did; 390 × 844 mobile for the phone ones), then a PIL diff at threshold 40 with the rail left out
+(it differs between shots by design, spec.md). Pictures kept in spikes/T-012/build2/cmp/ (not proof).
+
+1440: 124 sections, light and dark.
+- 88 the same, pixel for pixel outside the rail (4 of them retaken once: the first capture drew at half scale).
+- 4 differ by the hand-off's own H2 comment lines in the code block, as spec.md asks: Character Counter Playground
+  ("// bio is the text…", "// Icons stand for…") and Text Area Playground ("// InformationIcon stands for…"), light and dark.
+- 32 differ only at glyph edges inside unchanged text: same words, same places, best vertical match 0 px; the pages
+  below an H2 comment are a few lines longer, so scrollIntoView lands on a different fraction of a pixel and the
+  anti-aliasing differs (Character Counter, Password Strength, Text Area sections after the Playground). Two looked at
+  with an amplified diff: every differing pixel is a glyph edge.
+390: top and states of all six, light: 10 the same, 2 glyph-edge only (Character Counter and Text Area states).
+
+Per section (first read; the 4 retaken are the same):
+character-counter-accessibility-web-dark.jpg · 0.35% differ, box (328, 796, 924, 866)
+character-counter-accessibility-web-light.jpg · 0.31% differ, box (320, 825, 981, 875)
+character-counter-added-beyond-figma-web-dark.jpg · 0.70% differ, box (320, 90, 924, 643)
+character-counter-added-beyond-figma-web-light.jpg · 0.52% differ, box (320, 57, 981, 552)
+character-counter-api-reference-web-dark.jpg · 0.70% differ, box (320, 90, 924, 643)
+character-counter-api-reference-web-light.jpg · 0.52% differ, box (320, 57, 981, 552)
+character-counter-built-on-web-dark.jpg · 0.70% differ, box (320, 222, 924, 775)
+character-counter-built-on-web-light.jpg · 0.53% differ, box (320, 187, 981, 684)
+character-counter-contrast-web-dark.jpg · 0.50% differ, box (320, 580, 924, 871)
+character-counter-contrast-web-light.jpg · 0.43% differ, box (320, 609, 981, 891)
+character-counter-do-and-dont-web-dark.jpg · same
+character-counter-do-and-dont-web-light.jpg · same
+character-counter-playground-web-dark.jpg · 1.61% differ, box (320, 639, 906, 898)
+character-counter-playground-web-light.jpg · 1.58% differ, box (320, 639, 906, 899)
+character-counter-state-table-web-dark.jpg · same
+character-counter-state-table-web-light.jpg · same
+character-counter-states-web-dark.jpg · same
+character-counter-states-web-light.jpg · same
+character-counter-usage-web-dark.jpg · same
+character-counter-usage-web-light.jpg · same
+hint-text-accessibility-web-dark.jpg · same
+hint-text-accessibility-web-light.jpg · same
+hint-text-added-beyond-figma-web-dark.jpg · same
+hint-text-added-beyond-figma-web-light.jpg · same
+hint-text-api-reference-web-dark.jpg · same
+hint-text-api-reference-web-light.jpg · same
+hint-text-built-on-web-dark.jpg · same
+hint-text-built-on-web-light.jpg · same
+hint-text-contrast-web-dark.jpg · same
+hint-text-contrast-web-light.jpg · same
+hint-text-do-and-dont-web-dark.jpg · 5.17% differ, box (290, 7, 1394, 890)
+hint-text-do-and-dont-web-light.jpg · same
+hint-text-playground-web-dark.jpg · same
+hint-text-playground-web-light.jpg · same
+hint-text-state-table-web-dark.jpg · same
+hint-text-state-table-web-light.jpg · same
+hint-text-states-web-dark.jpg · same
+hint-text-states-web-light.jpg · same
+hint-text-usage-web-dark.jpg · same
+hint-text-usage-web-light.jpg · same
+label-accessibility-web-dark.jpg · same
+label-accessibility-web-light.jpg · same
+label-added-beyond-figma-web-dark.jpg · same
+label-added-beyond-figma-web-light.jpg · same
+label-api-reference-web-dark.jpg · same
+label-api-reference-web-light.jpg · same
+label-built-on-web-dark.jpg · same
+label-built-on-web-light.jpg · same
+label-contrast-web-dark.jpg · same
+label-contrast-web-light.jpg · same
+label-do-and-dont-web-dark.jpg · 5.29% differ, box (290, 7, 1394, 893)
+label-do-and-dont-web-light.jpg · same
+label-playground-web-dark.jpg · same
+label-playground-web-light.jpg · same
+label-state-table-web-dark.jpg · same
+label-state-table-web-light.jpg · same
+label-states-web-dark.jpg · same
+label-states-web-light.jpg · same
+label-usage-web-dark.jpg · same
+label-usage-web-light.jpg · same
+password-strength-accessibility-web-dark.jpg · same
+password-strength-accessibility-web-light.jpg · 0.18% differ, box (321, 669, 1091, 900)
+password-strength-added-beyond-figma-web-dark.jpg · 1.49% differ, box (320, 112, 1129, 807)
+password-strength-added-beyond-figma-web-light.jpg · 0.13% differ, box (325, 670, 1058, 684)
+password-strength-api-reference-web-dark.jpg · 1.49% differ, box (320, 112, 1129, 807)
+password-strength-api-reference-web-light.jpg · 0.13% differ, box (325, 670, 1058, 684)
+password-strength-built-on-web-dark.jpg · 0.25% differ, box (321, 816, 1101, 887)
+password-strength-built-on-web-light.jpg · 0.07% differ, box (321, 121, 657, 137)
+password-strength-contrast-web-dark.jpg · same
+password-strength-contrast-web-light.jpg · 0.20% differ, box (321, 453, 1091, 688)
+password-strength-do-and-dont-web-dark.jpg · same
+password-strength-do-and-dont-web-light.jpg · same
+password-strength-playground-web-dark.jpg · same
+password-strength-playground-web-light.jpg · same
+password-strength-state-table-web-dark.jpg · same
+password-strength-state-table-web-light.jpg · same
+password-strength-states-web-dark.jpg · same
+password-strength-states-web-light.jpg · same
+password-strength-usage-web-dark.jpg · same
+password-strength-usage-web-light.jpg · same
+text-area-accessibility-web-dark.jpg · 1.46% differ, box (321, 121, 1129, 899)
+text-area-accessibility-web-light.jpg · 1.45% differ, box (321, 121, 1128, 861)
+text-area-added-beyond-figma-web-dark.jpg · 0.15% differ, box (321, 189, 870, 391)
+text-area-added-beyond-figma-web-light.jpg · 5.43% differ, box (290, 7, 1394, 900)
+text-area-api-reference-web-dark.jpg · 0.11% differ, box (321, 673, 742, 725)
+text-area-api-reference-web-light.jpg · 0.06% differ, box (325, 610, 620, 624)
+text-area-built-on-web-dark.jpg · 0.17% differ, box (321, 588, 869, 790)
+text-area-built-on-web-light.jpg · 0.47% differ, box (320, 361, 1081, 506)
+text-area-contrast-web-dark.jpg · 0.61% differ, box (321, 111, 1147, 295)
+text-area-contrast-web-light.jpg · 0.71% differ, box (320, 111, 1147, 294)
+text-area-do-and-dont-web-dark.jpg · 0.67% differ, box (320, 163, 1150, 777)
+text-area-do-and-dont-web-light.jpg · 0.95% differ, box (320, 163, 1152, 777)
+text-area-playground-web-dark.jpg · 1.73% differ, box (321, 651, 961, 892)
+text-area-playground-web-light.jpg · 1.70% differ, box (321, 651, 961, 892)
+text-area-state-table-web-dark.jpg · same
+text-area-state-table-web-light.jpg · same
+text-area-states-web-dark.jpg · same
+text-area-states-web-light.jpg · same
+text-area-usage-web-dark.jpg · 0.67% differ, box (321, 234, 1150, 900)
+text-area-usage-web-light.jpg · 0.87% differ, box (321, 234, 1152, 900)
+text-input-accessibility-web-dark.jpg · same
+text-input-accessibility-web-light.jpg · same
+text-input-added-beyond-figma-web-dark.jpg · same
+text-input-added-beyond-figma-web-light.jpg · same
+text-input-api-reference-web-dark.jpg · same
+text-input-api-reference-web-light.jpg · same
+text-input-built-on-web-dark.jpg · same
+text-input-built-on-web-light.jpg · 7.89% differ, box (290, 7, 1394, 900)
+text-input-contrast-web-dark.jpg · same
+text-input-contrast-web-light.jpg · same
+text-input-do-and-dont-web-dark.jpg · same
+text-input-do-and-dont-web-light.jpg · same
+text-input-later-types-web-dark.jpg · same
+text-input-later-types-web-light.jpg · same
+text-input-playground-web-dark.jpg · same
+text-input-playground-web-light.jpg · same
+text-input-state-table-web-dark.jpg · same
+text-input-state-table-web-light.jpg · same
+text-input-states-web-dark.jpg · same
+text-input-states-web-light.jpg · same
+text-input-types-web-dark.jpg · same
+text-input-types-web-light.jpg · same
+text-input-usage-web-dark.jpg · same
+text-input-usage-web-light.jpg · same

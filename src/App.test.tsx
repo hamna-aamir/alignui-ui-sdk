@@ -8,6 +8,12 @@ import { SocialButton } from '@/components/ui/SocialButton'
 import { ButtonGroup } from '@/components/ui/ButtonGroup'
 import { Avatar } from '@/components/ui/Avatar'
 import { Tag } from '@/components/ui/Tag'
+import { Label } from '@/components/ui/Label'
+import { HintText } from '@/components/ui/HintText'
+import { PasswordStrength } from '@/components/ui/PasswordStrength'
+import { TextInput } from '@/components/ui/TextInput'
+import { CharacterCounter } from '@/components/ui/CharacterCounter'
+import { TextArea } from '@/components/ui/TextArea'
 import { DigitInput } from '@/components/ui/DigitInput'
 import { InlineInput } from '@/components/ui/InlineInput'
 import { Button as UiButton } from '@ui-sdk/react/button'
@@ -56,6 +62,12 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/button-group',
     '/design-system/avatar',
     '/design-system/tag',
+    '/design-system/label',
+    '/design-system/hint-text',
+    '/design-system/password-strength',
+    '/design-system/text-input',
+    '/design-system/character-counter',
+    '/design-system/text-area',
     '/design-system/digit-input',
     '/design-system/inline-input',
     '/design-system/component-page-template',
@@ -334,6 +346,42 @@ test.each(PICTURE_PAGES)('/design-system/$slug opens its page in the shell, live
   expect(code()).toContain(before)
   await act(async () => within(screen.getByRole('group', { name: `${heading} playground controls` })).getByRole('switch', { name: control }).click())
   expect(code()).toContain(after)
+})
+
+// The field pages' snippets import several components (Label, Text Input, Hint Text…), so each is checked to come from
+// @/components/ui/<Name> and resolve to that export, the page's own among them. A select control picks an option.
+const FIELD_PAGES = [
+  { slug: 'label', title: 'Label', name: 'Label', component: Label, live: '.al-label label', control: { switch: 'Disabled' }, before: ['<TextInputField name="email">'], after: ['<TextInputField name="email" disabled>'] },
+  { slug: 'hint-text', title: 'Hint Text', name: 'HintText', component: HintText, live: '.al-hint-text', control: { switch: 'Icon' }, before: ['<HintText icon={<InformationIcon />}>'], after: ['<HintText>'] },
+  { slug: 'password-strength', title: 'Password Strength', name: 'PasswordStrength', component: PasswordStrength, live: '.al-password-strength [role="meter"]', control: { select: 'Strength', option: 'Weak' }, before: ['strength="empty"'], after: ['strength="weak"', "{ label: 'At least 1 uppercase', met: true },"] },
+  { slug: 'text-input', title: 'Text Input', name: 'TextInput', component: TextInput, live: '.al-text-input input', control: { switch: 'Error' }, before: ['<TextInputField name="basic">'], after: ['<TextInputField name="basic" invalid>'] },
+  { slug: 'character-counter', title: 'Character Counter', name: 'CharacterCounter', component: CharacterCounter, live: '.al-character-counter', control: { switch: 'Resize' }, before: ['<TextArea maxLength={200} defaultValue={bio} />'], after: ['<TextArea maxLength={200} resizable={false} defaultValue={bio} />'] },
+  { slug: 'text-area', title: 'Text Area', name: 'TextArea', component: TextArea, live: '.al-text-area textarea', control: { switch: 'Counter' }, before: ['<TextArea maxLength={200}'], after: ['<TextArea counter={false}'] },
+]
+
+test.each(FIELD_PAGES)('/design-system/$slug opens its page in the shell, live, every snippet import from @/components/ui (its own among them), and its Playground code follows its controls', async ({ slug, title: heading, name, component, live, control, before, after }) => {
+  const { container } = openAt(`/design-system/${slug}`)
+  expect(title()).toBe(heading)
+  expect(container.querySelectorAll(`#content ${live}`).length).toBeGreaterThan(0)
+  const imports = [...container.querySelectorAll('#content .dp-code code')].flatMap((c) => [...(c.textContent ?? '').matchAll(/import \{ ([^}]+) \} from '([^']+)'/g)].map((m) => ({ names: m[1].split(',').map((n) => n.trim()), from: m[2] })))
+  expect(imports.length).toBeGreaterThanOrEqual(2)
+  for (const { names, from } of imports) {
+    expect(from).toMatch(/^@\/components\/ui\/[A-Z][A-Za-z]+$/)
+    const module = await import(/* @vite-ignore */ from)
+    for (const n of names) expect(module[n], `${n} from ${from}`).toBeDefined()
+  }
+  const own = imports.find((i) => i.from === `@/components/ui/${name}` && i.names.includes(name))
+  expect(own).toBeTruthy()
+  expect((await import(/* @vite-ignore */ own!.from))[name]).toBe(component)
+  const code = () => within(screen.getByRole('group', { name: `${heading} playground code` })).getByRole('code').textContent
+  for (const b of before) expect(code()).toContain(b)
+  const controls = within(screen.getByRole('group', { name: `${heading} playground controls` }))
+  if ('switch' in control) await act(async () => controls.getByRole('switch', { name: control.switch }).click())
+  else {
+    await act(async () => controls.getByRole('combobox', { name: control.select }).click())
+    await act(async () => within(await screen.findByRole('listbox')).getByRole('option', { name: control.option }).click())
+  }
+  for (const a of after) expect(code()).toContain(a)
 })
 
 test("the Avatar page's live samples are named by the person, with a picture and without; a button Avatar by the button", () => {

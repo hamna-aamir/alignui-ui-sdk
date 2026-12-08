@@ -6,6 +6,12 @@ import { SOCIAL_BUTTON_OUTLINE } from './social-button/social-outline.ts'
 import { BUTTON_GROUP_OUTLINE } from './button-group/group-outline.ts'
 import { AVATAR_OUTLINE } from './avatar/avatar-outline.ts'
 import { TAG_OUTLINE } from './tag/tag-outline.ts'
+import { LABEL_OUTLINE } from './label/label-outline.ts'
+import { HINT_TEXT_OUTLINE } from './hint-text/hint-text-outline.ts'
+import { PASSWORD_STRENGTH_OUTLINE } from './password-strength/password-strength-outline.ts'
+import { TEXT_INPUT_OUTLINE } from './text-input/text-input-outline.ts'
+import { CHARACTER_COUNTER_OUTLINE } from './character-counter/character-counter-outline.ts'
+import { TEXT_AREA_OUTLINE } from './text-area/text-area-outline.ts'
 import { DIGIT_INPUT_OUTLINE } from './digit-input/digit-outline.ts'
 import { INLINE_INPUT_OUTLINE } from './inline-input/inline-outline.ts'
 import { COLOURS_OUTLINE } from './colours/colours-outline.ts'
@@ -77,6 +83,12 @@ export const DOCS_PAGES: DocsPage[] = [
   { slug: 'button-group', label: 'Button Group', group: 'components', written: true, summary: 'Buttons joined in one row, for a few related actions or options, like a toolbar or previous and next.', outline: BUTTON_GROUP_OUTLINE, keywords: ['button group', 'toolbar', 'joined buttons', 'toggle', 'pressed', 'active', 'menu', 'bold', 'italic', 'previous', 'next', 'pagination'] },
   { slug: 'avatar', label: 'Avatar', group: 'components', written: true, summary: 'A person’s picture, initials or a placeholder, in nine sizes, with a status in either corner.', outline: AVATAR_OUTLINE, keywords: ['avatar', 'profile', 'picture', 'photo', 'user', 'person', 'initials', 'memoji', 'illustration', 'status', 'online', 'offline', 'busy', 'away', 'verified', 'company'] },
   { slug: 'tag', label: 'Tag', group: 'components', written: true, summary: 'A short label for a filter, a choice, a person or a place, with an optional picture before it and a dismiss icon after it.', outline: TAG_OUTLINE, keywords: ['tag', 'chip', 'pill', 'label', 'filter', 'token', 'dismiss', 'remove', 'country', 'flag', 'brand', 'company', 'logo', 'avatar'] },
+  { slug: 'label', label: 'Label', group: 'components', written: true, summary: 'The name above a field, with a required mark, a sublabel, an information mark and an action.', outline: LABEL_OUTLINE, keywords: ['label', 'field label', 'form', 'name', 'required', 'optional', 'sublabel', 'asterisk', 'help'] },
+  { slug: 'hint-text', label: 'Hint Text', group: 'components', written: true, summary: 'The line under a field that helps fill it, or says what went wrong.', outline: HINT_TEXT_OUTLINE, keywords: ['hint', 'help text', 'description', 'helper', 'error message', 'validation', 'field', 'form'] },
+  { slug: 'password-strength', label: 'Password Strength', group: 'components', written: true, summary: 'A meter under a password field: how strong it is, and which rules it meets.', outline: PASSWORD_STRENGTH_OUTLINE, keywords: ['password strength', 'password', 'strength', 'meter', 'rules', 'security', 'sign up', 'form'] },
+  { slug: 'text-input', label: 'Text Input', group: 'components', written: true, summary: 'A one-line text field in three sizes, with icons, a part before or after the text, and its label and hint.', outline: TEXT_INPUT_OUTLINE, keywords: ['text input', 'input', 'text field', 'field', 'form', 'email', 'password', 'search', 'website', 'url', 'card', 'emoji', 'placeholder'] },
+  { slug: 'character-counter', label: 'Character Counter', group: 'components', written: true, summary: 'How many characters a field holds against its limit, with the grip that resizes it.', outline: CHARACTER_COUNTER_OUTLINE, keywords: ['character counter', 'counter', 'characters', 'limit', 'max length', 'count', 'resize', 'text area'] },
+  { slug: 'text-area', label: 'Text Area', group: 'components', written: true, summary: 'A text field for more than one line, with the Character Counter in its corner, and its label and hint.', outline: TEXT_AREA_OUTLINE, keywords: ['text area', 'textarea', 'multi-line', 'message', 'comment', 'description', 'note', 'field', 'form'] },
   { slug: 'digit-input', label: 'Digit Input', group: 'components', written: true, summary: 'One box per digit, for a one-time code like a sign-in or verification code.', outline: DIGIT_INPUT_OUTLINE, keywords: ['digit', 'otp', 'one-time code', 'one-time password', 'verification', 'pin', 'code', 'two-factor', '2fa'] },
   { slug: 'inline-input', label: 'Inline Input', group: 'components', written: true, summary: 'A field with no box, edited in place, with Save and Cancel while you edit.', outline: INLINE_INPUT_OUTLINE, keywords: ['inline', 'edit in place', 'editable', 'text field', 'input', 'rename', 'pencil', 'save', 'cancel'] },
   { slug: 'component-page-template', label: 'Component page template', group: 'contributing', written: true, summary: 'The sections every component page has, in order.', outline: TEMPLATE_OUTLINE, keywords: ['template', 'writing'] },

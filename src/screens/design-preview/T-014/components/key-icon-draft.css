@@ -1,0 +1,77 @@
+/*
+ * DRAFT (T-014) of the AlignUI Key Icon, Figma "Key Icons [1.1]" (263:1850), read 2026-12-08. Tokens only.
+ * A circle with the icon in the middle. The colour name (data-color, state-colours.css) gives --_c-base and --_c-lighter.
+ */
+.al-key-icon {
+  --_size: 4rem;
+  --_glyph: 2rem;
+  --_bg: var(--bg-white-0);
+  --_fg: var(--_c-base);
+
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--_bg);
+  color: var(--_fg);
+  vertical-align: middle;
+}
+
+/* Sizes (Figma: Size): the circle and its icon. Small keeps Medium's 20 px icon. */
+.al-key-icon[data-size='56'] {
+  --_size: 3.5rem;
+  --_glyph: 1.75rem;
+}
+
+.al-key-icon[data-size='48'] {
+  --_size: 3rem;
+  --_glyph: 1.5rem;
+}
+
+.al-key-icon[data-size='40'] {
+  --_size: 2.5rem;
+  --_glyph: 1.25rem;
+}
+
+.al-key-icon[data-size='32'] {
+  --_size: 2rem;
+  --_glyph: 1.25rem;
+}
+
+/* Stroke: white with Figma's 1 px inside stroke and the x-small shadow (Figma's plain 0 1 2 #0A0D14 at 3%, the same values). */
+.al-key-icon[data-variant='stroke'] {
+  box-shadow:
+    inset 0 0 0 1px var(--stroke-soft-200),
+    var(--box-shadow-regular-shadow-x-small);
+}
+
+.al-key-icon[data-variant='lighter'] {
+  --_bg: var(--_c-lighter);
+}
+
+/* Gray's icon is icon/sub-600 in both styles. Teal is Figma's state/verified (sky), unlike the Badge's Teal. */
+.al-key-icon[data-color='gray'] {
+  --_fg: var(--icon-sub-600);
+}
+
+/* Doubled class: it must beat state-colours.css's teal whatever the import order. */
+.al-key-icon.al-key-icon[data-color='teal'] {
+  --_c-base: var(--state-verified-base);
+  --_c-lighter: var(--state-verified-lighter);
+}
+
+.al-key-icon-glyph {
+  display: inline-flex;
+  inline-size: var(--_glyph);
+  block-size: var(--_glyph);
+  color: var(--_fg);
+}
+
+.al-key-icon-glyph > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}

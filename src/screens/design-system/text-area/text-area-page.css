@@ -1,0 +1,148 @@
+/* The Text Area docs page's own parts (txa-), on the template's metrics (docs-page.css), as the button pages'. */
+
+/* A field or a picture: Figma's Text Area, 400 px wide, never wider than its stage. */
+.txa-field,
+.txa-picture {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  inline-size: min(100%, calc(var(--s) * 100));
+  min-inline-size: 0;
+}
+
+.txa-page .dp-playground-stage {
+  justify-content: center;
+}
+
+.txa-page .dp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 80)), 1fr));
+}
+
+/* Every state: its name above the whole field, as many across as fit. */
+.txa-pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 80)), 1fr));
+  gap: calc(var(--s) * 8) calc(var(--s) * 6);
+  margin: 0;
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  list-style: none;
+}
+
+.txa-pictures > li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+  min-inline-size: 0;
+}
+
+.txa-pictures .txa-picture {
+  inline-size: 100%;
+}
+
+.txa-page .txa-picture-name {
+  margin: 0;
+  color: var(--text-sub-600);
+  font-weight: var(--font-weight-500);
+}
+
+/* Usage › which part */
+.txa-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.txa-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 28) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.txa-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.txa-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+.txa-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Accessibility notes, Built on, Added beyond Figma */
+.txa-notes,
+.txa-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.txa-notes {
+  margin-block-end: calc(var(--s) * 4);
+}
+
+.txa-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.txa-built p {
+  margin: 0;
+}
+
+.txa-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.txa-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 100)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.txa-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.txa-added > li.txa-added-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.txa-added p {
+  margin: 0;
+}
+
+.txa-added-how {
+  color: var(--text-sub-600);
+}
+
+@media (width < 45em) {
+  .txa-page .dp-guidance,
+  .txa-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .txa-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 2);
+  }
+}

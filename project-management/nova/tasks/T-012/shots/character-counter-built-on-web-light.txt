@@ -1,0 +1,17 @@
+Character Counter · Built on and Accessibility claims, acted on · web · light · 2026-12-08
+Reached: http://localhost:3400/design-system/character-counter?mode=light&neutral=gray&theme=blue, 1440. bridge.js acts through window.__uiAgent (act setValue / setChecked / press /
+toggleVisible) and reads the page after each step. Description text is read as a screen reader computes it
+(aria-hidden parts left out). The bridge's result for each act is quoted.
+
+character-counter · light
+bridge textareas · Bio 62 | Bio 62 | Bio 110 | Bio(disabled) 62
+describes its control · setValue('Hello world'): ok {"step":0,"ref":"c8","changes":[{"component":"textarea","label":"Bio","key":"val → counter "11/20011 of 200 characters", describedby: "11 of 200 characters | Shown on your public profile."
+the limit holds · setValue(230 chars) on maxLength=200: refused: setValue on Bio (c8) takes at most 200 characters, not 230. → value length 11, counter "11/20011 of 200 characters"
+follows its field (disabled) · disabled textarea's counter data-disabled=true; bridge actions on it: none
+error (set from code) · over-long sample: length 110 > maxLength 100, counter data-over, number "110/100110 of 100 characters", status "110 of 100 characters"
+grip hidden · every grip (outside the hidden probes) aria-hidden: true
+
+Real keys and presses (orca click / type / keypress):
+counter · typed 195 → 200 · 200 of 200 characters · data-over false
+counter · typed 9 more at the limit → length 200 · shown 200/200 · data-over false · colour rgb(163, 163, 163)
+counter · paste at the limit (Meta+V) → length 200

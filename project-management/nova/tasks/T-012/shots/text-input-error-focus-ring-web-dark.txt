@@ -1,0 +1,23 @@
+Text Input · Error while typing (D-O1) · web · dark · 2026-12-08
+Reached: http://localhost:3400/design-system/text-input?mode=dark&neutral=gray&theme=blue, 1440. Playground: Error switch on (real click), Type picked in its Select
+(real clicks), then a real click into the text, Tab and Shift+Tab (real keys). document.hasFocus() true throughout.
+Spec: one box at rest none → focused components/buttons/error-focus; Website and Button at rest error-focus
+(bg/white-0 2 px, alpha/red/alpha-10 4 px) → focused `0 0 0 spacing-2 bg/white-0, 0 0 0 spacing-4 state/error/base`;
+Tab to the inner Button gives the box back its rest ring and the Button its own neutral ring.
+
+dark · Basic · at rest · {"type":"playground-basic","hasFocus":true,"active":"BUTTON","focus":false,"invalid":"true","shadow":"rgba(0, 0, 0, 0) 0px 0px 0px 0px","edge":"rgb(233, 53, 68)","btnShadow":null}
+dark · Basic · real click in the text · {"type":"playground-basic","hasFocus":true,"active":"text","focus":true,"invalid":"true","shadow":"rgb(23, 23, 23) 0px 0px 0px 2px, rgba(251, 55, 72, 0.1) 0px 0px 0px 4px","edge":"rgb(233, 53, 68)","btnShadow":null}
+dark · Basic · Tab · {"type":"playground-basic","hasFocus":true,"active":"BUTTON","focus":false,"invalid":"true","shadow":"rgba(0, 0, 0, 0) 0px 0px 0px 0px","edge":"rgb(233, 53, 68)","btnShadow":null}
+dark · Basic · Shift+Tab · {"type":"playground-basic","hasFocus":true,"active":"text","focus":true,"invalid":"true","shadow":"rgb(23, 23, 23) 0px 0px 0px 2px, rgba(251, 55, 72, 0.1) 0px 0px 0px 4px","edge":"rgb(233, 53, 68)","btnShadow":null}
+dark · Website · at rest · {"type":"playground-website","hasFocus":true,"active":"BUTTON","focus":false,"invalid":"true","shadow":"rgb(23, 23, 23) 0px 0px 0px 2px, rgba(251, 55, 72, 0.1) 0px 0px 0px 4px","edge":"rgb(233, 53, 68)","btnShadow":null}
+dark · Website · real click in the text · {"type":"playground-website","hasFocus":true,"active":"text","focus":true,"invalid":"true","shadow":"rgb(23, 23, 23) 0px 0px 0px 2px, rgb(233, 53, 68) 0px 0px 0px 4px","edge":"rgb(233, 53, 68)","btnShadow":null}
+dark · Website · Tab · {"type":"playground-website","hasFocus":true,"active":"BUTTON","focus":false,"invalid":"true","shadow":"rgb(23, 23, 23) 0px 0px 0px 2px, rgba(251, 55, 72, 0.1) 0px 0px 0px 4px","edge":"rgb(233, 53, 68)","btnShadow":null}
+dark · Website · Shift+Tab · {"type":"playground-website","hasFocus":true,"active":"text","focus":true,"invalid":"true","shadow":"rgb(23, 23, 23) 0px 0px 0px 2px, rgb(233, 53, 68) 0px 0px 0px 4px","edge":"rgb(233, 53, 68)","btnShadow":null}
+dark · Button · at rest · {"type":"playground-button","hasFocus":true,"active":"BUTTON","focus":false,"invalid":"true","shadow":"rgb(23, 23, 23) 0px 0px 0px 2px, rgba(251, 55, 72, 0.1) 0px 0px 0px 4px","edge":"rgb(233, 53, 68)","btnShadow":"rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px"}
+dark · Button · real click in the text · {"type":"playground-button","hasFocus":true,"active":"text","focus":true,"invalid":"true","shadow":"rgb(23, 23, 23) 0px 0px 0px 2px, rgb(233, 53, 68) 0px 0px 0px 4px","edge":"rgb(233, 53, 68)","btnShadow":"rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px"}
+dark · Button · Tab · {"type":"playground-button","hasFocus":true,"active":"button","focus":false,"invalid":"true","shadow":"rgb(23, 23, 23) 0px 0px 0px 2px, rgba(251, 55, 72, 0.1) 0px 0px 0px 4px","edge":"rgb(233, 53, 68)","btnShadow":"rgb(255, 255, 255) 0px 0px 0px 1px inset, rgb(23, 23, 23) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16) 0px 0px 0px 4px"}
+dark · Button · Shift+Tab · {"type":"playground-button","hasFocus":true,"active":"text","focus":true,"invalid":"true","shadow":"rgb(23, 23, 23) 0px 0px 0px 2px, rgb(233, 53, 68) 0px 0px 0px 4px","edge":"rgb(233, 53, 68)","btnShadow":"rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px"}
+
+Read: matches the spec in every row. Website and Button: the band turns from rgba(251, 55, 72, 0.1) to the solid
+state/error/base (rgb(233, 53, 68)) only while the text has focus; Tab to the Button
+puts it back and the Button shows the important-focus ring; Shift+Tab brings the solid band back.

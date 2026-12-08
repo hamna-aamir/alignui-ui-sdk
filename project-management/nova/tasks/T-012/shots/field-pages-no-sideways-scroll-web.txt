@@ -1,0 +1,56 @@
+Six field pages · no-sideways-scroll (Standing rule) · web · 2026-12-08
+Each row: the real page in an iframe of the given width in Orca's browser, a classic 15 px scrollbar forced on,
+?text=100/125/150/200, light and dark (240 loads, 0 errors). Checked: document scrollWidth = clientWidth, and no
+element of #content ends past the screen outside a scroller. 721 is the width just above the 45em break.
+
+label               320 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+label               360 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+label               390 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+label               721 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+label              1440 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: none
+hint-text           320 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+hint-text           360 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+hint-text           390 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+hint-text           721 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+hint-text          1440 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+password-strength   320 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+password-strength   360 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+password-strength   390 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+password-strength   721 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+password-strength  1440 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+text-input          320 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE, dp-stage
+text-input          360 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE, dp-stage
+text-input          390 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+text-input          721 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+text-input         1440 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+character-counter   320 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+character-counter   360 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+character-counter   390 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+character-counter   721 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+character-counter  1440 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: none
+text-area           320 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+text-area           360 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+text-area           390 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+text-area           721 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+text-area          1440 · 100/125/150/200% × light/dark · scrollWidth − clientWidth max 0 · past their container: none · scroll inside themselves: PRE
+
+Phone fixes from the hand-off, confirmed:
+Label at 320 @200% light: no overlap, none past its row · sublabel on its own row in 9, broken inside in 0
+Label at 320 @200% dark: no overlap, none past its row · sublabel on its own row in 9, broken inside in 0
+Password Strength meters at 320 @200% light: in (all inside the screen)
+Password Strength meters at 320 @200% dark: in (all inside the screen)
+Password Strength meters at 360 @150% light: in (all inside the screen)
+Password Strength meters at 360 @150% dark: in (all inside the screen)
+Text Input part samples' typed-text width at 320 @200% light: card 71, website 71, search 71, password 71 px
+Text Input part samples' typed-text width at 320 @200% dark: card 71, website 71, search 71, password 71 px
+Character Counter state table at 320 @200% light: block thead none pics right max 224 (screen 305)
+Character Counter state table at 320 @200% dark: block thead none pics right max 224 (screen 305)
+Label note: at 320 from 125% the sublabel "(Optional)" moves whole onto its own row under the name and mark (the label
+text wraps as a flex row); it never overlaps the information mark or spills past the row, and is never broken inside
+(spec said it would break as "(Optiona/l)" there: on the real page the whole word fits its own row, so no break).
+Text Input: the stages that scroll inside themselves (dp-stage) are the part samples at 320 and 360 @200%, as the
+hand-off's phone fix says; PRE is the code blocks.
+
+CSS (the six components, field-docs and the six page CSS files): 0 px media or container queries; queries used:
+@media (width < 45em) ×9, @container (width < 40rem) ×2, (hover: hover) ×2, (forced-colors: active) ×3.
+overflow-wrap: anywhere on the Label text, the Text Area control and the contrast tables' token names.
