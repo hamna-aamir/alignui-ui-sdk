@@ -1,0 +1,11 @@
+BUILD · T-011 · job 2/3 · 2026-12-08 · real routes /design-system/avatar and /design-system/tag in Orca's browser (async iframe walk, classic 15 px scrollbar forced)
+Widths 1440, 1281, 1025, 721 (just above the 45em break), 390, 360, 320 × text 100/125/150/200% × light (Gray Blue) and dark: 112 rows, every row innerWidth = asked width.
+Page: scrollWidth - clientWidth = 0 in 112/112 rows; elements past the page edge outside a scroller: none.
+Avatar tables (.avp-matrix fill-table, status-table): inner overflow 0 in 56/56 rows, 125% included (D-O1 holds on the real page).
+Tag tables (.tgp-matrix): 0 everywhere except 320 @200% light and dark: 6 px, the by-design case in spec.md (James Brown + dismiss, 247 in 241).
+Inner scrollers left: code blocks (PRE, scroll by design) on both pages; Tag's "don't" stage ("Everything the design team worked on") at 390 from 150%, 360 and 320 from 125%: the by-design stage that scrolls inside itself.
+Clipped on purpose: the copy TEXTAREA, the hidden contrast probes (.avp-probes, .tgp-probes: clip-path inset(50%), aria-hidden), the LinkButton spinner box.
+CSS: no px media or container queries in avatar.css, tag.css, avatar-page.css, tag-page.css (grep).
+Keyboard reach (focus each stop, check it is on screen and not under the pinned header): Avatar 13 stops at 1440, 14 at 390; Tag 23 at 1440, 24 at 390 with 12 Remove buttons; misses 0. :focus-visible not read live (Orca window focus, lesson T-009).
+Hash jump: #fill-table by the On this page link lands at top 81 = scroll margin (1440). At Orca's default 979 px width it lands at 126, the same as the Button page's #states: the shell's offset with the On this page bar, not a T-011 fault.
+Script: project-management/nova/spikes/T-011/build2/walk.js, run.sh, walk-out.json.

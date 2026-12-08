@@ -1,0 +1,15 @@
+Check · T-011 · design QA FULL · keyboard, focus recovery, bridge, 2026-12-08, 1440 light Gray Blue
+
+Tag page: 28 tab stops in main; Remove buttons named "Remove <text>", 2 disabled (Remove Design, disabled) not in tab order and with no bridge action
+Focus recovery in "Removing tags" (focus the Remove button, click): Research → Remove Marketing · Sales → Remove Marketing · Marketing → Remove Design · Design → tgp-field (the Filters box); box then reads "No filters. Focus is on this box, the field the tags belonged to."
+Bridge: Remove buttons join as button "Remove <text>" with press; act { steps: [{ ref: c23 (Remove Research), action: press }] } → ok, "Pressed \"Remove Research\".", gone c23; tags left: Design, Marketing, Sales
+
+Avatar page: 13 tab stops in main; two button Avatars "Emma Wright’s profile"; img alt = the person's name (James Brown, Emma Wright)
+Bridge snapshot, component "avatar":
+  c8 label "James Brown" (Playground, photo)
+  c17, c18 label "Emma Wright" (States › Picture)
+  c19 no label (States › No picture, person icon, no name: expected)
+  c20 NO LABEL (States › No picture, AvatarDraft name="Emma Wright", no src: initials EW)   ← D-O2
+  c21 label "Emma Wright" (States › Picture fails)
+  c22 label "Emma Wright’s profile", action press (Focus, as a button)
+  c24, c25, c26 NO LABEL (Do and don't, name="Sophia Williams" / "Arthur Taylor" / "Laura Perez", no src)   ← D-O2

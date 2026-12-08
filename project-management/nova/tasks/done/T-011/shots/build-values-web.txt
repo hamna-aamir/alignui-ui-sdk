@@ -1,0 +1,9 @@
+BUILD · T-011 · job 2/3 · 2026-12-08 · computed values on the real pages at 1440, each against the token spec.md names (read through a probe with color: var(--token))
+Tag, all 96 variant-table pictures (6 types × with/without dismiss × Default/Hover/Active/Disabled × Stroke/Gray): background, edge (inset box-shadow colour; "no edge" reads transparent), label colour, Remove colour.
+  light Gray Blue: 96 tags, 0 mismatches · dark Gray Blue: 96, 0 · dark Slate Purple: 96, 0.
+  Every tag: height 24 px, radius 6 px, label 12/16 px weight 500.
+  Figma's two hover quirks read as kept: Gray + Hover Remove = icon-soft-400; Stroke + Hover Remove = icon-sub-600.
+Avatar, every .al-avatar[data-size] on the page (214 light, 208 dark; tables, states, samples): box = Size (80…20 px), background = colour/200 (gray: neutral-gray-200 = rgb(235,235,235) #EBEBEB light), initials colour = colour/950 (gray: static-static-black), initials size 24/24/24/18/18/16/14/12/12 px, nowrap.
+  light Gray Blue: 0 mismatches · dark Gray Blue: 0 · dark Slate Purple: 0.
+Hand-off picture compared by eye: avatar-fill-table-web-light.jpg against the live table at 1440: same fills, sizes, initials (JB from 40, J from 32) and icon; no difference beyond scroll position.
+Scripts: spikes/T-011/build2/tagvals.js, avvals.js.

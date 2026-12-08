@@ -1,3 +1,12 @@
+## 2026-12-08
+
+- Open /design-system/avatar and /design-system/tag, in light and dark.
+- On each, change the Playground's controls: the preview and its code follow; copy the code.
+- In Avatar, turn on Picture fails to load: initials or an icon show instead.
+- In Tag, remove tags under Removing tags: focus moves to the next tag, and to the Filters box after the last.
+- Open a Playground list and press browser Back: the list closes.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways (some wide samples scroll inside their own box).
+
 ## 2026-12-07
 
 - Open /design-system/compact-button, /link-button, /fancy-button, /social-button and /button-group, in light and dark.

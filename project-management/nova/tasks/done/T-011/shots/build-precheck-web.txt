@@ -1,0 +1,9 @@
+BUILD · T-011 · job 3/3 · 2026-12-08 · whole-task pre-check, real routes in Orca's browser at 1440 light Gray Blue (own tab, closed after)
+Used twice, no reload: /design-system/tag → shell link Avatar → bridge snapshot 17 avatars, 13 named, same labels as job 2 (James Brown | Emma Wright ×4 | Emma Wright’s profile ×2 | Sophia Williams | Arthur Taylor | Laura Perez | Wei Chen, Online | Wei Chen, Verified, Busy | Natalia Nowak, Verified, Away; 4 nameless by design).
+Avatar as a button: bridge act press "Emma Wright’s profile" (c22) → ok, "Pressed".
+Back from a layer: Playground Person select opened by a real click (aria-expanded true, 12 options) → history.back() → select closed (false) and the page before (/design-system/tag) showing: the shell's rule, a layer closes with the page it was over (route.ts useOnBack).
+Tag, visit 1 (reached by Back): bridge press "Remove Research" → tags Design, Marketing, Sales; line "Last removal reported: "Research", reason remove-press, source agent."; focus not moved (it wasn't on the button).
+Tag, visit 2 (shell link Avatar → Tag, no reload): 4 tags back, line reset to its intro; the same press → the same result. Nothing kept from visit 1.
+Hostile input: a blank name ("   ", as a form can send) gave the root role img with aria-label "   " → fixed in Avatar.tsx labelOf (name trimmed), new test "a blank name … no label, the person icon": red with the trim undone, green with it. Markup in a name or tag text: React text, shown as typed. Very long tag text: one line, the stage scrolls inside (by design, spec). Emoji initials: split by code point ([...w][0]).
+Diff read: no Draft name or design-preview/T-011 import left in src; no shortcut: in T-011 files; plain values only the spec's (status shadow, 0.72/0.9 icon, 0.48 disabled picture) and 1/2 px hairlines and outlines as the shipped pages (colours-page, compact-page).
+Scripts: spikes/T-011/build3/step.sh, avsnap.js (+ build2/tagstate.js).

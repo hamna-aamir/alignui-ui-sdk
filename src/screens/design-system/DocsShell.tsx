@@ -16,6 +16,8 @@ import { FancyButtonPage } from './fancy-button/FancyButtonPage.tsx'
 import { SocialButtonPage } from './social-button/SocialButtonPage.tsx'
 import { ButtonGroupPage } from './button-group/ButtonGroupPage.tsx'
 import { LinkButtonPage } from './link-button/LinkButtonPage.tsx'
+import { AvatarPage } from './avatar/AvatarPage.tsx'
+import { TagPage } from './tag/TagPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
 import './docs-shell.css'
 import './docs-page.css'
@@ -36,6 +38,8 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   'fancy-button': FancyButtonPage,
   'social-button': SocialButtonPage,
   'button-group': ButtonGroupPage,
+  avatar: AvatarPage,
+  tag: TagPage,
   'component-page-template': TemplatePage,
 }
 

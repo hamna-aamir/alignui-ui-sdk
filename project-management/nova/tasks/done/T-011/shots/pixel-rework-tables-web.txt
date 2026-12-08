@@ -1,0 +1,60 @@
+Pixel · T-011 rework · D-O1 · 2026-12-08 · Orca tab, same-origin iframe of each width, classic 15 px scrollbar injected (html overflow-y: scroll), light Gray Blue and dark Slate Purple
+Break: avatar-page.css @container (width < 48.75rem). The fill table's own width measured at 1440 per text size (min = max-content): 100% 776 px = 48.50rem · 110% 48.41 · 125% 48.30 · 150% 48.16 · 175% 48.03 · 200% 48.02rem; the status table 45.9-46.2rem. The 40rem break left 125% overflowing; 52rem would have stacked 1440 @100 with an overlay scrollbar (content 782 px), so 48.75rem.
+box = the frame's clientWidth, table = its width after the break, over = scrollWidth - clientWidth
+avatar 1440 @100 light: page scrollWidth 1425 clientWidth 1425 · fill-table: box 815 table 767 over 0 stacked · status-table: box 815 table 767 over 0 stacked · inner scrollers none
+avatar 1440 @100 dark: page scrollWidth 1425 clientWidth 1425 · fill-table: box 815 table 767 over 0 stacked · status-table: box 815 table 767 over 0 stacked · inner scrollers none
+avatar 1440 @125 light: page scrollWidth 1425 clientWidth 1425 · fill-table: box 983 table 923 over 0 stacked · status-table: box 983 table 923 over 0 stacked · inner scrollers none
+avatar 1440 @125 dark: page scrollWidth 1425 clientWidth 1425 · fill-table: box 983 table 923 over 0 stacked · status-table: box 983 table 923 over 0 stacked · inner scrollers none
+avatar 1440 @150 light: page scrollWidth 1425 clientWidth 1425 · fill-table: box 1375 table 1303 over 0 table · status-table: box 1375 table 1303 over 0 table · inner scrollers none
+avatar 1440 @150 dark: page scrollWidth 1425 clientWidth 1425 · fill-table: box 1375 table 1303 over 0 table · status-table: box 1375 table 1303 over 0 table · inner scrollers none
+avatar 1440 @200 light: page scrollWidth 1425 clientWidth 1425 · fill-table: box 1359 table 1263 over 0 stacked · status-table: box 1359 table 1263 over 0 stacked · inner scrollers none
+avatar 1440 @200 dark: page scrollWidth 1425 clientWidth 1425 · fill-table: box 1359 table 1263 over 0 stacked · status-table: box 1359 table 1263 over 0 stacked · inner scrollers none
+avatar 1281 @100 light: page scrollWidth 1266 clientWidth 1266 · fill-table: box 656 table 608 over 0 stacked · status-table: box 656 table 608 over 0 stacked · inner scrollers none
+avatar 1281 @100 dark: page scrollWidth 1266 clientWidth 1266 · fill-table: box 656 table 608 over 0 stacked · status-table: box 656 table 608 over 0 stacked · inner scrollers none
+avatar 1281 @125 light: page scrollWidth 1266 clientWidth 1266 · fill-table: box 824 table 764 over 0 stacked · status-table: box 824 table 764 over 0 stacked · inner scrollers none
+avatar 1281 @125 dark: page scrollWidth 1266 clientWidth 1266 · fill-table: box 824 table 764 over 0 stacked · status-table: box 824 table 764 over 0 stacked · inner scrollers none
+avatar 1281 @150 light: page scrollWidth 1266 clientWidth 1266 · fill-table: box 1216 table 1144 over 0 stacked · status-table: box 1216 table 1144 over 0 stacked · inner scrollers none
+avatar 1281 @150 dark: page scrollWidth 1266 clientWidth 1266 · fill-table: box 1216 table 1144 over 0 stacked · status-table: box 1216 table 1144 over 0 stacked · inner scrollers none
+avatar 1281 @200 light: page scrollWidth 1266 clientWidth 1266 · fill-table: box 1200 table 1136 over 0 stacked · status-table: box 1200 table 1136 over 0 stacked · inner scrollers none
+avatar 1281 @200 dark: page scrollWidth 1266 clientWidth 1266 · fill-table: box 1200 table 1136 over 0 stacked · status-table: box 1200 table 1136 over 0 stacked · inner scrollers none
+avatar 1025 @100 light: page scrollWidth 1010 clientWidth 1010 · fill-table: box 656 table 608 over 0 stacked · status-table: box 656 table 608 over 0 stacked · inner scrollers none
+avatar 1025 @100 dark: page scrollWidth 1010 clientWidth 1010 · fill-table: box 656 table 608 over 0 stacked · status-table: box 656 table 608 over 0 stacked · inner scrollers none
+avatar 1025 @125 light: page scrollWidth 1010 clientWidth 1010 · fill-table: box 968 table 908 over 0 stacked · status-table: box 968 table 908 over 0 stacked · inner scrollers none
+avatar 1025 @125 dark: page scrollWidth 1010 clientWidth 1010 · fill-table: box 968 table 908 over 0 stacked · status-table: box 968 table 908 over 0 stacked · inner scrollers none
+avatar 1025 @150 light: page scrollWidth 1010 clientWidth 1010 · fill-table: box 960 table 912 over 0 stacked · status-table: box 960 table 912 over 0 stacked · inner scrollers none
+avatar 1025 @150 dark: page scrollWidth 1010 clientWidth 1010 · fill-table: box 960 table 912 over 0 stacked · status-table: box 960 table 912 over 0 stacked · inner scrollers none
+avatar 1025 @200 light: page scrollWidth 1010 clientWidth 1010 · fill-table: box 944 table 880 over 0 stacked · status-table: box 944 table 880 over 0 stacked · inner scrollers none
+avatar 1025 @200 dark: page scrollWidth 1010 clientWidth 1010 · fill-table: box 944 table 880 over 0 stacked · status-table: box 944 table 880 over 0 stacked · inner scrollers none
+avatar 721 @100 light: page scrollWidth 706 clientWidth 706 · fill-table: box 672 table 624 over 0 stacked · status-table: box 672 table 624 over 0 stacked · inner scrollers none
+avatar 721 @100 dark: page scrollWidth 706 clientWidth 706 · fill-table: box 672 table 624 over 0 stacked · status-table: box 672 table 624 over 0 stacked · inner scrollers none
+avatar 721 @125 light: page scrollWidth 706 clientWidth 706 · fill-table: box 664 table 624 over 0 stacked · status-table: box 664 table 624 over 0 stacked · inner scrollers none
+avatar 721 @125 dark: page scrollWidth 706 clientWidth 706 · fill-table: box 664 table 624 over 0 stacked · status-table: box 664 table 624 over 0 stacked · inner scrollers none
+avatar 721 @150 light: page scrollWidth 706 clientWidth 706 · fill-table: box 656 table 608 over 0 stacked · status-table: box 656 table 608 over 0 stacked · inner scrollers none
+avatar 721 @150 dark: page scrollWidth 706 clientWidth 706 · fill-table: box 656 table 608 over 0 stacked · status-table: box 656 table 608 over 0 stacked · inner scrollers none
+avatar 721 @200 light: page scrollWidth 706 clientWidth 706 · fill-table: box 640 table 576 over 0 stacked · status-table: box 640 table 576 over 0 stacked · inner scrollers content>:101, playground>:101
+avatar 721 @200 dark: page scrollWidth 706 clientWidth 706 · fill-table: box 640 table 576 over 0 stacked · status-table: box 640 table 576 over 0 stacked · inner scrollers content>:101, playground>:101
+avatar 390 @100 light: page scrollWidth 375 clientWidth 375 · fill-table: box 341 table 309 over 0 stacked · status-table: box 341 table 309 over 0 stacked · inner scrollers content>:29, playground>:29
+avatar 390 @100 dark: page scrollWidth 375 clientWidth 375 · fill-table: box 341 table 309 over 0 stacked · status-table: box 341 table 309 over 0 stacked · inner scrollers content>:29, playground>:29
+avatar 390 @125 light: page scrollWidth 375 clientWidth 375 · fill-table: box 335 table 335 over 0 stacked · status-table: box 335 table 335 over 0 stacked · inner scrollers content>:130, playground>:130
+avatar 390 @125 dark: page scrollWidth 375 clientWidth 375 · fill-table: box 335 table 335 over 0 stacked · status-table: box 335 table 335 over 0 stacked · inner scrollers content>:130, playground>:130
+avatar 390 @150 light: page scrollWidth 375 clientWidth 375 · fill-table: box 327 table 327 over 0 stacked · status-table: box 327 table 327 over 0 stacked · inner scrollers content>:231, playground>:231
+avatar 390 @150 dark: page scrollWidth 375 clientWidth 375 · fill-table: box 327 table 327 over 0 stacked · status-table: box 327 table 327 over 0 stacked · inner scrollers content>:231, playground>:231
+avatar 390 @200 light: page scrollWidth 375 clientWidth 375 · fill-table: box 311 table 311 over 0 stacked · status-table: box 311 table 311 over 0 stacked · inner scrollers content>:432, playground>:432
+avatar 390 @200 dark: page scrollWidth 375 clientWidth 375 · fill-table: box 311 table 311 over 0 stacked · status-table: box 311 table 311 over 0 stacked · inner scrollers content>:432, playground>:432
+avatar 360 @100 light: page scrollWidth 345 clientWidth 345 · fill-table: box 311 table 279 over 0 stacked · status-table: box 311 table 279 over 0 stacked · inner scrollers content>:59, playground>:59
+avatar 360 @100 dark: page scrollWidth 345 clientWidth 345 · fill-table: box 311 table 279 over 0 stacked · status-table: box 311 table 279 over 0 stacked · inner scrollers content>:59, playground>:59
+avatar 360 @125 light: page scrollWidth 345 clientWidth 345 · fill-table: box 305 table 305 over 0 stacked · status-table: box 305 table 305 over 0 stacked · inner scrollers content>:160, playground>:160
+avatar 360 @125 dark: page scrollWidth 345 clientWidth 345 · fill-table: box 305 table 305 over 0 stacked · status-table: box 305 table 305 over 0 stacked · inner scrollers content>:160, playground>:160
+avatar 360 @150 light: page scrollWidth 345 clientWidth 345 · fill-table: box 297 table 297 over 0 stacked · status-table: box 297 table 297 over 0 stacked · inner scrollers content>:261, playground>:261
+avatar 360 @150 dark: page scrollWidth 345 clientWidth 345 · fill-table: box 297 table 297 over 0 stacked · status-table: box 297 table 297 over 0 stacked · inner scrollers content>:261, playground>:261
+avatar 360 @200 light: page scrollWidth 345 clientWidth 345 · fill-table: box 281 table 281 over 0 stacked · status-table: box 281 table 281 over 0 stacked · inner scrollers content>:462, playground>:462
+avatar 360 @200 dark: page scrollWidth 345 clientWidth 345 · fill-table: box 281 table 281 over 0 stacked · status-table: box 281 table 281 over 0 stacked · inner scrollers content>:462, playground>:462
+avatar 320 @100 light: page scrollWidth 305 clientWidth 305 · fill-table: box 271 table 239 over 0 stacked · status-table: box 271 table 239 over 0 stacked · inner scrollers content>:99, playground>:99
+avatar 320 @100 dark: page scrollWidth 305 clientWidth 305 · fill-table: box 271 table 239 over 0 stacked · status-table: box 271 table 239 over 0 stacked · inner scrollers content>:99, playground>:99
+avatar 320 @125 light: page scrollWidth 305 clientWidth 305 · fill-table: box 265 table 265 over 0 stacked · status-table: box 265 table 265 over 0 stacked · inner scrollers content>:200, playground>:200
+avatar 320 @125 dark: page scrollWidth 305 clientWidth 305 · fill-table: box 265 table 265 over 0 stacked · status-table: box 265 table 265 over 0 stacked · inner scrollers content>:200, playground>:200
+avatar 320 @150 light: page scrollWidth 305 clientWidth 305 · fill-table: box 257 table 257 over 0 stacked · status-table: box 257 table 257 over 0 stacked · inner scrollers content>:301, playground>:301
+avatar 320 @150 dark: page scrollWidth 305 clientWidth 305 · fill-table: box 257 table 257 over 0 stacked · status-table: box 257 table 257 over 0 stacked · inner scrollers content>:301, playground>:301
+avatar 320 @200 light: page scrollWidth 305 clientWidth 305 · fill-table: box 241 table 241 over 0 stacked · status-table: box 241 table 241 over 0 stacked · inner scrollers content>:502, playground>:502
+avatar 320 @200 dark: page scrollWidth 305 clientWidth 305 · fill-table: box 241 table 241 over 0 stacked · status-table: box 241 table 241 over 0 stacked · inner scrollers content>:502, playground>:502
+Inner scrollers left: content>/playground> are the import code blocks (pre), scrolling inside by design as before, Check's report.

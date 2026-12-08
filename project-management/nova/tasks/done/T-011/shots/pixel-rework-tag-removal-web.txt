@@ -1,0 +1,13 @@
+Pixel · T-011 rework · D-O3 · 2026-12-08 · 1440 light Gray Blue · Tag › Removing tags; the sample's line shows what onRemove(text, details) received
+agent:
+{"change":"Last removal reported: \"Research\", reason remove-press, source agent.","tags":["Design","Marketing","Sales"],"focus":"Remove Marketing"}
+keyboard (focus Remove Marketing, Enter):
+{"change":"Last removal reported: \"Marketing\", reason remove-press, source keyboard.","tags":["Design","Sales"],"focus":"Remove Sales"}
+keyboard (Space on Remove Sales):
+{"change":"Last removal reported: \"Sales\", reason remove-press, source keyboard.","tags":["Design"],"focus":"Remove Design"}
+mouse (orca click on Remove Design):
+{"change":"Last removal reported: \"Design\", reason remove-press, source virtual.","tags":[],"focus":"tgp-field"}
+mouse (orca mouse click by coordinates, after "Put them all back": Sales, then Marketing; both reported source virtual):
+Last removal reported: "Marketing", reason remove-press, source virtual.
+Orca's pointer click: pointerdown isTrusted, pointerType mouse, 1×1 px, pressure 0, detail 0; click detail 1. Core's sourceOf counts a pointer with pressure 0 at 1×1 as synthetic, so it reports "virtual"; a real mouse press (pressure 0.5) reports "mouse". Not a Tag fault: the source is core's, from the event.
+Focus recovery unchanged: Research (agent) → Remove Marketing · Marketing (Enter) → Remove Sales · Sales (Space) → Remove Design · Design (click) → the Filters box.

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-07T13:36:26.019Z",
+  "generatedAt": "2026-12-08T07:58:42.227Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -882,14 +882,14 @@
       "title": "AlignUI Avatar and Tag",
       "type": "feature",
       "lane": "FULL",
-      "status": "DESIGN QA",
-      "column": "in-progress",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-07",
-      "updated": "2026-12-07",
-      "note": "Avatar and Tag designed; being reviewed",
+      "updated": "2026-12-08",
+      "note": "Avatar and Tag are live in the docs",
       "summary": "Requirements 3 and 4 of R-003, the shared pieces before group 2 (component list nos. 7 and 8, project-management/requirements/modules/components/component-list.md): Avatar and Tag, built before the text inputs because Tag Input is made of Tags and a Tag can show an Avatar. Figma: the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK).",
       "brief": "Requirements 3 and 4 of R-003, the shared pieces before group 2 (component list nos. 7 and 8, project-management/requirements/modules/components/component-list.md): Avatar and Tag, built before the text inputs because Tag Input is made of Tags and a Tag can show an Avatar. Figma: the AlignUI file (https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK).\n\n- **Avatar** (no. 7) builds on UI SDK's Avatar. Figma: page 210:4129, avatar 245:18786, bottom status 245:18721, top status 245:18697. Sizes 80, 72, 64, 56, 48, 40, 32, 24, 20. Fills: image, solid background, memoji, illustration, initials, icon. Bottom status: Online, Offline, Busy, Away, Company. Top status: Verified, Pin, Favorite, Add, Remove, Notification. States: an image that is loading or fails falls back as UI SDK's Avatar does.\n- **Tag** (no. 8) is built from UI SDK core; its dismiss icon is a Button named \"Remove\" plus the tag's text. Figma: page 417:12348, set 431:16147 (96 variants). Types: Basic, Left Icon, Avatar, Country, Brand, Company. Styles: Stroke, Gray. States: default, hover, active, disabled. Option: dismiss icon. Focus recovery: when the removed tag's button had focus, focus moves to the next tag, or to the field when none is left.\n\nFor the team and anyone building AlignUI screens. Each gets its page in the /design-system docs from the component page template (as Button and the T-009 buttons): Playground, every variant, size and state live, light and dark, built on, added beyond Figma, contrast pairs below AA flagged (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly. Page CSS prefixes must be unique (T-009's prefix clash; a test guards it).",
       "acceptance": [
@@ -914,8 +914,25 @@
           "done": false
         }
       ],
-      "whereToSee": [],
-      "approvals": [],
+      "whereToSee": [
+        {
+          "label": "Avatar",
+          "url": "http://localhost:3400/design-system/avatar"
+        },
+        {
+          "label": "Tag",
+          "url": "http://localhost:3400/design-system/tag"
+        }
+      ],
+      "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-08",
+          "name": "Hamna Amir",
+          "notes": "Approve, done",
+          "route": "done"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-07",
@@ -923,7 +940,7 @@
           "text": "Hamna Amir approved T-011's design ahead of it: \"t-011 apporved\""
         }
       ],
-      "file": "project-management/nova/tasks/T-011.md",
+      "file": "project-management/nova/tasks/done/T-011.md",
       "shots": [],
       "prdTitle": "AlignUI components built on UI SDK",
       "moves": [
@@ -934,9 +951,17 @@
         {
           "date": "2026-12-07",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-08",
+          "to": "in-review"
+        },
+        {
+          "date": "2026-12-08",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-08"
     },
     {
       "id": "T-012",
@@ -949,8 +974,8 @@
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-07",
-      "updated": "2026-12-07",
-      "note": "Label, Hint Text and Text Input designed at desktop; Password Strength, Character Counter, Text Area next",
+      "updated": "2026-12-08",
+      "note": "All six text field pieces designed at desktop; phone sizes next",
       "summary": "Group 2 of R-003, the text field pieces (component list nos. 9 to 14 except Tag Input): Label (on UI SDK Label inside Field), Hint Text (Field's description and error), Password Strength (on Meter), Text Input (on Input inside Field; Password type on Password Input; Date type opens Date Picker), Character Counter (Field's character count) and Text Area (on Textarea inside Field). Text Input's later needs (Compact Select for Input, no. 34; Inline Select, no. 35) are not in this card: leave a place for them only if Figma's variants need it, and say so. Tag Input (no. 15) waits for T-011's Tag.",
       "brief": "Group 2 of R-003, the text field pieces (component list nos. 9 to 14 except Tag Input): Label (on UI SDK Label inside Field), Hint Text (Field's description and error), Password Strength (on Meter), Text Input (on Input inside Field; Password type on Password Input; Date type opens Date Picker), Character Counter (Field's character count) and Text Area (on Textarea inside Field). Text Input's later needs (Compact Select for Input, no. 34; Inline Select, no. 35) are not in this card: leave a place for them only if Figma's variants need it, and say so. Tag Input (no. 15) waits for T-011's Tag.\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [
@@ -1004,8 +1029,8 @@
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-07",
-      "updated": "2026-12-07",
-      "note": "Digit Input and Inline Input designed at desktop; phone sizes next",
+      "updated": "2026-12-08",
+      "note": "Digit Input and Inline Input: one last fix before approval",
       "summary": "Group 2 of R-003, the two inputs that need no Label or Hint Text (component list nos. 17 and 18): Digit Input (on UI SDK OTP Input) and Inline Input (on Input; needs Compact Button, no. 2, built in T-009).",
       "brief": "Group 2 of R-003, the two inputs that need no Label or Hint Text (component list nos. 17 and 18): Digit Input (on UI SDK OTP Input) and Inline Input (on Input; needs Compact Button, no. 2, built in T-009).\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [

@@ -6,6 +6,8 @@ import { FancyButton } from '@/components/ui/FancyButton'
 import { LinkButton } from '@/components/ui/LinkButton'
 import { SocialButton } from '@/components/ui/SocialButton'
 import { ButtonGroup } from '@/components/ui/ButtonGroup'
+import { Avatar } from '@/components/ui/Avatar'
+import { Tag } from '@/components/ui/Tag'
 import { Button as UiButton } from '@ui-sdk/react/button'
 import App from './App'
 import type { DocsPage } from './screens/design-system/docs-pages.ts'
@@ -50,6 +52,8 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/fancy-button',
     '/design-system/social-button',
     '/design-system/button-group',
+    '/design-system/avatar',
+    '/design-system/tag',
     '/design-system/component-page-template',
   ])
   expect(rail.querySelector('[aria-current="page"]')?.textContent).toBe('Overview')
@@ -305,4 +309,74 @@ test("Back with the Button Group page's font menu open closes it with the page",
   expect(location.hash).toBe('')
   expect(screen.queryByRole('menu')).toBeNull()
   expect(trigger.getAttribute('aria-expanded')).toBe('false')
+})
+
+const PICTURE_PAGES = [
+  { slug: 'avatar', title: 'Avatar', name: 'Avatar', component: Avatar, live: '.al-avatar[role="img"]', control: 'Picture fails to load', before: '<Avatar name="James Brown" src={photoUrl} />', after: '<Avatar name="James Brown" src={missingPicture} />' },
+  { slug: 'tag', title: 'Tag', name: 'Tag', component: Tag, live: 'button.al-tag-remove', control: 'Dismiss icon', before: '<Tag>Design</Tag>', after: '<Tag onRemove={(text) => remove(text)}>Design</Tag>' },
+]
+
+test.each(PICTURE_PAGES)('/design-system/$slug opens its page in the shell, live, its code from @/components/ui/$name, and its Playground code follows its controls', async ({ slug, title: name, component, live, control, before, after }) => {
+  const { container } = openAt(`/design-system/${slug}`)
+  expect(title()).toBe(name)
+  expect(container.querySelectorAll(`#content ${live}`).length).toBeGreaterThan(0)
+  const from = [...container.querySelectorAll('#content .dp-code code')].flatMap((c) => [...(c.textContent ?? '').matchAll(/from '([^']+)'/g)].map((m) => m[1]))
+  expect(from.length).toBeGreaterThanOrEqual(2)
+  expect(new Set(from)).toEqual(new Set([`@/components/ui/${name}`]))
+  expect((await import(/* @vite-ignore */ from[0]))[name]).toBe(component)
+  const code = () => within(screen.getByRole('group', { name: `${name} playground code` })).getByRole('code').textContent
+  expect(code()).toContain(before)
+  await act(async () => within(screen.getByRole('group', { name: `${name} playground controls` })).getByRole('switch', { name: control }).click())
+  expect(code()).toContain(after)
+})
+
+test("the Avatar page's live samples are named by the person, with a picture and without; a button Avatar by the button", () => {
+  openAt('/design-system/avatar')
+  const states = within(document.getElementById('states')!)
+  expect(states.getAllByRole('img', { name: 'Emma Wright' }).length).toBeGreaterThanOrEqual(3)
+  expect(states.getByRole('button', { name: 'Emma Wright’s profile' }).classList.contains('al-avatar')).toBe(true)
+})
+
+const nextFrame = () => act(async () => new Promise((r) => setTimeout(r, 20)))
+
+test('the Tag Playground writes typed text with braces and < as a JS string, so it copies as typed', () => {
+  openAt('/design-system/tag')
+  const input = within(screen.getByRole('group', { name: 'Tag playground controls' })).getByRole('textbox', { name: 'Text' })
+  act(() => fireEvent.input(input, { target: { value: 'Ann "<b>x</b>" {y}' } }))
+  expect(within(screen.getByRole('group', { name: 'Tag playground code' })).getByRole('code').textContent).toContain('<Tag>{"Ann \\"<b>x</b>\\" {y}"}</Tag>')
+})
+
+test('the Tag Playground: removing the tag offers Show it again with focus; pressing it brings the tag back and focuses its Remove', async () => {
+  openAt('/design-system/tag')
+  await act(async () => within(screen.getByRole('group', { name: 'Tag playground controls' })).getByRole('switch', { name: 'Dismiss icon' }).click())
+  const stage = document.querySelector<HTMLElement>('#playground .dp-playground-stage')!
+  const remove = within(stage).getByRole('button', { name: 'Remove Design' })
+  await act(async () => { remove.focus(); remove.click() })
+  await nextFrame()
+  expect(stage.textContent).toContain('Design was removed.')
+  const again = within(stage).getByRole('button', { name: 'Show it again' })
+  expect(document.activeElement).toBe(again)
+  await act(async () => again.click())
+  await nextFrame()
+  expect(document.activeElement).toBe(within(stage).getByRole('button', { name: 'Remove Design' }))
+})
+
+test("the Tag page's Removing tags: each removal is reported, focus moves on, and with none left the field takes it", async () => {
+  openAt('/design-system/tag')
+  const section = within(document.getElementById('removing')!)
+  const field = section.getByRole('group', { name: 'Filters' })
+  const putBack = section.getByRole('button', { name: 'Put them all back' })
+  expect(putBack.getAttribute('aria-disabled') ?? String((putBack as HTMLButtonElement).disabled)).toBe('true')
+  expect(field.textContent).toContain('Each removal is reported as a change')
+  for (const [name, next] of [['Research', 'Remove Marketing'], ['Sales', 'Remove Marketing'], ['Marketing', 'Remove Design'], ['Design', null]] as const) {
+    const button = section.getByRole('button', { name: `Remove ${name}` })
+    await act(async () => { button.focus(); fireEvent.click(button) })
+    await nextFrame()
+    expect(field.textContent).toContain(`Last removal reported: "${name}", reason remove-press, source`)
+    expect(document.activeElement).toBe(next ? section.getByRole('button', { name: next }) : field)
+  }
+  expect(field.textContent).toContain('No filters.')
+  await act(async () => putBack.click())
+  expect(section.getAllByRole('button', { name: /^Remove / })).toHaveLength(4)
+  expect(field.textContent).toContain('Each removal is reported as a change')
 })

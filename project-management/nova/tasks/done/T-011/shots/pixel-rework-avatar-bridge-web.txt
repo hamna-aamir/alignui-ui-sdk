@@ -1,0 +1,8 @@
+Pixel · T-011 rework · D-O2 · 2026-12-08 · 1440 light Gray Blue · window.__uiAgent.snapshot(), component avatar, and the root's DOM
+c8 label "James Brown" (Playground, picture loaded)
+c17, c18 "Emma Wright" (States › Picture) · c19 "Emma Wright" (States › No picture, initials, was NO LABEL) · c20 none (States › No picture with no name: the person icon, by design)
+c21 "Emma Wright" (Picture fails, status=error) · c22 "Emma Wright’s profile" press (button) · c24 "Sophia Williams", c25 "Arthur Taylor", c26 "Laura Perez" (Do and don't, no picture, were NO LABEL) · c27-c29 none (the "don't": no name, by design)
+c30 "Wei Chen, Online" · c31 "Wei Chen, Verified, Busy" · c32 "Natalia Nowak, Verified, Away" · c33 "Emma Wright’s profile" press
+DOM: every named root is span role=img aria-label=<name, statuses>, img alt="", fallback and status marks aria-hidden; the button Avatars keep their own aria-label (no role).
+While loading (Playground, bridge setValue Person ravi-patel then Fill memoji, MutationObserver on the root):
+  status=loaded label James Brown → status=loading aria-label "Ravi Patel" bridge "Ravi Patel" → loaded "Ravi Patel" → loading "Ravi Patel" → loaded "Ravi Patel"

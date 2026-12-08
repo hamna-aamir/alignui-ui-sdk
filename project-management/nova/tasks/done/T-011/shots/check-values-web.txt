@@ -1,0 +1,16 @@
+Check · T-011 · design QA FULL · computed values against the live Figma read (spikes/T-011/check/live.json), 2026-12-08, 1440, text 100
+
+Tag, 96 cells of the two variant tables (tgp-table), expected tokens per Figma's Style × State table (fill, inside edge, label, dismiss icon, left icon), padding per type and dismiss, gap 4/2, height 24, radius 6, Label/X Small 12/16/500, leading 16×16, Remove 16×16, 48% pictures when disabled:
+  light Gray Blue: 96 cells, 0 misses
+  dark Gray Blue: 96 cells, 0 misses
+  dark Slate Purple: 96 cells, 0 misses
+
+Avatar, fill table (James Brown, 54) + status table (99), 153 avatars:
+  light Gray: box = size in all 153; 99/99 badges at Figma's size and x,y (80→32@56, 72→32@48, 64→28@44, 56→24@38, 48→20@34, 40→18@28, 32→16@22, 24→12@16, 20→10@14; top y 0, bottom y size-badge); initials 9/9 at Figma's style (24/32 80-64, 18/24 56-48, 16/24 40, 14/20 32, 12/16 24-20), 2 letters ≥40, 1 ≤32
+  colours, light: gray rgb(235,235,235)/rgb(23,23,23), yellow (255,236,192)/(98,76,24), blue (192,213,255)/(18,35,104), sky (192,234,255)/(18,75,104), purple (202,192,255)/(53,26,117), red (255,192,197)/(104,18,25) = Figma hex
+  statuses light: edge white, fills verified (71,194,255) pin (125,82,244) favorite/online (31,193,107) add/offline (123,123,123) remove/notification/busy (251,55,72) away (246,181,30), marks white
+  dark Slate: same boxes/badges/initials, 0 misses; status edges and marks bg/white-0 / icon/white-0 dark (14,18,27), as Figma binds them
+  person icon (live.json, James Brown 80 Icon): Body 64×48 at 8,54 white 72% fill; Head 32×32 at 24,16 white, layer 90% = AvatarDraft.tsx PersonIcon
+  contrast summary read live: "Light, Gray, Blue: 13 of 34 pairs are below AA." · "Dark, Slate, Purple: 7 of 34 pairs are below AA."
+
+Right to left (dir=rtl on the cell / field): Avatar 80 badge at -8 from the left edge (mirrored); Tag Basic+dismiss pad L4 R8, Remove at the left

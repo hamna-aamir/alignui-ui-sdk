@@ -1,0 +1,112 @@
+avatar 1440 @100 light: CLIP div.avp-probes.dp-stage +80
+avatar 1440 @100 dark: CLIP div.avp-probes.dp-stage +80
+avatar 1440 @125 light: CLIP div.avp-probes.dp-stage +100
+avatar 1440 @125 dark: CLIP div.avp-probes.dp-stage +100
+avatar 1440 @150 light: CLIP div.avp-probes.dp-stage +120
+avatar 1440 @150 dark: CLIP div.avp-probes.dp-stage +120
+avatar 1440 @200 light: CLIP div.avp-probes.dp-stage +160
+avatar 1440 @200 dark: CLIP div.avp-probes.dp-stage +160
+avatar 1281 @100 light: CLIP div.avp-probes.dp-stage +80
+avatar 1281 @100 dark: CLIP div.avp-probes.dp-stage +80
+avatar 1281 @125 light: CLIP div.avp-probes.dp-stage +100
+avatar 1281 @125 dark: CLIP div.avp-probes.dp-stage +100
+avatar 1281 @150 light: CLIP div.avp-probes.dp-stage +120
+avatar 1281 @150 dark: CLIP div.avp-probes.dp-stage +120
+avatar 1281 @200 light: CLIP div.avp-probes.dp-stage +160
+avatar 1281 @200 dark: CLIP div.avp-probes.dp-stage +160
+avatar 1025 @100 light: CLIP div.avp-probes.dp-stage +80
+avatar 1025 @100 dark: CLIP div.avp-probes.dp-stage +80
+avatar 1025 @125 light: CLIP div.avp-probes.dp-stage +100
+avatar 1025 @125 dark: CLIP div.avp-probes.dp-stage +100
+avatar 1025 @150 light: CLIP div.avp-probes.dp-stage +120
+avatar 1025 @150 dark: CLIP div.avp-probes.dp-stage +120
+avatar 1025 @200 light: CLIP div.avp-probes.dp-stage +160
+avatar 1025 @200 dark: CLIP div.avp-probes.dp-stage +160
+avatar 721 @100 light: CLIP div.avp-probes.dp-stage +80
+avatar 721 @100 dark: CLIP div.avp-probes.dp-stage +80
+avatar 721 @125 light: CLIP div.avp-probes.dp-stage +100
+avatar 721 @125 dark: CLIP div.avp-probes.dp-stage +100
+avatar 721 @150 light: CLIP div.avp-probes.dp-stage +120
+avatar 721 @150 dark: CLIP div.avp-probes.dp-stage +120
+avatar 721 @200 light: SCROLL pre +101 in  | SCROLL pre +101 in playground
+avatar 721 @200 dark: SCROLL pre +101 in  | SCROLL pre +101 in playground
+avatar 390 @100 light: SCROLL pre +29 in  | SCROLL pre +29 in playground
+avatar 390 @100 dark: SCROLL pre +29 in  | SCROLL pre +29 in playground
+avatar 390 @125 light: SCROLL pre +130 in  | SCROLL pre +130 in playground
+avatar 390 @125 dark: SCROLL pre +130 in  | SCROLL pre +130 in playground
+avatar 390 @150 light: SCROLL pre +231 in  | SCROLL pre +231 in playground
+avatar 390 @150 dark: SCROLL pre +231 in  | SCROLL pre +231 in playground
+avatar 390 @200 light: SCROLL pre +432 in  | SCROLL pre +432 in playground
+avatar 390 @200 dark: SCROLL pre +432 in  | SCROLL pre +432 in playground
+avatar 360 @100 light: SCROLL pre +59 in  | SCROLL pre +59 in playground
+avatar 360 @100 dark: SCROLL pre +59 in  | SCROLL pre +59 in playground
+avatar 360 @125 light: SCROLL pre +160 in  | SCROLL pre +160 in playground
+avatar 360 @125 dark: SCROLL pre +160 in  | SCROLL pre +160 in playground
+avatar 360 @150 light: SCROLL pre +261 in  | SCROLL pre +261 in playground
+avatar 360 @150 dark: SCROLL pre +261 in  | SCROLL pre +261 in playground
+avatar 360 @200 light: SCROLL pre +462 in  | SCROLL pre +462 in playground
+avatar 360 @200 dark: SCROLL pre +462 in  | SCROLL pre +462 in playground
+avatar 320 @100 light: SCROLL pre +99 in  | SCROLL pre +99 in playground
+avatar 320 @100 dark: SCROLL pre +99 in  | SCROLL pre +99 in playground
+avatar 320 @125 light: SCROLL pre +200 in  | SCROLL pre +200 in playground
+avatar 320 @125 dark: SCROLL pre +200 in  | SCROLL pre +200 in playground
+avatar 320 @150 light: SCROLL pre +301 in  | SCROLL pre +301 in playground
+avatar 320 @150 dark: SCROLL pre +301 in  | SCROLL pre +301 in playground
+avatar 320 @200 light: SCROLL pre +502 in  | SCROLL pre +502 in playground
+avatar 320 @200 dark: SCROLL pre +502 in  | SCROLL pre +502 in playground
+tag 1440 @100 light: CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 1440 @100 dark: CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 1440 @125 light: CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 1440 @125 dark: CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 1440 @150 light: CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 1440 @150 dark: CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 1440 @200 light: CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 1440 @200 dark: CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 1281 @100 light: CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 1281 @100 dark: CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 1281 @125 light: CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 1281 @125 dark: CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 1281 @150 light: CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 1281 @150 dark: CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 1281 @200 light: CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 1281 @200 dark: CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 1025 @100 light: CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 1025 @100 dark: CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 1025 @125 light: CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 1025 @125 dark: CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 1025 @150 light: CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 1025 @150 dark: CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 1025 @200 light: CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 1025 @200 dark: CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 721 @100 light: CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 721 @100 dark: CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 721 @125 light: CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 721 @125 dark: CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 721 @150 light: CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 721 @150 dark: CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 721 @200 light: SCROLL pre +14 in  | SCROLL pre +14 in playground | CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 721 @200 dark: SCROLL pre +14 in  | SCROLL pre +14 in playground | CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 390 @100 light: CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 390 @100 dark: CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 390 @125 light: SCROLL pre +76 in  | SCROLL pre +76 in playground | CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 390 @125 dark: SCROLL pre +76 in  | SCROLL pre +76 in playground | CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 390 @150 light: SCROLL pre +166 in  | SCROLL pre +166 in playground | SCROLL div.dp-stage +75 in do-and-dont | CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 390 @150 dark: SCROLL pre +166 in  | SCROLL pre +166 in playground | SCROLL div.dp-stage +75 in do-and-dont | CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 390 @200 light: SCROLL pre +345 in  | SCROLL pre +345 in playground | SCROLL div.dp-stage +224 in do-and-dont | CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 390 @200 dark: SCROLL pre +345 in  | SCROLL pre +345 in playground | SCROLL div.dp-stage +224 in do-and-dont | CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 360 @100 light: SCROLL pre +16 in  | SCROLL pre +16 in playground | CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 360 @100 dark: SCROLL pre +16 in  | SCROLL pre +16 in playground | CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 360 @125 light: SCROLL pre +106 in  | SCROLL pre +106 in playground | SCROLL div.dp-stage +30 in do-and-dont | CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 360 @125 dark: SCROLL pre +106 in  | SCROLL pre +106 in playground | SCROLL div.dp-stage +30 in do-and-dont | CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 360 @150 light: SCROLL pre +196 in  | SCROLL pre +196 in playground | SCROLL div.dp-stage +105 in do-and-dont | CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 360 @150 dark: SCROLL pre +196 in  | SCROLL pre +196 in playground | SCROLL div.dp-stage +105 in do-and-dont | CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 360 @200 light: SCROLL pre +375 in  | SCROLL pre +375 in playground | SCROLL div.dp-stage +254 in do-and-dont | CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 360 @200 dark: SCROLL pre +375 in  | SCROLL pre +375 in playground | SCROLL div.dp-stage +254 in do-and-dont | CLIP div.tgp-probes.dp-stage +177 | PAST span.al-tag +112
+tag 320 @100 light: SCROLL pre +56 in  | SCROLL pre +56 in playground | CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 320 @100 dark: SCROLL pre +56 in  | SCROLL pre +56 in playground | CLIP div.tgp-probes.dp-stage +88 | PAST span.al-tag +55
+tag 320 @125 light: SCROLL pre +146 in  | SCROLL pre +146 in playground | SCROLL div.dp-stage +70 in do-and-dont | CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 320 @125 dark: SCROLL pre +146 in  | SCROLL pre +146 in playground | SCROLL div.dp-stage +70 in do-and-dont | CLIP div.tgp-probes.dp-stage +110 | PAST span.al-tag +69
+tag 320 @150 light: SCROLL pre +236 in  | SCROLL pre +236 in playground | SCROLL div.dp-stage +145 in do-and-dont | CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 320 @150 dark: SCROLL pre +236 in  | SCROLL pre +236 in playground | SCROLL div.dp-stage +145 in do-and-dont | CLIP div.tgp-probes.dp-stage +133 | PAST span.al-tag +84
+tag 320 @200 light: SCROLL pre +415 in  | SCROLL pre +415 in playground | SCROLL div.tgp-matrix +6 in states | SCROLL div.dp-stage +294 in do-and-dont | SCROLL div.dp-stage +11 in do-and-dont | CLIP div.tgp-probes.dp-stage +177
+tag 320 @200 dark: SCROLL pre +415 in  | SCROLL pre +415 in playground | SCROLL div.tgp-matrix +6 in states | SCROLL div.dp-stage +294 in do-and-dont | SCROLL div.dp-stage +11 in do-and-dont | CLIP div.tgp-probes.dp-stage +177

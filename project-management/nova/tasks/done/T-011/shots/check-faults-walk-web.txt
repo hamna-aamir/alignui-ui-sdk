@@ -1,0 +1,115 @@
+Check · T-011 · design QA FULL · faults walk, 2026-12-08 · Orca tab, same-origin iframe of each width, classic 15 px scrollbar injected
+pages avatar, tag × 1440, 1281, 1025, 721, 390, 360, 320 × text 100/125/150/200 × light Gray Blue, dark Slate Purple = 112 loads
+
+avatar 1440 @100 light: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+avatar 1440 @100 dark: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+avatar 1440 @125 light: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers avp-matrix:30
+avatar 1440 @125 dark: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers avp-matrix:30
+avatar 1440 @150 light: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+avatar 1440 @150 dark: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+avatar 1440 @200 light: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+avatar 1440 @200 dark: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+avatar 1281 @100 light: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+avatar 1281 @100 dark: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+avatar 1281 @125 light: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+avatar 1281 @125 dark: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+avatar 1281 @150 light: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+avatar 1281 @150 dark: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+avatar 1281 @200 light: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+avatar 1281 @200 dark: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+avatar 1025 @100 light: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+avatar 1025 @100 dark: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+avatar 1025 @125 light: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers avp-matrix:45, avp-matrix:14
+avatar 1025 @125 dark: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers avp-matrix:45, avp-matrix:14
+avatar 1025 @150 light: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+avatar 1025 @150 dark: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+avatar 1025 @200 light: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+avatar 1025 @200 dark: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+avatar 721 @100 light: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+avatar 721 @100 dark: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+avatar 721 @125 light: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+avatar 721 @125 dark: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+avatar 721 @150 light: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+avatar 721 @150 dark: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+avatar 721 @200 light: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers :101
+avatar 721 @200 dark: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers :101
+avatar 390 @100 light: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :29
+avatar 390 @100 dark: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :29
+avatar 390 @125 light: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :130
+avatar 390 @125 dark: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :130
+avatar 390 @150 light: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :231
+avatar 390 @150 dark: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :231
+avatar 390 @200 light: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :432
+avatar 390 @200 dark: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :432
+avatar 360 @100 light: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :59
+avatar 360 @100 dark: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :59
+avatar 360 @125 light: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :160
+avatar 360 @125 dark: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :160
+avatar 360 @150 light: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :261
+avatar 360 @150 dark: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :261
+avatar 360 @200 light: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :462
+avatar 360 @200 dark: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :462
+avatar 320 @100 light: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :99
+avatar 320 @100 dark: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :99
+avatar 320 @125 light: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :200
+avatar 320 @125 dark: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :200
+avatar 320 @150 light: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :301
+avatar 320 @150 dark: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :301
+avatar 320 @200 light: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :502
+avatar 320 @200 dark: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :502
+tag 1440 @100 light: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+tag 1440 @100 dark: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+tag 1440 @125 light: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+tag 1440 @125 dark: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+tag 1440 @150 light: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+tag 1440 @150 dark: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+tag 1440 @200 light: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+tag 1440 @200 dark: scrollWidth 1425 clientWidth 1425 · page faults 0 · inner scrollers none
+tag 1281 @100 light: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+tag 1281 @100 dark: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+tag 1281 @125 light: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+tag 1281 @125 dark: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+tag 1281 @150 light: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+tag 1281 @150 dark: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+tag 1281 @200 light: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+tag 1281 @200 dark: scrollWidth 1266 clientWidth 1266 · page faults 0 · inner scrollers none
+tag 1025 @100 light: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+tag 1025 @100 dark: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+tag 1025 @125 light: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+tag 1025 @125 dark: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+tag 1025 @150 light: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+tag 1025 @150 dark: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+tag 1025 @200 light: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+tag 1025 @200 dark: scrollWidth 1010 clientWidth 1010 · page faults 0 · inner scrollers none
+tag 721 @100 light: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+tag 721 @100 dark: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+tag 721 @125 light: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+tag 721 @125 dark: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+tag 721 @150 light: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+tag 721 @150 dark: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers none
+tag 721 @200 light: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers :14
+tag 721 @200 dark: scrollWidth 706 clientWidth 706 · page faults 0 · inner scrollers :14
+tag 390 @100 light: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers none
+tag 390 @100 dark: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers none
+tag 390 @125 light: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :76
+tag 390 @125 dark: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :76
+tag 390 @150 light: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :166, dp-stage:75
+tag 390 @150 dark: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :166, dp-stage:75
+tag 390 @200 light: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :345, dp-stage:224
+tag 390 @200 dark: scrollWidth 375 clientWidth 375 · page faults 0 · inner scrollers :345, dp-stage:224
+tag 360 @100 light: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :16
+tag 360 @100 dark: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :16
+tag 360 @125 light: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :106, dp-stage:30
+tag 360 @125 dark: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :106, dp-stage:30
+tag 360 @150 light: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :196, dp-stage:105
+tag 360 @150 dark: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :196, dp-stage:105
+tag 360 @200 light: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :375, dp-stage:254
+tag 360 @200 dark: scrollWidth 345 clientWidth 345 · page faults 0 · inner scrollers :375, dp-stage:254
+tag 320 @100 light: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :56
+tag 320 @100 dark: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :56
+tag 320 @125 light: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :146, dp-stage:70
+tag 320 @125 dark: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :146, dp-stage:70
+tag 320 @150 light: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :236, dp-stage:145
+tag 320 @150 dark: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :236, dp-stage:145
+tag 320 @200 light: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :415, tgp-matrix:6, dp-stage:294, dp-stage:11
+tag 320 @200 dark: scrollWidth 305 clientWidth 305 · page faults 0 · inner scrollers :415, tgp-matrix:6, dp-stage:294, dp-stage:11

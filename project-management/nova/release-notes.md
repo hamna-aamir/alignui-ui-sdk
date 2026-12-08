@@ -1,3 +1,9 @@
+## 2026-12-08
+
+- Avatar is here: nine sizes, with a picture, initials or an icon, and badges for status.
+- Tag is here: six types in two styles, and it can be removed.
+- Each has its own page on the design system site: a Playground whose code you can copy, every state in light and dark, and what was added beyond Figma.
+
 ## 2026-12-07
 
 - Five more buttons are here: Compact Button, Link Button, Fancy Button, Social Button and Button Group.

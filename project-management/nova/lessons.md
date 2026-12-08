@@ -19,6 +19,7 @@ work to them.
 
 ## Lessons
 
+- 2026-12-08 · T-013 · a draft's Built on promised agent save and read that the bridge didn't give (no commit, controls only after a click; Digit value hidden). Before a hand-in, act through window.__uiAgent on every claim in Built on and Accessibility: read it, change it, commit it.
 - 2026-12-04 · T-008 · the Playground Select (a new layer) stayed open after browser Back, though the Back lesson from T-005 was on file → every new open-able part (Select, Menu, Popover, sheet) gets useOnBack and a popstate test when it is written, not only the ones in the shell
 - 2026-12-04 · T-008 · Build deleted src/screens/design-preview/ as hand-off cleanup while T-009's Pixel job had just started its mock there. A job deletes only paths its own task made, never a shared parent folder; Nova names a parallel job's folders in each job line.
 - 2026-12-04 · T-008 · A long-label ellipsis was added that neither Figma, UI SDK nor the team asked for, and the team had it removed. Add a behaviour beyond Figma only when the team asked for it or the component cannot work without it; otherwise keep UI SDK's behaviour, and ask.

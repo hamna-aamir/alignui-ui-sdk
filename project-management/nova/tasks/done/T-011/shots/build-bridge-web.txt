@@ -1,0 +1,13 @@
+BUILD · T-011 · job 2/3 · 2026-12-08 · window.__uiAgent on the real pages, 1440 light Gray Blue
+Avatar bridge (component avatar): c8 "James Brown" (Playground) · c17, c18 "Emma Wright" (picture, cut-out) · c19 "Emma Wright" (initials, no picture) · c20 none (no name: icon, by design) · c21 "Emma Wright" (picture fails, status error) · c22 "Emma Wright’s profile" press (button) · c24-c26 Sophia Williams, Arthur Taylor, Laura Perez (no picture) · c27-c29 none (the nameless "don't") · c30 "Wei Chen, Online" · c31 "Wei Chen, Verified, Busy" · c32 "Natalia Nowak, Verified, Away" · c33 "Emma Wright’s profile" press. Same as the approved rework.
+DOM: named roots span role=img aria-label=<name, statuses>; img alt=""; fallback aria-hidden; button Avatars keep their own aria-label, no role; table pictures carry no label and are not in the bridge.
+Loading (bridge setValue Person ravi-patel, Fill memoji, MutationObserver on the Playground root): loaded "James Brown" → loading "Ravi Patel" (bridge "Ravi Patel") → loaded "Ravi Patel" → loading → loaded, the name every step.
+Tag › Removing tags (#removing), the line shows what onRemove(text, details) got:
+  bridge press "Remove Research" (no focus on it): "Research", remove-press, source agent; tags Design, Marketing, Sales; focus stays where it was (recovery only when the button had focus, as spec'd).
+  focus Remove Marketing, Enter: "Marketing", keyboard → focus Remove Sales (next).
+  Space: "Sales", keyboard → focus Remove Design (the one before).
+  orca click Remove Design: "Design", source virtual (Orca's synthetic pointer, lesson T-011) → focus the Filters box (fieldRef).
+  "Put them all back" by Enter: 4 tags back, the line cleared, the button aria-disabled and still focused.
+  Used twice: focus Remove Research, bridge press → "Research", agent → focus Remove Marketing; Tab to Remove Sales (last), Enter → focus Remove Marketing (before).
+  Bridge: each enabled Remove is a button "Remove <text>" with press; the 2 disabled ones show with no action.
+Tag › Playground: Dismiss icon switched on through the bridge, Enter on Remove Design → "Design was removed." with focus on "Show it again"; Enter → the tag is back and Remove Design has focus.
