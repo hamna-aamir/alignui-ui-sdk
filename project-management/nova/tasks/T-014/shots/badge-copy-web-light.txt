@@ -1,0 +1,17 @@
+BUILD · T-014 · job 3 · Badge copy, read live in Orca's browser (http://localhost:3400/design-system/badge), 2026-12-09T11:57:19Z
+Accessibility list, item 2, API reference children row and In a control's label paragraph, as rendered:
+{"li":"Write the text as it reads, “New”, not “NEW”: on Small, CSS shows it in capitals.","ex":"This switch’s label holds a Badge, and UI SDK’s agent bridge lists the switch with the label “Weekly digest New”.","api":"The text, or the number with number. Figma: Edit Text, Edit Number. Write it as it reads; Small shows it in capitals by CSS.","oldClaim":false,"sw":true,"agentSw":"\"has snapshot\"","sw_cw":"1396/1396"}
+Old claims ('read as typed', 'A screen reader says “Weekly…') on the page: none (oldClaim false).
+Width and bridge, light/dark × 320/390/1440 × 100/200% text (html font-size 32 px at 200% read live): sw = cw, 0 elements of #accessibility past their parent, bridge label 'Weekly digest New':
+light 320 @100 {"w":320,"sw":305,"cw":305,"past":0,"bridge":["Weekly digest New"]}
+light 320 @200 {"w":320,"sw":305,"cw":305,"past":0,"bridge":["Weekly digest New"]}
+light 390 @100 {"w":390,"sw":375,"cw":375,"past":0,"bridge":["Weekly digest New"]}
+light 390 @200 {"w":390,"sw":375,"cw":375,"past":0,"bridge":["Weekly digest New"]}
+light 1440 @100 {"w":1440,"sw":1425,"cw":1425,"past":0,"bridge":["Weekly digest New"]}
+light 1440 @200 {"w":1440,"sw":1425,"cw":1425,"past":0,"bridge":["Weekly digest New"]}
+dark 320 @100 {"w":320,"sw":305,"cw":305,"past":0,"bridge":["Weekly digest New"]}
+dark 320 @200 {"w":320,"sw":305,"cw":305,"past":0,"bridge":["Weekly digest New"]}
+dark 390 @100 {"w":390,"sw":375,"cw":375,"past":0,"bridge":["Weekly digest New"]}
+dark 390 @200 {"w":390,"sw":375,"cw":375,"past":0,"bridge":["Weekly digest New"]}
+dark 1440 @100 {"w":1440,"sw":1425,"cw":1425,"past":0,"bridge":["Weekly digest New"]}
+dark 1440 @200 {"w":1440,"sw":1425,"cw":1425,"past":0,"bridge":["Weekly digest New"]}

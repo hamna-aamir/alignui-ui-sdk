@@ -16,6 +16,9 @@ import { CharacterCounter } from '@/components/ui/CharacterCounter'
 import { TextArea } from '@/components/ui/TextArea'
 import { DigitInput } from '@/components/ui/DigitInput'
 import { InlineInput } from '@/components/ui/InlineInput'
+import { Badge } from '@/components/ui/Badge'
+import { KeyIcon } from '@/components/ui/KeyIcon'
+import { PaymentIcon } from '@/components/ui/PaymentIcon'
 import { Button as UiButton } from '@ui-sdk/react/button'
 import App from './App'
 import type { DocsPage } from './screens/design-system/docs-pages.ts'
@@ -70,6 +73,9 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/text-area',
     '/design-system/digit-input',
     '/design-system/inline-input',
+    '/design-system/badge',
+    '/design-system/key-icon',
+    '/design-system/payment-icon',
     '/design-system/component-page-template',
   ])
   expect(rail.querySelector('[aria-current="page"]')?.textContent).toBe('Overview')
@@ -332,6 +338,9 @@ const PICTURE_PAGES = [
   { slug: 'tag', title: 'Tag', name: 'Tag', component: Tag, live: 'button.al-tag-remove', control: 'Dismiss icon', before: '<Tag>Design</Tag>', after: '<Tag onRemove={(text) => remove(text)}>Design</Tag>' },
   { slug: 'digit-input', title: 'Digit Input', name: 'DigitInput', component: DigitInput, live: '.al-digit-input input', control: 'Error (invalid)', before: '<DigitInput aria-label="Verification code" onValueCommit={verify} />', after: '<DigitInput aria-label="Verification code" invalid aria-describedby="code-error" onValueCommit={verify} />' },
   { slug: 'inline-input', title: 'Inline Input', name: 'InlineInput', component: InlineInput, live: '.al-inline-input input', control: 'Buttons', before: 'icon={<UserIcon />} onValueCommit={saveName} />', after: 'icon={<UserIcon />} buttons={false} onValueCommit={saveName} />' },
+  { slug: 'badge', title: 'Badge', name: 'Badge', component: Badge, live: '.al-badge', control: 'Disabled', before: '<Badge>Badge</Badge>', after: '<Badge disabled>Badge</Badge>' },
+  { slug: 'key-icon', title: 'Key Icon', name: 'KeyIcon', component: KeyIcon, live: '.al-key-icon', control: 'Name it', before: '<KeyIcon>', after: '<KeyIcon label="Account">' },
+  { slug: 'payment-icon', title: 'Payment Icon', name: 'PaymentIcon', component: PaymentIcon, live: '.al-payment-icon', control: 'Name it', before: '<PaymentIcon type="water" />', after: '<PaymentIcon type="water" label="Water" />' },
 ]
 
 test.each(PICTURE_PAGES)('/design-system/$slug opens its page in the shell, live, its code from @/components/ui/$name, and its Playground code follows its controls', async ({ slug, title: heading, name, component, live, control, before, after }) => {

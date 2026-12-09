@@ -1,0 +1,74 @@
+/*
+ * The AlignUI colour names the Badge and the Key Icon take (Figma: Color), each set to its state/* family:
+ * base, light, lighter and dark. Shared by .al-badge and .al-key-icon.
+ * Key Icon's "teal" is not this file's teal: Figma paints it state/verified (sky), so key-icon.css sets its own.
+ */
+:is(.al-badge, .al-key-icon)[data-color='gray'] {
+  --_c-base: var(--state-faded-base);
+  --_c-light: var(--state-faded-light);
+  --_c-lighter: var(--state-faded-lighter);
+  --_c-dark: var(--state-faded-dark);
+}
+
+:is(.al-badge, .al-key-icon)[data-color='blue'] {
+  --_c-base: var(--state-information-base);
+  --_c-light: var(--state-information-light);
+  --_c-lighter: var(--state-information-lighter);
+  --_c-dark: var(--state-information-dark);
+}
+
+:is(.al-badge, .al-key-icon)[data-color='orange'] {
+  --_c-base: var(--state-warning-base);
+  --_c-light: var(--state-warning-light);
+  --_c-lighter: var(--state-warning-lighter);
+  --_c-dark: var(--state-warning-dark);
+}
+
+:is(.al-badge, .al-key-icon)[data-color='red'] {
+  --_c-base: var(--state-error-base);
+  --_c-light: var(--state-error-light);
+  --_c-lighter: var(--state-error-lighter);
+  --_c-dark: var(--state-error-dark);
+}
+
+:is(.al-badge, .al-key-icon)[data-color='green'] {
+  --_c-base: var(--state-success-base);
+  --_c-light: var(--state-success-light);
+  --_c-lighter: var(--state-success-lighter);
+  --_c-dark: var(--state-success-dark);
+}
+
+:is(.al-badge, .al-key-icon)[data-color='yellow'] {
+  --_c-base: var(--state-away-base);
+  --_c-light: var(--state-away-light);
+  --_c-lighter: var(--state-away-lighter);
+  --_c-dark: var(--state-away-dark);
+}
+
+:is(.al-badge, .al-key-icon)[data-color='purple'] {
+  --_c-base: var(--state-feature-base);
+  --_c-light: var(--state-feature-light);
+  --_c-lighter: var(--state-feature-lighter);
+  --_c-dark: var(--state-feature-dark);
+}
+
+:is(.al-badge, .al-key-icon)[data-color='sky'] {
+  --_c-base: var(--state-verified-base);
+  --_c-light: var(--state-verified-light);
+  --_c-lighter: var(--state-verified-lighter);
+  --_c-dark: var(--state-verified-dark);
+}
+
+:is(.al-badge, .al-key-icon)[data-color='pink'] {
+  --_c-base: var(--state-highlighted-base);
+  --_c-light: var(--state-highlighted-light);
+  --_c-lighter: var(--state-highlighted-lighter);
+  --_c-dark: var(--state-highlighted-dark);
+}
+
+:is(.al-badge, .al-key-icon)[data-color='teal'] {
+  --_c-base: var(--state-stable-base);
+  --_c-light: var(--state-stable-light);
+  --_c-lighter: var(--state-stable-lighter);
+  --_c-dark: var(--state-stable-dark);
+}

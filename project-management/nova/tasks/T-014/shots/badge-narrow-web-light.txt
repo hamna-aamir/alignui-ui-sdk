@@ -1,0 +1,31 @@
+# badge · no-sideways-scroll walk · web 320, 390, 721, 1025, 1281, 1440 × 100/125/150/200% · light · classic 15 px scrollbar
+(spikes/T-014/b2/walk.js; past = element right edge past the viewport, with the ancestor that clips it; scrollers = an overflow-x auto/scroll element whose content is wider than it; spill = element past its own parent)
+
+badge|light|100|320: sw 305 = cw 305 · scrollers none · past 1 · spill none
+badge|light|100|390: sw 375 = cw 375 · scrollers none · past 0 · spill none
+badge|light|100|721: sw 706 = cw 706 · scrollers none · past 0 · spill none
+badge|light|100|1025: sw 1010 = cw 1010 · scrollers none · past 0 · spill none
+badge|light|100|1281: sw 1266 = cw 1266 · scrollers none · past 0 · spill none
+badge|light|100|1440: sw 1425 = cw 1425 · scrollers none · past 0 · spill none
+badge|light|125|320: sw 305 = cw 305 · scrollers none · past 4 · spill ['span.al-badge in span.bdg-row.bdg-push']
+badge|light|125|390: sw 375 = cw 375 · scrollers none · past 1 · spill none
+badge|light|125|721: sw 706 = cw 706 · scrollers none · past 0 · spill none
+badge|light|125|1025: sw 1010 = cw 1010 · scrollers none · past 0 · spill none
+badge|light|125|1281: sw 1266 = cw 1266 · scrollers none · past 0 · spill none
+badge|light|125|1440: sw 1425 = cw 1425 · scrollers none · past 0 · spill none
+badge|light|150|320: sw 305 = cw 305 · scrollers none · past 5 · spill ['span.al-badge in span.bdg-row.bdg-push']
+badge|light|150|390: sw 375 = cw 375 · scrollers none · past 2 · spill ['span.al-badge in span.bdg-row.bdg-push']
+badge|light|150|721: sw 706 = cw 706 · scrollers none · past 0 · spill none
+badge|light|150|1025: sw 1010 = cw 1010 · scrollers none · past 0 · spill none
+badge|light|150|1281: sw 1266 = cw 1266 · scrollers none · past 0 · spill none
+badge|light|150|1440: sw 1425 = cw 1425 · scrollers none · past 0 · spill none
+badge|light|200|320: sw 305 = cw 305 · scrollers none · past 6 · spill ['span.al-badge in span.bdg-row.bdg-push']
+badge|light|200|390: sw 375 = cw 375 · scrollers none · past 5 · spill ['span.al-badge in span.bdg-row.bdg-push']
+badge|light|200|721: sw 706 = cw 706 · scrollers none · past 0 · spill none
+badge|light|200|1025: sw 1010 = cw 1010 · scrollers none · past 0 · spill none
+badge|light|200|1281: sw 1266 = cw 1266 · scrollers none · past 0 · spill none
+badge|light|200|1440: sw 1425 = cw 1425 · scrollers none · past 0 · spill none
+
+Reading: past items are all inside .fc-probes (the contrast probes: position absolute, clip-path inset(50%), overflow hidden, aria-hidden, 1x1) or the Badge sentence Don't, which its stage clips on purpose (D-O3, span.al-badge in .bdg-push). Shell parts left out of spill: .ds-tocbar past main (same on Button at 320 @200%: 305 vs 273) and the brand span at 200%.
+faults: none (sw = cw in all rows; no stage scrolls; nothing past its row except the clipped Badge sentence).
+Mid-word breaks at 320/390 × 100–200% (spikes/T-014/b2/brk.js): only at hyphens ("2026-12-04),", "X-Large", "2X-Large"), the shell h2s "Accessibility" and "Added beyond" at 320 @200% (carried, same on Button and Tag), and the shell h1 "Payment Icon" at 320 @200%, which hyphenates (hyphens: auto) like "Password Strength", "Character Counter" and "Typography".

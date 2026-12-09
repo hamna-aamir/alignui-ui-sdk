@@ -14,6 +14,9 @@ import { CHARACTER_COUNTER_OUTLINE } from './character-counter/character-counter
 import { TEXT_AREA_OUTLINE } from './text-area/text-area-outline.ts'
 import { DIGIT_INPUT_OUTLINE } from './digit-input/digit-outline.ts'
 import { INLINE_INPUT_OUTLINE } from './inline-input/inline-outline.ts'
+import { BADGE_OUTLINE } from './badge/badge-outline.ts'
+import { KEY_ICON_OUTLINE } from './key-icon/key-icon-outline.ts'
+import { PAYMENT_ICON_OUTLINE } from './payment-icon/payment-icon-outline.ts'
 import { COLOURS_OUTLINE } from './colours/colours-outline.ts'
 import { GRADIENTS_OUTLINE, GRIDS_OUTLINE, RADIUS_OUTLINE, SHADOWS_OUTLINE, SPACING_OUTLINE } from './foundations/outlines.ts'
 import { TYPOGRAPHY_OUTLINE } from './typography/typography-outline.ts'
@@ -91,6 +94,9 @@ export const DOCS_PAGES: DocsPage[] = [
   { slug: 'text-area', label: 'Text Area', group: 'components', written: true, summary: 'A text field for more than one line, with the Character Counter in its corner, and its label and hint.', outline: TEXT_AREA_OUTLINE, keywords: ['text area', 'textarea', 'multi-line', 'message', 'comment', 'description', 'note', 'field', 'form'] },
   { slug: 'digit-input', label: 'Digit Input', group: 'components', written: true, summary: 'One box per digit, for a one-time code like a sign-in or verification code.', outline: DIGIT_INPUT_OUTLINE, keywords: ['digit', 'otp', 'one-time code', 'one-time password', 'verification', 'pin', 'code', 'two-factor', '2fa'] },
   { slug: 'inline-input', label: 'Inline Input', group: 'components', written: true, summary: 'A field with no box, edited in place, with Save and Cancel while you edit.', outline: INLINE_INPUT_OUTLINE, keywords: ['inline', 'edit in place', 'editable', 'text field', 'input', 'rename', 'pencil', 'save', 'cancel'] },
+  { slug: 'badge', label: 'Badge', group: 'components', written: true, summary: 'A short status word or count beside something, in ten colours, four styles and two sizes.', outline: BADGE_OUTLINE, keywords: ['badge', 'status', 'label', 'pill', 'count', 'number', 'new', 'beta', 'dot', 'indicator', 'chip'] },
+  { slug: 'key-icon', label: 'Key Icon', group: 'components', written: true, summary: 'An icon in a coloured circle, to mark what a card, row or option is about.', outline: KEY_ICON_OUTLINE, keywords: ['key icon', 'icon', 'circle', 'tile', 'avatar icon', 'feature icon', 'card icon', 'symbol'] },
+  { slug: 'payment-icon', label: 'Payment Icon', group: 'components', written: true, summary: 'Eight Key Icons for kinds of bill: water, gas, electricity, donation, internet, phone, rent and tax.', outline: PAYMENT_ICON_OUTLINE, keywords: ['payment icon', 'payment', 'bill', 'water', 'gas', 'electricity', 'donate', 'internet', 'phone', 'rent', 'tax', 'utility'] },
   { slug: 'component-page-template', label: 'Component page template', group: 'contributing', written: true, summary: 'The sections every component page has, in order.', outline: TEMPLATE_OUTLINE, keywords: ['template', 'writing'] },
 ]
 

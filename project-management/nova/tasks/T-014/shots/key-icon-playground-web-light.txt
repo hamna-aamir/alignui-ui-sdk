@@ -1,0 +1,75 @@
+# key-icon · Playground driven through the UI SDK agent bridge · web 1440 · light
+
+## Structure (orca snapshot)
+      - region "Playground" [ref=e22086]
+        - sectionheader
+          - heading "Playground" [level=2, ref=e22137]
+          - paragraph
+            - StaticText "Pick an icon, a style, a colour and a size, and name it when no text beside it says what it is. The code under it follows what you pick."
+        - group "Key Icon playground controls"
+          - generic [ref=e22138] clickable [onclick]
+            - StaticText "Icon"
+          - combobox "Icon" [expanded=false, ref=e22139]: User (Figma’s default)
+            - StaticText "User (Figma’s default)"
+          - generic [ref=e22140] clickable [onclick]
+            - StaticText "Style"
+          - combobox "Style" [expanded=false, ref=e22141]: Stroke
+            - StaticText "Stroke"
+          - generic [ref=e22142] clickable [onclick]
+            - StaticText "Colour"
+          - combobox "Colour" [expanded=false, ref=e22143]: Gray
+            - StaticText "Gray"
+          - generic [ref=e22144] clickable [onclick]
+            - StaticText "Size"
+          - combobox "Size" [expanded=false, ref=e22145]: 2X-Large (64)
+            - StaticText "2X-Large (64)"
+          - LabelText [ref=e22146] clickable [cursor:pointer]
+            - StaticText "Name it"
+            - switch "Name it" [checked=false, ref=e22161]
+        - group "Key Icon playground code"
+          - code
+            - StaticText "import { KeyIcon } from '@/components/ui/KeyIcon'\n\n<KeyIcon>\n  <UserLineIcon />\n</KeyIcon>"
+          - button "Copy" [ref=e22147] hint="in:Key Icon An icon in a coloured circle, to mar"
+          - status
+      - region "States" [ref=e22087]
+        - sectionheader
+
+## Bridge snapshot: only the shell and the Playground controls are listed; no badge or icon is on the bridge.
+dialog Search docs, segmented-control Mode, select Neutral, select Theme, button Copy, select Icon, select Style, select Colour, select Size, switch "Name it", button Copy (11)
+
+## Every option set by setValue / setChecked (live element data-* and the code under it)
+start · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Icon setValue ["user"] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Icon setValue ["lightbulb"] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <LightbulbFlashIcon /> ⏎ </KeyIcon>
+Icon setValue ["wifi"] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <WifiIcon /> ⏎ </KeyIcon>
+Icon setValue ["home"] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <HomeSmileIcon /> ⏎ </KeyIcon>
+Icon setValue ["user"] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Style setValue ["stroke"] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Style setValue ["lighter"] → · live {"variant":"lighter","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon variant="lighter"> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Style setValue ["stroke"] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Colour setValue ["gray"] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Colour setValue ["blue"] → · live {"variant":"stroke","color":"blue","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon color="blue"> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Colour setValue ["orange"] → · live {"variant":"stroke","color":"orange","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon color="orange"> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Colour setValue ["red"] → · live {"variant":"stroke","color":"red","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon color="red"> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Colour setValue ["green"] → · live {"variant":"stroke","color":"green","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon color="green"> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Colour setValue ["yellow"] → · live {"variant":"stroke","color":"yellow","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon color="yellow"> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Colour setValue ["purple"] → · live {"variant":"stroke","color":"purple","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon color="purple"> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Colour setValue ["pink"] → · live {"variant":"stroke","color":"pink","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon color="pink"> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Colour setValue ["teal"] → · live {"variant":"stroke","color":"teal","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon color="teal"> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Colour setValue ["gray"] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Size setValue ["64"] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Size setValue ["56"] → · live {"variant":"stroke","color":"gray","size":"56"} role=null label=null hidden=true text="" · code: <KeyIcon size={56}> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Size setValue ["48"] → · live {"variant":"stroke","color":"gray","size":"48"} role=null label=null hidden=true text="" · code: <KeyIcon size={48}> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Size setValue ["40"] → · live {"variant":"stroke","color":"gray","size":"40"} role=null label=null hidden=true text="" · code: <KeyIcon size={40}> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Size setValue ["32"] → · live {"variant":"stroke","color":"gray","size":"32"} role=null label=null hidden=true text="" · code: <KeyIcon size={32}> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Size setValue ["64"] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Name it setChecked [true] → · live {"variant":"stroke","color":"gray","size":"64"} role=img label=Account hidden=null text="" · code: <KeyIcon label="Account"> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+Name it setChecked [false] → · live {"variant":"stroke","color":"gray","size":"64"} role=null label=null hidden=true text="" · code: <KeyIcon> ⏎ <UserLineIcon /> ⏎ </KeyIcon>
+
+## Accessibility read
+key-icon light: icons 127: hidden 125, named img 2 (Electricity), neither 0, glyph not hidden 0, focusable inside 0 · teal bg rgb(235, 248, 255) fg rgb(71, 194, 255); --state-verified-base #47C2FF lighter #EBF8FF
+key-icon dark: icons 127: hidden 125, named img 2 (Electricity), neither 0, glyph not hidden 0, focusable inside 0 · teal bg rgba(71, 194, 255, 0.16) fg rgb(53, 173, 233); --state-verified-base #35ADE9 lighter rgb(71 194 255 / 0.16)
+
+## Used twice (in-app moves, no reload)
+round 1 key-icon: start {"variant":"stroke","color":"gray","size":"64"} → Colour=purple → {"variant":"stroke","color":"purple","size":"64"} · <KeyIcon color="purple">   <UserLineIcon /> </KeyIcon> · live count 1
+round 2 key-icon: start {"variant":"stroke","color":"gray","size":"64"} → Colour=purple → {"variant":"stroke","color":"purple","size":"64"} · <KeyIcon color="purple">   <UserLineIcon /> </KeyIcon> · live count 1

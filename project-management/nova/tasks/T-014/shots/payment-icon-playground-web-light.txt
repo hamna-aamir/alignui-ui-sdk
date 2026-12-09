@@ -1,0 +1,48 @@
+# payment-icon · Playground driven through the UI SDK agent bridge · web 1440 · light
+
+## Structure (orca snapshot)
+      - region "Playground" [ref=e22353]
+        - sectionheader
+          - heading "Playground" [level=2, ref=e22404]
+          - paragraph
+            - StaticText "Pick a kind, and name it when no text beside it says what it is. The code under it follows what you pick."
+        - group "Payment Icon playground controls"
+          - generic [ref=e22405] clickable [onclick]
+            - StaticText "Type"
+          - combobox "Type" [expanded=false, ref=e22406]: Water
+            - StaticText "Water"
+          - LabelText [ref=e22407] clickable [cursor:pointer]
+            - StaticText "Name it"
+            - switch "Name it" [checked=false, ref=e22421]
+        - group "Payment Icon playground code"
+          - code
+            - StaticText "import { PaymentIcon } from '@/components/ui/PaymentIcon'\n\n<PaymentIcon type=\"water\" />"
+          - button "Copy" [ref=e22408] hint="in:Payment Icon Figma’s eight Key Icons for kind"
+          - status
+      - region "States" [ref=e22354]
+        - sectionheader
+
+## Bridge snapshot: only the shell and the Playground controls are listed; no badge or icon is on the bridge.
+dialog Search docs, segmented-control Mode, select Neutral, select Theme, button Copy, select Type, switch "Name it", button Copy (8)
+
+## Every option set by setValue / setChecked (live element data-* and the code under it)
+start · live {"type":"water","variant":"lighter","color":"teal","size":"40"} role=null label=null hidden=true text="" · code: <PaymentIcon type="water" />
+Type setValue ["water"] → · live {"type":"water","variant":"lighter","color":"teal","size":"40"} role=null label=null hidden=true text="" · code: <PaymentIcon type="water" />
+Type setValue ["gas"] → · live {"type":"gas","variant":"lighter","color":"red","size":"40"} role=null label=null hidden=true text="" · code: <PaymentIcon type="gas" />
+Type setValue ["electricity"] → · live {"type":"electricity","variant":"lighter","color":"yellow","size":"40"} role=null label=null hidden=true text="" · code: <PaymentIcon type="electricity" />
+Type setValue ["donate"] → · live {"type":"donate","variant":"lighter","color":"pink","size":"40"} role=null label=null hidden=true text="" · code: <PaymentIcon type="donate" />
+Type setValue ["internet"] → · live {"type":"internet","variant":"lighter","color":"blue","size":"40"} role=null label=null hidden=true text="" · code: <PaymentIcon type="internet" />
+Type setValue ["phone"] → · live {"type":"phone","variant":"lighter","color":"orange","size":"40"} role=null label=null hidden=true text="" · code: <PaymentIcon type="phone" />
+Type setValue ["rent"] → · live {"type":"rent","variant":"lighter","color":"green","size":"40"} role=null label=null hidden=true text="" · code: <PaymentIcon type="rent" />
+Type setValue ["tax"] → · live {"type":"tax","variant":"lighter","color":"purple","size":"40"} role=null label=null hidden=true text="" · code: <PaymentIcon type="tax" />
+Type setValue ["water"] → · live {"type":"water","variant":"lighter","color":"teal","size":"40"} role=null label=null hidden=true text="" · code: <PaymentIcon type="water" />
+Name it setChecked [true] → · live {"type":"water","variant":"lighter","color":"teal","size":"40"} role=img label=Water hidden=null text="" · code: <PaymentIcon type="water" label="Water" />
+Name it setChecked [false] → · live {"type":"water","variant":"lighter","color":"teal","size":"40"} role=null label=null hidden=true text="" · code: <PaymentIcon type="water" />
+
+## Accessibility read
+payment-icon light: icons 30: hidden 28, named img 2 (Gas, Electricity), neither 0, glyph not hidden 0, focusable inside 0 · teal bg rgb(235, 248, 255) fg rgb(71, 194, 255); --state-verified-base #47C2FF lighter #EBF8FF
+payment-icon dark: icons 30: hidden 28, named img 2 (Gas, Electricity), neither 0, glyph not hidden 0, focusable inside 0 · teal bg rgba(71, 194, 255, 0.16) fg rgb(53, 173, 233); --state-verified-base #35ADE9 lighter rgb(71 194 255 / 0.16)
+
+## Used twice (in-app moves, no reload)
+round 1 payment-icon: start {"type":"water","variant":"lighter","color":"teal","size":"40"} → Type=tax → {"type":"tax","variant":"lighter","color":"purple","size":"40"} · <PaymentIcon type="tax" /> · live count 1
+round 2 payment-icon: start {"type":"water","variant":"lighter","color":"teal","size":"40"} → Type=tax → {"type":"tax","variant":"lighter","color":"purple","size":"40"} · <PaymentIcon type="tax" /> · live count 1

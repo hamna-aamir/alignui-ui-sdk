@@ -26,6 +26,9 @@ import { CharacterCounterPage } from './character-counter/CharacterCounterPage.t
 import { TextAreaPage } from './text-area/TextAreaPage.tsx'
 import { DigitInputPage } from './digit-input/DigitInputPage.tsx'
 import { InlineInputPage } from './inline-input/InlineInputPage.tsx'
+import { BadgePage } from './badge/BadgePage.tsx'
+import { KeyIconPage } from './key-icon/KeyIconPage.tsx'
+import { PaymentIconPage } from './payment-icon/PaymentIconPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
 import './docs-shell.css'
 import './docs-page.css'
@@ -56,6 +59,9 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   'text-area': TextAreaPage,
   'digit-input': DigitInputPage,
   'inline-input': InlineInputPage,
+  badge: BadgePage,
+  'key-icon': KeyIconPage,
+  'payment-icon': PaymentIconPage,
   'component-page-template': TemplatePage,
 }
 

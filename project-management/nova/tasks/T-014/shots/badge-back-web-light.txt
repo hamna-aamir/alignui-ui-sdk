@@ -1,0 +1,13 @@
+# badge · Back with each open-able part open · web 1440 · light
+Reached from Button by the rail link; opened by the bridge (setOpen true) or a click (Search docs); then orca back. The shell rule: Back closes the layer with the page it was over.
+
+badge · Neutral: opened → /design-system/badge open=true layers=1 · Back → /design-system/payment-icon open=false layers=0
+badge · Theme: opened → /design-system/badge open=true layers=1 · Back → /design-system/payment-icon open=false layers=0
+badge · Type: opened → /design-system/badge open=true layers=1 · Back → /design-system/payment-icon open=false layers=0
+badge · Style: opened → /design-system/badge open=true layers=1 · Back → /design-system/payment-icon open=undefined layers=0
+badge · Colour: opened → /design-system/badge open=true layers=1 · Back → /design-system/payment-icon open=undefined layers=0
+badge · Size: opened → /design-system/badge open=true layers=1 · Back → /design-system/payment-icon open=undefined layers=0
+badge · Back again with nothing open → /design-system/key-icon
+badge · Search docs: opened → /design-system/badge dialog {"label":"Search docs","open":false} layers 1 · Back → /design-system/badge dialog open=false layers 0
+
+Note: orca goto replaces the tab's current history entry, so the entry under each page is whatever the run before left there (another T-014 page), not Button. Each line shows the layer open on the page, then after Back no listbox or dialog and the earlier entry shown: the layer closed with the page it was over. No layer was left open on the page Back went to.

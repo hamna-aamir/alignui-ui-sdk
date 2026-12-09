@@ -1,5 +1,11 @@
 ## 2026-12-09
 
+- Open /design-system/badge, /key-icon and /payment-icon, in light and dark.
+- On each, change the Playground's controls: the preview and its code follow; copy the code.
+- In Badge, turn on Number and type a long number: the badge widens. Turn on Disabled: it greys out.
+- In Key Icon, try each colour and size; in Payment Icon, try each kind.
+- Open a Playground list and press browser Back: the list closes.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways (the "sentence in a badge" Don't sample is cut at its box on purpose).
 - Open /design-system/label, hint-text, password-strength, text-input, character-counter and text-area, in light and dark.
 - On each, change the Playground's controls: the preview and its code follow; copy the code.
 - In Text Input, try each type; in Password, press the eye: the password shows and hides, and the eye keeps its name.

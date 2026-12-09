@@ -1,0 +1,16 @@
+T-014 rework 1 · B-Y1 B-Y2 · Orca browser, localhost:3400, light, 1440 then 320 @200%
+/design-system/payment-icon
+  "screen reader says" / ", image”" in main text: 0
+  On its own (state grid): "One image named “Gas”; the icon inside is hidden."
+  Accessibility: "On its own, give it a label, like “Electricity”: it is then one image with that name (role="img"), and the icon inside stays hidden."
+  role=img names on the page: Gas, Electricity
+  Kinds table Key Icon colour (now read from KEY_ICON_COLOURS): Teal state/verified, Red state/error, Yellow state/away, Pink state/highlighted, Blue state/information, Orange state/warning, Green state/success, Purple state/feature (same as before)
+  Contrast probes: Water state/verified/base on state/verified/lighter ... Tax state/feature/base on state/feature/lighter (8, same as before)
+  320 @200% (32px root): scrollWidth 305 = clientWidth 305
+/design-system/key-icon
+  "screen reader says" / ", image”" in main text: 0
+  On its own (state grid): "One image named “Electricity”; the icon inside is hidden."
+  Accessibility: "On its own, give it a label: it is then one image with that name (role="img"), and the icon inside stays hidden."
+  role=img names: Electricity, Electricity
+  Contrast probes: 18 (Stroke and Lighter × 9 colours), state families as before, Gray icon/sub-600
+  320 @200%: scrollWidth 305 = clientWidth 305

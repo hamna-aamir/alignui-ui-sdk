@@ -1,5 +1,7 @@
 ## 2026-12-09
 
+- Badge, Key Icon and Payment Icon are here: Badge in four styles, ten colours and two sizes, with an optional dot, icon or number; Key Icon in two styles and nine colours; Payment Icon for eight kinds.
+- Each has its own page on the design system site: a Playground, every variant in light and dark, and what was added beyond Figma.
 - Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area are here, for building forms.
 - Each has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.
 - A Text Area now passes your ref on to its text box, so you can focus it or read it from code.

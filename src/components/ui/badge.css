@@ -1,0 +1,138 @@
+/*
+ * The AlignUI Badge, Figma "Badge [1.1]" (118:2324), read 2026-12-08. Tokens only.
+ * The colour name (data-color) sets --_c-base, --_c-light, --_c-lighter and --_c-dark (state-colours.css); the style picks
+ * from them. Every part sets its own colour, so no page rule reaches inside.
+ */
+.al-badge {
+  --_bg: var(--_c-base);
+  --_edge: transparent;
+  --_fg: var(--static-static-white);
+  --_mark: var(--_fg);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  box-sizing: border-box;
+  block-size: 1rem;
+  padding: var(--spacing-2) var(--spacing-8);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--_bg);
+  /* Figma's 1 px inside stroke (Stroke and Disabled). */
+  box-shadow: inset 0 0 0 1px var(--_edge);
+  color: var(--_fg);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Styles (Figma: Style). */
+.al-badge[data-variant='light'] {
+  --_bg: var(--_c-light);
+  --_fg: var(--_c-dark);
+}
+
+.al-badge[data-variant='lighter'] {
+  --_bg: var(--_c-lighter);
+  --_fg: var(--_c-base);
+}
+
+.al-badge[data-variant='stroke'] {
+  --_bg: transparent;
+  --_edge: var(--_c-base);
+  --_fg: var(--_c-base);
+}
+
+/* Disabled (Figma draws it on Gray; the same in every style and colour): an outline and greyed text. */
+.al-badge[data-disabled] {
+  --_bg: transparent;
+  --_edge: var(--stroke-soft-200);
+  --_fg: var(--text-disabled-300);
+  --_mark: var(--icon-disabled-300);
+}
+
+/* The text: Small is Subheading/2X Small (capitals), Medium is Label/X Small. */
+.al-badge-text {
+  color: var(--_fg);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-11);
+  line-height: var(--line-height-12);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-2);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  text-transform: uppercase;
+}
+
+.al-badge[data-size='medium'] {
+  block-size: 1.25rem;
+}
+
+.al-badge[data-size='medium'] .al-badge-text {
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  letter-spacing: var(--letter-spacing-0);
+  text-transform: none;
+}
+
+/* Icons: 12 px at Small, 16 px at Medium, in the text's colour. 4 px on the icon's side, 8 on the other. */
+.al-badge-icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  color: var(--_mark);
+}
+
+.al-badge-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.al-badge[data-size='medium'] .al-badge-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.al-badge[data-type='left-icon'] {
+  padding-inline-start: var(--spacing-4);
+}
+
+.al-badge[data-type='right-icon'] {
+  padding-inline-end: var(--spacing-4);
+}
+
+/* With Dot: a 16 px frame holding a 4 px dot, flush at the start at Small (padding 0 8 0 0), 2 px in at Medium (2 8 2 2). */
+.al-badge[data-type='dot'] {
+  gap: var(--spacing-0);
+  padding: var(--spacing-0) var(--spacing-8) var(--spacing-0) var(--spacing-0);
+}
+
+.al-badge[data-size='medium'][data-type='dot'] {
+  padding: var(--spacing-2) var(--spacing-8) var(--spacing-2) var(--spacing-2);
+}
+
+.al-badge-dot {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.al-badge-dot > span {
+  inline-size: 0.25rem;
+  block-size: 0.25rem;
+  border-radius: var(--radius-full);
+  background: var(--_mark);
+}
+
+/* Number: a circle as wide as it is tall for one digit, growing for more (Figma: 16 or 20, padding 2). */
+.al-badge[data-type='number'] {
+  min-inline-size: 1rem;
+  padding: var(--spacing-2);
+}
+
+.al-badge[data-size='medium'][data-type='number'] {
+  min-inline-size: 1.25rem;
+}

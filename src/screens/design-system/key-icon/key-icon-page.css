@@ -1,0 +1,294 @@
+/* The Key Icon docs page's own parts, on the template's metrics (docs-page.css), as the Badge's. Prefix kic-. */
+
+.kic-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: safe center;
+  gap: calc(var(--s) * 3);
+  max-inline-size: 100%;
+}
+
+.kic-page .dp-stage {
+  overflow-x: auto;
+}
+
+.kic-page .dp-stage[data-size='small'] {
+  justify-content: safe center;
+}
+
+.kic-style {
+  scroll-margin-block-start: calc(var(--docs-header-offset, 0px) + var(--s) * 6);
+}
+
+.kic-style + .kic-style {
+  margin-block-start: calc(var(--s) * 6);
+}
+
+.kic-style h4 {
+  margin: 0 0 calc(var(--s) * 2);
+  color: var(--text-strong-950);
+  font-weight: var(--font-weight-550);
+}
+
+.kic-matrix {
+  container-type: inline-size;
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  overflow-x: auto;
+}
+
+.kic-table {
+  border-collapse: collapse;
+}
+
+.kic-table :is(th, td) {
+  padding: calc(var(--s) * 2) calc(var(--s) * 6) calc(var(--s) * 2) 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.kic-table th {
+  color: var(--text-sub-600);
+  font-weight: var(--font-weight-500);
+  white-space: nowrap;
+}
+
+/* Narrower than the table (36rem: 35.4rem measured at 100% text; rem, as a container query's em is the docs' 13 px text): each row becomes labelled cells that wrap. */
+@container (width < 36rem) {
+  .kic-table,
+  .kic-table tbody {
+    display: block;
+  }
+
+  .kic-table thead {
+    display: none;
+  }
+
+  .kic-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: calc(var(--s) * 3) calc(var(--s) * 4);
+    padding-block: calc(var(--s) * 3);
+    border-block-start: 1px solid var(--stroke-soft-200);
+  }
+
+  .kic-table tbody th {
+    flex-basis: 100%;
+    padding: 0;
+    color: var(--text-strong-950);
+    font-weight: var(--font-weight-550);
+  }
+
+  .kic-table td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--s) * 1);
+    padding: 0;
+  }
+
+  .kic-table td::before {
+    content: attr(data-label);
+    color: var(--text-sub-600);
+  }
+}
+
+
+/* The sizes row: bottoms aligned, so the five circles read as a scale. */
+.kic-sizes {
+  align-items: flex-end;
+}
+
+/* A Key Icon beside the word that names it. */
+.kic-beside {
+  gap: calc(var(--s) * 2);
+  color: var(--text-strong-950);
+}
+
+.kic-beside b {
+  font-weight: var(--font-weight-500);
+}
+
+/* A row or card: the Key Icon beside its title and a line of detail. */
+/* The text wraps beside the icon down to 4rem, then drops under it; never narrower than its longest word, so no word breaks. The basis stays under the text's own width: the card is shrink-to-fit, so a basis wider than the text would wrap it at every width. */
+.kic-card {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 3);
+  max-inline-size: 100%;
+  text-align: start;
+}
+
+.kic-card-text {
+  display: flex;
+  flex: 1 1 4rem;
+  flex-direction: column;
+}
+
+.kic-card-text b {
+  color: var(--text-strong-950);
+  font-weight: var(--font-weight-500);
+}
+
+.kic-card-text span {
+  color: var(--text-sub-600);
+}
+
+/* Teal: Figma's value that differs from the Badge's Teal, kept and flagged (as the Tag's hover callout). */
+.kic-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s) * 3) calc(var(--s) * 4);
+  max-inline-size: 48rem;
+  margin-block: calc(var(--s) * 6) 0;
+  padding: calc(var(--s) * 4);
+  border-inline-start: 2px solid var(--state-warning-base);
+  background: var(--bg-weak-50);
+  color: var(--text-sub-600);
+}
+
+.kic-callout p {
+  flex: 1 1 20rem;
+  margin: 0;
+}
+
+.kic-callout code {
+  overflow-wrap: anywhere;
+}
+
+/* Accessibility notes, Built on */
+.kic-notes,
+.kic-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.kic-notes {
+  margin-block-end: calc(var(--s) * 6);
+}
+
+.kic-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.kic-built p {
+  margin: 0;
+}
+
+/* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
+.kic-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Usage › which style, colour and size: a term beside its line, stacked under the narrow break. */
+.kic-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 3);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 8);
+}
+
+.kic-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 32) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.kic-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.kic-figma-name {
+  display: block;
+  color: var(--text-soft-400);
+  font-weight: var(--font-weight-400);
+}
+
+.kic-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+/* Added beyond Figma: the sample on the leading side, what was added beside it. */
+.kic-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kic-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 60)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.kic-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.kic-added p {
+  margin: 0;
+}
+
+.kic-added-how {
+  color: var(--text-sub-600);
+}
+
+.kic-added > li.kic-added-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The page's narrow break (45em, as docs-page.css). */
+@media (width < 45em) {
+  .kic-page .dp-guidance,
+  .kic-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kic-matrix {
+    padding: calc(var(--s) * 4);
+  }
+
+  /* The sizes stage's padding grows with the text (64 px a side at 200%), which left the row 111 px at 320 for a 128 px 2X-Large: half of it holds the widest circle. */
+  .kic-page #sizes .dp-stage {
+    padding: calc(var(--s) * 4);
+  }
+
+  .kic-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+
+  /* A stacked docs row is a grid that stretches its value to the label's height: keep each value its own height. */
+  .kic-page .dp-table[data-stack] td {
+    align-items: start;
+  }
+}
+
+/* The shell's narrowest break (20em): the table's frame gives its side padding and border to the pictures. */
+@media (width < 20em) {
+  .kic-matrix {
+    padding-inline: 0;
+    border-inline: 0;
+  }
+}

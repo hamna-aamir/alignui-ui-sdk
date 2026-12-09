@@ -1,0 +1,8 @@
+# payment-icon · Back with each open-able part open · web 1440 · light
+Reached from Button by the rail link; opened by the bridge (setOpen true) or a click (Search docs); then orca back. The shell rule: Back closes the layer with the page it was over.
+
+payment-icon · Type: opened → /design-system/payment-icon open=true layers=1 · Back → /design-system/key-icon open=undefined layers=0
+payment-icon · Back again with nothing open → /design-system/badge
+payment-icon · Search docs: opened → /design-system/payment-icon dialog {"label":"Search docs","open":false} layers 1 · Back → /design-system/badge dialog open=false layers 0
+
+Note: orca goto replaces the tab's current history entry, so the entry under each page is whatever the run before left there (another T-014 page), not Button. Each line shows the layer open on the page, then after Back no listbox or dialog and the earlier entry shown: the layer closed with the page it was over. No layer was left open on the page Back went to.
