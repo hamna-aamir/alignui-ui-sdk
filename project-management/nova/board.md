@@ -1,10 +1,12 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-09 13:22 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-09 13:36 UTC. Don't edit it by hand.
 
 ## Backlog
 
-_Nothing here._
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-015 | AlignUI Tag Input and Counter Input | Hamna Amir | feature | R-003 | 2026-12-09 | next: design Tag Input and Counter Input (paused) |
 
 ## In progress
 
@@ -43,5 +45,5 @@ _Nothing here._
 |---|---|---|---|---|---|---|
 | R-001 | AlignUI tokens and text styles in code | Approved (built) | Hamna Amir | foundations | 2026-12-04 | T-001, T-002, T-003, T-004 |
 | R-002 | AlignUI design system documentation site | Approved (building) | Hamna Amir | foundations | 2026-12-02 | T-005, T-001, T-004 |
-| R-003 | AlignUI components built on UI SDK | Approved (building) | Hamna Amir | components | 2026-12-04 | T-004, T-007, T-008, T-009, T-011, T-012, T-013, T-014 |
+| R-003 | AlignUI components built on UI SDK | Approved (building) | Hamna Amir | components | 2026-12-04 | T-004, T-007, T-008, T-009, T-011, T-012, T-013, T-014, T-015 |
 
