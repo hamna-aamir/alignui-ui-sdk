@@ -72,14 +72,14 @@ function CopyAction({ size, value, disabled }: { size: TextInputSize; value: () 
 }
 
 /** One live Text Input of a type, as an app would write it. `value` makes it controlled (the Card's picture follows it). */
-function LiveInput({ type, size = 'medium', placeholder, disabled, leading = true, trailingIcon, defaultValue }: { type: TypeId; size?: TextInputSize; placeholder?: string; disabled?: boolean; leading?: boolean; trailingIcon?: boolean; defaultValue?: string }) {
+function LiveInput({ type, size = 'medium', placeholder, disabled, leading = true, trailingIcon, defaultValue, label }: { type: TypeId; size?: TextInputSize; placeholder?: string; disabled?: boolean; leading?: boolean; trailingIcon?: boolean; defaultValue?: string; /** Its name when no Label names it. */ label?: string }) {
   const spec = { ...typeOf(type), ...(placeholder ? { placeholder } : {}) }
   const [value, setValue] = useState(defaultValue ?? '')
   const input = useRef<HTMLInputElement>(null)
   const icon = leading && spec.icon ? <spec.icon /> : undefined
   const info = trailingIcon ? <InfoCustomIcon /> : undefined
-  const common = { size, placeholder: spec.placeholder, autoComplete: 'off' }
-  if (type === 'password') return <PasswordTextInput size={size} leadingIcon={icon} placeholder={spec.placeholder} disabled={disabled} defaultValue={defaultValue} autoComplete="new-password" hiddenIcon={<EyeIcon />} shownIcon={<EyeOffIcon />} />
+  const common = { size, placeholder: spec.placeholder, autoComplete: 'off', 'aria-label': label }
+  if (type === 'password') return <PasswordTextInput size={size} leadingIcon={icon} placeholder={spec.placeholder} disabled={disabled} defaultValue={defaultValue} autoComplete="new-password" aria-label={label} hiddenIcon={<EyeIcon />} shownIcon={<EyeOffIcon />} />
   if (type === 'email') return <TextInput {...common} type="email" leadingIcon={icon} trailingIcon={info} defaultValue={defaultValue} />
   if (type === 'card') return <TextInput {...common} inputMode="numeric" leadingIcon={icon} value={value} onValueChange={(v) => setValue(v)} trailing={value ? <Mastercard /> : <CardPlaceholder />} />
   if (type === 'website') return <TextInput {...common} inputMode="url" prefix="https://" trailingIcon={info} defaultValue={defaultValue} />
@@ -337,12 +337,12 @@ export function TextInputPage() {
       <DocsSection id="states" title="States" lede="Every state, live, then every type in every state and size, laid out as the Figma component set is.">
         <StateGrid
           states={[
-            { name: 'Placeholder', how: 'Empty, as it first renders.', specimen: <div className="tin-field"><LiveInput type="basic" /></div> },
-            { name: 'Hover', how: 'Point at it with a mouse: it fills grey.', specimen: <div className="tin-field"><LiveInput type="basic" /></div> },
-            { name: 'Focus', how: 'Click it or Tab to it: a dark edge and a ring.', specimen: <div className="tin-field"><LiveInput type="basic" /></div> },
-            { name: 'Filled', how: 'Type in it: the icon darkens.', specimen: <div className="tin-field"><LiveInput type="basic" defaultValue="Emma Wright" /></div> },
-            { name: 'Disabled', how: 'Disable its field: grey, and Tab skips it.', specimen: <TextInputField name="state-disabled" disabled className="tin-field"><LiveInput type="basic" /></TextInputField> },
-            { name: 'Error', how: 'Mark its field invalid, or submit it wrong: a red edge.', specimen: <TextInputField name="state-error" invalid className="tin-field"><LiveInput type="basic" defaultValue="Emma Wright" /></TextInputField> },
+            { name: 'Placeholder', how: 'Empty, as it first renders.', specimen: <div className="tin-field"><LiveInput type="basic" label="Full name, placeholder" /></div> },
+            { name: 'Hover', how: 'Point at it with a mouse: it fills grey.', specimen: <div className="tin-field"><LiveInput type="basic" label="Full name, hover" /></div> },
+            { name: 'Focus', how: 'Click it or Tab to it: a dark edge and a ring.', specimen: <div className="tin-field"><LiveInput type="basic" label="Full name, focus" /></div> },
+            { name: 'Filled', how: 'Type in it: the icon darkens.', specimen: <div className="tin-field"><LiveInput type="basic" label="Full name, filled" defaultValue="Emma Wright" /></div> },
+            { name: 'Disabled', how: 'Disable its field: grey, and Tab skips it.', specimen: <TextInputField name="state-disabled" disabled className="tin-field"><LiveInput type="basic" label="Full name, disabled" /></TextInputField> },
+            { name: 'Error', how: 'Mark its field invalid, or submit it wrong: a red edge.', specimen: <TextInputField name="state-error" invalid className="tin-field"><LiveInput type="basic" label="Full name, error" defaultValue="Emma Wright" /></TextInputField> },
           ]}
         />
         <div className="dp-example" id="state-table">
@@ -487,7 +487,7 @@ export function TextInputPage() {
           <li>
             <div className="dp-stage" data-size="small">
               <div className="tin-field">
-                <PasswordTextInput leadingIcon={<LockIcon />} placeholder="••••••••••" defaultValue="hunter-42" autoComplete="off" hiddenIcon={<EyeIcon />} shownIcon={<EyeOffIcon />} />
+                <PasswordTextInput leadingIcon={<LockIcon />} placeholder="••••••••••" defaultValue="hunter-42" autoComplete="off" aria-label="Password" hiddenIcon={<EyeIcon />} shownIcon={<EyeOffIcon />} />
               </div>
             </div>
             <div>

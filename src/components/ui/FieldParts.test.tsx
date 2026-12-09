@@ -210,6 +210,32 @@ test('Password Text Input: the toggle "Show password" shows the text, reports pr
   expect(toggle.getAttribute('aria-pressed')).toBe('false')
 })
 
+test('Password Text Input on its own: aria-label, aria-describedby, id and ref land on the input, not the wrapper', () => {
+  const ref = { current: null as HTMLInputElement | null }
+  render(
+    <>
+      <PasswordTextInput ref={ref} id="pw" aria-label="Password" aria-describedby="pw-hint" hiddenIcon={<svg />} shownIcon={<svg />} />
+      <p id="pw-hint">At least 8 characters.</p>
+    </>,
+  )
+  const input = screen.getByLabelText('Password')
+  expect(input.tagName).toBe('INPUT')
+  expect(input.id).toBe('pw')
+  expect(describedBy(input).map((el) => el?.textContent)).toEqual(['At least 8 characters.'])
+  expect(ref.current).toBe(input)
+  expect(document.querySelectorAll('[aria-label="Password"]')).toHaveLength(1)
+})
+
+test('Password Text Input in a Field: the Label still names the input', () => {
+  render(
+    <TextInputField name="password">
+      <Label>Password</Label>
+      <PasswordTextInput hiddenIcon={<svg />} shownIcon={<svg />} />
+    </TextInputField>,
+  )
+  expect(screen.getByLabelText(/^Password/).tagName).toBe('INPUT')
+})
+
 // ── Character Counter ──
 
 test('Character Counter: read as "62 of 200 characters" in its own case; data-over past the limit; the grip hidden', () => {
@@ -226,6 +252,13 @@ test("Character Counter's spoken count drops the counter's uppercase (text-trans
   sheet.replaceSync(counterCss)
   const status = [...sheet.cssRules].filter((r): r is CSSStyleRule => r instanceof CSSStyleRule && /\.al-character-counter-status\b/.test(r.selectorText))
   expect(status.map((r) => r.style.textTransform)).toContain('none')
+})
+
+test("Character Counter holds its hidden status (position: relative), so in a scroller it can't push the page sideways", () => {
+  const sheet = new CSSStyleSheet()
+  sheet.replaceSync(counterCss)
+  const root = [...sheet.cssRules].find((r): r is CSSStyleRule => r instanceof CSSStyleRule && r.selectorText === '.al-character-counter')
+  expect(root?.style.position).toBe('relative')
 })
 
 // ── Text Area ──
@@ -295,4 +328,19 @@ test('Text Area: a controlled value drives the count', () => {
   expect(container.querySelector('.al-character-counter-status')!.textContent).toBe('8 of 200 characters')
   act(() => screen.getByRole('button', { name: 'Clear' }).click())
   expect(container.querySelector('.al-character-counter-status')!.textContent).toBe('0 of 200 characters')
+})
+
+test("Text Area on its own: the caller's ref gets the textarea, object or function, and a press on the padding still focuses it", () => {
+  const objectRef = { current: null as HTMLTextAreaElement | null }
+  let fromFunction: HTMLTextAreaElement | null = null
+  const { container } = render(
+    <>
+      <TextArea ref={objectRef} aria-label="Message" maxLength={200} />
+      <TextArea ref={(el) => { fromFunction = el }} aria-label="Note" maxLength={200} />
+    </>,
+  )
+  expect(objectRef.current).toBe(screen.getByRole('textbox', { name: 'Message' }))
+  expect(fromFunction).toBe(screen.getByRole('textbox', { name: 'Note' }))
+  act(() => (container.querySelector('.al-text-area') as HTMLElement).click())
+  expect(document.activeElement).toBe(objectRef.current)
 })

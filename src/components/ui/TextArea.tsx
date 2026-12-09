@@ -20,7 +20,7 @@ type Box = {
  * sets its error and disabled states. On its own, name it with aria-label. Give maxLength for the counter: it caps the text
  * as UI SDK does.
  */
-export function TextArea({ counter = true, resizable = true, className, value, defaultValue, onValueChange, maxLength, ...props }: Box & Omit<ComponentProps<typeof Textarea>, 'className'>) {
+export function TextArea({ counter = true, resizable = true, className, value, defaultValue, onValueChange, maxLength, ref, ...props }: Box & Omit<ComponentProps<typeof Textarea>, 'className'>) {
   const [own, setOwn] = useState(String(defaultValue ?? ''))
   const text = value ?? own
   const control = useRef<HTMLTextAreaElement>(null)
@@ -34,7 +34,12 @@ export function TextArea({ counter = true, resizable = true, className, value, d
     >
       <Textarea
         {...props}
-        ref={control}
+        ref={(el: HTMLTextAreaElement | null) => {
+          // Keep our own handle for the padding press, and hand the caller's ref the same textarea.
+          control.current = el
+          if (typeof ref === 'function') ref(el)
+          else if (ref) ref.current = el
+        }}
         className="al-text-area-control"
         maxLength={maxLength}
         value={value}

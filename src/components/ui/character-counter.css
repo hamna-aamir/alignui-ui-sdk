@@ -5,6 +5,8 @@
  * the limit) state/error/base for both; Disabled text/disabled-300 and icon/disabled-300.
  */
 .al-character-counter {
+  /* Holds the hidden status below, so in a scroller (a docs table) it can't widen the page past the scroller's edge. */
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;

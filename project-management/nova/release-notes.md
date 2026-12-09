@@ -1,3 +1,11 @@
+## 2026-12-09
+
+- Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area are here, for building forms.
+- Each has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.
+- A Text Area now passes your ref on to its text box, so you can focus it or read it from code.
+- A Password Text Input used on its own can now be given a name, so a screen reader reads it as that name.
+- Every live sample on the Text Input page now has a name, and the Character Counter state table scrolls inside itself on narrow screens instead of pushing the page sideways.
+
 ## 2026-12-08
 
 - Digit Input is here, for short codes, one digit to a box.

@@ -137,29 +137,31 @@ export function CharacterCounterPage() {
         <div className="dp-example" id="state-table">
           <h3>Every state</h3>
           <p>Pictures of each state with each part Figma can turn on, as the component set draws them.</p>
-          <table className="ccn-table">
-            <caption className="ds-visually-hidden">Character Counter, every state with each part</caption>
-            <thead>
-              <tr>
-                <td />
-                {STATES.map((s) => <th key={s.value} scope="col">{s.label}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {PARTS.map((part) => (
-                <tr key={part.name}>
-                  <th scope="row">{part.name}</th>
-                  {STATES.map((s) => (
-                    <td key={s.value} data-label={s.label}>
-                      <span className="ccn-picture" role="img" aria-label={`${part.name}, ${s.label.toLowerCase()}`}>
-                        <CharacterCounterPicture count={0} max={200} number={part.number} resize={part.resize} state={s.value} />
-                      </span>
-                    </td>
-                  ))}
+          <div className="dp-table-wrap">
+            <table className="ccn-table">
+              <caption className="ds-visually-hidden">Character Counter, every state with each part</caption>
+              <thead>
+                <tr>
+                  <td />
+                  {STATES.map((s) => <th key={s.value} scope="col">{s.label}</th>)}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {PARTS.map((part) => (
+                  <tr key={part.name}>
+                    <th scope="row">{part.name}</th>
+                    {STATES.map((s) => (
+                      <td key={s.value} data-label={s.label}>
+                        <span className="ccn-picture" role="img" aria-label={`${part.name}, ${s.label.toLowerCase()}`}>
+                          <CharacterCounterPicture count={0} max={200} number={part.number} resize={part.resize} state={s.value} />
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </DocsSection>
 

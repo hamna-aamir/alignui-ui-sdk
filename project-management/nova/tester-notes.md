@@ -1,3 +1,16 @@
+## 2026-12-09
+
+- Open /design-system/label, hint-text, password-strength, text-input, character-counter and text-area, in light and dark.
+- On each, change the Playground's controls: the preview and its code follow; copy the code.
+- In Text Input, try each type; in Password, press the eye: the password shows and hides, and the eye keeps its name.
+- In Text Input, set Error and click into a Website or Button box: the red ring turns solid while you type.
+- In Character Counter and Text Area, type past 200 characters: typing stops at the limit.
+- In Text Area, drag the corner grip: the box grows taller; it does not when disabled.
+- In Hint Text, press Subscribe with an empty email, then a bad one, then a good one: each gives its own message.
+- In Password Strength, type a password: the meter and rules follow.
+- Open a Playground list and press browser Back: the list closes.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways (some wide samples scroll inside their own box).
+
 ## 2026-12-08
 
 - Open /design-system/digit-input and /design-system/inline-input, in light and dark.

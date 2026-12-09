@@ -1,0 +1,14 @@
+T-012 · rework 1 · text proof (shots: none) · Orca's browser, pnpm dev on :3400, 2026-12-09
+
+B-O1 · /design-system/text-input › States, accessible names of the six live samples:
+  Full name, placeholder | Full name, hover | Full name, focus | Full name, filled | Full name, disabled | Full name, error
+  window.__uiAgent snapshot lists the same six names. Live controls on the page with no name: 0 (the 20 nameless inputs are UI SDK hidden helpers inside role=img / aria-hidden pictures, tabIndex -1).
+B-R2 · Added beyond Figma › "The Password eye, shown and focused":
+  input INPUT type=password aria-label="Password"; the wrapper div has no aria-label; eye button aria-label="Show password".
+  press eye → input type=text, aria-label "Password", aria-pressed true; press again → type=password, aria-pressed false. Bridge lists "Password" for the input.
+B-Y1 · /design-system/character-counter › Every state: .ccn-table parent = div.dp-table-wrap.
+  html font-size 100/200%, light and dark: sideways = documentElement.scrollWidth - clientWidth; inner = the table scroller's overflow
+  320 @100 0 / 0 · 320 @200 0 / 0 · 390 @100 0 / 0 · 390 @200 0 / 0
+  721 @100 0 / 0 · 721 @200 0 / 144 (was 112 sideways at build QA) · 800 @100 0 / 0 · 800 @200 0 / 65 (was 33 sideways)
+  1440 @100 0 / 0 · 1440 @200 295 sideways: same 295 on /design-system/button and /text-input (the shell's .ds-appearance and code blocks under this method, where em breakpoints don't grow with the html font size); not this page or task.
+B-R1 · TextArea's ref: no visible change; proven by FieldParts.test.tsx (object and function refs get the textarea; a press on the padding still focuses it).

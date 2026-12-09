@@ -1,7 +1,7 @@
 import { Field } from '@ui-sdk/react/field'
 import { Input, InputGroup } from '@ui-sdk/react/input'
 import { PasswordInput, PasswordInputControl, PasswordInputToggle } from '@ui-sdk/react/password-input'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps, ReactNode, Ref } from 'react'
 import './text-input.css'
 
 export type TextInputSize = 'medium' | 'small' | 'x-small'
@@ -56,9 +56,10 @@ export function TextInput({ size = 'medium', leadingIcon, trailingIcon, trailing
 
 /**
  * The Password type: UI SDK's Password Input in the same box, with its show-and-hide button where Figma draws the eye.
- * Put name, required, disabled and autoComplete on it; placeholder and the rest go to its input.
+ * Put name, required, disabled and autoComplete on it; placeholder, id, aria-label, aria-labelledby, aria-describedby and
+ * ref go to its input, the element that takes focus, so on its own aria-label names the field.
  */
-export function PasswordTextInput({ size = 'medium', leadingIcon, className, placeholder, showLabel = 'Show password', hiddenIcon, shownIcon, ...props }: Box & Omit<ComponentProps<typeof PasswordInput>, 'className' | 'children'> & {
+export function PasswordTextInput({ size = 'medium', leadingIcon, className, placeholder, showLabel = 'Show password', hiddenIcon, shownIcon, ref, id, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, 'aria-describedby': ariaDescribedBy, ...props }: Box & Omit<ComponentProps<typeof PasswordInput>, 'className' | 'children' | 'ref'> & {
   placeholder?: string
   /** The toggle's name for screen readers and agents. It stays the same; its pressed state says whether the password shows. */
   showLabel?: string
@@ -66,12 +67,15 @@ export function PasswordTextInput({ size = 'medium', leadingIcon, className, pla
   hiddenIcon: ReactNode
   /** Its icon while the password shows. */
   shownIcon: ReactNode
+  ref?: Ref<HTMLInputElement>
 }) {
+  // Only the names given, so a TextInputField's own label and hint links are not overwritten with undefined.
+  const named = Object.fromEntries(Object.entries({ id, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, 'aria-describedby': ariaDescribedBy }).filter(([, v]) => v !== undefined))
   return (
     <PasswordInput {...props} className={cx('al-text-input', className)} data-size={size}>
       <span className="al-text-input-part">
         {leadingIcon && <Icon side="leading">{leadingIcon}</Icon>}
-        <PasswordInputControl className="al-text-input-control" placeholder={placeholder} />
+        <PasswordInputControl {...named} ref={ref} className="al-text-input-control" placeholder={placeholder} />
         <PasswordInputToggle className="al-text-input-toggle" aria-label={showLabel}>
           {(state) => <span className="al-text-input-icon" data-side="trailing" aria-hidden="true">{state.visible ? shownIcon : hiddenIcon}</span>}
         </PasswordInputToggle>
