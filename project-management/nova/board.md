@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-08 13:37 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-09 13:22 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -8,10 +8,7 @@ _Nothing here._
 
 ## In progress
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-012 | AlignUI Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area | Hamna Amir | feature | R-003 | 2026-12-08 | Building the six text field pieces |
-| T-014 | AlignUI Badge, Key Icon and Payment Icon | Hamna Amir | feature | R-003 | 2026-12-08 | Designing Badge, Key Icon and Payment Icon |
+_Nothing here._
 
 ## In review
 
@@ -25,6 +22,8 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
+| T-012 | AlignUI Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area | Hamna Amir | feature | R-003 | 2026-12-09 | Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area are live (6e97844, cc5b79d) |
+| T-014 | AlignUI Badge, Key Icon and Payment Icon | Hamna Amir | feature | R-003 | 2026-12-09 | Badge, Key Icon and Payment Icon are live (5a52a9d) |
 | T-011 | AlignUI Avatar and Tag | Hamna Amir | feature | R-003 | 2026-12-08 | Avatar and Tag are live in the docs |
 | T-013 | AlignUI Digit Input and Inline Input | Hamna Amir | feature | R-003 | 2026-12-08 | Digit Input and Inline Input are live in the docs |
 | T-008 | AlignUI buttons | Hamna Amir | feature | R-003 | 2026-12-07 | The AlignUI Button is live, with its docs page, Playground and copy-paste import |

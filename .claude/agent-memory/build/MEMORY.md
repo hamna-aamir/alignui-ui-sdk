@@ -44,3 +44,6 @@
 - testing "a press on the label focuses" in jsdom → jsdom runs a native label's click on the control but moves no focus; assert htmlFor = control id and the click reaching it, prove focus live (T-012)
 - a test that a form isn't submitted on Enter → jsdom never submits on Enter, so it guards nothing; assert fireEvent.keyDown returned false (default prevented) (T-013)
 - testing a React onBeforeInput in jsdom → it is built from keypress and needs `which`: fireEvent.keyPress(el, { key: 'b', charCode: 98, which: 98 }); a native beforeinput or charCode alone fires nothing (T-013)
+- a width walk by html font-size shows sideways scroll at 1440 @200 → compare the same read on a page outside the task (Button) before calling it yours; the shell reads 295 there too (T-012)
+- proving a promoted page against a code mock that's been deleted → `git archive HEAD <mock dir>` into a sibling design-preview/<id>ref (same depth keeps relative imports), compare computed styles + main innerText in iframes, then delete it; the delete reloads the dev server and wipes a running iframe walk, so never delete mid-walk (T-014)
+- orca goto replaces the tab's history entry, so a Back test lands on whatever came before the goto, not the goto page; Chrome's a11y tree (orca snapshot) exposes CSS text-transform in names ("NEW") while the bridge reads DOM text (T-014)

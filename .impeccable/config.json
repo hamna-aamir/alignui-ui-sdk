@@ -68,6 +68,15 @@
         "value": "inter display",
         "createdAt": "2026-12-04T06:45:49.926Z",
         "reason": "AlignUI's Title face per its Figma file; team change in T-002"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/ui/FieldParts.test.tsx"
+        ],
+        "createdAt": "2026-12-09T10:27:39.875Z",
+        "reason": "Nova: unit-test fixture (an <img> passed as the trailing slot to check aria-hidden), never rendered to users"
       }
     ]
   }

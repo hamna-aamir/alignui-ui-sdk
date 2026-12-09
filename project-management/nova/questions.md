@@ -11,6 +11,7 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 
 
 ## Answered
+- 2026-12-09 · T-014 · Design approval for Badge, Key Icon and Payment Icon · Hamna: "Approve".
 - 2026-12-08 · T-012 · Approve the six text field pieces design? · Hamna: "Approve".
 - 2026-12-08 · T-012 · Focus on errored Text Input boxes with a part (Website, Button), where Figma draws the red ring at rest? · Hamna: "decide". Keep Figma's look at rest and add a stronger red focus ring on keyboard focus (the Button's error focus), listed under Added beyond Figma.
 - 2026-12-08 · T-013 · Approve the Digit Input and Inline Input design? · Hamna: "Approve".
