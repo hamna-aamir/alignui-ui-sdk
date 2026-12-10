@@ -1,0 +1,31 @@
+T-018 · /design-system/switch · 1440 x 900 · light (Gray Blue) · read 2026-12-10T09:09:14Z in Orca's browser through window.__uiAgent
+Every bridge claim on the page (Accessibility note 5, Built on › Readable by agents, API › disabled) acted, not read from code.
+
+switches listed: 17 · Dark mode=false, Disabled=false, Default, off=false, Default, on=true, Hover, off=false, Hover, on=true, Pressed, off=false, Pressed, on=true, Focused, off=false, Focused, on=true, Disabled, off (disabled)=false, Disabled, on (disabled)=true, Email notifications=true, Dark mode=false, Show my activity status=true, Off=false, I agree to the terms of service=false
+setChecked(true) on Playground "Dark mode": ok=true changes=Dark mode.checked=true, Active.value=on · DOM aria-checked=true · Active picker "On" · code "<Switch defaultChecked aria-label="Dark mode" />"
+setChecked(false) on Playground "Dark mode": ok=true changes=Dark mode.checked=false, Active.value=off · DOM aria-checked=false · Active picker "Off" · code "<Switch aria-label="Dark mode" />"
+setChecked(true) on Playground "Dark mode": ok=true changes=Dark mode.checked=true, Active.value=on · DOM aria-checked=true · Active picker "On" · code "<Switch defaultChecked aria-label="Dark mode" />"
+setChecked(true) on States "Default, off": ok=true · DOM true
+setChecked(false) back: ok=true · DOM false
+"Disabled, off" listed disabled=true actions=[] · setChecked(true): ok=false "switch c20 takes no setChecked now. It takes: nothing." · after false
+"Disabled, on" listed disabled=true actions=[] · setChecked(false): ok=false "switch c21 takes no setChecked now. It takes: nothing." · after true
+label-named "Email notifications" true → setChecked(false) ok=true · now false
+pictures in bridge: 0 (span pictures are no control)
+
+Built on › Works in forms, Read-only, From elsewhere: a bench of real Switches (src/components/ui/Switch.tsx, imported through Vite into the running page, own React root; spike build2/bench.js), acted live:
+required off: checkValidity=false
+required off, Send pressed: log=[]
+required on: checkValidity=true
+required on, Send pressed: log=[req submitted agree=on]
+readOnly: focused=true tabIndex=0 aria-readonly=true
+readOnly after press: aria-checked=true form=ro=on
+readOnly track rgb(51, 92, 255) vs enabled on track rgb(51, 92, 255) cursor=pointer
+disabled fieldset: data-disabled=true tabIndex=0 form=nothing
+disabled fieldset after press: aria-checked=true
+value="pro" on: form=plan=pro
+controller getChecked=false
+controller toggle → aria-checked=true getChecked=true
+controller setChecked(false) → aria-checked=false
+controller focus → activeElement is it: true
+press → log: ctl true imperative programmatic; ctl false imperative programmatic; ctl true press programmatic
+disabled fieldset: the switch matches :disabled (true), focus() is refused (activeElement stays elsewhere); tabIndex reads 0 but a disabled button is never focused.

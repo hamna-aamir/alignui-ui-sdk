@@ -1,0 +1,7 @@
+T-018 · code against the design · read 2026-12-10T09:09:14Z · real /design-system/switch vs the approved mock /src/screens/design-preview/T-018/index.html?page=switch, side by side in iframes
+every element under the article: color, background, font size/weight, line height, padding, gap, radius, border, box-shadow, width, height, translate, scale, display, transitions, opacity, cursor; and the article's innerText
+1440 light: elements real 615 / mock 615 · style differences 0 · text same
+1440 dark: elements real 604 / mock 604 · style differences 0 · text same
+390 light: elements real 615 / mock 615 · style differences 0 · text same
+390 dark: elements real 604 / mock 604 · style differences 0 · text same
+Reading: the real page is the mock with nothing changed: same components, tokens, layout, order and copy (no sample data to replace: the page's samples are docs samples).

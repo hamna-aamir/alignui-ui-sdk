@@ -1,0 +1,23 @@
+T-018 · /design-system/switch · 1440 x 900 · light (Gray Blue) · read 2026-12-10T09:09:14Z in Orca's browser, real key presses (orca keypress)
+Accessibility › keys: Tab moves to the next switch and skips a disabled one; Space flips; Enter sends its form and never flips.
+
+States
+Tab from the States heading: → Default, off [switch false] → Switch [h1] → Copy [button] → Dark mode [switch false] → Off [combobox] → Disabled [switch false] → import { Switch } from '@/components/ui/ [pre] → Copy [button] → Default, off [switch false] → Default, on [switch true] → Hover, off [switch false] → Hover, on [switch true] → Pressed, off [switch false] → Pressed, on [switch true]
+focused Default, off
+Space → Default, off [switch true]
+Space → Default, off [switch false]
+Enter → Default, off [switch false]
+focused the Don’t form switch
+Enter in the Don’t form → I agree to the terms of service [switch false] · submit nothing · url /design-system/switch?mode=light&neutral=gray&theme=blue
+Space then Enter → I agree to the terms of service [switch true] · submit nothing;submit terms=on
+Disabled, off focus() → activeElement is it: false
+Pressed, on
+Tab from Pressed, on: → Focused, off [switch false] → Focused, on [switch true] → Checkbox [a] → Email notifications [switch true] → Dark mode [switch false] → Show my activity status [switch true] → Off [switch false] →  [checkbox false]
+Shift+Tab → Off [switch false]
+
+Reading: Tab from Pressed, on goes Focused off → Focused on → the Usage link, so Disabled off/on and all 16 pictures in Every state are skipped. (The first line's Tab landed on the page top before the States heading took focus: Orca's first key press focuses the window; the second run starts from a focused switch.)
+focus ring: Orca's tab has no window focus (document.hasFocus() false), so :focus-visible never matches live (lesson T-009); the ring is read on the Focused pictures, which use the same rule (data-preview='focus' in .al-switch:is(:focus-visible, [data-preview='focus'])):
+  picture Focused (added) Off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(43, 48, 59) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgb(14, 18, 27) 0px 0px 0px 2px, rgba(120, 77, 239, 0.1) 0px 0px 0px 4px
+  picture Focused (added) On | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(140, 113, 246) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgb(14, 18, 27) 0px 0px 0px 2px, rgba(120, 77, 239, 0.1) 0px 0px 0px 4px
+  picture Focused (added) Off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(235, 235, 235) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px
+  picture Focused (added) On | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(51, 92, 255) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px

@@ -1,0 +1,12 @@
+T-018 · /design-system/switch · 1440 x 900 · light (Gray Blue) · read 2026-12-10T09:09:14Z · the label, form and hidden-part claims acted live
+{
+ "labelPress": "true -> false",
+ "name": "BUTTON role=switch named-by-label=yes aria-label=null",
+ "formOff": "nothing",
+ "formOn": "terms=on",
+ "afterReset": "false",
+ "disabled": "tabindex=0 disabled=true aria-disabled=true",
+ "hidden": "track aria-hidden=true thumbRole=null",
+ "pictures": "16 spans, 0 with role/tabindex"
+}
+Reading: a press on a setting's words flips it once; the switch is named by its label; the Don't form sends nothing off, terms=on on, a reset puts it back off; the track is aria-hidden; the 16 pictures are spans with no role or tabindex.

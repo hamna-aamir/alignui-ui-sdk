@@ -22,6 +22,7 @@ import { Badge } from '@/components/ui/Badge'
 import { KeyIcon } from '@/components/ui/KeyIcon'
 import { PaymentIcon } from '@/components/ui/PaymentIcon'
 import { Checkbox } from '@/components/ui/Checkbox'
+import { Switch } from '@/components/ui/Switch'
 import { Button as UiButton } from '@ui-sdk/react/button'
 import App from './App'
 import type { DocsPage } from './screens/design-system/docs-pages.ts'
@@ -83,6 +84,7 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/payment-icon',
     '/design-system/checkbox',
     '/design-system/checkbox-label',
+    '/design-system/switch',
     '/design-system/component-page-template',
   ])
   expect(rail.querySelector('[aria-current="page"]')?.textContent).toBe('Overview')
@@ -349,6 +351,7 @@ const PICTURE_PAGES = [
   { slug: 'key-icon', title: 'Key Icon', name: 'KeyIcon', component: KeyIcon, live: '.al-key-icon', control: 'Name it', before: '<KeyIcon>', after: '<KeyIcon label="Account">' },
   { slug: 'payment-icon', title: 'Payment Icon', name: 'PaymentIcon', component: PaymentIcon, live: '.al-payment-icon', control: 'Name it', before: '<PaymentIcon type="water" />', after: '<PaymentIcon type="water" label="Water" />' },
   { slug: 'checkbox', title: 'Checkbox', name: 'Checkbox', component: Checkbox, live: 'button.al-checkbox[role="checkbox"]', control: 'Disabled', before: '<Checkbox aria-label="Select all invoices" />', after: '<Checkbox disabled aria-label="Select all invoices" />' },
+  { slug: 'switch', title: 'Switch', name: 'Switch', component: Switch, live: 'button.al-switch[role="switch"]', control: 'Disabled', before: '<Switch aria-label="Dark mode" />', after: '<Switch disabled aria-label="Dark mode" />' },
 ]
 
 test.each(PICTURE_PAGES)('/design-system/$slug opens its page in the shell, live, its code from @/components/ui/$name, and its Playground code follows its controls', async ({ slug, title: heading, name, component, live, control, before, after }) => {

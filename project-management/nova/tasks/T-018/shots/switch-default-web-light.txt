@@ -1,0 +1,132 @@
+T-018 · /design-system/switch · 1440 x 900 · light (Gray Blue) · text 100% · read 2026-12-10T09:06:44Z in Orca's browser
+url: http://localhost:3400/design-system/switch?mode=light&neutral=gray&theme=blue&text=100
+
+## 1. Structure (orca snapshot, header to the end of the live States and Every state)
+        - heading "Switch" [level=1, ref=e3282]
+        - paragraph
+          - StaticText "A setting people turn on or off, which takes effect as soon as it changes, like dark mode or notifications. One size, off and on, in four states. It looks like AlignUI and behaves like UI SDK's Switch."
+        - group "Import"
+          - code
+            - StaticText "import { Switch } from '@/components/ui/Switch'"
+          - button "Copy" [ref=e3286] hint="in:Switch A setting people turn on or off, which"
+          - status
+      - region "Playground" [ref=e3240]
+        - sectionheader
+          - heading "Playground" [level=2, ref=e3287]
+          - paragraph
+            - StaticText "Turn it off or on, and disabled on or off. The code under it follows what you pick; press the switch, or Tab to it and press Space, to try it."
+        - switch "Dark mode" [checked=false, ref=e3283] hint="in:Switch A setting people turn on or off, which"
+        - group "Switch playground controls"
+          - generic [ref=e3288] clickable [onclick]
+            - StaticText "Active"
+          - combobox "Active" [expanded=false, ref=e3289]: Off
+            - StaticText "Off"
+          - LabelText [ref=e3290] clickable [cursor:pointer]
+            - StaticText "Disabled"
+            - switch "Disabled" [checked=false, ref=e3302]
+        - group "Switch playground code"
+          - code
+            - StaticText "import { Switch } from '@/components/ui/Switch'\n\n// A Switch on its own has no text: aria-label names it. With text beside it, wrap both in a <label>.\n<Switch aria-label=\"Dark mode\" />"
+          - button "Copy" [ref=e3291] hint="in:Switch A setting people turn on or off, which"
+          - status
+      - region "States" [ref=e3241]
+        - sectionheader
+          - heading "States" [level=2, ref=e3292]
+          - paragraph
+            - StaticText "Every state, live, then every state off and on, laid out as the Figma component set is."
+        - list
+          - listitem [level=1]
+            - switch "Default, off" [checked=false, ref=e3303]
+            - switch "Default, on" [checked=true, ref=e3304]
+            - StaticText "Default"
+            - StaticText "Off and on, at rest."
+          - listitem [level=1]
+            - switch "Hover, off" [checked=false, ref=e3305]
+            - switch "Hover, on" [checked=true, ref=e3306]
+            - StaticText "Hover"
+            - StaticText "Point at a switch with a mouse: the track changes shade."
+          - listitem [level=1]
+            - switch "Pressed, off" [checked=false, ref=e3307]
+            - switch "Pressed, on" [checked=true, ref=e3308]
+            - StaticText "Pressed"
+            - StaticText "Hold the mouse button down on a switch, or hold Space on it: the knob shrinks until you let go, then the switch flips."
+          - listitem [level=1]
+            - switch "Focused, off" [checked=false, ref=e3309]
+            - switch "Focused, on" [checked=true, ref=e3310]
+            - StaticText "Focused"
+            - StaticText "Tab to a switch: a ring in the theme colour around the track. Figma draws no focus; see Added beyond Figma."
+          - listitem [level=1]
+            - switch "Disabled, off" [checked=false, disabled, ref=e3311]
+            - switch "Disabled, on" [checked=true, disabled, ref=e3312]
+            - StaticText "Disabled"
+            - StaticText "Disable it: an outlined track and a grey knob; it can’t change, and Tab skips it."
+        - generic
+          - heading "Every state" [level=3, ref=e3293]
+          - paragraph
+            - StaticText "Pictures of each state off and on, so hover, pressed and focus show without pointing or typing. Focused is not in the Figma file."
+          - table "Switch, 32 × 20"
+            - caption
+              - StaticText "Switch, 32 × 20"
+            - rowgroup
+              - row
+                - cell [ref=e3408]
+                - columnheader "Off" [ref=e3409]
+                - columnheader "On" [ref=e3410]
+            - row
+              - rowheader "Default" [ref=e3359]
+              - cell "Switch, default, off" [ref=e3360]
+                - image "Switch, default, off"
+              - cell "Switch, default, on" [ref=e3361]
+                - image "Switch, default, on"
+            - row
+              - rowheader "Hover" [ref=e3362]
+              - cell "Switch, hover, off" [ref=e3363]
+                - image "Switch, hover, off"
+              - cell "Switch, hover, on" [ref=e3364]
+                - image "Switch, hover, on"
+            - row
+              - rowheader "Pressed" [ref=e3365]
+              - cell "Switch, pressed, off" [ref=e3366]
+                - image "Switch, pressed, off"
+              - cell "Switch, pressed, on" [ref=e3367]
+                - image "Switch, pressed, on"
+            - row
+              - rowheader "Focused (added)" [ref=e3368]
+                - StaticText "Focused (added)"
+              - cell "Switch, focused, off" [ref=e3369]
+                - image "Switch, focused, off"
+              - cell "Switch, focused, on" [ref=e3370]
+                - image "Switch, focused, on"
+            - row
+              - rowheader "Disabled" [ref=e3371]
+              - cell "Switch, disabled, off" [ref=e3372]
+                - image "Switch, disabled, off"
+              - cell "Switch, disabled, on" [ref=e3373]
+                - image "Switch, disabled, on"
+
+## 2. Values (computed, every picture in Every state and every live switch; box, then each part's x,y size and colour relative to the control)
+picture Default Off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(235, 235, 235) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 4.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 8.0,8.0 4.0×4.0 rgb(235, 235, 235) | radius 999px | opacity 1 cursor pointer
+picture Default On | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(51, 92, 255) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 16.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 20.0,8.0 4.0×4.0 rgb(51, 92, 255) | radius 999px | opacity 1 cursor pointer
+picture Hover Off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(209, 209, 209) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 4.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 8.0,8.0 4.0×4.0 rgb(209, 209, 209) | radius 999px | opacity 1 cursor pointer
+picture Hover On | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(37, 71, 208) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 16.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 20.0,8.0 4.0×4.0 rgb(37, 71, 208) | radius 999px | opacity 1 cursor pointer
+picture Pressed Off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(235, 235, 235) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 5.0,5.0 10.0×10.0 rgb(255, 255, 255) scale 0.833333 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 8.0,8.0 4.0×4.0 rgb(235, 235, 235) | radius 999px | opacity 1 cursor pointer
+picture Pressed On | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(51, 92, 255) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 17.0,5.0 10.0×10.0 rgb(255, 255, 255) scale 0.833333 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 20.0,8.0 4.0×4.0 rgb(51, 92, 255) | radius 999px | opacity 1 cursor pointer
+picture Focused (added) Off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(235, 235, 235) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px | knob 4.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 8.0,8.0 4.0×4.0 rgb(235, 235, 235) | radius 999px | opacity 1 cursor pointer
+picture Focused (added) On | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(51, 92, 255) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px | knob 16.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 20.0,8.0 4.0×4.0 rgb(51, 92, 255) | radius 999px | opacity 1 cursor pointer
+picture Disabled Off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(255, 255, 255) edge+ring rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 5.0,5.0 10.0×10.0 rgb(235, 235, 235) scale 0.833333 shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px | dot none | radius 999px | opacity 1 cursor not-allowed
+picture Disabled On | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(255, 255, 255) edge+ring rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 17.0,5.0 10.0×10.0 rgb(235, 235, 235) scale 0.833333 shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px | dot none | radius 999px | opacity 1 cursor not-allowed
+live Default, off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(235, 235, 235) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 4.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 8.0,8.0 4.0×4.0 rgb(235, 235, 235) | radius 999px | opacity 1 cursor pointer
+live Default, on | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(51, 92, 255) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 16.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 20.0,8.0 4.0×4.0 rgb(51, 92, 255) | radius 999px | opacity 1 cursor pointer
+live Hover, off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(235, 235, 235) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 4.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 8.0,8.0 4.0×4.0 rgb(235, 235, 235) | radius 999px | opacity 1 cursor pointer
+live Hover, on | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(51, 92, 255) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 16.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 20.0,8.0 4.0×4.0 rgb(51, 92, 255) | radius 999px | opacity 1 cursor pointer
+live Pressed, off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(235, 235, 235) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 4.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 8.0,8.0 4.0×4.0 rgb(235, 235, 235) | radius 999px | opacity 1 cursor pointer
+live Pressed, on | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(51, 92, 255) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 16.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 20.0,8.0 4.0×4.0 rgb(51, 92, 255) | radius 999px | opacity 1 cursor pointer
+live Focused, off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(235, 235, 235) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 4.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 8.0,8.0 4.0×4.0 rgb(235, 235, 235) | radius 999px | opacity 1 cursor pointer
+live Focused, on | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(51, 92, 255) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 16.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 20.0,8.0 4.0×4.0 rgb(51, 92, 255) | radius 999px | opacity 1 cursor pointer
+live Disabled, off | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(255, 255, 255) edge+ring rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 5.0,5.0 10.0×10.0 rgb(235, 235, 235) scale 0.833333 shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px | dot none | radius 999px | opacity 1 cursor not-allowed
+live Disabled, on | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(255, 255, 255) edge+ring rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 17.0,5.0 10.0×10.0 rgb(235, 235, 235) scale 0.833333 shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px | dot none | radius 999px | opacity 1 cursor not-allowed
+live Playground | box 32.0×20.0 | track 2.0,2.0 28.0×16.0 rgb(235, 235, 235) edge+ring rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | knob 4.0,4.0 12.0×12.0 rgb(255, 255, 255) scale 1 shadow rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px | dot 8.0,8.0 4.0×4.0 rgb(235, 235, 235) | radius 999px | opacity 1 cursor pointer
+
+## 3. Faults
+faults (1440px, 32 switches + settings rows checked): none
+inner width 1440 · document scrollWidth 1440 · clientWidth 1440

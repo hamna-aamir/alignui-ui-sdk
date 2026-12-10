@@ -1,0 +1,23 @@
+T-018 · /design-system/switch · 1440 x 900 · light (Gray Blue) · read 2026-12-10T09:09:14Z · Default, off in States
+## Motion (Figma: Smart Animate 200 ms ease-out)
+reduce=false
+track: background-color, box-shadow · 0.2s, 0.2s · ease-out, ease-out
+thumb: translate · 0.2s · ease-out
+knob: scale, background-color, box-shadow · 0.2s, 0.2s, 0.2s · ease-out, ease-out, ease-out
+dot: background-color, box-shadow · 0.2s, 0.2s · ease-out, ease-out
+after press, running: background-color 200ms ease-out, translate 200ms ease-out, background-color 200ms ease-out
+mid-slide knob x 4.0, pressed again → knob x 4.0 30 ms later, settles 4.0 (aria-checked false)
+## Reduced motion (orca set media --reduced-motion reduce)
+reduce=true
+track: background-color, box-shadow · 0.2s, 0.2s · ease-out, ease-out
+thumb: background-color, box-shadow · 0.2s · ease-out
+knob: background-color, box-shadow · 0.2s, 0.2s, 0.2s · ease-out, ease-out, ease-out
+dot: background-color, box-shadow · 0.2s, 0.2s · ease-out, ease-out
+after press, running: background-color 200ms ease-out, background-color 200ms ease-out
+mid-slide knob x 16.0, pressed again → knob x 4.0 30 ms later, settles 4.0 (aria-checked false)
+Reading: with reduce on the thumb drops translate and the knob drops scale; only colours and box-shadow fade 200 ms, and a press lands the knob at once (16.0 within 30 ms).
+Mid-slide read without reduce landed 4.0 both times: Orca's tab paints a few frames a second while not shown (lesson T-005/T-008), so the turn-back mid-slide isn't seen live; the transitions are CSS, which turn back from where they are.
+## Right to left (dir=rtl on the Default row, knob x from the control's left)
+ltr false:4.0 true:16.0
+rtl false:16.0 true:4.0
+anims background-color 200ms ease-out, translate 200ms ease-out, background-color 200ms ease-out

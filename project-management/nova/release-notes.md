@@ -1,5 +1,7 @@
 ## 2026-12-10
 
+- Switch is here, for turning a setting on or off at once.
+- It has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.
 - Checkbox is here, in two sizes: unchecked, checked or partly checked.
 - Checkbox Label is here: a checkbox with its text, and optionally a badge, a description and a link.
 - Each has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.

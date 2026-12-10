@@ -1,0 +1,280 @@
+/* The Switch docs page's own parts (swt-), on the template's metrics (docs-page.css), as the other component pages'. */
+
+.swt-page .dp-playground-stage {
+  justify-content: center;
+}
+
+/* One state's two live switches, 24 apart. */
+.swt-pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12) var(--spacing-24);
+}
+
+/* A setting: its words, then its switch at the row's end, the switch centred on the first line when the words wrap. */
+.swt-page .swt-setting {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  inline-size: 100%;
+  color: var(--text-strong-950);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-400);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  cursor: pointer;
+}
+
+.swt-page .swt-setting-text {
+  min-inline-size: 0;
+  color: var(--text-strong-950);
+  overflow-wrap: anywhere;
+}
+
+.swt-single {
+  max-inline-size: calc(var(--s) * 75);
+}
+
+.swt-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  inline-size: min(100%, calc(var(--s) * 75));
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.swt-settings legend {
+  margin-block-end: var(--spacing-12);
+  padding: 0;
+  color: var(--text-sub-600);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-500);
+  line-height: var(--line-height-16);
+}
+
+.swt-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+/* Every state: Figma's set, a row per state, off and on. */
+.swt-matrix {
+  container-type: inline-size;
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.swt-table {
+  border-collapse: collapse;
+}
+
+.swt-table caption {
+  padding-block-end: calc(var(--s) * 2);
+  font-weight: var(--font-weight-550);
+  text-align: start;
+}
+
+.swt-table :is(th, td) {
+  padding: calc(var(--s) * 2.5) calc(var(--s) * 8) calc(var(--s) * 2.5) 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.swt-table th {
+  color: var(--text-sub-600);
+  font-weight: var(--font-weight-500);
+}
+
+.swt-table tbody th {
+  white-space: nowrap;
+}
+
+.swt-added-mark {
+  color: var(--text-soft-400);
+}
+
+.swt-picture {
+  display: inline-flex;
+  padding: var(--spacing-4);
+}
+
+/* Narrow: each state a row of its two pictures, each named under it. */
+@container (width < 18rem) {
+  .swt-table,
+  .swt-table tbody {
+    display: block;
+  }
+
+  .swt-table thead {
+    display: none;
+  }
+
+  .swt-table caption {
+    display: block;
+  }
+
+  .swt-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--s) * 2) calc(var(--s) * 6);
+    padding-block: calc(var(--s) * 3);
+    border-block-start: 1px solid var(--stroke-soft-200);
+  }
+
+  .swt-table tbody th {
+    flex: 1 0 100%;
+    padding: 0;
+    color: var(--text-strong-950);
+    font-weight: var(--font-weight-550);
+    white-space: normal;
+  }
+
+  .swt-table td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--s) * 1);
+    padding: 0;
+  }
+
+  .swt-table td::before {
+    content: attr(data-label);
+    color: var(--text-sub-600);
+  }
+}
+
+/* Usage › a term beside its line, stacked under the narrow break. */
+.swt-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.swt-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 28) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.swt-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.swt-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+/* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
+.swt-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.swt-page .dp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 60)), 1fr));
+}
+
+.swt-notes,
+.swt-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.swt-notes {
+  margin-block-end: calc(var(--s) * 4);
+}
+
+.swt-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.swt-built p {
+  margin: 0;
+}
+
+.swt-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  max-inline-size: 48rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swt-added > li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+}
+
+.swt-added li > div:not(.dp-stage) {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+}
+
+.swt-added :is(h3, p) {
+  margin: 0;
+}
+
+.swt-added-how {
+  color: var(--text-sub-600);
+}
+
+/* Contrast probes: the switch's own variables, read as an edge (::after line), the knob on its track, and the ring. */
+.swt-probe-edge::after {
+  content: '';
+  display: block;
+  border-block-start: 1px solid var(--_track);
+}
+
+.swt-probe-knob {
+  display: block;
+  background: var(--_track);
+  color: var(--_knob);
+}
+
+.swt-probe-ring {
+  display: block;
+  box-shadow: var(--box-shadow-components-buttons-primary-focus);
+}
+
+@media (width < 45em) {
+  .swt-page .dp-guidance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .swt-matrix {
+    padding: calc(var(--s) * 4);
+  }
+
+  .swt-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+
+  /* Narrow and at large text the samples need the room: half the stage's padding. */
+  .swt-page :is(.dp-states, .dp-guidance) li > .dp-stage {
+    padding: calc(var(--s) * 3);
+  }
+}

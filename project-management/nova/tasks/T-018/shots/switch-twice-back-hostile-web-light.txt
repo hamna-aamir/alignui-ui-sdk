@@ -1,0 +1,25 @@
+T-018 · /design-system/switch · 1440 x 900 · light (Gray Blue) · read 2026-12-10T09:09:14Z · used twice, Back, hostile input
+## Used twice (reached by the rail's links, no reload)
+start: /design-system/checkbox navs=1
+1st visit by rail link: /design-system/switch h1=Switch playground=false picker=Off code="<Switch aria-label="Dark mode" />" switches=16 history=15
+  press: /design-system/switch h1=Switch playground=true picker=On code="<Switch defaultChecked aria-label="Dark mode" />" switches=16 history=15
+to Checkbox by rail link: /design-system/checkbox h1=Checkbox
+2nd visit, no reload: /design-system/switch h1=Switch playground=false picker=Off code="<Switch aria-label="Dark mode" />" switches=16 history=17 · reloads so far navigate
+  press: /design-system/switch h1=Switch playground=true picker=On code="<Switch defaultChecked aria-label="Dark mode" />" switches=16 history=17
+  press again: /design-system/switch h1=Switch playground=false picker=Off code="<Switch aria-label="Dark mode" />" switches=16 history=17
+  States "Default, off" pressed twice: false
+Active picker opened: listbox open=true
+history.back() with it open: listbox=false · /design-system/checkbox h1=Checkbox playground=undefined picker=Medium (20) code="<Checkbox aria-label="Select all invoices" />" switches=0 history=17
+history.back() again: /design-system/switch h1=Switch
+Reading: the second visit opens fresh (off, Off, code without defaultChecked), presses work on both visits and nothing is shared; Back with the Active picker open closes it with the page it was over (the shell's rule, lesson T-011), and Back again returns to Switch.
+
+## Hostile input (a switch takes no text: the URL and a pasted label)
+design-system/switch?mode=%3Cb%3E&neutral=zzz&theme=..%2F..&text=999 → /design-system/switch?mode=%3Cb%3E&neutral=zzz&theme=..%2F..&text=999 h1=Switch switches=16 html font 159.84px sw=1167/1109 errors-on-page=none scrollY=0
+design-system/switch?text=abc#%3Cscript%3E → /design-system/switch?text=abc#%3Cscript%3E h1=Switch switches=16 html font 16px sw=1109/1109 errors-on-page=none scrollY=0
+design-system/switch/ → /design-system/switch/ h1=Switch switches=16 html font 16px sw=1109/1109 errors-on-page=none scrollY=0
+design-system/switch.json → /design-system/switch.json h1=No page here switches=0 html font 16px sw=1109/1109 errors-on-page=none scrollY=0
+design-system/%2E%2E/switch → /design-system h1=AlignUI design system switches=0 html font 16px sw=1109/1109 errors-on-page=none scrollY=0
+design-system/switch#state-table → /design-system/switch#state-table h1=Switch switches=16 html font 16px sw=1109/1109 errors-on-page=none scrollY=1181
+long pasted label at 320: row 29..291 in 29..291 · switch 32x20 at 259..291 · page sw 320/320 · name now: Notifications	for
+https://example.com/a/
+Reading: bad mode/neutral/theme fall back; dot-segment and file-suffix paths land on the shell's own pages; the hash is never run. ?text=999 makes html 159.84 px and a sideways scroll, the same on /design-system/checkbox (sw 1285/1109): the shell's text-size reader, not this page (flagged to Nova). A pasted label with tabs, a new line, a 90-character URL, markup, CJK and emoji wraps inside its row at 320 and leaves the switch 32 x 20 at the row's end.

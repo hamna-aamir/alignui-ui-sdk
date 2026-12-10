@@ -33,6 +33,7 @@ import { KeyIconPage } from './key-icon/KeyIconPage.tsx'
 import { PaymentIconPage } from './payment-icon/PaymentIconPage.tsx'
 import { CheckboxPage } from './checkbox/CheckboxPage.tsx'
 import { CheckboxLabelPage } from './checkbox-label/CheckboxLabelPage.tsx'
+import { SwitchPage } from './switch/SwitchPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
 import './docs-shell.css'
 import './docs-page.css'
@@ -70,6 +71,7 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   'payment-icon': PaymentIconPage,
   checkbox: CheckboxPage,
   'checkbox-label': CheckboxLabelPage,
+  switch: SwitchPage,
   'component-page-template': TemplatePage,
 }
 

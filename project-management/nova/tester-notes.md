@@ -1,5 +1,10 @@
 ## 2026-12-10
 
+- Open /design-system/switch, in light and dark.
+- Change the Playground's controls: the preview and its code follow.
+- Press a switch or its label: it flips once. A disabled switch does not change.
+- With the keyboard, Tab to a switch and press Space: it flips. Enter does not flip it. Tab skips disabled switches.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways.
 - Open /design-system/checkbox and /design-system/checkbox-label, in light and dark.
 - On each, change the Playground's controls: the preview and its code follow.
 - In Checkbox, press a partly checked box: it becomes checked. A disabled box does not change.

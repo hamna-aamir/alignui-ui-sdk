@@ -1,0 +1,11 @@
+T-018 · /design-system/switch · 1440 x 900 · light (Gray Blue) and dark (Slate Purple) · read 2026-12-10T09:09:14Z · real :hover through orca hover
+mode=light hover Hover, off: :hover=true track rgb(209, 209, 209) ring rgba(0, 0, 0, 0) 0px 0px 0px 0px fv=false focused=false
+mode=light hover Hover, on: :hover=true track rgb(37, 71, 208) ring rgba(0, 0, 0, 0) 0px 0px 0px 0px fv=false focused=false
+mode=light hover Disabled, off: :hover=true track rgb(255, 255, 255) ring rgba(0, 0, 0, 0) 0px 0px 0px 0px fv=false focused=false
+mode=light Tab Focused, off: :hover=false track rgb(235, 235, 235) ring rgba(0, 0, 0, 0) 0px 0px 0px 0px fv=false focused=true hasFocus=false
+mode=dark hover Hover, off: :hover=true track rgb(82, 88, 102) ring rgba(0, 0, 0, 0) 0px 0px 0px 0px fv=false focused=false
+mode=dark hover Hover, on: :hover=true track rgb(91, 44, 201) ring rgba(0, 0, 0, 0) 0px 0px 0px 0px fv=false focused=false
+mode=dark hover Disabled, off: :hover=true track rgb(14, 18, 27) ring rgba(0, 0, 0, 0) 0px 0px 0px 0px fv=false focused=false
+mode=dark Tab Focused, off: :hover=false track rgb(43, 48, 59) ring rgba(0, 0, 0, 0) 0px 0px 0px 0px fv=false focused=true hasFocus=false
+Hover off/on reach Figma's Hover (light bg/sub-300 #d1d1d1, primary-dark #2547d0; dark #525866, #5b2cc9); a hovered disabled switch keeps its disabled track (no hover).
+Pressed (:active) is not read live: Orca has no held mouse button. It is read on the Pressed pictures (same rule, data-preview='pressed'): knob 10 x 10 at 5,5 / 17,5, scale 0.833 (switch-default-web-light.txt § 2).

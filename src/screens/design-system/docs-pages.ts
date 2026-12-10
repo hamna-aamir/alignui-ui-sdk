@@ -21,6 +21,7 @@ import { KEY_ICON_OUTLINE } from './key-icon/key-icon-outline.ts'
 import { PAYMENT_ICON_OUTLINE } from './payment-icon/payment-icon-outline.ts'
 import { CHECKBOX_OUTLINE } from './checkbox/checkbox-outline.ts'
 import { CHECKBOX_LABEL_OUTLINE } from './checkbox-label/checkbox-label-outline.ts'
+import { SWITCH_OUTLINE } from './switch/switch-outline.ts'
 import { COLOURS_OUTLINE } from './colours/colours-outline.ts'
 import { GRADIENTS_OUTLINE, GRIDS_OUTLINE, RADIUS_OUTLINE, SHADOWS_OUTLINE, SPACING_OUTLINE } from './foundations/outlines.ts'
 import { TYPOGRAPHY_OUTLINE } from './typography/typography-outline.ts'
@@ -105,6 +106,7 @@ export const DOCS_PAGES: DocsPage[] = [
   { slug: 'payment-icon', label: 'Payment Icon', group: 'components', written: true, summary: 'Eight Key Icons for kinds of bill: water, gas, electricity, donation, internet, phone, rent and tax.', outline: PAYMENT_ICON_OUTLINE, keywords: ['payment icon', 'payment', 'bill', 'water', 'gas', 'electricity', 'donate', 'internet', 'phone', 'rent', 'tax', 'utility'] },
   { slug: 'checkbox', label: 'Checkbox', group: 'components', written: true, summary: 'A box people check or uncheck, in two sizes, with a mixed state for a partly checked list.', outline: CHECKBOX_OUTLINE, keywords: ['checkbox', 'check box', 'tick', 'check', 'select', 'multiple choice', 'indeterminate', 'mixed', 'select all', 'toggle', 'form'] },
   { slug: 'checkbox-label', label: 'Checkbox Label', group: 'components', written: true, summary: 'A Checkbox with its label, and an optional sublabel, badge, description and link, the box before or after the text.', outline: CHECKBOX_LABEL_OUTLINE, keywords: ['checkbox label', 'checkbox', 'label', 'agree', 'terms', 'consent', 'remember me', 'option', 'description', 'sublabel', 'badge', 'flip', 'settings'] },
+  { slug: 'switch', label: 'Switch', group: 'components', written: true, summary: 'A setting people turn on or off, which takes effect at once.', outline: SWITCH_OUTLINE, keywords: ['switch', 'toggle', 'on', 'off', 'setting', 'preference', 'enable', 'disable', 'dark mode', 'notifications'] },
   { slug: 'component-page-template', label: 'Component page template', group: 'contributing', written: true, summary: 'The sections every component page has, in order.', outline: TEMPLATE_OUTLINE, keywords: ['template', 'writing'] },
 ]
 

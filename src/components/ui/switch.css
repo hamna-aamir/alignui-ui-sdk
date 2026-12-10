@@ -1,0 +1,214 @@
+/*
+ * The AlignUI Switch, Figma "Switch [1.1]" (385:4086), read 2026-12-10. Unlayered on purpose: it must beat UI SDK's
+ * layered web.css. The control is Figma's whole 32 × 20 frame; inside it the track (2 px in, radius-full) and the
+ * 12 px thumb (2 px inside the track): a white knob with Figma's two-layer shadow (plain values, no variable) and a
+ * 4 px dot at its centre in the track's colour. Pressed and Disabled draw the knob 10 px, around the same centre.
+ * Each state sets the variables below; data-preview="hover", "pressed" or "focus" shows a state without a person
+ * causing it (docs pictures), not for product screens. The switch's ::after stays UI SDK's: on a touch screen it is
+ * the 44 px area a finger can press.
+ */
+.al-switch {
+  --_track: var(--bg-soft-200);
+  --_edge: transparent;
+  --_ring: 0 0 0 0 transparent;
+  --_knob: var(--static-static-white);
+  --_knob-shadow: 0 4px 8px 0 rgb(27 28 29 / 0.06), 0 2px 4px 0 rgb(14 18 27 / 0.08);
+  --_knob-scale: 1;
+  --_dot: block;
+  --_x: 0rem;
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 2rem;
+  block-size: 1.25rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  outline: none;
+  opacity: 1;
+  background: none;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* In a label, centred on the label's first line, as UI SDK does for its own (1.125rem) switch. */
+:is(label, [data-slot='label']) > .al-switch {
+  margin-block-start: max(0px, calc((1lh - 1.25rem) / 2));
+}
+
+.al-switch .al-switch-track {
+  position: absolute;
+  inset: var(--spacing-2);
+  border-radius: var(--radius-full);
+  background: var(--_track);
+  box-shadow:
+    inset 0 0 0 1px var(--_edge),
+    var(--_ring);
+  pointer-events: none;
+}
+
+.al-switch .al-switch-thumb {
+  position: absolute;
+  inset-block-start: var(--spacing-4);
+  inset-inline-start: var(--spacing-4);
+  display: block;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  translate: var(--_x) 0;
+  pointer-events: none;
+}
+
+.al-switch .al-switch-knob {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: var(--_knob);
+  box-shadow: var(--_knob-shadow);
+  scale: var(--_knob-scale);
+}
+
+.al-switch .al-switch-dot {
+  position: absolute;
+  inset: var(--spacing-4);
+  display: var(--_dot);
+  border-radius: var(--radius-full);
+  background: var(--_track);
+}
+
+/* On: the theme colour, and the thumb 12 px along (Figma: x 4 → 16), towards the start edge in right-to-left. */
+.al-switch[data-checked] {
+  --_track: var(--primary-base);
+  --_x: 0.75rem;
+}
+
+.al-switch[data-checked]:dir(rtl) {
+  --_x: -0.75rem;
+}
+
+/* Hover only where there is a mouse, so a tapped switch never stays looking hovered on a phone (as the Button). */
+@media (hover: hover) {
+  .al-switch:hover:not([data-disabled]) {
+    --_track: var(--bg-sub-300);
+  }
+
+  .al-switch[data-checked]:hover:not([data-disabled]) {
+    --_track: var(--primary-dark);
+  }
+}
+
+.al-switch[data-preview='hover'] {
+  --_track: var(--bg-sub-300);
+}
+
+.al-switch[data-checked][data-preview='hover'] {
+  --_track: var(--primary-dark);
+}
+
+/* Pressed, Figma's: the track back to its resting colour and the knob 10 px. After hover, so it wins while held. */
+.al-switch:is(:active, [data-preview='pressed']):not([data-disabled]) {
+  --_track: var(--bg-soft-200);
+  --_knob-scale: calc(10 / 12);
+}
+
+.al-switch[data-checked]:is(:active, [data-preview='pressed']):not([data-disabled]) {
+  --_track: var(--primary-base);
+}
+
+/*
+ * Focused: Figma draws no focus, so keyboard focus takes the Primary Button's focus ring around the track (Added beyond
+ * Figma). Three classes, so the docs shell's `.ds-site :focus-visible` outline doesn't draw a second ring.
+ */
+.al-switch:is(:focus-visible, [data-preview='focus']):not([data-disabled]) {
+  --_ring: var(--box-shadow-components-buttons-primary-focus);
+
+  outline: none;
+}
+
+.al-switch[data-disabled] {
+  --_track: var(--bg-white-0);
+  --_edge: var(--stroke-soft-200);
+  --_knob: var(--bg-soft-200);
+  --_knob-shadow: 0 0 0 0 transparent;
+  --_knob-scale: calc(10 / 12);
+  --_dot: none;
+
+  cursor: not-allowed;
+}
+
+/* Figma's Smart Animate between every state: 200 ms, ease-out. With reduced motion the thumb jumps; the colours still fade. */
+.al-switch .al-switch-track,
+.al-switch .al-switch-dot {
+  transition:
+    background-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.al-switch .al-switch-thumb {
+  transition: translate 200ms ease-out;
+}
+
+.al-switch .al-switch-knob {
+  transition:
+    scale 200ms ease-out,
+    background-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-switch .al-switch-thumb,
+  .al-switch .al-switch-knob {
+    transition-property: background-color, box-shadow;
+  }
+}
+
+/*
+ * Forced colours (Windows contrast themes) drop fills and shadows, so the switch would vanish: there the track gets an
+ * outline in the system's text colour and the knob that colour, an on switch fills with the system's highlight, and
+ * focus adds a thicker outline.
+ */
+@media (forced-colors: active) {
+  .al-switch .al-switch-track {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .al-switch .al-switch-knob {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .al-switch[data-checked] .al-switch-track {
+    forced-color-adjust: none;
+    background: Highlight;
+    outline-color: Highlight;
+  }
+
+  .al-switch[data-checked] .al-switch-knob {
+    background: HighlightText;
+  }
+
+  .al-switch .al-switch-dot {
+    display: none;
+  }
+
+  .al-switch[data-disabled] .al-switch-track {
+    outline-color: GrayText;
+    background: Canvas;
+  }
+
+  .al-switch[data-disabled] .al-switch-knob {
+    background: GrayText;
+  }
+
+  .al-switch:focus-visible:not([data-disabled]) {
+    outline: var(--spacing-2) solid CanvasText;
+    outline-offset: var(--spacing-2);
+  }
+}
