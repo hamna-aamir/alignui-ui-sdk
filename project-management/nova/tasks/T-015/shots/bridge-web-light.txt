@@ -1,0 +1,36 @@
+# tag-input and counter-input · agent bridge · web · light (Gray Blue) · 1440 · 2026-12-10 · window.__uiAgent on the real routes and on a form harness built from the real components (spikes/T-015/build2/bridge-tag.js, bridge-counter.js, form.html, bare*.js)
+# Lesson T-013: every Built on and Accessibility claim about agents, acted through the bridge: read it, change it, refused where it must be.
+
+## Tag Input page
+  entries: c8 token-input "Cities" value=["Berlin","London","Paris"] ; c19 token-input "Cities" row=Cities * Default Empty, showing its placeholder, as it first renders. value=[] ; c21 token-input "Cities" row=Cities * Hover Point at it with a mouse: it fills grey. value=[] ; c23 token-input "Cities" row=Cities * Focus Click it or Tab to it: a dark edge and a ring. value=["Berlin","London","Paris"] ; c25 token-input "Cities" row=Cities * Filled Type and press Enter: each tag sits before the caret. value=["Berlin","London","Paris"] ; c27 token-input "Cities" row=Cities * Disabled Disable its field: grey, the tags too, their cross hidden as UI SDK does, and Tab skips it. disabled value=["Berlin","London"] ; c29 token-input "Cities" row=Cities * Add at least one city. Error Mark its field invalid, or submit it empty when required: a red edge. value=[] ; c35 token-input "Cities" row=Cities * Do Keep tags to a word or two, so several fit on a line and each reads at a glance. value=["Berlin","London","Paris"] ; c37 token-input "Notes" row=Notes * Don't Use tags for sentences. They wrap the box line after line, and a tag wider than the box is cut short: use a Text Area. value=["Call the venue before Friday to confirm the table for eight and the late dinner menu","Book a table for 8"]
+  actions: ["setValue","insert","removeToken","clear"]
+  removeToken first → ok=true page tags=London,Paris live="Removed tag Berlin"
+  insert Rome → ok=true page tags=London,Paris,Rome bridge=["London","Paris","Rome","\" \""]
+  insert into the Disabled sample → {"ok":false,"error":{"step":0,"message":"token-input c27 takes no insert now. It takes: nothing."},"steps":[],"appeared":[],"values":{"c3 Mode":"light","c4 Neutral":"gray","c5 Theme":"blue","c8 Playgr its tags=Berlin,London
+
+## Counter Input page
+  entry: {"ref":"c8","component":"number-input","actions":["setValue","increment","decrement"],"label":"Guests","value":2,"min":1,"max":8,"step":1}
+  setValue(5) → ok=true shown "5" bridge 5
+  setValue(20) → ok=false setValue on Guests (c8) takes a number from 1 to 8, not 20. shown "5" bridge 5
+  increment() → ok=true shown "6" bridge 6
+  decrement() → ok=true shown "5" bridge 5
+  setValue(8) → ok=true shown "8" bridge 8
+  increment() → TIMEOUT 3s shown "8" bridge 8
+  setValue(1) → TIMEOUT 3s shown "8" bridge 8
+  decrement() → TIMEOUT 3s shown "8" bridge 8
+  Disabled sample entry: {"ref":"c27","actions":[],"disabled":true,"value":2}
+  setValue 3 on Disabled → TIMEOUT
+
+  Reading the lines above: the first five calls do what the page says (read by label, set, refused past max with the bridge's own words, step up and down). The sixth, increment at max right after an agent setValue(8), never answered (>40 s in a later run), and the bridge queues every later call behind it, so the calls after it (setValue 1, decrement, the Disabled setValue) are that queue, not three more faults.
+
+## What the hang is (form harness, each case on a fresh page)
+  Guests form (our CounterInput in a field, reached 8 by setValue) increment → TIMEOUT 8s
+  Ours alone (our CounterInput, defaultValue 8) increment → ok=false "increment on Ours alone (c11) changed nothing: it is still 8." in 430 ms
+  Bare at max (UI SDK's NumberInput, no AlignUI part, defaultValue 8) increment → ok=false "changed nothing" in 428 ms
+  Bare in field (UI SDK's NumberInput in our TextInputField) increment → ok=false "changed nothing" in 432 ms
+  Bare at max: setValue(5) ok · setValue(8) ok · increment → TIMEOUT 8s
+  Ours alone:  setValue(5) ok · setValue(8) ok · increment → TIMEOUT 8s
+  With a 40 s wait: Guests form increment → TIMEOUT 40s; the next setValue(3) waited 20 s in the queue, then ran.
+  So it is UI SDK's bridge (beta.23): an agent increment at max after an agent setValue to max hangs, with or without the AlignUI parts. A person's keys and buttons are not affected (keyboard proof). Not changed in our code; reported to Nova.
+
+Result: Tag Input: read by label (all 9 fields on the page, the Disabled one marked disabled), removeToken (announced), insert works (it leaves a " " text beside the tag, UI SDK's insert, as spec.md says), the Disabled sample refuses with "takes no insert now". Counter Input: read with min/max/step, setValue, refusal past max, increment, decrement; the Disabled sample lists no actions. One UI SDK bridge hang, above.

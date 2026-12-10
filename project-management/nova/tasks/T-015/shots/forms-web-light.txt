@@ -1,0 +1,18 @@
+# tag-input and counter-input · in a form · web · light · 2026-12-10 · spikes/T-015/build2/form.html: the real TagInput and CounterInput in TextInputField with Label, Hint Text and HintTextError (match valueMissing), real keys and clicks through orca; onSubmit logs FormData
+  Tag form: typed Oslo + Enter → tags Berlin|London|Oslo · form not sent (log: [])
+  Send tags → t submit [["cities","[@Berlin](tag:Berlin)[@London](tag:London)[@Oslo](tag:Oslo)"]]
+  Reset tags → tags Berlin|London log t change ["Berlin","London"]
+  used again after reset: typed Rome + Enter → Berlin|London|Rome
+  Required tags, empty, Send → sent: false · invalid true · error "Add at least one city." · edge rgb(251, 55, 72) · focus in it true
+  Required tags, Lima added, Send → tr submit [["req","[@Lima](tag:Lima)"]] invalid now null
+  Controlled refuses Oslo: typed Oslo + Enter → tags Berlin · log tc change ["Berlin","Oslo"]
+  Controlled, then Rome + Enter → tags Berlin|Rome
+  Guests form ↑↑ → 4
+  Send guests → c submit [["guests","4"]]
+  Reset guests → 2
+  Required guests, empty, Send → sent: false · invalid true · error "Enter how many guests are coming." · edge rgb(251, 55, 72)
+  Hours 1.5 step 0.25, Alt+↑ → 1.525
+  ↑ → 1.75
+  Shift+↑ → 4.25
+
+Result (Built on › Works in forms, Joins its field): Enter never sends the form; name submits Token Input's codec text and the number as it is; required blocks an empty field and the field shows its error after the submit (aria-invalid, the error read through aria-describedby, red edge), clearing once filled; reset puts back defaultValue and the field still works after it; a controlled list that refuses a tag puts it back; Alt+↑ moves a tenth of a step (1.5 → 1.525 with step 0.25), ↑ then lands on the step grid (1.75), Shift+↑ ten steps (4.25).

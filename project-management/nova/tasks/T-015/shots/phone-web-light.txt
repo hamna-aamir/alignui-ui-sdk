@@ -1,0 +1,24 @@
+# tag-input and counter-input · phone · web · 390 × 844, orca viewport --mobile (pointer: coarse, hover: none) · light · 2026-12-10 · spikes/T-015/build2/phone.sh, phone-tap runs
+## Found and fixed: a tap anywhere in a Tag Input removed its last tag
+  Before: UI SDK's web.css gives token-input-token-remove a 44 px touch target under pointer: coarse, as an absolutely placed ::after. Our cross (a span, so not caught by UI SDK's button[data-slot] position rule) was position static, so the ::after sized itself to the whole .al-tag-input box (inset -2px 0).
+  before: tap 4 px right of Paris's cross (at 268 423) → tags Berlin|London · focus in editor false · box right 345
+  before: tap 12 px right of Paris's cross (at 276 423) → tags Berlin|London · focus in editor false · box right 345
+  before: tap 20 px right of Paris's cross (at 284 423) → tags Berlin|London · focus in editor false · box right 345
+  before: tap 32 px right of Paris's cross (at 296 423) → tags Berlin|London · focus in editor false · box right 345
+  before: tap 48 px right of Paris's cross (at 312 423) → tags Berlin|London · focus in editor false · box right 345
+  before: desktop: click 4 px right of Paris's cross → tags Berlin|London|Paris focus in editor true
+  elementFromPoint 48 px right of the cross returned .al-tag-remove; the tap ran pointerdown > pointerup > click on it.
+  Fix: .al-tag-input .al-tag-remove { position: relative } (tag-input.css), with a test.
+  after: after fix: tap 2 px right of Paris's cross → tags Berlin|London · focus in editor false
+  after: after fix: tap 12 px right of Paris's cross → tags Berlin|London|Paris · focus in editor true
+  after: after fix: tap 48 px right of Paris's cross → tags Berlin|London|Paris · focus in editor true
+  after: cross 16x16 ::after inset -14px ; cross 16x16 ::after inset -14px ; cross 16x16 ::after inset -14px
+  after: after fix: tap on Paris's cross → tags Berlin|London
+
+## Used on the phone, after the fix
+  phone 390 @100 after fix: tapped after the last tag, Rome + Enter → Berlin|London|Paris|Rome · box 300x68 tags inside true rows 2 · sw 390/390
+  phone 390 @200 after fix: tapped after the last tag, Rome + Enter → Berlin|London|Paris|Rome · box 260x248 tags inside true rows 4 · sw 390/390
+  counter 390 @100: tapped Increase → 3 · box bg after tap rgb(255, 255, 255) · box 300x40 steps 24x24,24x24 inside true number 220 wide, cut false inputmode numeric · sw 390/390
+  counter 390 @200: tapped Increase → 3 · box bg after tap rgb(255, 255, 255) · box 260x80 steps 48x48,48x48 inside true number 100 wide, cut false inputmode numeric · sw 390/390
+
+Result: on a touch screen the box takes the caret and the cross removes only its own tag (UI SDK's 44 px target around the 16 px cross). Hover never shows on touch (hover: none; the box stays white-0 after a tap), as Added beyond Figma says. Counter Input's buttons keep UI SDK's touch target (position relative, ::after inset -10px 0, 44 px tall), and its number stays readable at 390 @100 and @200.

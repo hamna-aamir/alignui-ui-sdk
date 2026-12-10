@@ -56,7 +56,7 @@ export type TagProps = Look & {
 }
 
 /** Figma's close-fill (Remix), 16 px: an 8 px cross in the middle, in currentColor. */
-function CloseIcon() {
+export function CloseIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true">
       <path d="M8.00004 7.15164L10.97 4.18164L11.8184 5.03004L8.84844 8.00004L11.8184 10.97L10.97 11.8184L8.00004 8.84844L5.03004 11.8184L4.18164 10.97L7.15164 8.00004L4.18164 5.03004L5.03004 4.18164L8.00004 7.15164Z" fill="currentColor" />

@@ -1,0 +1,24 @@
+# tag-input and counter-input · used twice, Back and Forward, hostile input · web · light · 1440 · 2026-12-10 · real clicks on the shell's rail, history.back()/forward() through orca eval (lesson: orca back acts late), spikes/T-015/build2/twice.sh, more.sh
+## Used twice, away and back
+  rail → /design-system/tag-input · Berlin|London|Paris text=""
+  added Rome, half-typed Mil: Berlin|London|Paris|Rome text="Mil"
+  rail → /design-system/counter-input · value 2
+  Increase → 3
+  Back → /design-system/tag-input · Berlin|London|Paris text="" · open layers 0
+  used again: Oslo + Enter → Berlin|London|Paris|Oslo text="Oslo"
+  Backspace → Berlin|London|Paris text=""
+  Forward → /design-system/counter-input · value 2
+  Increase → 3
+  Increase again → 4
+  Size select opened: layers 1
+  Back with the Select open → /design-system/tag-input layers 0
+  (the text="Oslo" on the 'used again' line is the new Oslo tag's own label read with the editor's text; the Backspace line shows it gone)
+  Two copies never share state: on the Counter page Increase twice took the Playground from 2 to 4 while the 7 States samples kept their own (empty, empty, 2, 2, 2, empty, 8); 12 number fields on the page, 12 unique ids.
+
+## Hostile input (Tag Input Playground)
+  pasted 'Rome<TAB>Milan<NL>Oslo<NL><NL>  <b>Kyiv</b>  <NL><img onerror>' → text "⏎Berlin⏎tag⏎⏎London⏎tag⏎Rome	Milan⏎Oslo⏎⏎  <b>Kyiv</b>  ⏎<img src=x onerror=window.__pwn=1>⏎Paris⏎tag⏎⏎"
+  Enter → tags Berlin|London|Rome	Milan|Oslo|<b>Kyiv</b>|<img src=x onerror=window.__pwn=1>|Paris · bold made: false · script ran: false
+  a 324-char unbroken tag → box 586-886 tag 598-868 cross 848-864 label cut true ellipsis ellipsis a11y name has all 324 chars · page sw 1440/1440
+  the long-tag Don't (D-Y2): Don't sample: box right 1100 tag right 1082 (18 px inside) cross right 1078 label 473 > 240 cut true
+
+Result: leaving with a half-typed tag and coming back gives a fresh, working page (React remounts the route; nothing typed is kept, as with the Text Input); Back with the Playground's Size Select open closes it along with the page (the shell's rule); Forward returns a working Counter. Pasted markup and an onerror image stay text (no element made, no script ran); new lines split tags as spec.md says, and a tab stays inside a tag ("Rome<TAB>Milan" is one tag: spec.md splits at new lines only, so it is left as is and noted for Nova). A 324-character unbroken tag stays inside the 300 px box with its cross showing and an ellipsis, the whole text kept for screen readers; the page stays 1440 wide.

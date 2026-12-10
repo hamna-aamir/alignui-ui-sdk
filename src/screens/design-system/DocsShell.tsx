@@ -24,6 +24,8 @@ import { PasswordStrengthPage } from './password-strength/PasswordStrengthPage.t
 import { TextInputPage } from './text-input/TextInputPage.tsx'
 import { CharacterCounterPage } from './character-counter/CharacterCounterPage.tsx'
 import { TextAreaPage } from './text-area/TextAreaPage.tsx'
+import { TagInputPage } from './tag-input/TagInputPage.tsx'
+import { CounterInputPage } from './counter-input/CounterInputPage.tsx'
 import { DigitInputPage } from './digit-input/DigitInputPage.tsx'
 import { InlineInputPage } from './inline-input/InlineInputPage.tsx'
 import { BadgePage } from './badge/BadgePage.tsx'
@@ -57,6 +59,8 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   'text-input': TextInputPage,
   'character-counter': CharacterCounterPage,
   'text-area': TextAreaPage,
+  'tag-input': TagInputPage,
+  'counter-input': CounterInputPage,
   'digit-input': DigitInputPage,
   'inline-input': InlineInputPage,
   badge: BadgePage,

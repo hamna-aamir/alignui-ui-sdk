@@ -1,3 +1,9 @@
+## 2026-12-10
+
+- Tag Input is here: type a word and press Enter to make it a tag, and remove tags with their cross or the keyboard.
+- Counter Input is here, for picking a number with minus and plus buttons or by typing it.
+- Each has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.
+
 ## 2026-12-09
 
 - Badge, Key Icon and Payment Icon are here: Badge in four styles, ten colours and two sizes, with an optional dot, icon or number; Key Icon in two styles and nine colours; Payment Icon for eight kinds.

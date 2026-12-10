@@ -14,6 +14,8 @@ import { PasswordStrength } from '@/components/ui/PasswordStrength'
 import { TextInput } from '@/components/ui/TextInput'
 import { CharacterCounter } from '@/components/ui/CharacterCounter'
 import { TextArea } from '@/components/ui/TextArea'
+import { TagInput } from '@/components/ui/TagInput'
+import { CounterInput } from '@/components/ui/CounterInput'
 import { DigitInput } from '@/components/ui/DigitInput'
 import { InlineInput } from '@/components/ui/InlineInput'
 import { Badge } from '@/components/ui/Badge'
@@ -71,6 +73,8 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/text-input',
     '/design-system/character-counter',
     '/design-system/text-area',
+    '/design-system/tag-input',
+    '/design-system/counter-input',
     '/design-system/digit-input',
     '/design-system/inline-input',
     '/design-system/badge',
@@ -366,6 +370,8 @@ const FIELD_PAGES = [
   { slug: 'text-input', title: 'Text Input', name: 'TextInput', component: TextInput, live: '.al-text-input input', control: { switch: 'Error' }, before: ['<TextInputField name="basic">'], after: ['<TextInputField name="basic" invalid>'] },
   { slug: 'character-counter', title: 'Character Counter', name: 'CharacterCounter', component: CharacterCounter, live: '.al-character-counter', control: { switch: 'Resize' }, before: ['<TextArea maxLength={200} defaultValue={bio} />'], after: ['<TextArea maxLength={200} resizable={false} defaultValue={bio} />'] },
   { slug: 'text-area', title: 'Text Area', name: 'TextArea', component: TextArea, live: '.al-text-area textarea', control: { switch: 'Counter' }, before: ['<TextArea maxLength={200}'], after: ['<TextArea counter={false}'] },
+  { slug: 'tag-input', title: 'Tag Input', name: 'TagInput', component: TagInput, live: '.al-tag-input .al-tag-input-editor', control: { switch: 'Error' }, before: ['<TextInputField name="cities">'], after: ['<TextInputField name="cities" invalid>'] },
+  { slug: 'counter-input', title: 'Counter Input', name: 'CounterInput', component: CounterInput, live: '.al-counter-input input', control: { switch: 'Min and max' }, before: ['min={1} max={8}'], after: ['<CounterInput placeholder="2" defaultValue={2} />'] },
 ]
 
 test.each(FIELD_PAGES)('/design-system/$slug opens its page in the shell, live, every snippet import from @/components/ui (its own among them), and its Playground code follows its controls', async ({ slug, title: heading, name, component, live, control, before, after }) => {

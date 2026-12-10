@@ -1,0 +1,179 @@
+/*
+ * The AlignUI Counter Input, Figma "Counter Input [1.1]" (428:5656), read 2026-12-10. Unlayered on
+ * purpose: it must beat UI SDK's layered web.css (its 32 px step buttons and 4rem text box). Tokens and Paragraph/Small
+ * only, plus Figma's plain 1 px line.
+ *
+ * The box is UI SDK's NumberInputGroup: Compact Button (Ghost, Large) minus, the number centred, Compact Button plus.
+ * Hover fills the box bg/weak-50 and drops its line and shadow; focus draws the strong-950 line and the Button's neutral
+ * focus ring; an error the red line. Each state sets the variables below on the box; the parts read them. States are
+ * :where() so they weigh one class and the later rule wins: hover, focus, error, error with focus, disabled.
+ * data-preview, data-invalid and data-disabled on a span show a state without a person causing it (docs pictures only).
+ */
+.al-counter-input {
+  display: block;
+  min-inline-size: 0;
+}
+
+.al-counter-input .al-counter-input-box {
+  --_none: 0 0 transparent;
+  --_bg: var(--bg-white-0);
+  --_edge: var(--stroke-soft-200);
+  --_shadow: var(--box-shadow-regular-shadow-x-small);
+  --_text: var(--text-strong-950);
+  --_ph: var(--text-soft-400);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--_gap);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--_p);
+  border-radius: var(--_r);
+  background: var(--_bg);
+  box-shadow: var(--_shadow);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  cursor: text;
+}
+
+/* Figma's 1 px inside line, over the fill. */
+.al-counter-input .al-counter-input-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--_edge);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Sizes: the 24 px buttons plus the padding (40, 36, 32). The buttons stay Large (24) in all three, as Figma draws them. */
+.al-counter-input[data-size='medium'] {
+  --_r: var(--radius-10);
+  --_p: var(--spacing-8);
+  --_gap: var(--spacing-8);
+}
+
+.al-counter-input[data-size='small'] {
+  --_r: var(--radius-8);
+  --_p: var(--spacing-6);
+  --_gap: var(--spacing-6);
+}
+
+.al-counter-input[data-size='x-small'] {
+  --_r: var(--radius-8);
+  --_p: var(--spacing-4);
+  --_gap: var(--spacing-4);
+}
+
+/* The number: no box of its own, centred, filling the space between the buttons. */
+.al-counter-input .al-counter-input-control {
+  flex: 1;
+  inline-size: auto;
+  min-inline-size: 0;
+  block-size: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  box-shadow: none;
+  color: var(--_text);
+  font: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: normal;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* The box draws the focus; the docs shell's `.ds-site :focus-visible` ring weighs as much as this rule, so name it. */
+.al-counter-input .al-counter-input-control:focus-visible {
+  outline: none;
+}
+
+.al-counter-input .al-counter-input-control::placeholder {
+  color: var(--_ph);
+  opacity: 1;
+}
+
+.al-counter-input .al-counter-input-control[data-shows='placeholder'] {
+  color: var(--_ph);
+}
+
+/* The step buttons are the Compact Button; UI SDK's own button box and its 50% disabled fade are put back to it. */
+.al-counter-input .al-counter-input-step {
+  margin: 0;
+  border: 0;
+  opacity: 1;
+  cursor: pointer;
+}
+
+.al-counter-input .al-counter-input-step[data-disabled] {
+  cursor: not-allowed;
+}
+
+/* ------- States ------- */
+
+/* Hover, on a mouse only (as the Text Input: Added beyond Figma). */
+@media (hover: hover) {
+  .al-counter-input .al-counter-input-box:where(:hover) {
+    --_bg: var(--bg-weak-50);
+    --_edge: transparent;
+    --_shadow: var(--_none);
+    --_ph: var(--text-sub-600);
+  }
+}
+
+.al-counter-input .al-counter-input-box:where([data-preview='hover']) {
+  --_bg: var(--bg-weak-50);
+  --_edge: transparent;
+  --_shadow: var(--_none);
+  --_ph: var(--text-sub-600);
+}
+
+/* Focus: typing in it. */
+.al-counter-input .al-counter-input-box:where([data-preview='focus'], :has(.al-counter-input-control:focus)) {
+  --_bg: var(--bg-white-0);
+  --_edge: var(--stroke-strong-950);
+  --_shadow: var(--box-shadow-components-buttons-important-focus);
+  --_ph: var(--text-soft-400);
+}
+
+/* Error: the red line, Figma's x-small shadow kept. */
+.al-counter-input .al-counter-input-box:where([data-invalid], :has(.al-counter-input-control:is([data-invalid], [aria-invalid='true']))) {
+  --_bg: var(--bg-white-0);
+  --_edge: var(--state-error-base);
+}
+
+/* Error while typing (Added beyond Figma, as the Text Input): the red line and the Button's error focus ring. */
+.al-counter-input .al-counter-input-box:where([data-invalid], :has(.al-counter-input-control:is([data-invalid], [aria-invalid='true']))):where([data-preview='focus'], :has(.al-counter-input-control:focus)) {
+  --_shadow: var(--box-shadow-components-buttons-error-focus);
+}
+
+/* Disabled: weak-50 and disabled-300, no line or shadow; both buttons take the Compact Button's Disabled look. */
+.al-counter-input .al-counter-input-box:where([data-disabled], :has(.al-counter-input-control[data-disabled])) {
+  --_bg: var(--bg-weak-50);
+  --_edge: transparent;
+  --_shadow: var(--_none);
+  --_text: var(--text-disabled-300);
+  --_ph: var(--text-disabled-300);
+
+  cursor: not-allowed;
+}
+
+/* Forced colours drop box-shadow, so typing focus gets an outline in the system's colours (as the Text Input). */
+@media (forced-colors: active) {
+  .al-counter-input .al-counter-input-box:has(.al-counter-input-control:focus) {
+    outline: var(--spacing-2) solid;
+    outline-offset: var(--spacing-2);
+  }
+}

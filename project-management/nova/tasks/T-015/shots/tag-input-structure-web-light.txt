@@ -1,0 +1,95 @@
+# tag-input · page structure · web · light (Gray Blue) · 1440 · 2026-12-10 · orca snapshot of /design-system/tag-input (main column only; the shell's header and rail left out; StaticText, list items and table cells dropped, long names cut at 170 characters)
+        - heading "Tag Input" [level=1]
+        - group "Import"
+          - button "Copy"
+          - status
+      - region "Playground"
+          - heading "Playground" [level=2]
+          - textbox "Cities": ​
+        - group "Tag Input playground controls"
+          - combobox "Size" [expanded=false]: Medium (40)
+          - textbox "Placeholder (shown when empty)"
+            - switch "Label" [checked=true]
+            - switch "Hint Text" [checked=true]
+            - switch "Trailing icon" [checked=false]
+            - switch "Error" [checked=false]
+            - switch "Disabled" [checked=false]
+        - group "Tag Input playground code"
+          - button "Copy"
+          - status
+      - region "States"
+          - heading "States" [level=2]
+              - textbox "Cities"
+              - textbox "Cities"
+              - textbox "Cities": ​
+              - textbox "Cities": ​
+              - textbox "Cities" [disabled]: ​
+              - textbox "Cities"
+          - heading "Every state in every size" [level=3]
+          - table "Tag Input, every state in every size"
+                - image "Tag Input, Medium, default"
+                - image "Tag Input, Small, default"
+                - image "Tag Input, X-Small, default"
+                - image "Tag Input, Medium, hover"
+                - image "Tag Input, Small, hover"
+                - image "Tag Input, X-Small, hover"
+                - image "Tag Input, Medium, focus, with Berlin, London, Paris"
+                - image "Tag Input, Small, focus, with Berlin, London, Paris"
+                - image "Tag Input, X-Small, focus, with Berlin, London, Paris"
+                - image "Tag Input, Medium, filled, with Berlin, London, Paris"
+                - image "Tag Input, Small, filled, with Berlin, London, Paris"
+                - image "Tag Input, X-Small, filled, with Berlin, London, Paris"
+                - image "Tag Input, Medium, disabled"
+                - image "Tag Input, Small, disabled"
+                - image "Tag Input, X-Small, disabled"
+                - image "Tag Input, Medium, error"
+                - image "Tag Input, Small, error"
+                - image "Tag Input, X-Small, error"
+      - region "Usage"
+          - heading "Usage" [level=2]
+            - link "Label"
+            - link "Hint Text"
+            - link "Text Input"
+        - heading "Use it to" [level=3]
+        - heading "Use something else to" [level=3]
+      - region "Do and don't"
+          - heading "Do and don't" [level=2]
+              - textbox "Skills": ​
+              - textbox "Skills"
+              - textbox "Cities": ​
+              - textbox "Notes": ​
+      - region "Accessibility"
+          - heading "Accessibility" [level=2]
+        - table "Tag Input keyboard"
+            - link "Hint Text"
+            - link "Tag"
+          - heading "Colour pairs below AA" [level=3]
+          - status
+          - table "Tag Input colour pairs below WCAG AA"
+      - region "Built on"
+          - heading "Built on" [level=2]
+          - link "Tag"
+          - link "Added beyond Figma"
+      - region "Added beyond Figma"
+          - heading "Added beyond Figma" [level=2]
+            - image "Tag Input with Berlin, London and Paris inside the box"
+            - heading "Tags inside the box" [level=3]
+            - image "Tag Input in error, with focus"
+            - heading "Error while typing" [level=3]
+            - heading "A selected tag" [level=3]
+            - heading "A long tag ends in an ellipsis" [level=3]
+            - heading "Hover on a mouse only" [level=3]
+            - heading "Forced colours" [level=3]
+      - region "API reference"
+          - heading "API reference" [level=2]
+        - table "Tag Input props"
+        - link "Playground"
+        - link "States"
+        - link "Every state in every size"
+        - link "Usage"
+        - link "Do and don't"
+        - link "Accessibility"
+        - link "Colour pairs below AA"
+        - link "Built on"
+        - link "Added beyond Figma"
+        - link "API reference"

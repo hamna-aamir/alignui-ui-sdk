@@ -1,0 +1,265 @@
+/*
+ * The AlignUI Tag Input, Figma "Tag Input [1.1]" (428:4860), read 2026-12-10. Unlayered on purpose: it
+ * must beat UI SDK's layered web.css (the editor's own box and 80 px height, and its grey token chip). Tokens and
+ * Paragraph/Small only, plus Figma's plain 1 px line.
+ *
+ * The box is Figma's "Basic": the Text Input's box, sizes and states. The editor (UI SDK's TokenInputEditor, the element
+ * that takes focus) fills it and carries its padding, so pressing anywhere in the box puts the caret in it. Tags are the
+ * AlignUI Tag (Stroke, cross on), drawn on Token Input's own token parts, before the caret, 8 px apart as Figma's tags row,
+ * wrapping onto new lines as the box grows (team, 2026-12-10: Figma draws them in a row under the box; Token Input keeps
+ * them in its text, so they sit inside it, listed under Added beyond Figma).
+ *
+ * States are :where() so they weigh one class and the later rule wins: hover, focus, error, error with focus, disabled.
+ * data-preview, data-invalid and data-disabled on a span show a state without a person causing it (docs pictures only).
+ */
+.al-tag-input {
+  --_none: 0 0 transparent;
+  --_bg: var(--bg-white-0);
+  --_edge: var(--stroke-soft-200);
+  --_shadow: var(--box-shadow-regular-shadow-x-small);
+  --_text: var(--text-strong-950);
+  --_ph: var(--text-soft-400);
+  --_icon: var(--icon-soft-400);
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  border-radius: var(--_r);
+  background: var(--_bg);
+  box-shadow: var(--_shadow);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  cursor: text;
+}
+
+/* Figma's 1 px inside line, over the fill. */
+.al-tag-input::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--_edge);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Sizes: the padding plus the 20 px line (40, 36, 32). X-Small starts 10 px in, as Figma draws it (the Text Input's 8). */
+.al-tag-input[data-size='medium'] {
+  --_r: var(--radius-10);
+  --_pb: var(--spacing-10);
+  --_ps: var(--spacing-12);
+  --_pe: var(--spacing-10);
+  --_gap: var(--spacing-8);
+}
+
+.al-tag-input[data-size='small'] {
+  --_r: var(--radius-8);
+  --_pb: var(--spacing-8);
+  --_ps: var(--spacing-10);
+  --_pe: var(--spacing-8);
+  --_gap: var(--spacing-8);
+}
+
+.al-tag-input[data-size='x-small'] {
+  --_r: var(--radius-8);
+  --_pb: var(--spacing-6);
+  --_ps: var(--spacing-10);
+  --_pe: var(--spacing-6);
+  --_gap: var(--spacing-6);
+}
+
+/* The editor: the text and the tags, with the box's padding, so the whole box is where the caret goes. */
+.al-tag-input .al-tag-input-editor {
+  position: relative;
+  display: block;
+  flex: 1;
+  box-sizing: border-box;
+  inline-size: auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin: 0;
+  padding: var(--_pb) var(--_pe) var(--_pb) var(--_ps);
+  border: 0;
+  border-radius: inherit;
+  outline: none;
+  background: none;
+  box-shadow: none;
+  color: var(--_text);
+  font: inherit;
+  letter-spacing: inherit;
+  overflow-wrap: anywhere;
+}
+
+.al-tag-input .al-tag-input-editor:focus-visible {
+  outline: none;
+}
+
+/* Its placeholder, Figma's "Add tags...". */
+.al-tag-input .al-tag-input-editor[data-empty]::before {
+  position: absolute;
+  inset-inline: var(--_ps) var(--_pe);
+  color: var(--_ph);
+  content: attr(aria-placeholder);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* With a trailing icon, the editor stops a gap before it. */
+.al-tag-input[data-trailing] .al-tag-input-editor {
+  padding-inline-end: var(--_gap);
+}
+
+.al-tag-input .al-tag-input-icon {
+  display: flex;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding-block: var(--_pb);
+  padding-inline-end: var(--_pe);
+  color: var(--_icon);
+}
+
+.al-tag-input-icon > :is(svg, img) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/*
+ * With tags: each line is a 24 px Tag with 2 px above and below, so lines of tags sit 4 px apart, and the box's padding
+ * gives up those 4 px, so one line is still 40, 36 or 32 tall.
+ */
+.al-tag-input .al-tag-input-editor:is([data-tags], :has([data-slot='token-input-token'])) {
+  padding-block: calc(var(--_pb) - var(--spacing-4));
+  line-height: var(--line-height-28);
+}
+
+/* Each tag sits on the line, 8 px before what follows it, as Figma's tags row. A tag never gets wider than the box. */
+.al-tag-input :is([data-slot='token-input-host'], .al-tag-input-host) {
+  display: inline-block;
+  max-inline-size: calc(100% - var(--spacing-8));
+  margin-inline-end: var(--spacing-8);
+  vertical-align: top;
+}
+
+/* The Tag on Token Input's token part: UI SDK's grey chip (its border, height, font and raised baseline) put back to the Tag. */
+.al-tag-input .al-tag {
+  block-size: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 0;
+  font-size: inherit;
+  line-height: var(--line-height-16);
+  vertical-align: middle;
+  max-inline-size: 100%;
+}
+
+/* A tag longer than the box ends in an ellipsis (Added beyond Figma); its whole text is still read and copied. */
+.al-tag-input .al-tag-text {
+  min-inline-size: 0;
+}
+
+.al-tag-input .al-tag .al-tag-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* position: relative holds UI SDK's touch target (its pointer: coarse ::after, absolutely placed) to the cross. Without it
+   the ::after takes the whole box, and a tap anywhere in the field removes the last tag. */
+.al-tag-input .al-tag-remove {
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* A disabled or read-only field's tags hide their cross, as UI SDK does (team decision, 2026-12-10); the tag then takes
+   the Tag's end padding without the dismiss icon. */
+.al-tag-input .al-tag-remove:is([data-disabled], [data-readonly]) {
+  display: none;
+}
+
+.al-tag-input .al-tag[data-dismiss]:has(.al-tag-remove:is([data-disabled], [data-readonly])) {
+  padding-inline-end: var(--spacing-8);
+}
+
+/* A tag in the selection, or chosen for removal (Added beyond Figma): the Tag's Active look. UI SDK marks the selection on
+   the token's host (it updates the host without a render), so the token itself may not carry data-selected. */
+.al-tag-input :is(.al-tag[data-selected], [data-slot='token-input-host'][data-selected] .al-tag):not([data-disabled]) {
+  --_bg: var(--bg-white-0);
+  --_stroke: var(--stroke-strong-950);
+  --_label: var(--text-strong-950);
+  --_close: var(--icon-strong-950);
+}
+
+/* A picture's typed text or placeholder. */
+.al-tag-input .al-tag-input-text {
+  color: var(--_text);
+}
+
+.al-tag-input .al-tag-input-text[data-shows='placeholder'] {
+  color: var(--_ph);
+}
+
+/* ------- States ------- */
+
+/* Hover, on a mouse only (as the Text Input: Added beyond Figma). */
+@media (hover: hover) {
+  .al-tag-input:where(:hover) {
+    --_bg: var(--bg-weak-50);
+    --_edge: transparent;
+    --_shadow: var(--_none);
+    --_ph: var(--text-sub-600);
+  }
+}
+
+.al-tag-input:where([data-preview='hover']) {
+  --_bg: var(--bg-weak-50);
+  --_edge: transparent;
+  --_shadow: var(--_none);
+  --_ph: var(--text-sub-600);
+}
+
+/* Focus: typing in it. */
+.al-tag-input:where([data-preview='focus'], :has(.al-tag-input-editor:focus)) {
+  --_bg: var(--bg-white-0);
+  --_edge: var(--stroke-strong-950);
+  --_shadow: var(--box-shadow-components-buttons-important-focus);
+  --_ph: var(--text-soft-400);
+}
+
+/* Error: the red line, Figma's x-small shadow kept. */
+.al-tag-input:where([data-invalid], :has(.al-tag-input-editor:is([data-invalid], [aria-invalid='true']))) {
+  --_bg: var(--bg-white-0);
+  --_edge: var(--state-error-base);
+}
+
+/* Error while typing (Added beyond Figma, as the Text Input): the red line and the Button's error focus ring. */
+.al-tag-input:where([data-invalid], :has(.al-tag-input-editor:is([data-invalid], [aria-invalid='true']))):where([data-preview='focus'], :has(.al-tag-input-editor:focus)) {
+  --_shadow: var(--box-shadow-components-buttons-error-focus);
+}
+
+/* Disabled: weak-50 and disabled-300, no line or shadow; the tags take the Tag's Disabled look. */
+.al-tag-input:where([data-disabled], :has(.al-tag-input-editor[data-disabled])) {
+  --_bg: var(--bg-weak-50);
+  --_edge: transparent;
+  --_shadow: var(--_none);
+  --_text: var(--text-disabled-300);
+  --_ph: var(--text-disabled-300);
+
+  cursor: not-allowed;
+}
+
+/* Forced colours drop box-shadow, so typing focus gets an outline in the system's colours (as the Text Input). */
+@media (forced-colors: active) {
+  .al-tag-input:has(.al-tag-input-editor:focus) {
+    outline: var(--spacing-2) solid;
+    outline-offset: var(--spacing-2);
+  }
+}

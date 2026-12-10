@@ -1,3 +1,13 @@
+## 2026-12-10
+
+- Open /design-system/tag-input and /design-system/counter-input, in light and dark.
+- On each, change the Playground's controls: the preview follows.
+- In Tag Input, type a word with a comma and press Enter: it becomes one tag. Remove it with Backspace or its cross.
+- In Tag Input, add a very long tag: it ends in "…" inside the box. A disabled field's tags have no cross.
+- On a phone, tap inside a Tag Input away from a cross: no tag is removed.
+- In Counter Input, press minus and plus, then type a number over the limit and press Enter: it drops to the limit, and plus turns off.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways (on the narrowest screens at 200%, sample tags are cut short).
+
 ## 2026-12-09
 
 - Open /design-system/badge, /key-icon and /payment-icon, in light and dark.

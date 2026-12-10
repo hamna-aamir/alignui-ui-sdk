@@ -12,6 +12,8 @@ import { PASSWORD_STRENGTH_OUTLINE } from './password-strength/password-strength
 import { TEXT_INPUT_OUTLINE } from './text-input/text-input-outline.ts'
 import { CHARACTER_COUNTER_OUTLINE } from './character-counter/character-counter-outline.ts'
 import { TEXT_AREA_OUTLINE } from './text-area/text-area-outline.ts'
+import { TAG_INPUT_OUTLINE } from './tag-input/tag-input-outline.ts'
+import { COUNTER_INPUT_OUTLINE } from './counter-input/counter-input-outline.ts'
 import { DIGIT_INPUT_OUTLINE } from './digit-input/digit-outline.ts'
 import { INLINE_INPUT_OUTLINE } from './inline-input/inline-outline.ts'
 import { BADGE_OUTLINE } from './badge/badge-outline.ts'
@@ -92,6 +94,8 @@ export const DOCS_PAGES: DocsPage[] = [
   { slug: 'text-input', label: 'Text Input', group: 'components', written: true, summary: 'A one-line text field in three sizes, with icons, a part before or after the text, and its label and hint.', outline: TEXT_INPUT_OUTLINE, keywords: ['text input', 'input', 'text field', 'field', 'form', 'email', 'password', 'search', 'website', 'url', 'card', 'emoji', 'placeholder'] },
   { slug: 'character-counter', label: 'Character Counter', group: 'components', written: true, summary: 'How many characters a field holds against its limit, with the grip that resizes it.', outline: CHARACTER_COUNTER_OUTLINE, keywords: ['character counter', 'counter', 'characters', 'limit', 'max length', 'count', 'resize', 'text area'] },
   { slug: 'text-area', label: 'Text Area', group: 'components', written: true, summary: 'A text field for more than one line, with the Character Counter in its corner, and its label and hint.', outline: TEXT_AREA_OUTLINE, keywords: ['text area', 'textarea', 'multi-line', 'message', 'comment', 'description', 'note', 'field', 'form'] },
+  { slug: 'tag-input', label: 'Tag Input', group: 'components', written: true, summary: 'A field that turns what you type into tags: press Enter to add one, Backspace or its cross to remove it.', outline: TAG_INPUT_OUTLINE, keywords: ['tag input', 'tags', 'token input', 'tokens', 'chips', 'keywords', 'labels', 'multi value', 'add tags', 'skills', 'topics'] },
+  { slug: 'counter-input', label: 'Counter Input', group: 'components', written: true, summary: 'A number field with minus and plus buttons, for a quantity you step up or down.', outline: COUNTER_INPUT_OUTLINE, keywords: ['counter input', 'counter', 'number input', 'number', 'stepper', 'quantity', 'spin button', 'increment', 'decrement', 'plus', 'minus'] },
   { slug: 'digit-input', label: 'Digit Input', group: 'components', written: true, summary: 'One box per digit, for a one-time code like a sign-in or verification code.', outline: DIGIT_INPUT_OUTLINE, keywords: ['digit', 'otp', 'one-time code', 'one-time password', 'verification', 'pin', 'code', 'two-factor', '2fa'] },
   { slug: 'inline-input', label: 'Inline Input', group: 'components', written: true, summary: 'A field with no box, edited in place, with Save and Cancel while you edit.', outline: INLINE_INPUT_OUTLINE, keywords: ['inline', 'edit in place', 'editable', 'text field', 'input', 'rename', 'pencil', 'save', 'cancel'] },
   { slug: 'badge', label: 'Badge', group: 'components', written: true, summary: 'A short status word or count beside something, in ten colours, four styles and two sizes.', outline: BADGE_OUTLINE, keywords: ['badge', 'status', 'label', 'pill', 'count', 'number', 'new', 'beta', 'dot', 'indicator', 'chip'] },

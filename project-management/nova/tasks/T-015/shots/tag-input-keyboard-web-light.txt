@@ -1,0 +1,32 @@
+# tag-input · keyboard and pointer · web · light (Gray Blue) · 1440 · 2026-12-10 · real keys and mouse through orca keypress / type / mouse click on the Playground (spikes/T-015/build2/kb-tag.sh, more.sh, selected run)
+# Each line: what was done → the Playground's tags, the typed text, where focus is, the URL (no form sent, no navigation), and the live region's last words.
+  start: tags=[Berlin|London|Paris] text="" focus=H1 url=/design-system/tag-input live=""
+  click in box: tags=[Berlin|London|Paris] text="" focus=playground editor url=/design-system/tag-input live=""
+  typed Rome: tags=[Berlin|London|Paris] text="Rome" focus=playground editor url=/design-system/tag-input live=""
+  Enter: tags=[Berlin|London|Paris|Rome] text="" focus=playground editor url=/design-system/tag-input live=""
+  typed 'Oslo, Rome' + Enter: tags=[Berlin|London|Paris|Rome|Oslo, Rome] text="" focus=playground editor url=/design-system/tag-input live=""
+  Backspace: tags=[Berlin|London|Paris|Rome] text="" focus=playground editor url=/design-system/tag-input live="Removed tag Oslo, Rome"
+  Kyiv Shift+Enter Lima: tags=[Berlin|London|Paris|Rome] text="Kyiv\nLima" focus=playground editor url=/design-system/tag-input live="Removed tag Oslo, Rome"
+  Enter: tags=[Berlin|London|Paris|Rome|Kyiv|Lima] text="" focus=playground editor url=/design-system/tag-input live="Removed tag Oslo, Rome"
+  ArrowLeft once, Delete: tags=[Berlin|London|Paris|Rome|Kyiv] text="" focus=playground editor url=/design-system/tag-input live="Removed tag Lima"
+  Cmd+Z: tags=[Berlin|London|Paris|Rome|Kyiv|Lima] text="" focus=playground editor url=/design-system/tag-input live="Removed tag Lima"
+  Cmd+Shift+Z: tags=[Berlin|London|Paris|Rome|Kyiv] text="" focus=playground editor url=/design-system/tag-input live="Removed tag Lima"
+  Cmd+Z again: tags=[Berlin|London|Paris|Rome|Kyiv|Lima] text="" focus=playground editor url=/design-system/tag-input live="Removed tag Lima"
+  Enter on nothing typed, twice: tags=[Berlin|London|Paris|Rome|Kyiv|Lima] text="" focus=playground editor url=/design-system/tag-input live="Removed tag Lima"
+  Tab: tags=[Berlin|London|Paris|Rome|Kyiv|Lima] text="" focus=ui-sdk-_r_d_-trigger url=/design-system/tag-input live="Removed tag Lima"
+  Shift+Tab: tags=[Berlin|London|Paris|Rome|Kyiv|Lima] text="" focus=playground editor url=/design-system/tag-input live="Removed tag Lima"
+
+# The cross
+  first run, a click at the box's centre landed on London's cross while nothing had focus → London removed, focus stayed off the field (UI SDK's remove part, as spec.md says), live "Removed tag London"
+  cross of the 2nd tag clicked in the focused field → tags Berlin|Paris · focus still in editor true · cross aria-hidden true tabIndex -1
+
+# A selected tag (Added beyond Figma), after the job 2 fix (see Build: UI SDK marks only the host, the old rule never matched)
+  light · Shift+← twice: Berlin bg rgb(255, 255, 255) edge rgb(235, 235, 235) label rgb(92, 92, 92) cross rgb(163, 163, 163) ; London bg rgb(255, 255, 255) edge rgb(235, 235, 235) label rgb(92, 92, 92) cross rgb(163, 163, 163) ; Paris(selected) bg rgb(255, 255, 255) edge rgb(23, 23, 23) label rgb(23, 23, 23) cross rgb(23, 23, 23)
+  light · all selected: 3 of 3 marked
+  light · → collapses it: 0 marked
+  dark · Shift+← twice: Berlin bg rgb(14, 18, 27) edge rgb(34, 37, 48) label rgb(153, 160, 174) cross rgb(113, 119, 132) ; London bg rgb(14, 18, 27) edge rgb(34, 37, 48) label rgb(153, 160, 174) cross rgb(113, 119, 132) ; Paris(selected) bg rgb(14, 18, 27) edge rgb(255, 255, 255) label rgb(255, 255, 255) cross rgb(255, 255, 255)
+  dark · all selected: 3 of 3 marked
+  dark · → collapses it: 0 marked
+  before the fix: with Paris selected by Shift+← twice, its host span carried data-selected and its .al-tag did not (outerHTML read), so the old rule .al-tag[data-selected] matched nothing and Paris kept its resting look; the new test goes red on the old rule
+
+Result: Enter makes a tag and never sends anything; a comma stays text; Shift+Enter starts a line and Enter then makes one tag a line; Backspace and Delete remove a tag and say so; ← steps over a tag in one press; ⌘Z and ⇧⌘Z undo and redo a removal; Enter with nothing typed adds nothing; Tab leaves to the next control and Shift+Tab comes back (tags and crosses are not stops: cross aria-hidden, tabIndex -1). orca's Meta+A did not select all, so ⌘A was done with getSelection().selectAllChildren on the editor.

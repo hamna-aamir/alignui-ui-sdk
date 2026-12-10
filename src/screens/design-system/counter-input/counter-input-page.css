@@ -1,0 +1,224 @@
+/* The Counter Input docs page's own parts (cin-), on the template's metrics (docs-page.css), as the button pages'. */
+
+/* A field in a stage: Figma's 300 px wide, never wider than the stage. */
+.cin-field {
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+.cin-page .dp-playground-stage {
+  justify-content: center;
+}
+
+/* Every state in every size */
+.cin-matrix {
+  container-type: inline-size;
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.cin-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* The state names' column; the three sizes share the rest, so a long value shortens with an ellipsis, as typing does. */
+.cin-table thead td,
+.cin-table tbody th {
+  inline-size: calc(var(--s) * 22);
+}
+
+.cin-table :is(th, td) {
+  padding: calc(var(--s) * 3) calc(var(--s) * 3) calc(var(--s) * 3) 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.cin-table th {
+  color: var(--text-sub-600);
+  font-weight: var(--font-weight-500);
+  white-space: nowrap;
+}
+
+/* Each picture fills its cell, as a field fills its column. */
+.cin-picture {
+  display: block;
+  inline-size: 100%;
+}
+
+@container (width < 40rem) {
+  .cin-table,
+  .cin-table tbody {
+    display: block;
+  }
+
+  .cin-table thead {
+    display: none;
+  }
+
+  .cin-table tr {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--s) * 2);
+    padding-block: calc(var(--s) * 3);
+    border-block-start: 1px solid var(--stroke-soft-200);
+  }
+
+  .cin-table tbody th {
+    padding: 0;
+    color: var(--text-strong-950);
+    font-weight: var(--font-weight-550);
+  }
+
+  .cin-table td {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--s) * 1);
+    padding: 0;
+  }
+
+  .cin-table td::before {
+    content: attr(data-label);
+    color: var(--text-sub-600);
+  }
+}
+
+/* Usage › which part: a term beside its line, stacked under the narrow break. */
+.cin-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.cin-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 28) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.cin-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.cin-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+/* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
+.cin-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Each state holds a whole field, so its stage is a field's width or more. */
+.cin-page .dp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 80)), 1fr));
+}
+
+/* Accessibility notes, Built on, Added beyond Figma */
+.cin-notes,
+.cin-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.cin-notes {
+  margin-block-end: calc(var(--s) * 4);
+}
+
+.cin-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.cin-built p {
+  margin: 0;
+}
+
+@media (width < 45em) {
+  .cin-page .dp-guidance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cin-matrix {
+    padding: calc(var(--s) * 4);
+  }
+
+  .cin-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+}
+
+.cin-page .dp-states li > .dp-stage > .cin-field {
+  inline-size: 100%;
+}
+
+.cin-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cin-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 80)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.cin-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.cin-added > li.cin-added-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cin-added p {
+  margin: 0;
+}
+
+.cin-added-how {
+  color: var(--text-sub-600);
+}
+
+@media (width < 45em) {
+  .cin-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * At 320 px and 200% text a field needs more than a stage holds: the stage scrolls inside itself and the samples keep
+ * room for a few characters, rather than squeeze the text to nothing. Docs only: the component keeps UI SDK's sizing.
+ */
+@media (width < 45em) {
+  .cin-page :is(.dp-states, .dp-guidance, .cin-added) li > .dp-stage {
+    overflow-x: auto;
+  }
+
+  .cin-page :is(.dp-states, .dp-guidance, .cin-added) li > .dp-stage .al-counter-input-control {
+    inline-size: 4ch;
+    min-inline-size: 4ch;
+  }
+
+  /* The box holds the minus, the number and the plus; wider than the stage, the stage scrolls. */
+  .cin-page :is(.dp-states, .dp-guidance, .cin-added) li > .dp-stage :is(.cin-field, .cin-picture, .al-counter-input, .al-counter-input-box) {
+    min-inline-size: min-content;
+  }
+}

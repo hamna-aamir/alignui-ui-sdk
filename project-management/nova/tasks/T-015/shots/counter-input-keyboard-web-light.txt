@@ -1,0 +1,31 @@
+# counter-input · keyboard and pointer · web · light (Gray Blue) · 1440 · 2026-12-10 · real keys and mouse on the Playground (min 1, max 8, value 2), spikes/T-015/build2/kb-counter.sh, kb-counter2.sh
+# Each line: what was done → the shown value, each button on/off, its tabIndex and whether aria-controls points at the number, where focus is, role and inputmode.
+  start: value="2" Decrease:on tab-1 controls=true Increase:on tab-1 controls=true focus=H1 role=textbox inputmode=numeric
+  click: value="2" Decrease:on tab-1 controls=true Increase:on tab-1 controls=true focus=number role=textbox inputmode=numeric
+  ArrowUp: value="3" Decrease:on tab-1 controls=true Increase:on tab-1 controls=true focus=number role=textbox inputmode=numeric
+  ArrowDown x2: value="1" Decrease:off tab-1 controls=true Increase:on tab-1 controls=true focus=number role=textbox inputmode=numeric
+  ArrowDown at min: value="1" Decrease:off tab-1 controls=true Increase:on tab-1 controls=true focus=number role=textbox inputmode=numeric
+  Shift+ArrowUp: value="8" Decrease:on tab-1 controls=true Increase:off tab-1 controls=true focus=number role=textbox inputmode=numeric
+  Home: value="1" Decrease:off tab-1 controls=true Increase:on tab-1 controls=true focus=number role=textbox inputmode=numeric
+  End: value="8" Decrease:on tab-1 controls=true Increase:off tab-1 controls=true focus=number role=textbox inputmode=numeric
+  PageDown: value="1" Decrease:off tab-1 controls=true Increase:on tab-1 controls=true focus=number role=textbox inputmode=numeric
+  PageUp: value="8" Decrease:on tab-1 controls=true Increase:off tab-1 controls=true focus=number role=textbox inputmode=numeric
+  select all, type 5a: value="85" Decrease:on tab-1 controls=true Increase:off tab-1 controls=true focus=number role=textbox inputmode=numeric
+  typed 20: value="8520" Decrease:on tab-1 controls=true Increase:off tab-1 controls=true focus=number role=textbox inputmode=numeric
+  Enter: value="8" Decrease:on tab-1 controls=true Increase:off tab-1 controls=true focus=number role=textbox inputmode=numeric
+  typed 0, Tab out: value="8" Decrease:on tab-1 controls=true Increase:off tab-1 controls=true focus=BUTTON role=textbox inputmode=numeric
+  Shift+Tab back: value="8" Decrease:on tab-1 controls=true Increase:off tab-1 controls=true focus=number role=textbox inputmode=numeric
+  emptied + Enter: value="" Decrease:on tab-1 controls=true Increase:on tab-1 controls=true focus=number role=textbox inputmode=numeric
+  click Increase on empty: value="1" Decrease:off tab-1 controls=true Increase:on tab-1 controls=true focus=number role=textbox inputmode=numeric
+  click Increase again: value="2" Decrease:on tab-1 controls=true Increase:on tab-1 controls=true focus=number role=textbox inputmode=numeric
+  click Decrease: value="1" Decrease:off tab-1 controls=true Increase:on tab-1 controls=true focus=number role=textbox inputmode=numeric
+  selected, typed 5a: 5
+  Enter: 5
+  typed -3 + Enter: 3
+  typed 4.6 + Enter: 5
+  Increase pressed: bg rgb(38, 38, 38) value 8
+  held 1.5 s then released: 8 focus=al-counter-input-control
+
+Notes: orca's Meta+A did not select the field's text, so the lines after "select all, type 5a" typed at the caret: "85", then "8520" clamped to 8 on Enter, then "80" clamped to 8 on Tab. The kb-counter2 lines select with input.select() first: 5a → 5 (letter refused), -3 → 3 (minus refused), 4.6 → 5 (onto the step). Held Increase 1.5 s from 1: the pressed button reads rgb(38, 38, 38), the Compact Button's Active fill (Added beyond Figma: Pressed buttons), and the value repeats up to 8 and stops; focus stays on the number.
+
+Result: ↑↓ one step, Shift+↑ / Page Up / Page Down ten (clamped), Home and End to the limits; the button at a limit turns off; buttons are tabIndex -1 with aria-controls; Tab leaves and Shift+Tab returns; empty + Enter stays empty, Increase from empty goes to min; no spinbutton role, inputmode numeric (UI SDK's text field).

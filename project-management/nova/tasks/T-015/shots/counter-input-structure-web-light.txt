@@ -1,0 +1,124 @@
+# counter-input · page structure · web · light (Gray Blue) · 1440 · 2026-12-10 · orca snapshot of /design-system/counter-input (main column only; the shell's header and rail left out; StaticText, list items and table cells dropped, long names cut at 170 characters)
+        - heading "Counter Input" [level=1]
+        - group "Import"
+          - button "Copy"
+          - status
+      - region "Playground"
+          - heading "Playground" [level=2]
+          - button "Decrease"
+          - textbox "Guests": 2
+          - button "Increase"
+        - group "Counter Input playground controls"
+          - combobox "Size" [expanded=false]: Medium (40)
+          - textbox "Placeholder (shown when empty)"
+            - switch "Label" [checked=true]
+            - switch "Hint Text" [checked=true]
+            - switch "Min and max" [checked=true]
+            - switch "Error" [checked=false]
+            - switch "Disabled" [checked=false]
+        - group "Counter Input playground code"
+          - button "Copy"
+          - status
+      - region "States"
+          - heading "States" [level=2]
+              - button "Decrease"
+              - textbox "Guests"
+              - button "Increase"
+              - button "Decrease"
+              - textbox "Guests"
+              - button "Increase"
+              - button "Decrease"
+              - textbox "Guests": 2
+              - button "Increase"
+              - button "Decrease"
+              - textbox "Guests": 2
+              - button "Increase"
+              - button "Decrease" [disabled]
+              - textbox "Guests" [disabled]: 2
+              - button "Increase" [disabled]
+              - button "Decrease"
+              - textbox "Guests"
+              - button "Increase"
+              - button "Decrease"
+              - textbox "Guests": 8
+              - button "Increase" [disabled]
+          - heading "Every state in every size" [level=3]
+          - table "Counter Input, every state in every size"
+                - image "Counter Input, Medium, default, showing 16"
+                - image "Counter Input, Small, default, showing 16"
+                - image "Counter Input, X-Small, default, showing 16"
+                - image "Counter Input, Medium, hover, showing 16"
+                - image "Counter Input, Small, hover, showing 16"
+                - image "Counter Input, X-Small, hover, showing 16"
+                - image "Counter Input, Medium, focus, showing 16"
+                - image "Counter Input, Small, focus, showing 16"
+                - image "Counter Input, X-Small, focus, showing 16"
+                - image "Counter Input, Medium, filled, showing 16"
+                - image "Counter Input, Small, filled, showing 16"
+                - image "Counter Input, X-Small, filled, showing 16"
+                - image "Counter Input, Medium, disabled, showing 16"
+                - image "Counter Input, Small, disabled, showing 16"
+                - image "Counter Input, X-Small, disabled, showing 16"
+                - image "Counter Input, Medium, error, showing 16"
+                - image "Counter Input, Small, error, showing 16"
+                - image "Counter Input, X-Small, error, showing 16"
+      - region "Usage"
+          - heading "Usage" [level=2]
+            - link "Label"
+            - link "Hint Text"
+            - link "Text Input"
+        - heading "Use it to" [level=3]
+        - heading "Use something else to" [level=3]
+      - region "Do and don't"
+          - heading "Do and don't" [level=2]
+              - button "Decrease"
+              - textbox "Guests": 2
+              - button "Increase"
+              - button "Decrease"
+              - textbox "Guests": 2
+              - button "Increase"
+              - button "Decrease"
+              - textbox "Nights": 3
+              - button "Increase"
+              - button "Decrease"
+              - textbox "Budget": 25,000
+              - button "Increase"
+      - region "Accessibility"
+          - heading "Accessibility" [level=2]
+        - table "Counter Input keyboard"
+            - cell "Moves focus to the number, once. The minus and plus buttons are not tab stops: the arrow keys do what they do. A disabled one is skipped."
+            - link "Hint Text"
+          - heading "Colour pairs below AA" [level=3]
+          - status
+          - table "Counter Input colour pairs below WCAG AA"
+      - region "Built on"
+          - heading "Built on" [level=2]
+          - link "Compact Button"
+          - link "Added beyond Figma"
+      - region "Added beyond Figma"
+          - heading "Added beyond Figma" [level=2]
+            - image "Counter Input at its lowest number, the minus button off"
+            - heading "A button off at a limit" [level=3]
+            - image "Counter Input in error, with focus"
+            - heading "Error while typing" [level=3]
+            - heading "Pressed buttons" [level=3]
+            - heading "Hover on a mouse only" [level=3]
+            - heading "Forced colours" [level=3]
+      - region "API reference"
+          - heading "API reference" [level=2]
+        - table "Counter Input props"
+            - cell "The minus button’s name. Default “Decrease”."
+            - cell "The plus button’s name. Default “Increase”."
+            - cell "Runs once a change ends: typing kept, a key or a button released. For saving."
+            - cell "The lowest number. The minus button turns off there."
+            - cell "The highest number. The plus button turns off there."
+        - link "Playground"
+        - link "States"
+        - link "Every state in every size"
+        - link "Usage"
+        - link "Do and don't"
+        - link "Accessibility"
+        - link "Colour pairs below AA"
+        - link "Built on"
+        - link "Added beyond Figma"
+        - link "API reference"
