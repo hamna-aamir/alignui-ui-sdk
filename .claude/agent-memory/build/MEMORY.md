@@ -1,7 +1,6 @@
 # Build lessons
 
 - Vitest blanks every CSS import, ?raw too (returns '') → add the file to test.css.include in vite.config.ts (T-001)
-- before deleting a design-preview/<id>/ folder → grep src for imports of it from other mocks first (T-001)
 - testing enlarged text with html font-size → it drives rem container queries but never em/rem media queries (those use the browser default); say so in the proof (T-001)
 - rendering the docs shell (or anything reading prefers-color-scheme) in Vitest → jsdom has no matchMedia; the stub is in src/test/setup.ts (T-005)
 - reading a page in Orca's tab that isn't the visible one → it gets ~2 frames/s: fire a scroll event before reading scroll-driven state, wait for Drawer/spring motion to settle before reading positions (T-005)
@@ -47,3 +46,15 @@
 - a width walk by html font-size shows sideways scroll at 1440 @200 → compare the same read on a page outside the task (Button) before calling it yours; the shell reads 295 there too (T-012)
 - proving a promoted page against a code mock that's been deleted → `git archive HEAD <mock dir>` into a sibling design-preview/<id>ref (same depth keeps relative imports), compare computed styles + main innerText in iframes, then delete it; the delete reloads the dev server and wipes a running iframe walk, so never delete mid-walk (T-014)
 - orca goto replaces the tab's history entry, so a Back test lands on whatever came before the goto, not the goto page; Chrome's a11y tree (orca snapshot) exposes CSS text-transform in names ("NEW") while the bridge reads DOM text (T-014)
+- a CheckboxLabel/Field name test in jsdom → flex parts join with no space ("news(Optional)New"); match with \s* and say the browser reads spaces (T-016)
+- zsh in Bash → `$B args` with B="python3 x.py" doesn't word-split, and an unquoted --include=*.ts aborts the whole line (no matches found) so later && steps may still run: use a function, quote globs, never chain rm after a grep (T-016)
+- styling a UI SDK token's selection or other state → Token Input sets data-selected on the token-input-host span only (no re-render), so match `[data-slot='token-input-host'][data-selected] .x` too; check the attribute live (T-015)
+- a UI SDK remove/close part that is a span (token-input-token-remove, file-input-item-remove…) → its pointer: coarse 44 px ::after is absolute; give the part position: relative or it covers the nearest positioned ancestor; walk taps with `orca viewport --mobile` (T-015)
+- bridge acts in a walk → race each act with a timeout and use a fresh page per case: one hung act (increment at max after setValue) queues every later call; and never read the tab while a background walk drives it (T-015)
+- proving hover in Orca → `orca hover --page <id> --selector …` gives a real :hover (computed colours read live); a hover on a <label> also hovers its control (T-016)
+- a Field/label row in a column flex stretches the <label> to the row → a press on the empty space beside the text toggles the box; test with real `orca mouse click` beside the text, not only on it (T-016)
+- a Back walk that leaves the entries it pushed lands on an older document reloaded with stale Vite modules ("No page here", short rail) → not a fault; start Back walks from a fresh goto and stay inside them (T-016)
+- proving props the docs page never mounts (required, readOnly, controller, a disabled fieldset) → mount a bench in the running page: import('/src/components/ui/X.tsx') and the ?v= deps URLs read from fetch('/src/main.tsx'), createRoot into a div in main; a form's first `button` is the switch itself, pick the submit by :not([role=switch]) (T-018)
+- evf with atob → non-ASCII in the script (·, →) comes back mangled; decode with TextDecoder over Uint8Array.from(atob(…)) and set PYTHONIOENCODING=utf-8 (T-018)
+- a page-CSS rule that won in the mock (.xx-page .dp-stage) → in the real shell DocsShell imports docs-page.css after every page, so equal-weight docs rules (.dp-stage[data-size='small']) win; give the page rule a [data-size] twin or one more class, and walk 320 @200% stages on the real route (T-017)
+- evf with base64 + atob → non-ASCII (·, ⏎, quotes) arrives as mojibake; decode with decodeURIComponent(escape(atob(...))); and zsh needs ${=VAR:-a b} to split a default list (T-017)

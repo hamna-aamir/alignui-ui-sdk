@@ -1,0 +1,250 @@
+/* The Dropdown Items docs page's own parts (ddi-), on the template's metrics (docs-page.css), as the other component pages'. */
+
+.ddi-page .dp-playground-stage {
+  justify-content: center;
+}
+
+/* The sample trigger: UI SDK's own select trigger in a docs control, as wide as a list. */
+.ddi-trigger {
+  inline-size: min(100%, 18.75rem);
+}
+
+/* A States cell: the row's picture over its live list. */
+.ddi-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.ddi-specimen .ddi-trigger {
+  inline-size: 100%;
+}
+
+/* A picture of a row or a list, at a list's inner width (Figma's 284), never wider than its cell. */
+.ddi-picture {
+  display: block;
+  inline-size: min(100%, 17.75rem);
+  min-inline-size: 0;
+}
+
+.ddi-picture > .al-dropdown-item,
+.ddi-picture > .al-dropdown-search,
+.ddi-picture > .al-dropdown-footer {
+  inline-size: 100%;
+}
+
+.ddi-list-picture {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  box-sizing: border-box;
+  inline-size: min(100%, 18.75rem);
+  padding: var(--spacing-8);
+  border-radius: var(--radius-16);
+  background: var(--bg-white-0);
+  box-shadow: inset 0 0 0 1px var(--stroke-soft-200), var(--box-shadow-regular-shadow-medium);
+}
+
+/* Every state: per size, a card per type, wrapping to as many columns as fit (three at 1440, one on a phone). */
+.ddi-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.ddi-matrix + .ddi-matrix {
+  margin-block-start: calc(var(--s) * 4);
+}
+
+.ddi-matrix-title,
+.ddi-card h4 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--font-weight-550);
+}
+
+.ddi-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+  gap: calc(var(--s) * 6) calc(var(--s) * 6);
+}
+
+.ddi-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  min-inline-size: 0;
+}
+
+.ddi-card dl {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+}
+
+.ddi-card dt {
+  color: var(--text-sub-600);
+}
+
+.ddi-card dd {
+  margin: calc(var(--s) * 1) 0 0;
+}
+
+.ddi-card .ddi-picture {
+  inline-size: 100%;
+}
+
+/* Parts: a name and note beside its four pictures (two sizes, at rest and chosen); stacked on a phone. */
+.ddi-parts {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ddi-part {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: calc(var(--s) * 4) calc(var(--s) * 8);
+  align-items: start;
+  padding-block-end: calc(var(--s) * 6);
+  border-block-end: 1px solid var(--stroke-soft-200);
+}
+
+.ddi-part-text h4 {
+  margin: 0 0 calc(var(--s) * 1);
+  font-size: inherit;
+  font-weight: var(--font-weight-550);
+}
+
+.ddi-part-text p {
+  margin: 0;
+  color: var(--text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+.ddi-figma {
+  color: var(--text-soft-400);
+}
+
+.ddi-part-pictures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2) calc(var(--s) * 4);
+  min-inline-size: 0;
+}
+
+.ddi-part-pictures[data-chosen] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.ddi-part-pictures .ddi-picture {
+  inline-size: 100%;
+}
+
+@container (max-width: 45rem) {
+  .ddi-part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Search, button and caption rows. */
+.ddi-extras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.75rem), 1fr));
+  gap: calc(var(--s) * 6);
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.ddi-extras figure {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.ddi-extras figcaption {
+  color: var(--text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+.ddi-pick {
+  container-type: inline-size;
+  display: grid;
+  gap: calc(var(--s) * 4);
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.ddi-pick div {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.ddi-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.ddi-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+@container (max-width: 45rem) {
+  .ddi-pick div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 1);
+  }
+}
+
+.ddi-notes,
+.ddi-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: calc(var(--s) * 4) 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.ddi-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ddi-added h3 {
+  margin: 0 0 calc(var(--s) * 1);
+}
+
+.ddi-added p {
+  margin: 0;
+}
+
+/* A part with no chosen look: Small above Large, each at a list's inner width. */
+.ddi-part-pictures:not([data-chosen]) .ddi-picture {
+  inline-size: min(100%, 17.75rem);
+}
+
+/* States: a row needs a list's width to read, so this page's cells are at least 15rem (three at 1440, one on a phone). */
+.ddi-page .dp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+
+.ddi-page .dp-states .dp-stage {
+  align-items: stretch;
+}

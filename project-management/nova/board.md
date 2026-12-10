@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-10 11:44 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-10 13:47 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,7 +10,7 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-019 | AlignUI Dropdown Items and Inline Select | Hamna Amir | feature | R-003 | 2026-12-10 | design rework of Dropdown Items and Inline Select |
+| T-019 | AlignUI Dropdown Items and Inline Select | Hamna Amir | feature | R-003 | 2026-12-10 | design approved; writing the hand-off |
 
 ## In review
 

@@ -1,0 +1,114 @@
+/* The Inline Select docs page's own parts (ils-), on the template's metrics (docs-page.css), as the other component pages'. */
+
+.ils-page .dp-playground-stage {
+  justify-content: center;
+}
+
+/* A line of text holding an Inline Select: Paragraph/Small, text/sub-600 around it, wrapping as a sentence does. */
+.ils-line {
+  margin: 0;
+  max-inline-size: 100%;
+  color: var(--text-sub-600);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  overflow-wrap: anywhere;
+}
+
+/* Every state: a card per type, side by side where they fit, stacked on a phone. */
+.ils-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: calc(var(--s) * 6);
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.ils-card {
+  min-inline-size: 0;
+}
+
+.ils-card h4 {
+  margin: 0 0 calc(var(--s) * 2);
+  font-size: inherit;
+  font-weight: var(--font-weight-550);
+}
+
+.ils-card dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: calc(var(--s) * 3) calc(var(--s) * 6);
+  align-items: center;
+  margin: 0;
+}
+
+.ils-card dl > div {
+  display: contents;
+}
+
+.ils-card dt {
+  color: var(--text-sub-600);
+}
+
+.ils-card dd {
+  margin: 0;
+}
+
+.ils-picture {
+  display: inline-flex;
+}
+
+.ils-pick {
+  container-type: inline-size;
+  display: grid;
+  gap: calc(var(--s) * 4);
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.ils-pick div {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.ils-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.ils-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+@container (max-width: 45rem) {
+  .ils-pick div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 1);
+  }
+}
+
+.ils-notes,
+.ils-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: calc(var(--s) * 4) 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.ils-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ils-added h3 {
+  margin: 0 0 calc(var(--s) * 1);
+}
+
+.ils-added p {
+  margin: 0;
+}

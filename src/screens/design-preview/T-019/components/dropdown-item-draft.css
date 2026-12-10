@@ -1,0 +1,460 @@
+/*
+ * DRAFT (T-019) of the AlignUI Dropdown Items, Figma "Dropdown Items [1.1]" (379:6629) and "Dropdown Misc Items [1.1]"
+ * (414:8031), read 2026-12-10. Unlayered on purpose: it must beat UI SDK's layered web.css (its popup and item looks).
+ *
+ * A row: one line, centred, Small 8 in and 8 apart (36 high at 100%), Large 8 in and 12 apart (56 high), radius-8 /
+ * radius-10. Default and Selected sit on bg/white-0; Hover and Selected Hover (UI SDK's data-highlighted: the pointer
+ * over it, or the keyboard on it) on bg/weak-50. Figma's 200 ms ease-out dissolve between them. Disabled: every text
+ * text/disabled-300, icons icon/disabled-300, pictures at Figma's 0.48 opacity. The keyboard's highlight also takes the
+ * Button's Neutral focus ring (Added beyond Figma: Figma draws no focus). Sizes in rem, so rows grow with text.
+ * When the text would get less than 8 characters of room, the end parts move to a second line, at the row's end.
+ * data-preview="hover" or "focus" shows a state without a person causing it (docs pictures); not for product screens.
+ */
+.al-dropdown-item {
+  --_fill: var(--bg-white-0);
+  --_label: var(--text-strong-950);
+  --_sublabel: var(--text-soft-400);
+  --_description: var(--text-sub-600);
+  --_icon: var(--icon-sub-600);
+  --_picture: 1;
+  --_ring: none;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4) var(--spacing-8);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 2.25rem;
+  margin: 0;
+  padding: var(--spacing-8);
+  border-radius: var(--radius-8);
+  outline: none;
+  background: var(--_fill);
+  box-shadow: var(--_ring);
+  color: var(--_label);
+  font-family: var(--font-family-inter);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 200ms ease-out;
+}
+
+/* Figma's 200 ms fade is for the pointer; the arrow keys move many rows a second, so their row changes at once with its ring. */
+.al-dropdown-content[data-modality='keyboard'] .al-dropdown-item {
+  transition: none;
+}
+
+/* UI SDK keeps a touch row 44 px high (2.75rem): kept, as its own rule would lose to the min height above. */
+@media (pointer: coarse) {
+  .al-dropdown-item[data-slot='select-item'] {
+    min-block-size: 2.75rem;
+  }
+}
+
+.al-dropdown-item[data-size='large'] {
+  column-gap: var(--spacing-12);
+  min-block-size: 3.5rem;
+  border-radius: var(--radius-10);
+}
+
+.al-dropdown-item:is([data-highlighted], [data-preview='hover'], [data-preview='focus']) {
+  --_fill: var(--bg-weak-50);
+}
+
+/* The keyboard's highlight: UI SDK marks the list data-modality="keyboard" while arrow keys move it. */
+.al-dropdown-content[data-modality='keyboard'] .al-dropdown-item[data-highlighted],
+.al-dropdown-item[data-preview='focus'] {
+  --_ring: var(--box-shadow-components-buttons-important-focus);
+}
+
+.al-dropdown-item[data-disabled] {
+  --_fill: var(--bg-white-0);
+  --_label: var(--text-disabled-300);
+  --_sublabel: var(--text-disabled-300);
+  --_description: var(--text-disabled-300);
+  --_icon: var(--icon-disabled-300);
+  --_picture: 0.48;
+
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* Start: the media. Small: 20 px (a provider's card 26 × 20). Large: Figma's 40 px circle with the picture inside. */
+.al-dropdown-item .al-dropdown-item-media {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--_icon);
+}
+
+.al-dropdown-item .al-dropdown-item-picture {
+  display: inline-flex;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.al-dropdown-item .al-dropdown-item-media:not([data-type='basic']) .al-dropdown-item-picture,
+.al-dropdown-item .al-dropdown-item-media[data-type='avatar'] {
+  opacity: var(--_picture);
+}
+
+.al-dropdown-item .al-dropdown-item-media[data-type='provider'] .al-dropdown-item-picture {
+  inline-size: 1.625rem;
+}
+
+.al-dropdown-item .al-dropdown-item-picture > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.al-dropdown-item[data-size='large'] .al-dropdown-item-media:not([data-type='avatar']) {
+  box-sizing: border-box;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-white-0);
+  box-shadow: inset 0 0 0 1px var(--stroke-soft-200), var(--box-shadow-regular-shadow-x-small);
+}
+
+.al-dropdown-item[data-size='large'][data-disabled] .al-dropdown-item-media:not([data-type='avatar']) {
+  box-shadow: inset 0 0 0 1px var(--stroke-soft-200);
+}
+
+.al-dropdown-item[data-size='large'] .al-dropdown-item-media:is([data-type='brand'], [data-type='company']) .al-dropdown-item-picture {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.al-dropdown-item[data-size='large'] .al-dropdown-item-media[data-type='provider'] .al-dropdown-item-picture {
+  inline-size: 2rem;
+  block-size: 1.5rem;
+}
+
+/* UI SDK's select focuses the row itself: its look is the ring above, not whatever outline the page gives focus. */
+.al-dropdown-item[data-slot='select-item']:focus-visible {
+  outline: none;
+}
+
+/*
+ * The text fills the row and wraps inside itself. It asks for 8 characters: with less room than that, the end parts move
+ * to the next line (and, in a very narrow list, the text moves under its picture), so a label is never crushed.
+ */
+.al-dropdown-item .al-dropdown-item-text {
+  display: flex;
+  flex: 1 1 8ch;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}
+
+.al-dropdown-item .al-dropdown-item-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--spacing-4);
+  min-inline-size: 0;
+}
+
+.al-dropdown-item .al-dropdown-item-label {
+  min-inline-size: 0;
+  color: var(--_label);
+  overflow-wrap: anywhere;
+}
+
+.al-dropdown-item[data-size='large'] .al-dropdown-item-label {
+  font-weight: var(--font-weight-500);
+}
+
+.al-dropdown-item :is(.al-dropdown-item-sublabel, .al-dropdown-item-description) {
+  color: var(--_sublabel);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-0);
+  overflow-wrap: anywhere;
+}
+
+.al-dropdown-item .al-dropdown-item-description {
+  color: var(--_description);
+}
+
+/* End: Badge, Shortcut, Toggle, Button and Right Icon, each its own size; the marks sit 20 high in the row. */
+.al-dropdown-item :is(.al-dropdown-item-end, .al-dropdown-item-mark) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+/* The end parts as one group: on a second line it stays at the row's end, and wraps again if it must. */
+.al-dropdown-item .al-dropdown-item-ends {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: inherit;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+}
+
+/* Only a check, on a row that isn't chosen: the group holds nothing to show, so it takes no room. */
+.al-dropdown-item .al-dropdown-item-ends:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+/* Figma's Shortcut: a plain frame in the set (no Key Icon): radius-4, bg/white-0, a 1 px stroke/soft-200 edge, 2 × 6 in. */
+.al-dropdown-item .al-dropdown-item-shortcut {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin: 0;
+  padding: var(--spacing-2) var(--spacing-6);
+  border: 0;
+  border-radius: var(--radius-4);
+  background: var(--bg-white-0);
+  box-shadow: inset 0 0 0 1px var(--stroke-soft-200);
+  color: var(--text-sub-600);
+  font-family: inherit;
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-0);
+  white-space: nowrap;
+}
+
+.al-dropdown-item[data-disabled] .al-dropdown-item-shortcut {
+  color: var(--text-disabled-300);
+}
+
+.al-dropdown-item .al-dropdown-item-icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--_icon);
+}
+
+.al-dropdown-item .al-dropdown-item-icon[hidden] {
+  display: none;
+}
+
+.al-dropdown-item .al-dropdown-item-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* The list frame: Figma 300 px wide; never wider than the room beside its trigger, and scrolls when taller than its room. */
+.al-dropdown-content[data-slot='select-content'] {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 18.75rem;
+  min-inline-size: 0;
+  max-inline-size: min(18.75rem, var(--available-width, 100vw));
+  max-block-size: var(--available-height);
+  margin: 0;
+  padding: var(--spacing-8);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-16);
+  background: var(--bg-white-0);
+  box-shadow: inset 0 0 0 1px var(--stroke-soft-200), var(--box-shadow-regular-shadow-medium);
+  color: var(--text-strong-950);
+  outline: none;
+}
+
+.al-dropdown-content [data-slot='select-list'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}
+
+/* Figma's Search row: 8 in, 8 apart, no radius; Hover bg/weak-50; typing (Active) darkens its text and shows Clear. */
+.al-dropdown-search {
+  --_fill: var(--bg-white-0);
+  --_icon: var(--icon-soft-400);
+  --_text: var(--text-strong-950);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 2.25rem;
+  padding: var(--spacing-8);
+  background: var(--_fill);
+  font-family: var(--font-family-inter);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  transition: background-color 200ms ease-out;
+}
+
+@media (hover: hover) {
+  .al-dropdown-search:hover {
+    --_fill: var(--bg-weak-50);
+    --_icon: var(--icon-sub-600);
+  }
+}
+
+.al-dropdown-search[data-preview='hover'] {
+  --_fill: var(--bg-weak-50);
+  --_icon: var(--icon-sub-600);
+}
+
+.al-dropdown-search[data-filled] {
+  --_icon: var(--icon-sub-600);
+}
+
+.al-dropdown-search .al-dropdown-search-icon,
+.al-dropdown-search .al-dropdown-search-clear {
+  display: inline-flex;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--_icon);
+}
+
+.al-dropdown-search :is(.al-dropdown-search-icon, .al-dropdown-search-clear) > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* The field asks for 3 characters: with less room, Clear (or the field itself) moves to the next line. */
+.al-dropdown-search .al-dropdown-search-input {
+  flex: 1 1 3ch;
+  inline-size: 3ch;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  block-size: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  box-shadow: none;
+  color: var(--_text);
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.al-dropdown-search .al-dropdown-search-input:focus-visible {
+  outline: none;
+}
+
+.al-dropdown-search .al-dropdown-search-input::placeholder,
+.al-dropdown-search .al-dropdown-search-input[data-placeholder] {
+  color: var(--text-soft-400);
+}
+
+@media (hover: hover) {
+  .al-dropdown-search:hover .al-dropdown-search-input::placeholder {
+    color: var(--text-sub-600);
+  }
+}
+
+.al-dropdown-search[data-preview='hover'] .al-dropdown-search-input[data-placeholder] {
+  color: var(--text-sub-600);
+}
+
+.al-dropdown-search .al-dropdown-search-clear {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-4);
+  background: none;
+  color: var(--icon-soft-400);
+  cursor: pointer;
+}
+
+.al-dropdown-search button.al-dropdown-search-clear:focus-visible {
+  outline: none;
+  box-shadow: var(--box-shadow-components-buttons-important-focus);
+}
+
+/* Figma's Caption row (Paragraph/Small, text/soft-400), and its Button row (48 high: the X-Small Button, 8 in, full
+   width), which is a docs picture only: Tab closes a select's list before a button, so the Dropdown menu gets it. */
+.al-dropdown-footer {
+  display: flex;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--spacing-8);
+  color: var(--text-soft-400);
+  font-family: var(--font-family-inter);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  overflow-wrap: anywhere;
+}
+
+.al-dropdown-footer[data-kind='button'] > * {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/* The Button row picture's Button is one line until the list is too narrow for it; then its label wraps and it grows. */
+.al-dropdown-footer[data-kind='button'] > .al-button {
+  block-size: auto;
+  min-block-size: 2rem;
+  max-inline-size: 100%;
+}
+
+.al-dropdown-footer[data-kind='button'] > .al-button .al-button-label {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* A search with no matches: UI SDK's SelectEmpty, which holds nothing (and takes no room) while rows match. */
+.al-dropdown-empty {
+  box-sizing: border-box;
+  padding: var(--spacing-8);
+  color: var(--text-soft-400);
+  font-family: var(--font-family-inter);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  overflow-wrap: anywhere;
+}
+
+.al-dropdown-empty:empty {
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-dropdown-item,
+  .al-dropdown-search {
+    transition: none;
+  }
+}
+
+/* Forced colours remove fills and shadows: the highlight becomes the system's highlight, and the list keeps an edge. */
+@media (forced-colors: active) {
+  .al-dropdown-item[data-highlighted][data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .al-dropdown-content[data-slot='select-content'] {
+    border: 1px solid CanvasText;
+  }
+}

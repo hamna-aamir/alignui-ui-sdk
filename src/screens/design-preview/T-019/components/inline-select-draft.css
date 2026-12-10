@@ -1,0 +1,164 @@
+/*
+ * DRAFT (T-019) of the AlignUI Inline Select, Figma "Inline Select [1.1]" (332:4537), read 2026-12-10. Unlayered on
+ * purpose: it must beat UI SDK's layered select trigger (its box, padding, 12rem width and drawn chevron).
+ *
+ * No box: it hugs its content, 20 high, centred. Icon: the Left Icon 4 before the text; Country: the chosen flag (16 px)
+ * 6 before it. The text is the value (Paragraph/Small) then the chevron, 2 apart. Colours per state (Figma):
+ *   Icon    Default icon/soft-400, text/sub-600, chevron icon/sub-600 · Hover icon/sub-600, text/strong-950,
+ *           chevron icon/strong-950 · Active (open) as Hover, chevron up · Disabled all disabled-300
+ *   Country Default text/strong-950, chevron icon/sub-600 · Hover and Active chevron icon/strong-950 ·
+ *           Disabled flag at 0.48, text and chevron disabled-300
+ * Hover fades in Figma's 200 ms ease-out, on a mouse only (as every AlignUI control). Focus: Figma draws none, so the
+ * keyboard's focus takes the Button's Neutral focus ring (Added beyond Figma). data-preview shows a state in docs pictures.
+ */
+.al-inline-select {
+  --_icon: var(--icon-soft-400);
+  --_text: var(--text-sub-600);
+  --_chevron: var(--icon-sub-600);
+  --_flag: 1;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  box-sizing: border-box;
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: auto;
+  min-block-size: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-4);
+  outline: none;
+  background: none;
+  box-shadow: none;
+  color: var(--_text);
+  font-family: var(--font-family-inter);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  text-align: start;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: color 200ms ease-out;
+}
+
+/* UI SDK draws its own chevron when the trigger has no svg child: Figma's is ours. */
+.al-inline-select::after {
+  content: none;
+}
+
+.al-inline-select[data-type='country'] {
+  --_text: var(--text-strong-950);
+
+  gap: var(--spacing-6);
+}
+
+@media (hover: hover) {
+  .al-inline-select:hover:not([data-disabled]) {
+    --_icon: var(--icon-sub-600);
+    --_text: var(--text-strong-950);
+    --_chevron: var(--icon-strong-950);
+  }
+}
+
+.al-inline-select:is([data-preview='hover'], [data-open]):not([data-disabled]) {
+  --_icon: var(--icon-sub-600);
+  --_text: var(--text-strong-950);
+  --_chevron: var(--icon-strong-950);
+}
+
+.al-inline-select:is(:focus-visible, [data-preview='focus']):not([data-disabled]) {
+  outline: none;
+  box-shadow: var(--box-shadow-components-buttons-important-focus);
+}
+
+.al-inline-select[data-disabled] {
+  --_icon: var(--icon-disabled-300);
+  --_text: var(--text-disabled-300);
+  --_chevron: var(--icon-disabled-300);
+  --_flag: 0.48;
+
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.al-inline-select .al-inline-select-icon,
+.al-inline-select .al-inline-select-chevron > span {
+  display: inline-flex;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.al-inline-select .al-inline-select-icon {
+  color: var(--_icon);
+  transition: color 200ms ease-out;
+}
+
+.al-inline-select .al-inline-select-flag {
+  display: inline-flex;
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  opacity: var(--_flag);
+}
+
+/* The flag is the chosen row's picture (its SelectItemIcon), copied here at 16 px. */
+.al-inline-select .al-inline-select-flag :is(.al-dropdown-item-picture, svg, img) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.al-inline-select :is(.al-inline-select-icon, .al-inline-select-chevron) svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.al-inline-select .al-inline-select-text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-inline-size: 0;
+}
+
+.al-inline-select .al-inline-select-value {
+  min-inline-size: 0;
+  color: var(--_text);
+  overflow-wrap: anywhere;
+  transition: color 200ms ease-out;
+}
+
+.al-inline-select .al-inline-select-chevron {
+  display: inline-flex;
+  flex: none;
+  color: var(--_chevron);
+  transition: color 200ms ease-out;
+}
+
+.al-inline-select .al-inline-select-chevron [data-when='open'],
+.al-inline-select[data-open] .al-inline-select-chevron [data-when='closed'] {
+  display: none;
+}
+
+.al-inline-select[data-open] .al-inline-select-chevron [data-when='open'] {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-inline-select,
+  .al-inline-select :is(.al-inline-select-icon, .al-inline-select-value, .al-inline-select-chevron) {
+    transition: none;
+  }
+}
+
+/* Forced colours: the focus ring is a shadow, which they remove, so focus gets a system outline. */
+@media (forced-colors: active) {
+  .al-inline-select:focus-visible:not([data-disabled]) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
