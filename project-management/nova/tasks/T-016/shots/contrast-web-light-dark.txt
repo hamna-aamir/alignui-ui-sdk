@@ -1,0 +1,23 @@
+T-016 · Colour pairs below AA (#contrast), read live from the page in Orca's browser, 1440 · 2026-12-10T08:55:41Z · one line per flagged row: name | colour | on | ratio
+
+## /design-system/checkbox · light (Gray Blue)
+Light, Gray, Blue: 3 of 10 pairs are below AA.
+Box edge, unchecked | Edge bg/soft-200 | bg/white-0 (the page) | 1.19:1 · AA needs 3:1
+Box edge, unchecked, hover | Edge bg/sub-300 | bg/white-0 (the page) | 1.53:1 · AA needs 3:1
+Focus, checked: change from unfocused | Edge primary-darkest | primary-base (the checked box, unfocused) | 1.80:1 · AA needs 3:1
+
+## /design-system/checkbox · dark (Slate Purple)
+Dark, Slate, Purple: 5 of 10 pairs are below AA.
+Box edge, unchecked | Edge bg/soft-200 | bg/white-0 (the page) | 1.42:1 · AA needs 3:1
+Box edge, unchecked, hover | Edge bg/sub-300 | bg/white-0 (the page) | 2.63:1 · AA needs 3:1
+Box, checked, hover | Edge primary-dark | bg/white-0 (the page) | 2.36:1 · AA needs 3:1
+Box, checked, focused | Edge primary-darkest | bg/white-0 (the page) | 1.90:1 · AA needs 3:1
+Focus, checked: change from unfocused | Edge primary-darkest | primary-base (the checked box, unfocused) | 2.73:1 · AA needs 3:1
+
+## /design-system/checkbox-label · light (Gray Blue)
+Light, Gray, Blue: all 3 pairs pass AA.
+
+
+## /design-system/checkbox-label · dark (Slate Purple)
+Dark, Slate, Purple: all 3 pairs pass AA.
+

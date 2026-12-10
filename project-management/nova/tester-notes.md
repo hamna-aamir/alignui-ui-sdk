@@ -1,5 +1,12 @@
 ## 2026-12-10
 
+- Open /design-system/checkbox and /design-system/checkbox-label, in light and dark.
+- On each, change the Playground's controls: the preview and its code follow.
+- In Checkbox, press a partly checked box: it becomes checked. A disabled box does not change.
+- In Checkbox Label, press the label: the box toggles. Pressing the description, the link or the empty space beside the text does not.
+- In Checkbox Label, turn on Description: the link appears under it.
+- With the keyboard, Tab moves from the box to the link, and Space ticks the box.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways.
 - Open /design-system/tag-input and /design-system/counter-input, in light and dark.
 - On each, change the Playground's controls: the preview follows.
 - In Tag Input, type a word with a comma and press Enter: it becomes one tag. Remove it with Backspace or its cross.

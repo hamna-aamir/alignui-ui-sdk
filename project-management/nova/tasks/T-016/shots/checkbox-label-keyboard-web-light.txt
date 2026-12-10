@@ -1,0 +1,13 @@
+T-016 · /design-system/checkbox-label · keyboard, real key presses (orca keypress) in Orca's browser · 1440 x 900 · light · 2026-12-10T08:34:59Z
+## /design-system/checkbox-label, light, 1440
+focus set by script
+start (With description and link) -> Email me product news [checkbox aria-checked=false]
+Tab -> See an example [button]
+Shift+Tab -> Email me product news [checkbox aria-checked=false]
+Space -> Email me product news [checkbox aria-checked=true]
+Enter -> Email me product news [checkbox aria-checked=true]
+Space -> Email me product news [checkbox aria-checked=false]
+focus set by script
+start (Flipped) -> Email me product news(Optional) [checkbox aria-checked=true]
+Tab (Disabled row next in the DOM) -> Share my usage data with the team so they can improve search [checkbox aria-checked=false]
+Shift+Tab -> Email me product news(Optional) [checkbox aria-checked=true]

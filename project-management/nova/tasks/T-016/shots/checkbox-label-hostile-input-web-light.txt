@@ -1,0 +1,18 @@
+T-016 · hostile input in the Checkbox Label Playground's Label field (set through window.__uiAgent setValue) · 1440 light, then 320 @200% · 2026-12-10T08:53:33Z in Orca's browser
+No form, store or database behind this page: the Label is the sample text of a docs control, so there is no refused value to check.
+
+tabs and new lines from a sheet: shows "Email	me
+product
+news" | bold element false | row 300 in 832, parts past it 0 | page sw-cw 0 | box named "Email	me
+product
+news(Optional)New" | code child: "Email	me
+product
+news"
+an unbroken 160-character string: shows "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" | bold element false | row 300 in 832, parts past it 0 | page sw-cw 0 | box named "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" | code child: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+markup and braces: shows "<b>Bold</b> {name} "quoted" & </CheckboxLabel>" | bold element false | row 300 in 832, parts past it 0 | page sw-cw 0 | box named "<b>Bold</b> {name} "quoted" & </CheckboxLabel>(Opt" | code child: "{\"<b>Bold</b> {name} \\"quoted\\" &"
+a URL: shows "https://example.com/a/very/long/path/that/keeps/going/and/go" | bold element false | row 300 in 832, parts past it 0 | page sw-cw 0 | box named "https://example.com/a/very/long/path/that/keeps/go" | code child: "https://example.com/a/very/long/path/that/keeps/going/and/going/terms.pdf"
+empty: shows "Email me product news" | bold element false | row 300 in 832, parts past it 0 | page sw-cw 0 | box named "Email me product news(Optional)New" | code child: "Email me product news"
+spaces only: shows "Email me product news" | bold element false | row 300 in 832, parts past it 0 | page sw-cw 0 | box named "Email me product news(Optional)New" | code child: "Email me product news"
+(the HTML collapses tabs and new lines into spaces on screen; markup stays text, no element is made; the code writes it as a JSX string, children={"..."}, so the snippet stays valid)
+
+160 x's with Description on, 320 @200%: row 190 in 256, parts past it 0, name lines 20, page sw-cw 0

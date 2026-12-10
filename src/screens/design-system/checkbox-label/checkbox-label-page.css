@@ -1,0 +1,159 @@
+/* The Checkbox Label docs page's own parts (cbl-), on the template's metrics (docs-page.css), as the other component pages'. */
+
+/* A row in a stage: Figma's 300 px wide, never wider than the stage, so Flip shows its far end. */
+.cbl-sample {
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+.cbl-page .dp-playground-stage {
+  justify-content: center;
+}
+
+.cbl-page .dp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 80)), 1fr));
+}
+
+.cbl-page .dp-states li > .dp-stage > .al-checkbox-label {
+  inline-size: 100%;
+}
+
+/* Figma's eight variants: two to a row, each at Figma's 300 px, one to a row when narrow. */
+.cbl-variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 75)), 1fr));
+  gap: calc(var(--s) * 8) calc(var(--s) * 12);
+  margin: 0;
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  list-style: none;
+}
+
+.cbl-variants > li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  min-inline-size: 0;
+}
+
+.cbl-picture {
+  display: block;
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+/* Added beyond Figma › Long labels wrap: a row narrow enough that the label, the description and the link each wrap. */
+.cbl-picture.cbl-picture-narrow {
+  inline-size: min(100%, calc(var(--s) * 48));
+}
+
+.cbl-picture > .al-checkbox-label {
+  inline-size: 100%;
+}
+
+.cbl-variant-name {
+  color: var(--text-sub-600);
+}
+
+/* Usage › which part: a term beside its line, stacked under the narrow break. */
+.cbl-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.cbl-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 28) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.cbl-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.cbl-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+.cbl-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cbl-notes,
+.cbl-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.cbl-notes {
+  margin-block-end: calc(var(--s) * 4);
+}
+
+.cbl-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.cbl-built p {
+  margin: 0;
+}
+
+.cbl-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cbl-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 90)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.cbl-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.cbl-added p {
+  margin: 0;
+}
+
+.cbl-added-how {
+  color: var(--text-sub-600);
+}
+
+@media (width < 45em) {
+  .cbl-page .dp-guidance,
+  .cbl-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cbl-variants {
+    padding: calc(var(--s) * 4);
+  }
+
+  /* Narrow and at large text the rows need the room: half the stage's padding. */
+  .cbl-page :is(.dp-states, .dp-guidance, .cbl-added) li > .dp-stage {
+    padding: calc(var(--s) * 3);
+  }
+
+  .cbl-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+}

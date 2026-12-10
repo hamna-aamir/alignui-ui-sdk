@@ -1,0 +1,27 @@
+T-016 · use it twice, Back and Forward · /design-system/checkbox-label and /checkbox · 1440 light · 2026-12-10T08:52:46Z in Orca's browser
+
+1. Playground: Description on, Checked=checked (bridge)
+   /design-system/checkbox-label | h1 Checkbox Label | playground box true, link shown | rows on page 24 | Select open 1 | ids unique true
+2. Rail link to Checkbox (in-app, no reload), then rail link back to Checkbox Label
+   /design-system/checkbox | h1 Checkbox | boxes 27
+   second visit: /design-system/checkbox-label | h1 Checkbox Label | playground box false, link none | rows on page 24 | Select open 0 | ids unique true
+3. Second visit: Description on and label press twice, bridge read
+   label press -> true
+   label press -> false
+   bridge: [["c8",false],["c31",true]]
+4. Back with the Checked picker open
+   open: [true] path /design-system/checkbox-label
+   after history.back(): picker [false,null] path /design-system/checkbox h1 Checkbox
+   history.back() again: path /design-system/checkbox-label h1 Checkbox Label
+   history.forward(): path /design-system/checkbox h1 No page here | {'id': 'f9e264a4-0a65-4139-b733-deef31085183', 'ok': False, 'error': {'code': 'browser_eval_error', 'message': "TypeError: Cannot read properties of null (reading 'querySelector')
+   ('Select open 1' in step 1 counted the Checked picker's listbox, which stays in the DOM hidden after a pick: checkVisibility() false, bridge open=false; read again after a fresh pick.)
+   After history.back() with the picker open: picker closed and the page went back with it, as the shell's useOnBack says (route.ts: 'closes an open layer with the page it was over').
+
+In-site Back and Forward between the two pages, run twice from a fresh load (fwd.sh):
+start /design-system/checkbox | Checkbox | len 50
+rail checkbox-label: /design-system/checkbox-label | Checkbox Label | len 50
+rail checkbox: /design-system/checkbox | Checkbox | len 50
+back: /design-system/checkbox-label | Checkbox Label | len 50
+forward / forward -> checkbox-label | Checkbox Label, then checkbox | Checkbox (the run's second back left the site's entries, so the forwards came back through them)
+
+Not a T-016 fault: a Back that leaves into an older document entry reloads it as back_forward with Vite dev modules from the browser cache, from before the Checkbox entries existed. That document shows 'No page here' at /design-system/checkbox and its rail has 30 links (42 on a fresh load). A fresh load of either address is right every time. Dev server only: the build's bundles are hashed.

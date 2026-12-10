@@ -1,0 +1,14 @@
+T-016 · Check build QA FULL · Orca's browser (own tab), spikes/T-016/qa/ · 2026-12-10
+checks: pnpm lint exit 0 · pnpm typecheck exit 0 · pnpm test exit 0 (Test Files 27 passed, Tests 256 passed)
+Checkbox picture table (vals.js), light Gray Blue and dark Slate Purple: 24/24 match (box fill = token per state, face shown only enabled+unchecked, 13/11 px, radius 2.6, shadow rgba(27,28,29,.12) 0 2 2; box 16/14 inset 2/1 radius 4; control 20/16; marks static-white, Figma paths per size), 0 misses both modes
+Checkbox live boxes (live.js): 27/27 match aria state (fill, face, mark), light and dark
+Checkbox Label (lab.js), 22 rows live + pictures: gap 8, top aligned, title 14/20 400 (500 with description), -0.084px, name strong-950, sublabel/description 12/16 sub-600, 4 apart, description 4 under, action 10 under and only with a description, box first in the DOM, disabled text disabled-300: 0 misses light, 0 dark
+hover: orca hover → :hover true, unchecked box bg/sub-300 (#D1D1D1)
+keys: click "Default, indeterminate" → true; Tab → "Hover, unchecked" :focus-visible, box primary-base; Space → true; Enter → unchanged; Tab from Focused row skips 3 disabled → Select all / March / April (focused checked/mixed primary-darkest) / May (unchecked primary-base) / Link "Checkbox Label"; Shift+Tab → May
+Checkbox Label terms row: name press → true; description press → true (unchanged); link press → unchanged, no navigation; press point 20 px right of the title hits dp-stage, not the label; Tab from box → "Read the terms"
+bridge: checkbox-label 12 boxes named label+sublabel+badge; Playground setChecked true/"indeterminate"/false → aria true/mixed/false, Checked picker Checked/Indeterminate/Unchecked; disabled row "takes no setChecked now. It takes: nothing.", stays checked. checkbox: Select all setChecked true → all invoices true; May false → Select all indeterminate
+spike test (probe.test.tsx, reset.test.tsx): caller id → box id and label for, name kept, label press toggles; caller aria-describedby kept beside the description; caller onClick/onKeyDown/onFocus/onCheckedChange each called once; readOnly aria-readonly, no change, focusable; submit news=yes, unchecked → none, reset → true; className and data-* reach the button; disabled fieldset → no change, row and box data-disabled
+no-sideways-scroll (walk.js): both pages × 320/390/721/1440 × 100/200% × light/dark, 15 px scrollbar: sw = cw on all 32; nothing past its parent but UI SDK's visually hidden native input and the Link Button's spinner (opacity 0, inside overflow hidden)
+hostile: Playground Label at 320 @200%: 160 x's, markup+quotes, a long URL, spaces → sw = cw, row inside its stage; markup shows as text; code writes {"<b>{hi}</b> \"q\""}; spaces fall back to the sample
+back: rail click Payment Icon → Checkbox, Size picker open, orca back → /payment-icon, no listbox left; forward → page renders
+detector (impeccable detect): 0 findings on the 6 T-016 targets

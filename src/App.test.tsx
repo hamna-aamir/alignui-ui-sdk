@@ -21,6 +21,7 @@ import { InlineInput } from '@/components/ui/InlineInput'
 import { Badge } from '@/components/ui/Badge'
 import { KeyIcon } from '@/components/ui/KeyIcon'
 import { PaymentIcon } from '@/components/ui/PaymentIcon'
+import { Checkbox } from '@/components/ui/Checkbox'
 import { Button as UiButton } from '@ui-sdk/react/button'
 import App from './App'
 import type { DocsPage } from './screens/design-system/docs-pages.ts'
@@ -80,6 +81,8 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/badge',
     '/design-system/key-icon',
     '/design-system/payment-icon',
+    '/design-system/checkbox',
+    '/design-system/checkbox-label',
     '/design-system/component-page-template',
   ])
   expect(rail.querySelector('[aria-current="page"]')?.textContent).toBe('Overview')
@@ -345,6 +348,7 @@ const PICTURE_PAGES = [
   { slug: 'badge', title: 'Badge', name: 'Badge', component: Badge, live: '.al-badge', control: 'Disabled', before: '<Badge>Badge</Badge>', after: '<Badge disabled>Badge</Badge>' },
   { slug: 'key-icon', title: 'Key Icon', name: 'KeyIcon', component: KeyIcon, live: '.al-key-icon', control: 'Name it', before: '<KeyIcon>', after: '<KeyIcon label="Account">' },
   { slug: 'payment-icon', title: 'Payment Icon', name: 'PaymentIcon', component: PaymentIcon, live: '.al-payment-icon', control: 'Name it', before: '<PaymentIcon type="water" />', after: '<PaymentIcon type="water" label="Water" />' },
+  { slug: 'checkbox', title: 'Checkbox', name: 'Checkbox', component: Checkbox, live: 'button.al-checkbox[role="checkbox"]', control: 'Disabled', before: '<Checkbox aria-label="Select all invoices" />', after: '<Checkbox disabled aria-label="Select all invoices" />' },
 ]
 
 test.each(PICTURE_PAGES)('/design-system/$slug opens its page in the shell, live, its code from @/components/ui/$name, and its Playground code follows its controls', async ({ slug, title: heading, name, component, live, control, before, after }) => {
@@ -359,6 +363,29 @@ test.each(PICTURE_PAGES)('/design-system/$slug opens its page in the shell, live
   expect(code()).toContain(before)
   await act(async () => within(screen.getByRole('group', { name: `${heading} playground controls` })).getByRole('switch', { name: control }).click())
   expect(code()).toContain(after)
+})
+
+// Checkbox Label's snippet imports Badge too, and LinkButton once Description is on, so it has its own test.
+test('/design-system/checkbox-label opens its page in the shell, live, its imports resolve, and the link shows in the code only with a description', async () => {
+  const { container } = openAt('/design-system/checkbox-label')
+  expect(title()).toBe('Checkbox Label')
+  expect(container.querySelectorAll('#content .al-checkbox-label').length).toBeGreaterThan(0)
+  for (const c of container.querySelectorAll('#content .dp-code code')) {
+    for (const m of (c.textContent ?? '').matchAll(/import \{ ([^}]+) \} from '([^']+)'/g)) {
+      expect(m[2]).toMatch(/^@\/components\/ui\/[A-Z][A-Za-z]+$/)
+      const module = await import(/* @vite-ignore */ m[2])
+      for (const n of m[1].split(',')) expect(module[n.trim()], `${n} from ${m[2]}`).toBeDefined()
+    }
+  }
+  const code = () => within(screen.getByRole('group', { name: 'Checkbox Label playground code' })).getByRole('code').textContent ?? ''
+  expect(code()).toContain("import { CheckboxLabel } from '@/components/ui/CheckboxLabel'")
+  expect(code()).toContain("import { Badge } from '@/components/ui/Badge'")
+  expect(code()).not.toContain('action=')
+  expect(code()).not.toContain('LinkButton')
+  await act(async () => within(screen.getByRole('group', { name: 'Checkbox Label playground controls' })).getByRole('switch', { name: 'Description' }).click())
+  expect(code()).toContain('description=')
+  expect(code()).toContain('action={<LinkButton variant="primary" size="small">')
+  expect(code()).toContain("import { LinkButton } from '@/components/ui/LinkButton'")
 })
 
 // The field pages' snippets import several components (Label, Text Input, Hint Text…), so each is checked to come from

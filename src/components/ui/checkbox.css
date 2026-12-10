@@ -1,0 +1,153 @@
+/*
+ * The AlignUI Checkbox, Figma "Checkbox [1.1]" (227:2002), read 2026-12-10. Unlayered on purpose: it must beat UI SDK's
+ * layered web.css. The control is Figma's whole frame (20 or 16 px); inside it, the box (16 or 14 px, radius-4) and,
+ * while unchecked, the face 1.5 px in from its edge (radius 2.6 px and a 0 2 2 #1B1C1D 12% shadow, plain Figma values
+ * with no variable). Each state sets --_box (the box fill) and --_mark; the face shows only on an enabled, unchecked box.
+ * data-preview="hover" or "focus" shows a state without a person causing it (docs pictures); not for product screens.
+ * The checkbox's ::after stays UI SDK's: on a touch screen it is the 44 px area a finger can press.
+ */
+.al-checkbox {
+  --_box: var(--bg-soft-200);
+  --_mark: var(--static-static-white);
+  --_face: block;
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-4);
+  outline: none;
+  background: none;
+  vertical-align: middle;
+}
+
+.al-checkbox[data-size='medium'] {
+  --_size: 1.25rem;
+  --_inset: 0.125rem;
+}
+
+.al-checkbox[data-size='small'] {
+  --_size: 1rem;
+  --_inset: 0.0625rem;
+}
+
+/* Figma's frame clips the face's shadow at its edge. */
+.al-checkbox .al-checkbox-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.al-checkbox .al-checkbox-box {
+  position: absolute;
+  inset: var(--_inset);
+  border-radius: var(--radius-4);
+  background: var(--_box);
+}
+
+.al-checkbox .al-checkbox-face {
+  position: absolute;
+  inset: 0.09375rem;
+  display: var(--_face);
+  border-radius: 0.1625rem;
+  background: var(--bg-white-0);
+  box-shadow: 0 2px 2px 0 rgb(27 28 29 / 0.12);
+}
+
+.al-checkbox .al-checkbox-indicator {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: var(--_mark);
+  pointer-events: none;
+}
+
+/* A class rule, so UI SDK's 1rem icon size for [data-slot] > svg doesn't reach the mark. */
+.al-checkbox .al-checkbox-indicator > .al-checkbox-mark {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.al-checkbox:is([data-checked], [data-indeterminate]) {
+  --_box: var(--primary-base);
+  --_face: none;
+}
+
+/* Hover only where there is a mouse, so a tapped box never stays looking hovered on a phone (as the Button). */
+@media (hover: hover) {
+  .al-checkbox:hover:not([data-disabled]) {
+    --_box: var(--bg-sub-300);
+  }
+
+  .al-checkbox:is([data-checked], [data-indeterminate]):hover:not([data-disabled]) {
+    --_box: var(--primary-dark);
+  }
+}
+
+.al-checkbox[data-preview='hover'] {
+  --_box: var(--bg-sub-300);
+}
+
+.al-checkbox:is([data-checked], [data-indeterminate])[data-preview='hover'] {
+  --_box: var(--primary-dark);
+}
+
+/* Focused, Figma's: keyboard focus only, and it wins over hover. */
+.al-checkbox:is(:focus-visible, [data-preview='focus']):not([data-disabled]) {
+  --_box: var(--primary-base);
+}
+
+.al-checkbox:is([data-checked], [data-indeterminate]):is(:focus-visible, [data-preview='focus']):not([data-disabled]) {
+  --_box: var(--primary-darkest);
+}
+
+.al-checkbox[data-disabled] {
+  --_box: var(--bg-soft-200);
+  --_face: none;
+
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/*
+ * Forced colours (Windows contrast themes) drop fills and shadows, so the box would vanish: there it gets an outline in
+ * the system's text colour, a checked box fills with the system's highlight, and focus thickens the outline.
+ */
+@media (forced-colors: active) {
+  .al-checkbox .al-checkbox-box {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .al-checkbox:is([data-checked], [data-indeterminate]) .al-checkbox-box {
+    forced-color-adjust: none;
+    background: Highlight;
+    outline-color: Highlight;
+  }
+
+  .al-checkbox:is([data-checked], [data-indeterminate]) .al-checkbox-indicator {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  .al-checkbox[data-disabled] .al-checkbox-box {
+    outline-color: GrayText;
+  }
+
+  .al-checkbox[data-disabled]:is([data-checked], [data-indeterminate]) .al-checkbox-box {
+    background: GrayText;
+  }
+
+  .al-checkbox:focus-visible {
+    outline: var(--spacing-2) solid CanvasText;
+    outline-offset: var(--spacing-2);
+  }
+}

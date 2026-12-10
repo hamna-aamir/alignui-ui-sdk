@@ -1,0 +1,28 @@
+T-016 · forms, groups and presses: the real Checkbox and CheckboxLabel (src/components/ui) in a throwaway spike page (project-management/nova/spikes/T-016/j2/form/), acted through window.__uiAgent, clicks and real keys in Orca's browser · light · 2026-12-10T08:37:25Z
+f1: Alone (name=all, defaultChecked), Read only (readOnly, defaultChecked), Disabled alone (disabled, defaultChecked), CheckboxLabel 'I agree to the Terms' (required, name=terms, value=agreed, description, action Link Button). f2: a disabled fieldset. A CheckboxGroup with a parent CheckboxLabel.
+
+terms box: aria-required=true hidden input required=true name=terms
+submit with terms unticked -> submits 0, invalid events 1, checkValidity false, browser message "Please check this box if you want to proceed."
+bridge setChecked true on "I agree to the Terms": ok
+submit -> f1: [["all","yes"],["ro","ro"],["terms","agreed"]] (Alone checked, Read only checked, Disabled alone checked)
+label press -> false
+label press again -> true
+description press -> true
+press beside the text (al-checkbox-label-title) -> false
+link press -> false, link pressed
+terms aria-describedby -> "We keep your data in the EU."
+read-only: press -> true, focusable true, aria-readonly true; bridge disabled=true actions=[]
+Alone press -> false
+reset -> Alone true (defaultChecked), terms false (default unchecked)
+disabled fieldset: press -> true, data-disabled true, submit -> f2: []; labelled row data-disabled true
+group opens: indeterminate,true,false,false
+bridge Select all -> true: ok
+  true,true,true,true
+bridge SMS -> false: ok
+  indeterminate,true,false,true
+press Select all (mixed) -> true,true,true,true
+Enter (real key) on the focused 'Alone' box with the terms unticked -> no submit, the terms input shows 'Please check this box if you want to proceed.' (required blocks it)
+Enter (real key) on the focused 'Alone' box with the terms ticked -> f1 submits [[all,yes],[ro,ro],[terms,agreed]]; Alone stays checked (Enter never changes the box)
+Touch area: UI SDK's web.css (@ui-sdk/core 0.1.0-beta.23 dist/web.css:3361-3495) @media (pointer: coarse) :not(label, [data-slot=label]) > [data-slot=checkbox]::after { position: absolute; inset: min(0px, calc((100% - 2.75rem) / 2)) }; checkbox.css and checkbox-label.css set no ::after, so it stays. A coarse pointer can't be emulated in Orca's tab, so this is read from the CSS.
+
+Finding: 'press beside the text' toggled the box (the FieldLabel is a <label> as wide as the row); see the real-page read in checkbox-label-presses-web-light.txt.

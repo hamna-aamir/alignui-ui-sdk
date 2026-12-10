@@ -31,6 +31,8 @@ import { InlineInputPage } from './inline-input/InlineInputPage.tsx'
 import { BadgePage } from './badge/BadgePage.tsx'
 import { KeyIconPage } from './key-icon/KeyIconPage.tsx'
 import { PaymentIconPage } from './payment-icon/PaymentIconPage.tsx'
+import { CheckboxPage } from './checkbox/CheckboxPage.tsx'
+import { CheckboxLabelPage } from './checkbox-label/CheckboxLabelPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
 import './docs-shell.css'
 import './docs-page.css'
@@ -66,6 +68,8 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   badge: BadgePage,
   'key-icon': KeyIconPage,
   'payment-icon': PaymentIconPage,
+  checkbox: CheckboxPage,
+  'checkbox-label': CheckboxLabelPage,
   'component-page-template': TemplatePage,
 }
 

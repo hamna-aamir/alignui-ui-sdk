@@ -1,0 +1,24 @@
+T-016 · hover, real pointer (orca hover) in Orca's browser, 1440 · 2026-12-10T08:54:20Z · the tab reports (hover: hover) true
+## /design-system/checkbox · light · tokens on the page: bg-soft-200 rgb(235, 235, 235), bg-sub-300 rgb(209, 209, 209), primary-base rgb(51, 92, 255), primary-dark rgb(37, 71, 208)
+real hover on "Hover, unchecked": :hover true, box rgb(209, 209, 209), cursor pointer
+real hover on "Hover, checked": :hover true, box rgb(37, 71, 208), cursor pointer
+real hover on "Hover, indeterminate": :hover true, box rgb(37, 71, 208), cursor pointer
+real hover on "Default, unchecked": :hover true, box rgb(209, 209, 209), cursor pointer
+real hover on "Disabled, unchecked": :hover true, box rgb(235, 235, 235), cursor not-allowed
+real hover on "Disabled, checked": :hover true, box rgb(235, 235, 235), cursor not-allowed
+## /design-system/checkbox-label · light
+real hover on the 'Hover and focus' row's button.al-checkbox: box :hover true, box rgb(209, 209, 209)
+real hover on the 'Hover and focus' row's .al-checkbox-label-name: box :hover true, box rgb(209, 209, 209)
+
+## /design-system/checkbox · dark · tokens on the page: bg-soft-200 rgb(43, 48, 59), bg-sub-300 rgb(82, 88, 102), primary-base rgb(140, 113, 246), primary-dark rgb(91, 44, 201)
+real hover on "Hover, unchecked": :hover true, box rgb(82, 88, 102), cursor pointer
+real hover on "Hover, checked": :hover true, box rgb(91, 44, 201), cursor pointer
+real hover on "Hover, indeterminate": :hover true, box rgb(91, 44, 201), cursor pointer
+real hover on "Default, unchecked": :hover true, box rgb(82, 88, 102), cursor pointer
+real hover on "Disabled, unchecked": :hover true, box rgb(43, 48, 59), cursor not-allowed
+real hover on "Disabled, checked": :hover true, box rgb(43, 48, 59), cursor not-allowed
+## /design-system/checkbox-label · dark
+real hover on the 'Hover and focus' row's button.al-checkbox: box :hover true, box rgb(82, 88, 102)
+real hover on the 'Hover and focus' row's .al-checkbox-label-name: box :hover true, box rgb(82, 88, 102)
+
+Focused: Orca's window lacks focus (document.hasFocus() false), so :focus-visible never matches after a real Tab (lesson T-009); the Focused look is read from the data-preview='focus' pictures, which use the same rules (checkbox-default-web-*.txt: focused unchecked primary-base, checked and indeterminate primary-darkest), and reach is proved in checkbox-keyboard-web-light.txt.

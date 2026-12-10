@@ -1,0 +1,28 @@
+T-016 · /design-system/checkbox · Playground states, acted through window.__uiAgent and clicks · 1440 x 900 · light (Gray Blue) · read 2026-12-10T08:33:26Z in Orca's browser
+fill: rgb(235,235,235) = bg/soft-200, rgb(51,92,255) = primary-base (tokens read on the page)
+
+opens -> box aria-checked=false size=medium 20px fill=rgb(235, 235, 235) disabled=false tabindex=0 | bridge checked=false | code: import { Checkbox } from '@/components/ui/Checkbox' / <Checkbox aria-label="Select all invoices" />
+bridge Size=small: ok
+   -> box aria-checked=false size=small 16px fill=rgb(235, 235, 235) disabled=false tabindex=0 | bridge checked=false | code: import { Checkbox } from '@/components/ui/Checkbox' / <Checkbox size="small" aria-label="Select all invoices" />
+bridge Checked=checked: ok
+   -> box aria-checked=true size=small 16px fill=rgb(51, 92, 255) disabled=false tabindex=0 | bridge checked=true | code: import { Checkbox } from '@/components/ui/Checkbox' / <Checkbox size="small" defaultChecked aria-label="Select all invoices" />
+bridge Checked=indeterminate: ok
+   -> box aria-checked=mixed size=small 16px fill=rgb(51, 92, 255) disabled=false tabindex=0 | bridge checked=indeterminate | code: import { Checkbox } from '@/components/ui/Checkbox' / <Checkbox size="small" defaultChecked="indeterminate" aria-label="Select all invoices" />
+click on the mixed box
+   -> box aria-checked=true size=small 16px fill=rgb(51, 92, 255) disabled=false tabindex=0 | bridge checked=true | code: import { Checkbox } from '@/components/ui/Checkbox' / <Checkbox size="small" defaultChecked aria-label="Select all invoices" />
+click again
+   -> box aria-checked=false size=small 16px fill=rgb(235, 235, 235) disabled=false tabindex=0 | bridge checked=false | code: import { Checkbox } from '@/components/ui/Checkbox' / <Checkbox size="small" aria-label="Select all invoices" />
+bridge setChecked on the box "indeterminate": ok
+   -> box aria-checked=mixed size=small 16px fill=rgb(51, 92, 255) disabled=false tabindex=0 | bridge checked=indeterminate | code: import { Checkbox } from '@/components/ui/Checkbox' / <Checkbox size="small" defaultChecked="indeterminate" aria-label="Select all invoices" />
+  Checked picker now: indeterminate
+bridge Disabled on: ok
+   -> box aria-checked=mixed size=small 16px fill=rgb(235, 235, 235) disabled=true tabindex=0 | bridge checked=indeterminate | code: import { Checkbox } from '@/components/ui/Checkbox' / <Checkbox size="small" defaultChecked="indeterminate" disabled aria-label="Select all invoices" />
+bridge setChecked false on the disabled box: ok
+   -> box aria-checked=mixed size=small 16px fill=rgb(235, 235, 235) disabled=true tabindex=0 | bridge checked=indeterminate | code: import { Checkbox } from '@/components/ui/Checkbox' / <Checkbox size="small" defaultChecked="indeterminate" disabled aria-label="Select all invoices" />
+click on the disabled box
+   -> box aria-checked=mixed size=small 16px fill=rgb(235, 235, 235) disabled=true tabindex=0 | bridge checked=indeterminate | code: import { Checkbox } from '@/components/ui/Checkbox' / <Checkbox size="small" defaultChecked="indeterminate" disabled aria-label="Select all invoices" />
+bridge disabled box reads: {"disabled":true,"actions":[]}
+bridge Disabled off, Size medium, Checked unchecked: ok,ok,ok
+   -> box aria-checked=false size=medium 20px fill=rgb(235, 235, 235) disabled=false tabindex=0 | bridge checked=false | code: import { Checkbox } from '@/components/ui/Checkbox' / <Checkbox aria-label="Select all invoices" />
+
+The disabled box: <button disabled aria-disabled=true>, so it is out of the tab order (a disabled button takes no focus) and the bridge lists no actions; setChecked on it resolves but changes nothing.

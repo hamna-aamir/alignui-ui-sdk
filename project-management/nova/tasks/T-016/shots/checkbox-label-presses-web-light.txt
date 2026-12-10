@@ -1,0 +1,17 @@
+T-016 · /design-system/checkbox-label · presses on a row, real mouse clicks (orca mouse click) in Orca's browser · 1440 x 900 · light · 2026-12-10T08:40:48Z
+rows: States › Unchecked (label, sublabel) and States › With description and link
+
+Before the fix (job 2 found it): the FieldLabel stretched to the row's width (label box 373..703, text ending at 585), and a real click at 644,450, beside the text, toggled the box (true -> false); the spec and the page say it must not.
+Fix: checkbox-label.css, the title takes align-self: flex-start and max-inline-size: 100%, so it hugs its text; a long label still wraps at the full width (330 of 330 px, 4 lines at 1440). Guarded by Checkbox.test.tsx 'the label hugs its text' (red with the line removed).
+
+After:
+row: "Email me product news(Optional)" (label-box 373..585 text-end 585); start false
+  real click on the label text at 449,450 -> true
+  real click in the 8 px gap between box and text at 369,450 -> true
+  real click beside the text, halfway between the last title part and the row's end at 644,450 -> true
+row: "Email me product news" (label-box 797..951 text-end 951); start false
+  real click on the label text at 874,419 -> true
+  real click in the 8 px gap between box and text at 793,419 -> true
+  real click beside the text, halfway between the last title part and the row's end at 1039,419 -> true
+  real click on the description at 962,449 -> true
+  real click on the link at 842,483 -> true

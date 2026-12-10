@@ -1,5 +1,8 @@
 ## 2026-12-10
 
+- Checkbox is here, in two sizes: unchecked, checked or partly checked.
+- Checkbox Label is here: a checkbox with its text, and optionally a badge, a description and a link.
+- Each has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.
 - Tag Input is here: type a word and press Enter to make it a tag, and remove tags with their cross or the keyboard.
 - Counter Input is here, for picking a number with minus and plus buttons or by typing it.
 - Each has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.

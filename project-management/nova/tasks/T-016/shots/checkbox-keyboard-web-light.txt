@@ -1,0 +1,22 @@
+T-016 · /design-system/checkbox · keyboard, real key presses (orca keypress) in Orca's browser · 1440 x 900 · light · 2026-12-10T08:34:59Z
+## /design-system/checkbox, light, 1440
+document.hasFocus() = false, so :focus-visible is not matched while the Orca window lacks focus (lesson T-009); focus is read from document.activeElement
+focus set by script
+start -> Select all invoices [checkbox aria-checked=false]
+Space -> Select all invoices [checkbox aria-checked=true]
+Space -> Select all invoices [checkbox aria-checked=false]
+Enter -> Select all invoices [checkbox aria-checked=false]
+focus set by script
+Tab (the three Disabled boxes come next in the DOM) -> Select all [checkbox aria-checked=mixed]
+Tab -> March invoice [checkbox aria-checked=true]
+Tab -> April invoice [checkbox aria-checked=false]
+Shift+Tab -> March invoice [checkbox aria-checked=true]
+Shift+Tab -> Select all [checkbox aria-checked=mixed]
+Shift+Tab -> Focused, indeterminate [checkbox aria-checked=mixed]
+focus set by script
+start (Select all, March checked) -> Select all [checkbox aria-checked=mixed]
+Space on Select all -> Select all [checkbox aria-checked=true]
+   children: true,true,true,true
+Space on Select all -> Select all [checkbox aria-checked=false]
+   children: false,false,false,false
+

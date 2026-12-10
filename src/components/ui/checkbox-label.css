@@ -1,0 +1,104 @@
+/*
+ * The AlignUI Checkbox Label, Figma "Checkbox Label [1.1]" (231:4897), read 2026-12-10. Unlayered on purpose: it must
+ * beat UI SDK's layered web.css (which lays a field out as a column). One row, top aligned, 8 apart: the Medium
+ * Checkbox, then the text, which fills the row (Flip puts the box at the far end). The title row centres the label
+ * (Paragraph/Small, or Label/Small with a description), the sublabel (Paragraph/X Small, text/sub-600) and the Badge,
+ * 4 apart; the description (Paragraph/X Small, text/sub-600) is 4 under it, and the action 10 under the text.
+ * Disabled (Added beyond Figma): every text part text/disabled-300, as the Label's disabled look.
+ */
+.al-checkbox-label {
+  --_name: var(--text-strong-950);
+  --_sub: var(--text-sub-600);
+
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  min-inline-size: 0;
+  font-family: var(--font-family-inter);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+.al-checkbox-label[data-flip] > .al-checkbox {
+  order: 1;
+}
+
+.al-checkbox-label .al-checkbox-label-content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-10);
+  min-inline-size: 0;
+}
+
+.al-checkbox-label .al-checkbox-label-text {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}
+
+/*
+ * The title row wraps as a sentence would: a long label breaks inside itself, then the sublabel and badge follow.
+ * It hugs its text (align-self), so a press on the empty space beside the text doesn't toggle the box; only the text does.
+ */
+.al-checkbox-label .al-checkbox-label-title {
+  align-self: flex-start;
+  max-inline-size: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--spacing-4);
+  min-inline-size: 0;
+  min-block-size: var(--line-height-20);
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  overflow-wrap: anywhere;
+}
+
+.al-checkbox-label .al-checkbox-label-title[data-description] {
+  font-weight: var(--font-weight-500);
+}
+
+.al-checkbox-label .al-checkbox-label-name {
+  min-inline-size: 0;
+  color: var(--_name);
+}
+
+.al-checkbox-label .al-checkbox-label-sublabel,
+.al-checkbox-label .al-checkbox-label-description {
+  margin: 0;
+  color: var(--_sub);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-0);
+  overflow-wrap: anywhere;
+}
+
+.al-checkbox-label .al-checkbox-label-action {
+  display: flex;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* A Link Button is one line (UI SDK's nowrap); here it may wrap, so a long link never runs past a narrow row. */
+.al-checkbox-label .al-checkbox-label-action > .al-link-button {
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.al-checkbox-label[data-disabled] {
+  --_name: var(--text-disabled-300);
+  --_sub: var(--text-disabled-300);
+}

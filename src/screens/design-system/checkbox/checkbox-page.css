@@ -1,0 +1,224 @@
+/* The Checkbox docs page's own parts (cbx-), on the template's metrics (docs-page.css), as the other component pages'. */
+
+.cbx-page .dp-playground-stage {
+  justify-content: center;
+}
+
+/* One state's three live boxes, Figma's 24 px apart (the set's columns sit 44 px apart, box to box); a second line when a stage can't hold them. */
+.cbx-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12) var(--spacing-24);
+}
+
+/* A list of Checkbox Labels, 12 apart; the children in by the box and its gap, so their boxes sit under the parent's text. */
+.cbx-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+.cbx-list-children {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding-inline-start: calc(1.25rem + var(--spacing-8));
+}
+
+/* Every state: one table per size, side by side while they fit. */
+.cbx-matrix {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--s) * 6) calc(var(--s) * 12);
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.cbx-table {
+  border-collapse: collapse;
+}
+
+.cbx-table caption {
+  padding-block-end: calc(var(--s) * 2);
+  font-weight: var(--font-weight-550);
+  text-align: start;
+}
+
+.cbx-table :is(th, td) {
+  padding: calc(var(--s) * 2.5) calc(var(--s) * 4) calc(var(--s) * 2.5) 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.cbx-table th {
+  color: var(--text-sub-600);
+  font-weight: var(--font-weight-500);
+  white-space: nowrap;
+}
+
+.cbx-picture {
+  display: inline-flex;
+}
+
+/* Narrow: each state a row of its three pictures, each named under it. */
+@container (width < 30rem) {
+  .cbx-table,
+  .cbx-table tbody {
+    display: block;
+  }
+
+  .cbx-table thead {
+    display: none;
+  }
+
+  .cbx-table caption {
+    display: block;
+  }
+
+  .cbx-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--s) * 2) calc(var(--s) * 6);
+    padding-block: calc(var(--s) * 3);
+    border-block-start: 1px solid var(--stroke-soft-200);
+  }
+
+  .cbx-table tbody th {
+    flex: 1 0 100%;
+    padding: 0;
+    color: var(--text-strong-950);
+    font-weight: var(--font-weight-550);
+  }
+
+  .cbx-table td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--s) * 1);
+    padding: 0;
+  }
+
+  .cbx-table td::before {
+    content: attr(data-label);
+    color: var(--text-sub-600);
+  }
+}
+
+/* Usage › which part: a term beside its line, stacked under the narrow break. */
+.cbx-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.cbx-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 28) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.cbx-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.cbx-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+/* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
+.cbx-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cbx-page .dp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 60)), 1fr));
+}
+
+.cbx-notes,
+.cbx-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.cbx-notes {
+  margin-block-end: calc(var(--s) * 4);
+}
+
+.cbx-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.cbx-built p {
+  margin: 0;
+}
+
+.cbx-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  max-inline-size: 48rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cbx-added > li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+}
+
+.cbx-added p {
+  margin: 0;
+}
+
+/* Contrast probes: the box's own variables, read as an edge (::after line) and as a check on its box. */
+.cbx-probe-edge::after {
+  content: '';
+  display: block;
+  border-block-start: 1px solid var(--_box);
+}
+
+.cbx-probe-mark {
+  display: block;
+  background: var(--_box);
+  color: var(--_mark);
+}
+
+@media (width < 45em) {
+  .cbx-page .dp-guidance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cbx-matrix {
+    padding: calc(var(--s) * 4);
+  }
+
+  .cbx-list-children {
+    padding-inline-start: var(--spacing-12);
+  }
+
+  .cbx-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+
+  /* Narrow and at large text the samples need the room: half the stage's padding, and a stage that still can't hold them scrolls. */
+  .cbx-page :is(.dp-states, .dp-guidance) li > .dp-stage {
+    padding: calc(var(--s) * 3);
+    overflow-x: auto;
+  }
+}

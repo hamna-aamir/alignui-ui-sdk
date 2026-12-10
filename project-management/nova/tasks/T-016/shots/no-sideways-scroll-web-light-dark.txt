@@ -1,0 +1,101 @@
+T-016 · no-sideways-scroll (Standing rule) · both pages · Orca's browser with a 15 px always-shown scrollbar injected · 2026-12-10T08:50:05Z
+Widths per text size: 320, 390, and just above each em breakpoint (20, 45, 64, 80em) scaled by the text size (bp x t/100 + 1), so the layout on each side of a break is walked as a person with that text size gets it. Text size is set on html (?text=), which drives rem but never em media queries (lesson T-001): hence the scaled widths. Light Gray Blue and dark Slate Purple. CSS: no px media queries in the T-016 files (only width < 20/45/64/80em in the shell, hover, forced-colors).
+Columns: page width url · sw/cw = documentElement scrollWidth/clientWidth · over = parts past .ds-main's right edge · past = a part past its own parent · stages = .dp-stage that scroll · minCtl = narrowest Checkbox Label text column.
+Result: 96 runs, sw = cw on every run, no stage scrolls, nothing past its own parent but the shell's On this page bar (ds-tocbar, the same on every docs page). The DIV and al-checkbox-label in 'over' at narrow widths are ContrastFlags' hidden probes (.fc-probes: absolute, overflow hidden, aria-hidden), read at 320 light. Narrowest text column 105 px (Checkbox page's Select all list at 100%).
+
+checkbox 320 100 light {"h1":"Checkbox","sw":305,"cw":305,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":105}
+checkbox 320 100 dark {"h1":"Checkbox","sw":305,"cw":305,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":105}
+checkbox 390 100 light {"h1":"Checkbox","sw":375,"cw":375,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":105}
+checkbox 390 100 dark {"h1":"Checkbox","sw":375,"cw":375,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":105}
+checkbox 321 100 light {"h1":"Checkbox","sw":306,"cw":306,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":105}
+checkbox 321 100 dark {"h1":"Checkbox","sw":306,"cw":306,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":105}
+checkbox 721 100 light {"h1":"Checkbox","sw":706,"cw":706,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":105}
+checkbox 721 100 dark {"h1":"Checkbox","sw":706,"cw":706,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":105}
+checkbox 1025 100 light {"h1":"Checkbox","sw":1010,"cw":1010,"over":[],"past":[],"stages":0,"minCtl":105}
+checkbox 1025 100 dark {"h1":"Checkbox","sw":1010,"cw":1010,"over":[],"past":[],"stages":0,"minCtl":105}
+checkbox 1281 100 light {"h1":"Checkbox","sw":1266,"cw":1266,"over":[],"past":[],"stages":0,"minCtl":105}
+checkbox 1281 100 dark {"h1":"Checkbox","sw":1266,"cw":1266,"over":[],"past":[],"stages":0,"minCtl":105}
+checkbox 320 125 light {"h1":"Checkbox","sw":305,"cw":305,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":132}
+checkbox 320 125 dark {"h1":"Checkbox","sw":305,"cw":305,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":132}
+checkbox 390 125 light {"h1":"Checkbox","sw":375,"cw":375,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":132}
+checkbox 390 125 dark {"h1":"Checkbox","sw":375,"cw":375,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":132}
+checkbox 401 125 light {"h1":"Checkbox","sw":386,"cw":386,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":132}
+checkbox 401 125 dark {"h1":"Checkbox","sw":386,"cw":386,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":132}
+checkbox 901 125 light {"h1":"Checkbox","sw":886,"cw":886,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":132}
+checkbox 901 125 dark {"h1":"Checkbox","sw":886,"cw":886,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":132}
+checkbox 1281 125 light {"h1":"Checkbox","sw":1266,"cw":1266,"over":[],"past":[],"stages":0,"minCtl":132}
+checkbox 1281 125 dark {"h1":"Checkbox","sw":1266,"cw":1266,"over":[],"past":[],"stages":0,"minCtl":132}
+checkbox 1601 125 light {"h1":"Checkbox","sw":1586,"cw":1586,"over":[],"past":[],"stages":0,"minCtl":132}
+checkbox 1601 125 dark {"h1":"Checkbox","sw":1586,"cw":1586,"over":[],"past":[],"stages":0,"minCtl":132}
+checkbox 320 150 light {"h1":"Checkbox","sw":305,"cw":305,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":158}
+checkbox 320 150 dark {"h1":"Checkbox","sw":305,"cw":305,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":158}
+checkbox 390 150 light {"h1":"Checkbox","sw":375,"cw":375,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":158}
+checkbox 390 150 dark {"h1":"Checkbox","sw":375,"cw":375,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":158}
+checkbox 481 150 light {"h1":"Checkbox","sw":466,"cw":466,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":158}
+checkbox 481 150 dark {"h1":"Checkbox","sw":466,"cw":466,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":158}
+checkbox 1081 150 light {"h1":"Checkbox","sw":1066,"cw":1066,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":158}
+checkbox 1081 150 dark {"h1":"Checkbox","sw":1066,"cw":1066,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":158}
+checkbox 1537 150 light {"h1":"Checkbox","sw":1522,"cw":1522,"over":[],"past":[],"stages":0,"minCtl":158}
+checkbox 1537 150 dark {"h1":"Checkbox","sw":1522,"cw":1522,"over":[],"past":[],"stages":0,"minCtl":158}
+checkbox 1921 150 light {"h1":"Checkbox","sw":1906,"cw":1906,"over":[],"past":[],"stages":0,"minCtl":158}
+checkbox 1921 150 dark {"h1":"Checkbox","sw":1906,"cw":1906,"over":[],"past":[],"stages":0,"minCtl":158}
+checkbox 320 200 light {"h1":"Checkbox","sw":305,"cw":305,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":111}
+checkbox 320 200 dark {"h1":"Checkbox","sw":305,"cw":305,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":111}
+checkbox 390 200 light {"h1":"Checkbox","sw":375,"cw":375,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":181}
+checkbox 390 200 dark {"h1":"Checkbox","sw":375,"cw":375,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":181}
+checkbox 641 200 light {"h1":"Checkbox","sw":626,"cw":626,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":211}
+checkbox 641 200 dark {"h1":"Checkbox","sw":626,"cw":626,"over":["ds-tocbar","DIV","DIV"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":211}
+checkbox 1441 200 light {"h1":"Checkbox","sw":1426,"cw":1426,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":211}
+checkbox 1441 200 dark {"h1":"Checkbox","sw":1426,"cw":1426,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":211}
+checkbox 2049 200 light {"h1":"Checkbox","sw":2034,"cw":2034,"over":[],"past":[],"stages":0,"minCtl":211}
+checkbox 2049 200 dark {"h1":"Checkbox","sw":2034,"cw":2034,"over":[],"past":[],"stages":0,"minCtl":211}
+checkbox 2561 200 light {"h1":"Checkbox","sw":2546,"cw":2546,"over":[],"past":[],"stages":0,"minCtl":211}
+checkbox 2561 200 dark {"h1":"Checkbox","sw":2546,"cw":2546,"over":[],"past":[],"stages":0,"minCtl":211}
+checkbox-label 320 100 light {"h1":"Checkbox Label","sw":305,"cw":305,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":164}
+checkbox-label 320 100 dark {"h1":"Checkbox Label","sw":305,"cw":305,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":164}
+checkbox-label 390 100 light {"h1":"Checkbox Label","sw":375,"cw":375,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":164}
+checkbox-label 390 100 dark {"h1":"Checkbox Label","sw":375,"cw":375,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":164}
+checkbox-label 321 100 light {"h1":"Checkbox Label","sw":306,"cw":306,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":164}
+checkbox-label 321 100 dark {"h1":"Checkbox Label","sw":306,"cw":306,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":164}
+checkbox-label 721 100 light {"h1":"Checkbox Label","sw":706,"cw":706,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":164}
+checkbox-label 721 100 dark {"h1":"Checkbox Label","sw":706,"cw":706,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:16"],"stages":0,"minCtl":164}
+checkbox-label 1025 100 light {"h1":"Checkbox Label","sw":1010,"cw":1010,"over":[],"past":[],"stages":0,"minCtl":164}
+checkbox-label 1025 100 dark {"h1":"Checkbox Label","sw":1010,"cw":1010,"over":[],"past":[],"stages":0,"minCtl":164}
+checkbox-label 1281 100 light {"h1":"Checkbox Label","sw":1266,"cw":1266,"over":[],"past":[],"stages":0,"minCtl":164}
+checkbox-label 1281 100 dark {"h1":"Checkbox Label","sw":1266,"cw":1266,"over":[],"past":[],"stages":0,"minCtl":164}
+checkbox-label 320 125 light {"h1":"Checkbox Label","sw":305,"cw":305,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":188}
+checkbox-label 320 125 dark {"h1":"Checkbox Label","sw":305,"cw":305,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":188}
+checkbox-label 390 125 light {"h1":"Checkbox Label","sw":375,"cw":375,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":205}
+checkbox-label 390 125 dark {"h1":"Checkbox Label","sw":375,"cw":375,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":205}
+checkbox-label 401 125 light {"h1":"Checkbox Label","sw":386,"cw":386,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":205}
+checkbox-label 401 125 dark {"h1":"Checkbox Label","sw":386,"cw":386,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":205}
+checkbox-label 901 125 light {"h1":"Checkbox Label","sw":886,"cw":886,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":205}
+checkbox-label 901 125 dark {"h1":"Checkbox Label","sw":886,"cw":886,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:20"],"stages":0,"minCtl":205}
+checkbox-label 1281 125 light {"h1":"Checkbox Label","sw":1266,"cw":1266,"over":[],"past":[],"stages":0,"minCtl":205}
+checkbox-label 1281 125 dark {"h1":"Checkbox Label","sw":1266,"cw":1266,"over":[],"past":[],"stages":0,"minCtl":205}
+checkbox-label 1601 125 light {"h1":"Checkbox Label","sw":1586,"cw":1586,"over":[],"past":[],"stages":0,"minCtl":205}
+checkbox-label 1601 125 dark {"h1":"Checkbox Label","sw":1586,"cw":1586,"over":[],"past":[],"stages":0,"minCtl":205}
+checkbox-label 320 150 light {"h1":"Checkbox Label","sw":305,"cw":305,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":165}
+checkbox-label 320 150 dark {"h1":"Checkbox Label","sw":305,"cw":305,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":165}
+checkbox-label 390 150 light {"h1":"Checkbox Label","sw":375,"cw":375,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":235}
+checkbox-label 390 150 dark {"h1":"Checkbox Label","sw":375,"cw":375,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":235}
+checkbox-label 481 150 light {"h1":"Checkbox Label","sw":466,"cw":466,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":246}
+checkbox-label 481 150 dark {"h1":"Checkbox Label","sw":466,"cw":466,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":246}
+checkbox-label 1081 150 light {"h1":"Checkbox Label","sw":1066,"cw":1066,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":246}
+checkbox-label 1081 150 dark {"h1":"Checkbox Label","sw":1066,"cw":1066,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:24"],"stages":0,"minCtl":246}
+checkbox-label 1537 150 light {"h1":"Checkbox Label","sw":1522,"cw":1522,"over":[],"past":[],"stages":0,"minCtl":246}
+checkbox-label 1537 150 dark {"h1":"Checkbox Label","sw":1522,"cw":1522,"over":[],"past":[],"stages":0,"minCtl":246}
+checkbox-label 1921 150 light {"h1":"Checkbox Label","sw":1906,"cw":1906,"over":[],"past":[],"stages":0,"minCtl":246}
+checkbox-label 1921 150 dark {"h1":"Checkbox Label","sw":1906,"cw":1906,"over":[],"past":[],"stages":0,"minCtl":246}
+checkbox-label 320 200 light {"h1":"Checkbox Label","sw":305,"cw":305,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":119}
+checkbox-label 320 200 dark {"h1":"Checkbox Label","sw":305,"cw":305,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":119}
+checkbox-label 390 200 light {"h1":"Checkbox Label","sw":375,"cw":375,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":189}
+checkbox-label 390 200 dark {"h1":"Checkbox Label","sw":375,"cw":375,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":189}
+checkbox-label 641 200 light {"h1":"Checkbox Label","sw":626,"cw":626,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":328}
+checkbox-label 641 200 dark {"h1":"Checkbox Label","sw":626,"cw":626,"over":["ds-tocbar","DIV","al-checkbox-label"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":328}
+checkbox-label 1441 200 light {"h1":"Checkbox Label","sw":1426,"cw":1426,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":328}
+checkbox-label 1441 200 dark {"h1":"Checkbox Label","sw":1426,"cw":1426,"over":["ds-tocbar"],"past":["ds-tocbar>ds-main:32"],"stages":0,"minCtl":328}
+checkbox-label 2049 200 light {"h1":"Checkbox Label","sw":2034,"cw":2034,"over":[],"past":[],"stages":0,"minCtl":328}
+checkbox-label 2049 200 dark {"h1":"Checkbox Label","sw":2034,"cw":2034,"over":[],"past":[],"stages":0,"minCtl":328}
+checkbox-label 2561 200 light {"h1":"Checkbox Label","sw":2546,"cw":2546,"over":[],"past":[],"stages":0,"minCtl":328}
+checkbox-label 2561 200 dark {"h1":"Checkbox Label","sw":2546,"cw":2546,"over":[],"past":[],"stages":0,"minCtl":328}
