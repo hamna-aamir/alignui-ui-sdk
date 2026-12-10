@@ -11,6 +11,14 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 
 
 ## Answered
+- 2026-12-10 · T-019 · Button and Switch inside Select rows? · Hamna: "decide" → Nova: a Checkbox or Switch in a Select row is the row's selected mark (the row is the control); the Button appears only in the Dropdown menu (no. 42), and on T-019 only in the Every state pictures, listed on the page.
+- 2026-12-10 · T-018 · Switch design · Hamna: "Approve".
+- 2026-12-10 · T-017 · Button Group dividers on a narrow phone: · Hamna: "Lines stay, buttons wrap" (side lines keep a short minimum; buttons drop to a second row; nothing spills). Design · Hamna: "Approve".
+- 2026-12-10 · T-016 · A required Checkbox Label left unticked: error look or the browser's message? · Hamna: "Browser's own message" (nothing added). Design · Hamna: "Approve".
+- 2026-12-10 · T-015 · Long tag: ellipsis or wrap? · Hamna: "End it in …". Disabled field's tag cross · Hamna: "decide" → Nova: hide it, as UI SDK does. Design · Hamna: "Approve".
+- 2026-12-10 · R-003 · Synergy sign-up screen: build its missing pieces next? · Hamna: "Build those pieces next" → cards T-016 Checkbox + Checkbox Label, T-017 Content Divider, T-018 Switch, T-019 Dropdown Items + Inline Select, after T-015.
+- 2026-12-10 · R-003 · Dropdown Items needs Switch: build Switch first? · Hamna: "Add a Switch card first".
+- 2026-12-10 · T-015 · Tag Input: tags under the box (Figma) or inside the box (UI SDK Token Input)? · Hamna: "decide" → Nova: inside the box on Token Input; Figma's box, sizes, colours and Tag look kept; Hint Text under the box in every state; the tags' place listed under Added beyond Figma; Enter makes a tag, no comma.
 - 2026-12-09 · T-014 · Design approval for Badge, Key Icon and Payment Icon · Hamna: "Approve".
 - 2026-12-08 · T-012 · Approve the six text field pieces design? · Hamna: "Approve".
 - 2026-12-08 · T-012 · Focus on errored Text Input boxes with a part (Website, Button), where Figma draws the red ring at rest? · Hamna: "decide". Keep Figma's look at rest and add a stronger red focus ring on keyboard focus (the Button's error focus), listed under Added beyond Figma.

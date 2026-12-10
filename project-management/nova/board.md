@@ -1,16 +1,18 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-09 13:36 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-10 09:25 UTC. Don't edit it by hand.
 
 ## Backlog
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-015 | AlignUI Tag Input and Counter Input | Hamna Amir | feature | R-003 | 2026-12-09 | next: design Tag Input and Counter Input (paused) |
+_Nothing here._
 
 ## In progress
 
-_Nothing here._
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-017 | AlignUI Content Divider | Hamna Amir | feature | R-003 | 2026-12-10 | build review of Content Divider |
+| T-018 | AlignUI Switch | Hamna Amir | feature | R-003 | 2026-12-10 | build review of Switch |
+| T-019 | AlignUI Dropdown Items and Inline Select | Hamna Amir | feature | R-003 | 2026-12-10 | designing Dropdown Items and Inline Select |
 
 ## In review
 
@@ -24,6 +26,8 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
+| T-015 | AlignUI Tag Input and Counter Input | Hamna Amir | feature | R-003 | 2026-12-10 | Tag Input and Counter Input are live in the docs |
+| T-016 | AlignUI Checkbox and Checkbox Label | Hamna Amir | feature | R-003 | 2026-12-10 | Checkbox and Checkbox Label are live in the docs |
 | T-012 | AlignUI Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area | Hamna Amir | feature | R-003 | 2026-12-09 | Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area are live (6e97844, cc5b79d) |
 | T-014 | AlignUI Badge, Key Icon and Payment Icon | Hamna Amir | feature | R-003 | 2026-12-09 | Badge, Key Icon and Payment Icon are live (5a52a9d) |
 | T-011 | AlignUI Avatar and Tag | Hamna Amir | feature | R-003 | 2026-12-08 | Avatar and Tag are live in the docs |
@@ -45,5 +49,5 @@ _Nothing here._
 |---|---|---|---|---|---|---|
 | R-001 | AlignUI tokens and text styles in code | Approved (built) | Hamna Amir | foundations | 2026-12-04 | T-001, T-002, T-003, T-004 |
 | R-002 | AlignUI design system documentation site | Approved (building) | Hamna Amir | foundations | 2026-12-02 | T-005, T-001, T-004 |
-| R-003 | AlignUI components built on UI SDK | Approved (building) | Hamna Amir | components | 2026-12-04 | T-004, T-007, T-008, T-009, T-011, T-012, T-013, T-014, T-015 |
+| R-003 | AlignUI components built on UI SDK | Approved (building) | Hamna Amir | components | 2026-12-04 | T-004, T-007, T-008, T-009, T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018, T-019 |
 
