@@ -90,6 +90,10 @@ A screen can be built from AlignUI components alone, with no restyling and no ra
 - T-014 · AlignUI Badge, Key Icon and Payment Icon
 - T-015 · AlignUI Tag Input and Counter Input
 - The other component groups get their cards once the T-007 list is approved
+- T-016 · AlignUI Checkbox and Checkbox Label
+- T-017 · AlignUI Content Divider
+- T-018 · AlignUI Switch
+- T-019 · AlignUI Dropdown Items and Inline Select
 
 ## History
 - 2026-12-04 · team · Hamna Amir: one playground instead of separate examples: "give apkyagorund and the code belwo will chnage accoidngly simple"

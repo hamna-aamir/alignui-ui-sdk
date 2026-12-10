@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-10 09:25 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-10 11:44 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,9 +10,7 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-017 | AlignUI Content Divider | Hamna Amir | feature | R-003 | 2026-12-10 | build review of Content Divider |
-| T-018 | AlignUI Switch | Hamna Amir | feature | R-003 | 2026-12-10 | build review of Switch |
-| T-019 | AlignUI Dropdown Items and Inline Select | Hamna Amir | feature | R-003 | 2026-12-10 | designing Dropdown Items and Inline Select |
+| T-019 | AlignUI Dropdown Items and Inline Select | Hamna Amir | feature | R-003 | 2026-12-10 | design rework of Dropdown Items and Inline Select |
 
 ## In review
 
@@ -28,6 +26,8 @@ _Nothing here._
 |---|---|---|---|---|---|---|
 | T-015 | AlignUI Tag Input and Counter Input | Hamna Amir | feature | R-003 | 2026-12-10 | Tag Input and Counter Input are live in the docs |
 | T-016 | AlignUI Checkbox and Checkbox Label | Hamna Amir | feature | R-003 | 2026-12-10 | Checkbox and Checkbox Label are live in the docs |
+| T-017 | AlignUI Content Divider | Hamna Amir | feature | R-003 | 2026-12-10 | Content Divider is live in the docs |
+| T-018 | AlignUI Switch | Hamna Amir | feature | R-003 | 2026-12-10 | Switch is live in the docs |
 | T-012 | AlignUI Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area | Hamna Amir | feature | R-003 | 2026-12-09 | Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area are live (6e97844, cc5b79d) |
 | T-014 | AlignUI Badge, Key Icon and Payment Icon | Hamna Amir | feature | R-003 | 2026-12-09 | Badge, Key Icon and Payment Icon are live (5a52a9d) |
 | T-011 | AlignUI Avatar and Tag | Hamna Amir | feature | R-003 | 2026-12-08 | Avatar and Tag are live in the docs |

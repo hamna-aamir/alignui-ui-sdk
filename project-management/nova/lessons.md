@@ -19,6 +19,7 @@ work to them.
 
 ## Lessons
 
+- 2026-12-10 · T-019 · a one-line edit script opened the task file for writing before reading it and emptied it (rebuilt from the job's transcript) → read the file first, write it in a separate step, and commit task files at each station change
 - 2026-12-09 · T-012 · TextArea dropped the caller's ref and PasswordTextInput named its wrapper div, not the input; 2 🔴 at build QA → a wrapped input forwards ref to the real element and puts aria-label/aria-labelledby on the element that takes focus; test both with the part used outside a field
 - 2026-12-08 · T-013 · a draft's Built on promised agent save and read that the bridge didn't give (no commit, controls only after a click; Digit value hidden). Before a hand-in, act through window.__uiAgent on every claim in Built on and Accessibility: read it, change it, commit it.
 - 2026-12-04 · T-008 · the Playground Select (a new layer) stayed open after browser Back, though the Back lesson from T-005 was on file → every new open-able part (Select, Menu, Popover, sheet) gets useOnBack and a popstate test when it is written, not only the ones in the shell

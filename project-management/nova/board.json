@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-10T09:25:28.337Z",
+  "generatedAt": "2026-12-10T11:44:49.537Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -1385,14 +1385,14 @@
       "title": "AlignUI Content Divider",
       "type": "feature",
       "lane": "FULL",
-      "status": "BUILD QA",
-      "column": "in-progress",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-10",
       "updated": "2026-12-10",
-      "note": "build review of Content Divider",
+      "note": "Content Divider is live in the docs",
       "summary": "Component list no. 37: Content Divider (on UI SDK Separator; the button types hold a Button; needs Button and Button Group, both built), every type the list names. Pulled forward on 2026-12-10 for the Synergy sign-up screen (the OR line).",
       "brief": "Component list no. 37: Content Divider (on UI SDK Separator; the button types hold a Button; needs Button and Button Group, both built), every type the list names. Pulled forward on 2026-12-10 for the Synergy sign-up screen (the OR line).\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [
@@ -1417,8 +1417,20 @@
           "done": false
         }
       ],
-      "whereToSee": [],
+      "whereToSee": [
+        {
+          "label": "Content Divider",
+          "url": "http://localhost:3400/design-system/content-divider"
+        }
+      ],
       "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-10",
+          "name": "Hamna Amir",
+          "notes": "Approve, done",
+          "route": "done"
+        },
         {
           "kind": "design",
           "date": "2026-12-10",
@@ -1427,7 +1439,7 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-017.md",
+      "file": "project-management/nova/tasks/done/T-017.md",
       "shots": [],
       "prdTitle": "AlignUI components built on UI SDK",
       "moves": [
@@ -1438,23 +1450,31 @@
         {
           "date": "2026-12-10",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "in-review"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-10"
     },
     {
       "id": "T-018",
       "title": "AlignUI Switch",
       "type": "feature",
       "lane": "FULL",
-      "status": "BUILD QA",
-      "column": "in-progress",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-10",
       "updated": "2026-12-10",
-      "note": "build review of Switch",
+      "note": "Switch is live in the docs",
       "summary": "Component list no. 27: Switch (on UI SDK Switch), every size and state the list names. Pulled forward on 2026-12-10 because Dropdown Items (no. 31) needs it, ahead of the Synergy sign-up screen's language picker; Hamna chose to build it first.",
       "brief": "Component list no. 27: Switch (on UI SDK Switch), every size and state the list names. Pulled forward on 2026-12-10 because Dropdown Items (no. 31) needs it, ahead of the Synergy sign-up screen's language picker; Hamna chose to build it first.\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [
@@ -1479,8 +1499,20 @@
           "done": false
         }
       ],
-      "whereToSee": [],
+      "whereToSee": [
+        {
+          "label": "Switch",
+          "url": "http://localhost:3400/design-system/switch"
+        }
+      ],
       "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-10",
+          "name": "Hamna Amir",
+          "notes": "Approve, done",
+          "route": "done"
+        },
         {
           "kind": "design",
           "date": "2026-12-10",
@@ -1489,7 +1521,7 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-018.md",
+      "file": "project-management/nova/tasks/done/T-018.md",
       "shots": [],
       "prdTitle": "AlignUI components built on UI SDK",
       "moves": [
@@ -1500,9 +1532,17 @@
         {
           "date": "2026-12-10",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "in-review"
+        },
+        {
+          "date": "2026-12-10",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-10"
     },
     {
       "id": "T-019",
@@ -1516,7 +1556,7 @@
       "prd": "R-003",
       "opened": "2026-12-10",
       "updated": "2026-12-10",
-      "note": "designing Dropdown Items and Inline Select",
+      "note": "design rework of Dropdown Items and Inline Select",
       "summary": "Component list nos. 31 and 35: Dropdown Items (the rows of every select and menu popup; needs Checkbox, Switch, Badge, Avatar, Button, Link Button) and Inline Select (on UI SDK Select; Icon and Country types). Pulled forward on 2026-12-10 for the Synergy sign-up screen (the ENG language picker). Starts after T-016 and T-018 are built.",
       "brief": "Component list nos. 31 and 35: Dropdown Items (the rows of every select and menu popup; needs Checkbox, Switch, Badge, Avatar, Button, Link Button) and Inline Select (on UI SDK Select; Icon and Country types). Pulled forward on 2026-12-10 for the Synergy sign-up screen (the ENG language picker). Starts after T-016 and T-018 are built.\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [
@@ -1545,7 +1585,10 @@
       "approvals": [],
       "history": [],
       "file": "project-management/nova/tasks/T-019.md",
-      "shots": [],
+      "shots": [
+        "project-management/nova/tasks/T-019/shots/check-ddi-keyboard-outline-light.png",
+        "project-management/nova/tasks/T-019/shots/check-ddi-live-list-390-200.png"
+      ],
       "prdTitle": "AlignUI components built on UI SDK",
       "moves": [
         {
