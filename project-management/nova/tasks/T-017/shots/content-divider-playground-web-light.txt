@@ -1,0 +1,40 @@
+T-017 · /design-system/content-divider · Playground driven through window.__uiAgent (the UI SDK agent bridge) · 1440 x 900 · light (Gray Blue) · read 2026-12-10T09:07:02Z in Orca's browser
+Each line: the bridge act and its result, then the live divider, the controls as the bridge reads them, the Type picker's text and the code block, read from the page after the act.
+
+bridge lists 24 controls; separators or dividers among them: 0
+opens -> live type=line role=separator orient=horizontal 480x1 words="" buttons=[] | Text hidden Decorative=false | Type shows "Line" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎  ⏎ <ContentDivider />
+bridge Decorative on: ok
+   -> live type=line role=none orient=null 480x1 words="" buttons=[] | Text hidden Decorative=true | Type shows "Line" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎  ⏎ <ContentDivider decorative />
+bridge Decorative off: ok
+   -> live type=line role=separator orient=horizontal 480x1 words="" buttons=[] | Text hidden Decorative=false | Type shows "Line" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎  ⏎ <ContentDivider />
+bridge Type=line-spacing: ok
+   -> live type=line-spacing role=separator orient=horizontal 480x4 words="" buttons=[] | Text hidden Decorative=false | Type shows "Line Spacing" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎  ⏎ <ContentDivider type="line-spacing" />
+bridge Type=text-line: ok
+   -> live type=text-line role=null orient=null 480x12 words="Or" buttons=[] | Text="" Decorative=false | Type shows "Text & Line Divider" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎  ⏎ <ContentDivider type="text-line">Or</ContentDivider>
+bridge Type=text: ok
+   -> live type=text role=null orient=null 480x24 words="Or" buttons=[] | Text="" Decorative=false | Type shows "Text Divider" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎  ⏎ <ContentDivider type="text">Or</ContentDivider>
+bridge Type=solid-text: ok
+   -> live type=solid-text role=null orient=null 480x28 words="Amount & account" buttons=[] | Text="" Decorative=false | Type shows "Solid Text Divider" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎  ⏎ <ContentDivider type="solid-text">{"Amount & account"}</ContentDivider>
+bridge Type=icon-button: ok
+   -> live type=icon-button role=null orient=null 480x32 words="" buttons=[Add] | Text="" Decorative=false | Type shows "Icon Button" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎ import { Button } from '@/components/ui/Button' ⏎ // AddLineIcon stands for your own icon component (AlignUI's icons are Remix Icon). ⏎  ⏎ <ContentDivider type="icon-button"> ⏎   <Button kind="neutral" variant="stroke" size="x-small" icon={<AddLineIcon />} aria-label="Add" /> ⏎ </ContentDivider>
+bridge Type=icon-button-group: ok
+   -> live type=icon-button-group role=null orient=null 480x32 words="" buttons=[Previous,Add,Next] | Text="" Decorative=false | Type shows "Icon Button Group" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎ import { ButtonGroup, ButtonGroupItem } from '@/components/ui/ButtonGroup' ⏎ // ArrowLeftSIcon, AddLineIcon, ArrowRightSIcon stand for your own icon components (AlignUI's icons are Remix Icon). ⏎  ⏎ <ContentDivider type="icon-button-group"> ⏎   <ButtonGroup size="x-small" aria-label="Steps"> ⏎     <ButtonGroupItem icon={<ArrowLeftSIcon />} aria-label="Previous" /> ⏎     <ButtonGroupItem icon={<AddLineIcon />} aria-label="Add" /> ⏎     <ButtonGroupItem icon={<ArrowRightSIcon />} aria-label="Next" /> ⏎   </ButtonGroup> ⏎ </ContentDivider>
+bridge Type=text-button: ok
+   -> live type=text-button role=null orient=null 480x32 words="" buttons=[Add] | Text="" Decorative=false | Type shows "Text Button" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎ import { Button } from '@/components/ui/Button' ⏎  ⏎ <ContentDivider type="text-button"> ⏎   <Button kind="neutral" variant="stroke" size="x-small">Add</Button> ⏎ </ContentDivider>
+bridge Type=text-button-group: ok
+   -> live type=text-button-group role=null orient=null 480x32 words="" buttons=[Button,Button,Button] | Text="" Decorative=false | Type shows "Text Button Group" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎ import { ButtonGroup, ButtonGroupItem } from '@/components/ui/ButtonGroup' ⏎  ⏎ <ContentDivider type="text-button-group"> ⏎   <ButtonGroup size="x-small" aria-label="Actions"> ⏎     <ButtonGroupItem>Button</ButtonGroupItem> ⏎     <ButtonGroupItem>Button</ButtonGroupItem> ⏎     <ButtonGroupItem>Button</ButtonGroupItem> ⏎   </ButtonGroup> ⏎ </ContentDivider>
+bridge Type=line: ok
+   -> live type=line role=separator orient=horizontal 480x1 words="" buttons=[] | Text="" Decorative=false | Type shows "Line" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎  ⏎ <ContentDivider />
+bridge Type=text-line: ok
+bridge Text="Or sign in with SSO": ok
+   -> live type=text-line role=null orient=null 480x12 words="Or sign in with SSO" buttons=[] | Text="Or sign in with SSO" Decorative=false | Type shows "Text & Line Divider" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎  ⏎ <ContentDivider type="text-line">Or sign in with SSO</ContentDivider>
+bridge Type=text (Text clears): ok
+   -> live type=text role=null orient=null 480x24 words="Or" buttons=[] | Text="" Decorative=false | Type shows "Text Divider" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎  ⏎ <ContentDivider type="text">Or</ContentDivider>
+bridge Type=text-button, Text="Add row": ok,ok
+   -> live type=text-button role=null orient=null 480x32 words="" buttons=[Add row] | Text="Add row" Decorative=false | Type shows "Text Button" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎ import { Button } from '@/components/ui/Button' ⏎  ⏎ <ContentDivider type="text-button"> ⏎   <Button kind="neutral" variant="stroke" size="x-small">Add row</Button> ⏎ </ContentDivider>
+bridge Text="   " (spaces): ok
+   -> live type=text-button role=null orient=null 480x32 words="" buttons=[Add] | Text="   " Decorative=false | Type shows "Text Button" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎ import { Button } from '@/components/ui/Button' ⏎  ⏎ <ContentDivider type="text-button"> ⏎   <Button kind="neutral" variant="stroke" size="x-small">Add</Button> ⏎ </ContentDivider>
+bridge Type=line: ok
+   -> live type=line role=separator orient=horizontal 480x1 words="" buttons=[] | Text="   " Decorative=false | Type shows "Line" | code: import { ContentDivider } from '@/components/ui/ContentDivider' ⏎  ⏎ <ContentDivider />
+
+Note: after a Type without words, the bridge still lists Text with offPage: true and no actions; UI SDK documents this (docs/agents.md: 'a remembered component that left the page. Its actions are empty'). The page has no Text field then.

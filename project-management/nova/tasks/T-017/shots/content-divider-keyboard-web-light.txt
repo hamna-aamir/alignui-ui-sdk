@@ -1,0 +1,28 @@
+T-017 · /design-system/content-divider · real keys (orca keypress) · 1440 x 900 · light (Gray Blue) · read 2026-12-10T09:10:09Z in Orca's browser
+document.hasFocus() = false; :focus-visible is not matched while the Orca window lacks focus (lesson T-009), so reach is read from document.activeElement; the ring is the Button's own (its page and tests)
+focus set by script on the Playground code Copy button
+start -> Copy [button] (not in a divider) · Playground
+Tab -> Add [button] inside divider type=icon-button · Button hover and focus
+Tab -> Add [button] inside divider type=icon-button · Icon Button
+Tab -> Previous [button] inside divider type=icon-button-group · Icon Button Group
+Tab -> Add [button] inside divider type=icon-button-group · Icon Button Group
+Tab -> Next [button] inside divider type=icon-button-group · Icon Button Group
+Tab -> Add [button] inside divider type=text-button · Text Button
+Tab -> Button [button] inside divider type=text-button-group · Text Button Group
+Tab -> Button [button] inside divider type=text-button-group · Text Button Group
+Tab -> Button [button] inside divider type=text-button-group · Text Button Group
+Tab -> Google [button] (not in a divider) · 
+Tab -> Email [button] (not in a divider) · 
+Tab -> Google [button] (not in a divider) · 
+Tab -> Email [button] (not in a divider) · 
+Tab -> Button [a] (not in a divider) · Buttons.
+Shift+Tab -> Email [button] (not in a divider) · 
+Shift+Tab -> Google [button] (not in a divider) · 
+Shift+Tab -> Email [button] (not in a divider) · 
+
+Enter and Space on a divider button (the Icon Button in Every type), clicks counted on the page:
+focused Add
+Enter -> clicks 1
+Space -> clicks 2
+
+Every focusable element inside a live divider vs every divider: 29 dividers; 12 focusable, all buttons: true; any divider or line focusable: false

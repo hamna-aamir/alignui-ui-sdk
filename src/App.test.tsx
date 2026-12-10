@@ -23,6 +23,7 @@ import { KeyIcon } from '@/components/ui/KeyIcon'
 import { PaymentIcon } from '@/components/ui/PaymentIcon'
 import { Checkbox } from '@/components/ui/Checkbox'
 import { Switch } from '@/components/ui/Switch'
+import { ContentDivider } from '@/components/ui/ContentDivider'
 import { Button as UiButton } from '@ui-sdk/react/button'
 import App from './App'
 import type { DocsPage } from './screens/design-system/docs-pages.ts'
@@ -85,6 +86,7 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/checkbox',
     '/design-system/checkbox-label',
     '/design-system/switch',
+    '/design-system/content-divider',
     '/design-system/component-page-template',
   ])
   expect(rail.querySelector('[aria-current="page"]')?.textContent).toBe('Overview')
@@ -402,6 +404,7 @@ const FIELD_PAGES = [
   { slug: 'text-area', title: 'Text Area', name: 'TextArea', component: TextArea, live: '.al-text-area textarea', control: { switch: 'Counter' }, before: ['<TextArea maxLength={200}'], after: ['<TextArea counter={false}'] },
   { slug: 'tag-input', title: 'Tag Input', name: 'TagInput', component: TagInput, live: '.al-tag-input .al-tag-input-editor', control: { switch: 'Error' }, before: ['<TextInputField name="cities">'], after: ['<TextInputField name="cities" invalid>'] },
   { slug: 'counter-input', title: 'Counter Input', name: 'CounterInput', component: CounterInput, live: '.al-counter-input input', control: { switch: 'Min and max' }, before: ['min={1} max={8}'], after: ['<CounterInput placeholder="2" defaultValue={2} />'] },
+  { slug: 'content-divider', title: 'Content Divider', name: 'ContentDivider', component: ContentDivider, live: '.al-content-divider[role="separator"]', control: { switch: 'Decorative' }, before: ['<ContentDivider />'], after: ['<ContentDivider decorative />'] },
 ]
 
 test.each(FIELD_PAGES)('/design-system/$slug opens its page in the shell, live, every snippet import from @/components/ui (its own among them), and its Playground code follows its controls', async ({ slug, title: heading, name, component, live, control, before, after }) => {

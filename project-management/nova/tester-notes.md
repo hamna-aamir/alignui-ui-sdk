@@ -1,5 +1,10 @@
 ## 2026-12-10
 
+- Open /design-system/content-divider, in light and dark.
+- Change the Playground's Type, Text and Decorative: the preview and its code follow.
+- With the keyboard, Tab stops on the buttons inside dividers, never on a line; Enter or Space presses them.
+- On a narrow screen with large text, a button group wraps onto more rows and the lines on both sides stay.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways (on the narrowest screens at 200%, the Text Button Group sample scrolls inside its box).
 - Open /design-system/switch, in light and dark.
 - Change the Playground's controls: the preview and its code follow.
 - Press a switch or its label: it flips once. A disabled switch does not change.

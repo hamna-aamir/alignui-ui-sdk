@@ -1,0 +1,37 @@
+T-017 · /design-system/content-divider › Every type › text-button-group · 320 x 780 · text 200% · dark (Slate Purple) · read 2026-12-10T09:18:38Z in Orca's browser
+url: http://localhost:3400/design-system/content-divider?mode=dark&neutral=slate&theme=purple&text=200 (hand-off picture: content-divider-wrap-text-button-group-web-at-320-text-200-dark.jpg)
+
+## 1. Structure (orca snapshot of this divider's row)
+              - StaticText "Text Button Group"
+              - code
+                - StaticText "type=\"text-button-group\""
+              - group "Actions"
+                - button "Button" [ref=e8088]
+                  - StaticText "Button"
+                - button "Button" [ref=e8089]
+                  - StaticText "Button"
+                - button "Button" [ref=e8090]
+                  - StaticText "Button"
+      - region "Usage" [ref=e8023]
+        - sectionheader
+
+## 2. Values: every divider with lines on the page (type, divider width, line widths, middle size, how far the middle ends past the divider, line centre vs middle centre; for a group: rows, data-wrapped, then per button left,top,width,radii TL/TR/BR/BL,top line T or -,right past group)
+w320 Words between line text-line div190 lines 59/59 mid32x24 past-79 cy0/0
+Button hover and f icon-button div190 lines 43/43 mid64x64 past-63 cy0/0
+Text & Line Divide text-line div222 lines 75/75 mid32x24 past-95 cy0/0
+Icon Button icon-button div222 lines 59/59 mid64x64 past-79 cy0/0
+Icon Button Group icon-button-group div222 lines 32/32 mid118x192 past-52 cy0/0 rows3 wrapped=true [0,0,118,16/16/0/0,-,0 0,64,118,0/0/0/0,T,0 0,128,118,0/0/16/16,T,0]
+Text Button text-button div222 lines 44/44 mid94x64 past-64 cy0/0
+Text Button Group text-button-group div247 lines 32/32 mid143x192 past-52 cy0/0 rows3 wrapped=true [0,0,143,16/16/0/0,-,0 0,64,143,0/0/0/0,T,0 0,128,143,0/0/16/16,T,0]
+do-and-dont text-line div156 lines 42/42 mid32x24 past-62 cy0/0
+do-and-dont text-line div156 lines 42/42 mid32x24 past-62 cy0/0
+accessibility text-line div574 lines 251/251 mid32x24 past-271 cy0/0
+Long words wrap text-line div222 lines 32/32 mid118x144 past-52 cy0/0
+A Button Group wra icon-button-group div222 lines 32/32 mid118x192 past-52 cy0/0 rows3 wrapped=true [0,0,118,16/16/0/0,-,0 0,64,118,0/0/0/0,T,0 0,128,118,0/0/16/16,T,0]
+
+group radius token --_radius=0.5rem; last button box-shadow: rgb(34, 37, 48) 1px 0px 0px 0px inset, rgb(34, 37, 48) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px; stroke/soft-200 = #222530
+(The accessibility text-line row is a ContrastFlags probe picture, kept off-screen; it is not a live divider.)
+
+## 3. Faults (whole page at 320 @200%)
+checked 144 elements, 12 buttons in dividers (centre hit test) | faults: stage scrolls: Text Button Group 25px
+Note: the one stage that scrolls is the allowed one (spec: Every type's Text Button Group at 320 @200%); 25 px here with the overlay scrollbar, 40 px with a classic 15 px one (no-sideways-scroll-web-light-dark.txt).

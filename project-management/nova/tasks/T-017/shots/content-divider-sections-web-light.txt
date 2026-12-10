@@ -1,0 +1,711 @@
+T-017 · /design-system/content-divider · the sections after Every type: Usage, Do and don't, Accessibility with Colour pairs below AA, Built on, Added beyond Figma, API reference · orca snapshot (hints cut) · read 2026-12-10T09:23:26Z in Orca's browser
+Values, faults and dark for these sections: content-divider-default-web[-at-390]-{light,dark}.txt (faults over the whole page), contrast-web-light-dark.txt, no-sideways-scroll-web-light-dark.txt.
+
+## 1440, light (Gray Blue)
+      - region "Usage" [ref=e138]
+        - sectionheader
+          - heading "Usage" [level=2, ref=e189]
+          - paragraph
+            - StaticText "Which type to pick, and what to use instead."
+        - DescriptionList
+          - term "Line type=\"line\""
+            - StaticText "Line"
+            - StaticText "type=\""
+            - StaticText "line"
+            - StaticText "\""
+          - definition
+            - StaticText "A thin line, and nothing else. Between parts that already have room around them."
+          - term "Line Spacing type=\"line-spacing\""
+            - StaticText "Line Spacing"
+            - StaticText "type=\""
+            - StaticText "line-spacing"
+            - StaticText "\""
+          - definition
+            - StaticText "The line in a 4 px band, so it keeps a little room above and below. Between the rows of a list."
+          - term "Text & Line Divider type=\"text-line\""
+            - StaticText "Text & Line Divider"
+            - StaticText "type=\""
+            - StaticText "text-line"
+            - StaticText "\""
+          - definition
+            - StaticText "A short word between two lines, like “Or” between two ways to sign in."
+          - term "Text Divider type=\"text\""
+            - StaticText "Text Divider"
+            - StaticText "type=\""
+            - StaticText "text"
+            - StaticText "\""
+          - definition
+            - StaticText "A label with no line, to name the list or group below it, like “Saved recipients”."
+          - term "Solid Text Divider type=\"solid-text\""
+            - StaticText "Solid Text Divider"
+            - StaticText "type=\""
+            - StaticText "solid-text"
+            - StaticText "\""
+          - definition
+            - StaticText "The label on a grey band across the width, to open a section of a long form."
+          - term "Icon Button type=\"icon-button\""
+            - StaticText "Icon Button"
+            - StaticText "type=\""
+            - StaticText "icon-button"
+            - StaticText "\""
+          - definition
+            - StaticText "An icon Button between two lines, to add something at that point, like a step or a row."
+          - term "Icon Button Group type=\"icon-button-group\""
+            - StaticText "Icon Button Group"
+            - StaticText "type=\""
+            - StaticText "icon-button-group"
+            - StaticText "\""
+          - definition
+            - StaticText "A few icon buttons joined in a Button Group between two lines, like previous, add and next."
+          - term "Text Button type=\"text-button\""
+            - StaticText "Text Button"
+            - StaticText "type=\""
+            - StaticText "text-button"
+            - StaticText "\""
+          - definition
+            - StaticText "A Button with a word between two lines, when an icon alone wouldn’t say what it does."
+          - term "Text Button Group type=\"text-button-group\""
+            - StaticText "Text Button Group"
+            - StaticText "type=\""
+            - StaticText "text-button-group"
+            - StaticText "\""
+          - definition
+            - StaticText "A few worded buttons joined in a Button Group between two lines."
+        - heading "Use it to" [level=3, ref=e179]
+        - list
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Splitting a card, a panel or a form into parts people take in one at a time."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Naming a list or a group with a short label above it."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "“Or” between two ways to do the same thing, like signing in."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "An action that belongs between two parts, like adding a step there."
+        - heading "Use something else to" [level=3, ref=e180]
+        - list
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Space alone, when the parts are already far apart: a line adds noise."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "A page’s title or a section’s heading: use a real heading."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Splitting buttons in a toolbar: the Button Group joins them already."
+      - region "Do and don't" [ref=e139]
+        - sectionheader
+          - heading "Do and don't" [level=2, ref=e190]
+          - paragraph
+            - StaticText "Right and wrong uses side by side, each with the reason."
+        - list
+          - listitem [level=1]
+            - button "Google" [ref=e199]
+              - StaticText "Google"
+            - StaticText "OR"
+            - button "Email" [ref=e200]
+              - StaticText "Email"
+            - StaticText "Do"
+            - paragraph
+              - StaticText "Put “Or” between two ways to do the same thing. The word says they are choices, not steps."
+          - listitem [level=1]
+            - button "Google" [ref=e201]
+              - StaticText "Google"
+            - separator
+            - StaticText "OR"
+            - separator
+            - button "Email" [ref=e202]
+              - StaticText "Email"
+            - StaticText "Don't"
+            - paragraph
+              - StaticText "Stack dividers. Three lines read as three breaks, and the choice gets lost."
+          - listitem [level=1]
+            - StaticText "SAVED RECIPIENTS"
+            - list "SAVED RECIPIENTS"
+              - listitem [level=2]
+                - StaticText "James Brown"
+                - StaticText "james@alignui.com"
+              - listitem [level=2]
+                - StaticText "Sophia Williams"
+                - StaticText "+44 01 2345 6789"
+              - listitem [level=2]
+                - StaticText "Emma Wright"
+                - StaticText "emma@alignui.com"
+            - StaticText "Do"
+            - paragraph
+              - StaticText "Name a list with a Text Divider and split its rows with Line Spacing, as Figma’s examples do."
+          - listitem [level=1]
+            - StaticText "SAVED RECIPIENTS"
+            - StaticText "JAMES BROWN"
+            - StaticText "Don't"
+            - paragraph
+              - StaticText "Use a Solid Text band for each row. The bands are for sections, so every row reads as a new section."
+      - region "Accessibility" [ref=e140]
+        - sectionheader
+          - heading "Accessibility" [level=2, ref=e191]
+          - paragraph
+            - StaticText "What a screen reader hears, what an agent sees, and the colour pairs below AA."
+        - list
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Line and Line Spacing are a separator: a screen reader says “separator” as it passes. Set "
+            - code
+              - StaticText "decorative"
+            - StaticText " when the line only repeats what the space or the words already show, and it skips the line."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Text & Line: the words are read, and the two lines are skipped, as in UI SDK’s own “or” example."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Text and Solid Text are read as their words. When one names the list below it, give it an "
+            - code
+              - StaticText "id"
+            - StaticText " and point the list’s "
+            - code
+              - StaticText "aria-labelledby"
+            - StaticText " at it, as the recipient list above does."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Write the words as you would say them (“Saved recipients”, “Or”): the style shows them in capitals, and a screen reader reads what you wrote, not letter by letter."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Button types: the lines are skipped; the Button or Button Group takes focus, keys and presses as on its own page. An icon-only button needs an "
+            - code
+              - StaticText "aria-label"
+            - StaticText ", and a group needs one too."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "It never takes focus itself: Tab goes past a divider, and stops only on a button inside it."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "UI SDK’s agent bridge never lists a separator, as it has nothing to read or change. It lists the buttons inside one, which an agent reads and presses as anywhere else."
+        - generic
+          - heading "Colour pairs below AA" [level=3, ref=e192]
+          - paragraph
+            - StaticText "AlignUI’s Figma colours are kept exactly (team decision, 2026-12-04), so some pairs fall below WCAG 2.2 AA. The words need 4.5:1 against what is behind them (1.4.3). The lines are left out: they are light on purpose, and a line only repeats the split the space and the words already show. Read live in the mode, neutral and theme you have picked; switch them in the header to check the others."
+          - status
+            - StaticText "Light, Gray, Blue: 3 of 3 pairs are below AA."
+          - table "Content Divider colour pairs below WCAG AA"
+            - caption
+              - StaticText "Content Divider colour pairs below WCAG AA"
+            - rowgroup
+              - row
+                - columnheader "Content Divider" [ref=e243]
+                - columnheader "Colour" [ref=e244]
+                - columnheader "On" [ref=e245]
+                - columnheader "Contrast" [ref=e246]
+            - row
+              - rowheader "Text & Line Divider: words" [ref=e219]
+              - cell "Text text/soft-400" [ref=e220]
+                - StaticText "Text"
+                - code
+                  - StaticText "text/soft-400"
+              - cell "bg/white-0" [ref=e221]
+                - code
+                  - StaticText "bg/white-0"
+              - cell "2.52:1 · AA needs 4.5:1" [ref=e222]
+                - StaticText "2.52:1 · AA needs 4.5:1"
+            - row
+              - rowheader "Text Divider: words" [ref=e223]
+              - cell "Text text/soft-400" [ref=e224]
+                - StaticText "Text"
+                - code
+                  - StaticText "text/soft-400"
+              - cell "bg/white-0" [ref=e225]
+                - code
+                  - StaticText "bg/white-0"
+              - cell "2.52:1 · AA needs 4.5:1" [ref=e226]
+                - StaticText "2.52:1 · AA needs 4.5:1"
+            - row
+              - rowheader "Solid Text Divider: words" [ref=e227]
+              - cell "Text text/soft-400" [ref=e228]
+                - StaticText "Text"
+                - code
+                  - StaticText "text/soft-400"
+              - cell "bg/weak-50" [ref=e229]
+                - code
+                  - StaticText "bg/weak-50"
+              - cell "2.35:1 · AA needs 4.5:1" [ref=e230]
+                - StaticText "2.35:1 · AA needs 4.5:1"
+      - region "Built on" [ref=e141]
+        - sectionheader
+          - heading "Built on" [level=2, ref=e193]
+          - paragraph
+            - StaticText "What comes from UI SDK, and what AlignUI adds."
+        - paragraph
+          - StaticText "The lines are UI SDK’s Separator. Line and Line Spacing are the Separator itself; every other type puts its words or buttons between two decorative Separators."
+        - list
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Separator. Announced as a separator, running across ("
+            - code
+              - StaticText "aria-orientation=\"horizontal\""
+            - StaticText "), and never focusable. With "
+            - code
+              - StaticText "decorative"
+            - StaticText " it gets "
+            - code
+              - StaticText "role=\"none\""
+            - StaticText ", so screen readers skip it. Agents never list it."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Words. Text & Line, Text and Solid Text show your words as plain text, so they are read as they are. No UI SDK part is needed for text."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Buttons. The button types hold the AlignUI "
+            - link "Button" [ref=e203]
+            - StaticText " (on UI SDK’s Button) or "
+            - link "Button Group" [ref=e204]
+            - StaticText " (a named group of UI SDK Buttons) you pass in, with all their behaviour: focus, keys, press, disabled and pending."
+        - paragraph
+          - StaticText "AlignUI adds the look: the nine types, from the AlignUI tokens and the Figma file, and what is listed under "
+          - link "Added beyond Figma" [ref=e194]
+          - StaticText "."
+      - region "Added beyond Figma" [ref=e142]
+        - sectionheader
+          - heading "Added beyond Figma" [level=2, ref=e195]
+          - paragraph
+            - StaticText "What the Content Divider does that the AlignUI Figma file doesn't draw, what it looks like here, and how to see it."
+        - list
+          - listitem [level=1]
+            - StaticText "OR CONTINUE WITH YOUR WORK ACCOUNT"
+            - heading "Long words wrap" [level=3, ref=e205]
+            - paragraph
+              - StaticText "Figma keeps the Text & Line words on one line. Here, when the row runs out of room, they wrap and stay centred between the lines, which keep 16 px each, so a long label never runs past a phone’s screen and still reads as a divider. Text and Solid Text already wrap in Figma."
+            - paragraph
+              - StaticText "To see it, make the window narrow, or set a long label in the Playground."
+          - listitem [level=1]
+            - group "Steps"
+              - button "Previous" [ref=e231]
+              - button "Add" [ref=e232]
+              - button "Next" [ref=e233]
+            - heading "A Button Group wraps" [level=3, ref=e206]
+            - paragraph
+              - StaticText "Figma draws the Button Group on one row. In a divider, when the row runs out of room (a phone, large text), the lines keep 16 px each and the group’s buttons wrap onto a second row. The buttons on each row grow to fill the group, so it stays one box, with a line between the rows, and never runs past the divider. A single Button keeps its width, as it does anywhere."
+            - paragraph
+              - StaticText "To see it, make the window narrow or the text larger. This sample, Figma’s Icon Button Group, is kept narrow on purpose, so it wraps at every width."
+          - listitem [level=1]
+            - heading "A decorative line" [level=3, ref=e207]
+            - paragraph
+              - StaticText "Figma draws the line only. Here "
+              - code
+                - StaticText "decorative"
+              - StaticText ", UI SDK’s own option, hides Line and Line Spacing from screen readers when the line only decorates. Nothing changes on screen."
+            - paragraph
+              - StaticText "To hear it, turn on a screen reader and move past this line: it isn’t announced."
+      - region "API reference" [ref=e143]
+        - sectionheader
+          - heading "API reference" [level=2, ref=e196]
+          - paragraph
+            - StaticText "Every prop, its type and what it does. Any other prop goes to the outer element, like an id for aria-labelledby."
+        - table "Content Divider props"
+          - caption
+            - StaticText "Content Divider props"
+          - rowgroup
+            - row
+              - columnheader "Prop" [ref=e234]
+              - columnheader "Type" [ref=e235]
+              - columnheader "Does" [ref=e236]
+          - row
+            - rowheader "type" [ref=e208]
+              - code
+                - StaticText "type"
+            - cell "\"line\" | \"line-spacing\" | \"text-line\" | \"text\" | \"solid-text\" | \"icon-button\" | \"icon-button-group\" | \"text-button\" | \"text-button-group\"" [ref=e209]
+              - code
+                - StaticText "\"line\" | \"line-spacing\" | \"text-line\" | \"text\" | \"solid-text\" | \"icon-button\" | \"icon-button-group\" | \"text-button\" | \"text-button-group\""
+            - cell "Which of the nine looks. Figma: Type. Default \"line\". The four button types lay out the same way, a line on each side of what you pass; the type names which one you mean, so it reads like Figma." [ref=e210]
+          - row
+            - rowheader "children" [ref=e211]
+              - code
+                - StaticText "children"
+            - cell "ReactNode" [ref=e212]
+              - code
+                - StaticText "ReactNode"
+            - cell "The words (text-line, text, solid-text; Figma: Edit Text), or the Button or Button Group (the four button types). Not for line and line-spacing." [ref=e213]
+          - row
+            - rowheader "decorative" [ref=e214]
+              - code
+                - StaticText "decorative"
+            - cell "boolean" [ref=e215]
+              - code
+                - StaticText "boolean"
+            - cell "Line and line-spacing only: hides the line from screen readers (role=\"none\"), as UI SDK’s Separator does. Default false." [ref=e216]
+  - navigation "On this page" [ref=e247]
+    - paragraph
+      - StaticText "On this page"
+    - list
+      - listitem [level=1]
+        - link "Playground" [ref=e248]
+      - listitem [level=1]
+        - link "States" [ref=e249]
+      - listitem [level=1]
+        - link "Every type" [ref=e250]
+      - listitem [level=1]
+        - link "Usage" [ref=e251]
+      - listitem [level=1]
+        - link "Do and don't" [ref=e252]
+      - listitem [level=1]
+        - link "Accessibility" [ref=e253]
+      - listitem [level=1]
+        - link "Colour pairs below AA" [ref=e254]
+      - listitem [level=1]
+        - link "Built on" [ref=e255]
+      - listitem [level=1]
+        - link "Added beyond Figma" [ref=e256]
+      - listitem [level=1]
+        - link "API reference" [ref=e257]
+
+## 390, light (Gray Blue)
+      - region "Usage" [ref=e272]
+        - sectionheader
+          - heading "Usage" [level=2, ref=e323]
+          - paragraph
+            - StaticText "Which type to pick, and what to use instead."
+        - DescriptionList
+          - term "Line type=\"line\""
+            - StaticText "Line"
+            - StaticText "type=\""
+            - StaticText "line"
+            - StaticText "\""
+          - definition
+            - StaticText "A thin line, and nothing else. Between parts that already have room around them."
+          - term "Line Spacing type=\"line-spacing\""
+            - StaticText "Line Spacing"
+            - StaticText "type=\""
+            - StaticText "line-spacing"
+            - StaticText "\""
+          - definition
+            - StaticText "The line in a 4 px band, so it keeps a little room above and below. Between the rows of a list."
+          - term "Text & Line Divider type=\"text-line\""
+            - StaticText "Text & Line Divider"
+            - StaticText "type=\""
+            - StaticText "text-line"
+            - StaticText "\""
+          - definition
+            - StaticText "A short word between two lines, like “Or” between two ways to sign in."
+          - term "Text Divider type=\"text\""
+            - StaticText "Text Divider"
+            - StaticText "type=\""
+            - StaticText "text"
+            - StaticText "\""
+          - definition
+            - StaticText "A label with no line, to name the list or group below it, like “Saved recipients”."
+          - term "Solid Text Divider type=\"solid-text\""
+            - StaticText "Solid Text Divider"
+            - StaticText "type=\""
+            - StaticText "solid-text"
+            - StaticText "\""
+          - definition
+            - StaticText "The label on a grey band across the width, to open a section of a long form."
+          - term "Icon Button type=\"icon-button\""
+            - StaticText "Icon Button"
+            - StaticText "type=\""
+            - StaticText "icon-button"
+            - StaticText "\""
+          - definition
+            - StaticText "An icon Button between two lines, to add something at that point, like a step or a row."
+          - term "Icon Button Group type=\"icon-button-group\""
+            - StaticText "Icon Button Group"
+            - StaticText "type=\""
+            - StaticText "icon-button-group"
+            - StaticText "\""
+          - definition
+            - StaticText "A few icon buttons joined in a Button Group between two lines, like previous, add and next."
+          - term "Text Button type=\"text-button\""
+            - StaticText "Text Button"
+            - StaticText "type=\""
+            - StaticText "text-button"
+            - StaticText "\""
+          - definition
+            - StaticText "A Button with a word between two lines, when an icon alone wouldn’t say what it does."
+          - term "Text Button Group type=\"text-button-group\""
+            - StaticText "Text Button Group"
+            - StaticText "type=\""
+            - StaticText "text-button-group"
+            - StaticText "\""
+          - definition
+            - StaticText "A few worded buttons joined in a Button Group between two lines."
+        - heading "Use it to" [level=3, ref=e313]
+        - list
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Splitting a card, a panel or a form into parts people take in one at a time."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Naming a list or a group with a short label above it."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "“Or” between two ways to do the same thing, like signing in."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "An action that belongs between two parts, like adding a step there."
+        - heading "Use something else to" [level=3, ref=e314]
+        - list
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Space alone, when the parts are already far apart: a line adds noise."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "A page’s title or a section’s heading: use a real heading."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Splitting buttons in a toolbar: the Button Group joins them already."
+      - region "Do and don't" [ref=e273]
+        - sectionheader
+          - heading "Do and don't" [level=2, ref=e324]
+          - paragraph
+            - StaticText "Right and wrong uses side by side, each with the reason."
+        - list
+          - listitem [level=1]
+            - button "Google" [ref=e333]
+              - StaticText "Google"
+            - StaticText "OR"
+            - button "Email" [ref=e334]
+              - StaticText "Email"
+            - StaticText "Do"
+            - paragraph
+              - StaticText "Put “Or” between two ways to do the same thing. The word says they are choices, not steps."
+          - listitem [level=1]
+            - button "Google" [ref=e335]
+              - StaticText "Google"
+            - separator
+            - StaticText "OR"
+            - separator
+            - button "Email" [ref=e336]
+              - StaticText "Email"
+            - StaticText "Don't"
+            - paragraph
+              - StaticText "Stack dividers. Three lines read as three breaks, and the choice gets lost."
+          - listitem [level=1]
+            - StaticText "SAVED RECIPIENTS"
+            - list "SAVED RECIPIENTS"
+              - listitem [level=2]
+                - StaticText "James Brown"
+                - StaticText "james@alignui.com"
+              - listitem [level=2]
+                - StaticText "Sophia Williams"
+                - StaticText "+44 01 2345 6789"
+              - listitem [level=2]
+                - StaticText "Emma Wright"
+                - StaticText "emma@alignui.com"
+            - StaticText "Do"
+            - paragraph
+              - StaticText "Name a list with a Text Divider and split its rows with Line Spacing, as Figma’s examples do."
+          - listitem [level=1]
+            - StaticText "SAVED RECIPIENTS"
+            - StaticText "JAMES BROWN"
+            - StaticText "Don't"
+            - paragraph
+              - StaticText "Use a Solid Text band for each row. The bands are for sections, so every row reads as a new section."
+      - region "Accessibility" [ref=e274]
+        - sectionheader
+          - heading "Accessibility" [level=2, ref=e325]
+          - paragraph
+            - StaticText "What a screen reader hears, what an agent sees, and the colour pairs below AA."
+        - list
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Line and Line Spacing are a separator: a screen reader says “separator” as it passes. Set "
+            - code
+              - StaticText "decorative"
+            - StaticText " when the line only repeats what the space or the words already show, and it skips the line."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Text & Line: the words are read, and the two lines are skipped, as in UI SDK’s own “or” example."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Text and Solid Text are read as their words. When one names the list below it, give it an "
+            - code
+              - StaticText "id"
+            - StaticText " and point the list’s "
+            - code
+              - StaticText "aria-labelledby"
+            - StaticText " at it, as the recipient list above does."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Write the words as you would say them (“Saved recipients”, “Or”): the style shows them in capitals, and a screen reader reads what you wrote, not letter by letter."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Button types: the lines are skipped; the Button or Button Group takes focus, keys and presses as on its own page. An icon-only button needs an "
+            - code
+              - StaticText "aria-label"
+            - StaticText ", and a group needs one too."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "It never takes focus itself: Tab goes past a divider, and stops only on a button inside it."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "UI SDK’s agent bridge never lists a separator, as it has nothing to read or change. It lists the buttons inside one, which an agent reads and presses as anywhere else."
+        - generic
+          - heading "Colour pairs below AA" [level=3, ref=e326]
+          - paragraph
+            - StaticText "AlignUI’s Figma colours are kept exactly (team decision, 2026-12-04), so some pairs fall below WCAG 2.2 AA. The words need 4.5:1 against what is behind them (1.4.3). The lines are left out: they are light on purpose, and a line only repeats the split the space and the words already show. Read live in the mode, neutral and theme you have picked; switch them in the header to check the others."
+          - status
+            - StaticText "Light, Gray, Blue: 3 of 3 pairs are below AA."
+          - table "Content Divider colour pairs below WCAG AA"
+            - caption
+              - StaticText "Content Divider colour pairs below WCAG AA"
+            - row
+              - rowheader "Text & Line Divider: words" [ref=e353]
+              - cell "Colour Text text/soft-400" [ref=e354]
+                - StaticText "Colour"
+                - StaticText "Text"
+                - code
+                  - StaticText "text/soft-400"
+              - cell "On bg/white-0" [ref=e355]
+                - StaticText "On"
+                - code
+                  - StaticText "bg/white-0"
+              - cell "Contrast 2.52:1 · AA needs 4.5:1" [ref=e356]
+                - StaticText "Contrast"
+                - StaticText "2.52"
+                - StaticText ":1"
+                - StaticText " · AA needs "
+                - StaticText "4.5"
+                - StaticText ":1"
+            - row
+              - rowheader "Text Divider: words" [ref=e357]
+              - cell "Colour Text text/soft-400" [ref=e358]
+                - StaticText "Colour"
+                - StaticText "Text"
+                - code
+                  - StaticText "text/soft-400"
+              - cell "On bg/white-0" [ref=e359]
+                - StaticText "On"
+                - code
+                  - StaticText "bg/white-0"
+              - cell "Contrast 2.52:1 · AA needs 4.5:1" [ref=e360]
+                - StaticText "Contrast"
+                - StaticText "2.52"
+                - StaticText ":1"
+                - StaticText " · AA needs "
+                - StaticText "4.5"
+                - StaticText ":1"
+            - row
+              - rowheader "Solid Text Divider: words" [ref=e361]
+              - cell "Colour Text text/soft-400" [ref=e362]
+                - StaticText "Colour"
+                - StaticText "Text"
+                - code
+                  - StaticText "text/soft-400"
+              - cell "On bg/weak-50" [ref=e363]
+                - StaticText "On"
+                - code
+                  - StaticText "bg/weak-50"
+              - cell "Contrast 2.35:1 · AA needs 4.5:1" [ref=e364]
+                - StaticText "Contrast"
+                - StaticText "2.35"
+                - StaticText ":1"
+                - StaticText " · AA needs "
+                - StaticText "4.5"
+                - StaticText ":1"
+      - region "Built on" [ref=e275]
+        - sectionheader
+          - heading "Built on" [level=2, ref=e327]
+          - paragraph
+            - StaticText "What comes from UI SDK, and what AlignUI adds."
+        - paragraph
+          - StaticText "The lines are UI SDK’s Separator. Line and Line Spacing are the Separator itself; every other type puts its words or buttons between two decorative Separators."
+        - list
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Separator. Announced as a separator, running across ("
+            - code
+              - StaticText "aria-orientation=\"horizontal\""
+            - StaticText "), and never focusable. With "
+            - code
+              - StaticText "decorative"
+            - StaticText " it gets "
+            - code
+              - StaticText "role=\"none\""
+            - StaticText ", so screen readers skip it. Agents never list it."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Words. Text & Line, Text and Solid Text show your words as plain text, so they are read as they are. No UI SDK part is needed for text."
+          - listitem [level=1]
+            - ListMarker "• "
+            - StaticText "Buttons. The button types hold the AlignUI "
+            - link "Button" [ref=e337]
+            - StaticText " (on UI SDK’s Button) or "
+            - link "Button Group" [ref=e338]
+            - StaticText " (a named group of UI SDK Buttons) you pass in, with all their behaviour: focus, keys, press, disabled and pending."
+        - paragraph
+          - StaticText "AlignUI adds the look: the nine types, from the AlignUI tokens and the Figma file, and what is listed under "
+          - link "Added beyond Figma" [ref=e328]
+          - StaticText "."
+      - region "Added beyond Figma" [ref=e276]
+        - sectionheader
+          - heading "Added beyond Figma" [level=2, ref=e329]
+          - paragraph
+            - StaticText "What the Content Divider does that the AlignUI Figma file doesn't draw, what it looks like here, and how to see it."
+        - list
+          - listitem [level=1]
+            - StaticText "OR CONTINUE WITH YOUR WORK ACCOUNT"
+            - heading "Long words wrap" [level=3, ref=e339]
+            - paragraph
+              - StaticText "Figma keeps the Text & Line words on one line. Here, when the row runs out of room, they wrap and stay centred between the lines, which keep 16 px each, so a long label never runs past a phone’s screen and still reads as a divider. Text and Solid Text already wrap in Figma."
+            - paragraph
+              - StaticText "To see it, make the window narrow, or set a long label in the Playground."
+          - listitem [level=1]
+            - group "Steps"
+              - button "Previous" [ref=e365]
+              - button "Add" [ref=e366]
+              - button "Next" [ref=e367]
+            - heading "A Button Group wraps" [level=3, ref=e340]
+            - paragraph
+              - StaticText "Figma draws the Button Group on one row. In a divider, when the row runs out of room (a phone, large text), the lines keep 16 px each and the group’s buttons wrap onto a second row. The buttons on each row grow to fill the group, so it stays one box, with a line between the rows, and never runs past the divider. A single Button keeps its width, as it does anywhere."
+            - paragraph
+              - StaticText "To see it, make the window narrow or the text larger. This sample, Figma’s Icon Button Group, is kept narrow on purpose, so it wraps at every width."
+          - listitem [level=1]
+            - heading "A decorative line" [level=3, ref=e341]
+            - paragraph
+              - StaticText "Figma draws the line only. Here "
+              - code
+                - StaticText "decorative"
+              - StaticText ", UI SDK’s own option, hides Line and Line Spacing from screen readers when the line only decorates. Nothing changes on screen."
+            - paragraph
+              - StaticText "To hear it, turn on a screen reader and move past this line: it isn’t announced."
+      - region "API reference" [ref=e277]
+        - sectionheader
+          - heading "API reference" [level=2, ref=e330]
+          - paragraph
+            - StaticText "Every prop, its type and what it does. Any other prop goes to the outer element, like an id for aria-labelledby."
+        - table "Content Divider props"
+          - caption
+            - StaticText "Content Divider props"
+          - row
+            - rowheader "type" [ref=e342]
+              - code
+                - StaticText "type"
+            - cell "Type \"line\" | \"line-spacing\" | \"text-line\" | \"text\" | \"solid-text\" | \"icon-button\" | \"icon-button-group\" | \"text-button\" | \"text-button-group\"" [ref=e343]
+              - StaticText "Type"
+              - code
+                - StaticText "\"line\" | \"line-spacing\" | \"text-line\" | \"text\" | \"solid-text\" | \"icon-button\" | \"icon-button-group\" | \"text-button\" | \"text-button-group\""
+            - cell "Does Which of the nine looks. Figma: Type. Default \"line\". The four button types lay out the same way, a line on each side of what you pass; the type names which one you mean, so it reads like Figma." [ref=e344]
+              - StaticText "Does"
+              - StaticText "Which of the nine looks. Figma: Type. Default \"line\". The four button types lay out the same way, a line on each side of what you pass; the type names which one you mean, so it reads like Figma."
+          - row
+            - rowheader "children" [ref=e345]
+              - code
+                - StaticText "children"
+            - cell "Type ReactNode" [ref=e346]
+              - StaticText "Type"
+              - code
+                - StaticText "ReactNode"
+            - cell "Does The words (text-line, text, solid-text; Figma: Edit Text), or the Button or Button Group (the four button types). Not for line and line-spacing." [ref=e347]
+              - StaticText "Does"
+              - StaticText "The words (text-line, text, solid-text; Figma: Edit Text), or the Button or Button Group (the four button types). Not for line and line-spacing."
+          - row
+            - rowheader "decorative" [ref=e348]
+              - code
+                - StaticText "decorative"
+            - cell "Type boolean" [ref=e349]
+              - StaticText "Type"
+              - code
+                - StaticText "boolean"
+            - cell "Does Line and line-spacing only: hides the line from screen readers (role=\"none\"), as UI SDK’s Separator does. Default false." [ref=e350]
+              - StaticText "Does"
+              - StaticText "Line and line-spacing only: hides the line from screen readers (role=\"none\"), as UI SDK’s Separator does. Default false."

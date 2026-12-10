@@ -1,0 +1,53 @@
+T-017 · /design-system/content-divider › Accessibility › Colour pairs below AA (ContrastFlags, read live) · 1440 x 900 · read 2026-12-10T09:18:41Z in Orca's browser
+
+## light (Gray Blue)
+
+AlignUI’s Figma colours are kept exactly (team decision, 2026-12-04), so some pairs fall below WCAG 2.2 AA. The words need 4.5:1 against what is behind them (1.4.3). The lines are left out: they are light on purpose, and a line only repeats the split the space and the words already show. Read live in the mode, neutral and theme you have picked; switch them in the header to check the others.
+
+OR
+OR
+AMOUNT AND ACCOUNT
+
+Light, Gray, Blue: 3 of 3 pairs are below AA.
+
+Content Divider colour pairs below WCAG AA
+Content Divider	Colour	On	Contrast
+Text & Line Divider: words	
+Text
+text/soft-400
+	bg/white-0	2.52:1 · AA needs 4.5:1
+Text Divider: words	
+Text
+text/soft-400
+	bg/white-0	2.52:1 · AA needs 4.5:1
+Solid Text Divider: words	
+Text
+text/soft-400
+	bg/weak-50	2.35:1 · AA needs 4.5:1
+probes (computed words colour on its background): Text & Line Divider: words: rgb(163, 163, 163) on rgb(255, 255, 255) (text/soft-400 on bg/white-0) · Text Divider: words: rgb(163, 163, 163) on rgb(255, 255, 255) (text/soft-400 on bg/white-0) · Solid Text Divider: words: rgb(163, 163, 163) on rgb(247, 247, 247) (text/soft-400 on bg/weak-50)
+
+## dark (Slate Purple)
+
+AlignUI’s Figma colours are kept exactly (team decision, 2026-12-04), so some pairs fall below WCAG 2.2 AA. The words need 4.5:1 against what is behind them (1.4.3). The lines are left out: they are light on purpose, and a line only repeats the split the space and the words already show. Read live in the mode, neutral and theme you have picked; switch them in the header to check the others.
+
+OR
+OR
+AMOUNT AND ACCOUNT
+
+Dark, Slate, Purple: 3 of 3 pairs are below AA.
+
+Content Divider colour pairs below WCAG AA
+Content Divider	Colour	On	Contrast
+Text & Line Divider: words	
+Text
+text/soft-400
+	bg/white-0	4.17:1 · AA needs 4.5:1
+Text Divider: words	
+Text
+text/soft-400
+	bg/white-0	4.17:1 · AA needs 4.5:1
+Solid Text Divider: words	
+Text
+text/soft-400
+	bg/weak-50	3.40:1 · AA needs 4.5:1
+probes (computed words colour on its background): Text & Line Divider: words: rgb(113, 119, 132) on rgb(14, 18, 27) (text/soft-400 on bg/white-0) · Text Divider: words: rgb(113, 119, 132) on rgb(14, 18, 27) (text/soft-400 on bg/white-0) · Solid Text Divider: words: rgb(113, 119, 132) on rgb(34, 37, 48) (text/soft-400 on bg/weak-50)

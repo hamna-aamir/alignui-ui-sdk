@@ -1,0 +1,30 @@
+T-017 · /design-system/content-divider › Playground · hostile input through window.__uiAgent (Text control) · 320 x 780 · text 200% · light (Gray Blue) · read 2026-12-10T09:20:49Z in Orca's browser
+No store or database behind the page: the Text goes only into the live divider and the code. 'stage scrolls' is the Playground stage scrolling inside itself; page sw/cw is the page.
+
+bridge Type=text-line: ok
+  tabs and new lines from a spreadsheet: ok
+    -> shown "OR SIGN IN WITH SSO" (86x96, <b> elements inside: 0) · divider 190 wide, lines 32/32 · stage scrolls 0px · page sw 320 cw 320 · code: <ContentDivider type="text-line">Or	sign in ⏎ with SSO</ContentDivider>
+  markup and braces: ok
+    -> shown "R&D \"Q\" {X} <B>HI</B> </CONTENTDIVIDER>" (86x168, <b> elements inside: 0) · divider 190 wide, lines 32/32 · stage scrolls 0px · page sw 320 cw 320 · code: <ContentDivider type="text-line">{"R&D \"q\" {x} <b>Hi</b> </ContentDivider>"}</ContentDivider>
+  160 unbroken characters: ok
+    -> shown "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" (86x768, <b> elements inside: 0) · divider 190 wide, lines 32/32 · stage scrolls 0px · page sw 320 cw 320 · code: <ContentDivider type="text-line">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</ContentDivider>
+  a URL: ok
+    -> shown "HTTPS://EXAMPLE.COM/A/VERY/LONG/PATH/../TO/SIGN-IN.HTML?X=%2F..%2F" (86x288, <b> elements inside: 0) · divider 190 wide, lines 32/32 · stage scrolls 0px · page sw 320 cw 320 · code: <ContentDivider type="text-line">https://example.com/a/very/long/path/../to/sign-in.html?x=%2F..%2F</ContentDivider>
+  emoji and right-to-left: ok
+    -> shown "أو 🙂 OR" (82x24, <b> elements inside: 0) · divider 190 wide, lines 34/34 · stage scrolls 0px · page sw 320 cw 320 · code: <ContentDivider type="text-line">أو 🙂 or</ContentDivider>
+bridge Type=text-button: ok
+  tabs and new lines from a spreadsheet: ok
+    -> shown "Or sign in with SSO" (293x64, <b> elements inside: 0) · divider 397 wide, lines 32/32 · stage scrolls 207px · page sw 320 cw 320 · code:  ⏎ <ContentDivider type="text-button"> ⏎   <Button kind="neutral" variant="stroke" size="x-small">Or	sign in ⏎ with SSO</Button> ⏎ </ContentDivider>
+  markup and braces: ok
+    -> shown "R&D \"q\" {x} <b>Hi</b> </ContentDivider>" (601x64, <b> elements inside: 0) · divider 705 wide, lines 32/32 · stage scrolls 515px · page sw 320 cw 320 · code:  ⏎ <ContentDivider type="text-button"> ⏎   <Button kind="neutral" variant="stroke" size="x-small">{"R&D \"q\" {x} <b>Hi</b> </ContentDivider>"}</Button> ⏎ </ContentDivider>
+  160 unbroken characters: ok
+    -> shown "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" (2510x64, <b> elements inside: 0) · divider 2614 wide, lines 32/32 · stage scrolls 2424px · page sw 320 cw 320 · code:  ⏎ <ContentDivider type="text-button"> ⏎   <Button kind="neutral" variant="stroke" size="x-small">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  a URL: ok
+    -> shown "https://example.com/a/very/long/path/../to/sign-in.html?x=%2F..%2F" (959x64, <b> elements inside: 0) · divider 1063 wide, lines 32/32 · stage scrolls 873px · page sw 320 cw 320 · code:  ⏎ <ContentDivider type="text-button"> ⏎   <Button kind="neutral" variant="stroke" size="x-small">https://example.com/a/very/long/path/../to/sign-in.html?x=%2F..%2F</Button> ⏎ </ContentDivider>
+  emoji and right-to-left: ok
+    -> shown "أو 🙂 or" (129x64, <b> elements inside: 0) · divider 233 wide, lines 32/32 · stage scrolls 43px · page sw 320 cw 320 · code:  ⏎ <ContentDivider type="text-button"> ⏎   <Button kind="neutral" variant="stroke" size="x-small">أو 🙂 or</Button> ⏎ </ContentDivider>
+bridge Type=solid-text: ok
+  160 unbroken characters: ok
+    -> shown "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" (110x864, <b> elements inside: 0) · divider 190 wide, lines  · stage scrolls 0px · page sw 320 cw 320 · code: <ContentDivider type="solid-text">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</ContentDivider>
+
+Read: text only every time (no <b> rendered), the code writes a JSX string where the text needs one (jsxText, as every page). Text & Line, Text and Solid Text wrap inside the divider at 320 @200% (overflow-wrap anywhere), lines kept at 32 px. A Text Button keeps its label on one line (team 2026-12-04), so with a long label the divider grows (min-inline-size: min-content) and the Playground stage scrolls inside itself (spec: 'past that it is its parent that overflows'); the page never does (sw = cw on every case).

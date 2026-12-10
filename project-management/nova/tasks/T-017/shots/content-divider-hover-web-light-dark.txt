@@ -1,0 +1,10 @@
+T-017 · /design-system/content-divider › States › Button hover and focus · real pointer hover (orca hover) · 1440 x 900 · read 2026-12-10T09:10:44Z in Orca's browser
+Spec: the divider has no hover look of its own; the Button keeps its Neutral Stroke hover.
+light, rest:  button :hover=false bg rgb(255, 255, 255) colour rgb(92, 92, 92) shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0 | divider line rgb(235, 235, 235) | divider bg rgba(0, 0, 0, 0)
+light, hover: button :hover=true bg rgb(247, 247, 247) colour rgb(23, 23, 23) shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px | divider line rgb(235, 235, 235) | divider bg rgba(0, 0, 0, 0)
+light, pointer on the line: button :hover=false bg rgb(255, 255, 255) colour rgb(92, 92, 92) shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0 | divider line rgb(235, 235, 235) | divider bg rgba(0, 0, 0, 0)
+light, tokens: bg/white-0 rgb(255, 255, 255) · bg/weak-50 rgb(247, 247, 247)
+dark, rest:  button :hover=false bg rgb(14, 18, 27) colour rgb(153, 160, 174) shadow rgb(34, 37, 48) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03 | divider line rgb(34, 37, 48) | divider bg rgba(0, 0, 0, 0)
+dark, hover: button :hover=true bg rgb(34, 37, 48) colour rgb(255, 255, 255) shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px | divider line rgb(34, 37, 48) | divider bg rgba(0, 0, 0, 0)
+dark, pointer on the line: button :hover=false bg rgb(14, 18, 27) colour rgb(153, 160, 174) shadow rgb(34, 37, 48) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03 | divider line rgb(34, 37, 48) | divider bg rgba(0, 0, 0, 0)
+dark, tokens: bg/white-0 rgb(14, 18, 27) · bg/weak-50 rgb(34, 37, 48)

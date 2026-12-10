@@ -1,0 +1,265 @@
+/* The Content Divider docs page's own parts, on the template's metrics (docs-page.css), as the Key Icon's. Prefix cdv-. */
+
+/*
+ * A divider fills its parent, so each sample gets Figma's width (480) or the stage's, whichever is narrower. It never
+ * gets narrower than the divider's own smallest width: past that, the stage scrolls inside itself.
+ */
+.cdv-frame {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  min-inline-size: min-content;
+}
+
+/*
+ * A divider's Button Group wraps rather than run out; a stage still scrolls inside itself, never the page, as a last guard.
+ * The [data-size] twin: docs-page.css loads after this file in the docs shell, so its .dp-stage[data-size='small'] would win at equal weight.
+ */
+.cdv-page .dp-stage,
+.cdv-page .dp-stage[data-size='small'] {
+  justify-content: safe center;
+  overflow-x: auto;
+}
+
+/* Every type: its Figma name and code above a stage, one per row. */
+.cdv-types {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cdv-types > li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+}
+
+.cdv-type-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--s) * 1) calc(var(--s) * 3);
+  margin: 0;
+}
+
+.cdv-type-name b {
+  color: var(--text-strong-950);
+  font-weight: var(--font-weight-550);
+}
+
+.cdv-type-name code {
+  color: var(--text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+/* Usage › which type: a term beside its line, stacked under the narrow break. */
+.cdv-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 3);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 8);
+}
+
+.cdv-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 44) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.cdv-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.cdv-figma-name {
+  display: block;
+  color: var(--text-soft-400);
+  font-weight: var(--font-weight-400);
+  overflow-wrap: anywhere;
+}
+
+.cdv-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+/* Do and don't samples: a small card, as in Figma's [Examples] frame. */
+.cdv-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 21rem;
+  min-inline-size: 0;
+  padding: calc(var(--s) * 2);
+  border: 1px solid var(--stroke-soft-200);
+  border-radius: var(--radius-16);
+  background: var(--bg-white-0);
+  text-align: start;
+}
+
+.cdv-ways {
+  gap: calc(var(--s) * 3);
+  padding: calc(var(--s) * 4);
+}
+
+.cdv-ways > .al-button {
+  inline-size: 100%;
+}
+
+.cdv-stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 3);
+}
+
+.cdv-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cdv-list > li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  padding-block-start: calc(var(--s) * 2);
+}
+
+.cdv-list > li:first-child {
+  padding-block-start: 0;
+}
+
+.cdv-person {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--s) * 1) calc(var(--s) * 2);
+  overflow-wrap: anywhere;
+}
+
+.cdv-person b {
+  color: var(--text-strong-950);
+  font-weight: var(--font-weight-500);
+}
+
+.cdv-person span {
+  color: var(--text-sub-600);
+}
+
+/* Accessibility notes, Built on */
+.cdv-notes,
+.cdv-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.cdv-notes {
+  margin-block-end: calc(var(--s) * 6);
+}
+
+.cdv-notes code,
+.cdv-built code {
+  overflow-wrap: anywhere;
+}
+
+.cdv-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.cdv-built p {
+  margin: 0;
+}
+
+/* Each Do beside its Don't, two to a row, so a pair reads as one lesson. */
+.cdv-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Added beyond Figma: the sample on the leading side, what was added beside it. */
+.cdv-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cdv-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 60)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.cdv-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.cdv-added p {
+  margin: 0;
+}
+
+.cdv-added-how {
+  color: var(--text-sub-600);
+}
+
+/* The wrap sample: narrow on purpose, so the long label wraps at every width. */
+.cdv-narrow {
+  max-inline-size: 12rem;
+}
+
+/* The Button Group wrap sample: narrow on purpose (Figma's Icon Button Group is 148 with its lines), so two buttons share a row and the third wraps, at every width. */
+.cdv-wrap {
+  max-inline-size: 8rem;
+}
+
+/* The page's narrow break (45em, as docs-page.css). */
+@media (width < 45em) {
+  .cdv-page .dp-guidance,
+  .cdv-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cdv-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+
+  /* The stage's padding grows with the text: half of it on a phone, so a divider keeps its width. */
+  .cdv-page .dp-stage,
+  .cdv-page .dp-stage[data-size='small'] {
+    padding: calc(var(--s) * 4);
+  }
+
+  /* Every type and Added beyond Figma: the stages give the dividers their side padding, so each keeps as much of the row as it can. */
+  .cdv-page .cdv-types .dp-stage,
+  .cdv-page .cdv-added .dp-stage {
+    padding-inline: calc(var(--s) * 2);
+  }
+
+  /* The sign-in samples: half padding, so a Text & Line divider keeps its lines inside the card at 320 @200%. */
+  .cdv-ways {
+    padding: calc(var(--s) * 2);
+  }
+
+  .cdv-page .dp-table[data-stack] td {
+    align-items: start;
+  }
+}

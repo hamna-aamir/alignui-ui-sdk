@@ -1,0 +1,28 @@
+T-017 · /design-system/content-divider · used twice, away and Back, Back with the Type picker open · 1440 x 900 · light (Gray Blue) · read 2026-12-10T09:22:12Z in Orca's browser
+Fresh goto to the Key Icon page, then the shell's links, so history has entries of its own (lessons T-011, T-016).
+clicked rail Content Divider
+1 -> /design-system/content-divider · h1 Content Divider · 29 dividers · bridge: 12 divider buttons, 0 separators · Type Line expanded=false · open listbox: false · playground live line · history 50
+bridge Type=icon-button-group
+2 -> /design-system/content-divider · h1 Content Divider · 29 dividers · bridge: 15 divider buttons, 0 separators · Type Icon Button Group expanded=false · open listbox: false · playground live icon-button-group · history 50
+clicked rail Button
+3 away -> /design-system/button · h1 Button
+history.back()
+4 Back -> /design-system/content-divider · h1 Content Divider · 29 dividers · bridge: 12 divider buttons, 0 separators · Type Line expanded=false · open listbox: false · playground live line · history 50
+bridge Type=text-button
+5 second visit, bridge still drives the Playground -> /design-system/content-divider · h1 Content Divider · 29 dividers · bridge: 13 divider buttons, 0 separators · Type Text Button expanded=false · open listbox: false · playground live text-button · history 50
+clicked rail Payment Icon
+clicked rail Content Divider
+6 away and in again by the rail (a third copy, no reload) -> /design-system/content-divider · h1 Content Divider · 29 dividers · bridge: 12 divider buttons, 0 separators · Type Line expanded=false · open listbox: false · playground live line · history 50
+clicked the Type picker
+7 Type picker open -> /design-system/content-divider · h1 Content Divider · 29 dividers · bridge: 12 divider buttons, 0 separators · Type Line expanded=true · open listbox: true · playground live line · history 50
+history.back()
+8 Back with the picker open -> /design-system/payment-icon · h1 Payment Icon · 0 dividers · bridge: 0 divider buttons, 0 separators · Type - · open listbox: false · playground live undefined · history 50
+
+Same walk on the built Key Icon page's picker, for the shell's rule:
+clicked rail Key Icon
+clicked User (Figma’s default)
+Key Icon picker open -> /design-system/key-icon listbox open: true
+history.back()
+Key Icon Back -> /design-system/payment-icon listbox open: false
+
+Read: each visit (Back, the rail again, no reload) shows the page whole: 29 live dividers, 0 separators in the bridge, the bridge drives the Playground again (12 divider buttons + the Playground's own: 3 for Icon Button Group, 1 for Text Button). A new visit opens the Playground on Line, as on every page. Back with the Type picker open closes the picker with the page it was over, the same as on the built Key Icon page (the shell's rule, lesson T-011): nothing stays open. History is at Chrome's 50-entry cap in this tab, which doesn't change Back here.

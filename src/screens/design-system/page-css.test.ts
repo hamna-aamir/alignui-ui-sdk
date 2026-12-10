@@ -14,3 +14,16 @@ test("each docs page's stylesheet uses a class prefix no other page's uses", () 
     }
   }
 })
+
+// docs-page.css loads after the page sheets in the shell, so a page rule that sets a stage's padding or alignment must
+// outweigh its .dp-stage[data-size='small'] (two classes' worth), or it silently loses on the small stages.
+test("the Content Divider page's stage rules outweigh docs-page.css's small stage", () => {
+  const css = sheets['./content-divider/content-divider-page.css']
+  const sheet = new CSSStyleSheet()
+  sheet.replaceSync(css)
+  const rules = [...sheet.cssRules].flatMap((r) => (r instanceof CSSMediaRule ? [...r.cssRules] : [r])).filter((r): r is CSSStyleRule => r instanceof CSSStyleRule)
+  const weight = (selector: string) => (selector.match(/[.[]|:(?!:)/g) ?? []).length
+  const stageRules = rules.filter((r) => r.selectorText.includes('.dp-stage') && /padding|justify-content/.test(r.style.cssText))
+  expect(stageRules.length).toBeGreaterThanOrEqual(3)
+  for (const r of stageRules) expect(Math.max(...r.selectorText.split(',').map(weight)), r.selectorText).toBeGreaterThan(2)
+})

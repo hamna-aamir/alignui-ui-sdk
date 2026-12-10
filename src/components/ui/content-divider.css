@@ -1,0 +1,164 @@
+/*
+ * The AlignUI Content Divider, Figma "Content Divider [1.1]" (414:4401), read 2026-12-10. Unlayered on purpose: it must
+ * beat UI SDK's layered web.css, which draws a Separator as a 1 px background. The lines here are a 1 px top border
+ * (stroke/soft-200), so Windows contrast themes still draw them. Every type fills its parent's width.
+ *   Line           the line alone (Figma: a 0-high line with a 1 px stroke; here 1 px high).
+ *   Line Spacing   4 high, the line in the middle (Figma: padding 1.5 above and below, plain values).
+ *   Text & Line    line, words, line, 10 apart, centred; the words Subheading/2X Small, text/soft-400.
+ *   Text           the words alone, padding 4 and 8, Subheading/X Small, text/soft-400, at the start.
+ *   Solid Text     as Text on bg/weak-50, padding 6 and 20 (20: a plain Figma value, no spacing token).
+ *   Button types   line, the Button or Button Group (X-Small, Neutral Stroke, as the caller passes), line, 10 apart;
+ *                  a Button Group with no room wraps onto more rows, the lines keeping 16 px.
+ * Each part sets its own colour, so no page rule reaches inside it.
+ */
+.al-content-divider {
+  --_line: var(--stroke-soft-200);
+
+  box-sizing: border-box;
+  inline-size: 100%;
+  /* Never narrower than its lines, gaps and middle at their smallest, so nothing ends past its own box. */
+  min-inline-size: min-content;
+  margin: 0;
+  font-family: var(--font-family-inter);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+}
+
+/* Line and Line Spacing: the Separator is the line. */
+.al-content-divider[data-type='line'] {
+  display: block;
+  align-self: stretch;
+  block-size: 0;
+  border: 0;
+  border-block-start: 1px solid var(--_line);
+  background: none;
+}
+
+.al-content-divider[data-type='line-spacing'] {
+  display: block;
+  align-self: stretch;
+  block-size: auto;
+  padding-block: 1.5px;
+  border: 0;
+  background: none;
+}
+
+.al-content-divider[data-type='line-spacing']::before {
+  content: '';
+  display: block;
+  border-block-start: 1px solid var(--_line);
+}
+
+/* Text & Line and the button types: a row, the two lines sharing what is left, so the middle stays centred. */
+.al-content-divider:is([data-type='text-line'], [data-type='icon-button'], [data-type='icon-button-group'], [data-type='text-button'], [data-type='text-button-group']) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-10);
+}
+
+.al-content-divider .al-content-divider-line {
+  display: block;
+  flex: 1 1 0;
+  align-self: center;
+  inline-size: auto;
+  min-inline-size: var(--spacing-16);
+  block-size: 0;
+  border: 0;
+  border-block-start: 1px solid var(--_line);
+  background: none;
+}
+
+/*
+ * Each line keeps 16 px (Added beyond Figma, team 2026-12-10), so a divider never loses its lines on a phone or with
+ * large text: the middle gives way instead. A Button keeps its own width, as it does anywhere else.
+ */
+.al-content-divider > :not(.al-content-divider-line, .al-content-divider-text) {
+  flex: none;
+}
+
+/* Text & Line: the words wrap and stay centred. */
+.al-content-divider[data-type='text-line'] > .al-content-divider-text {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+/*
+ * A Button Group with no room for one row wraps its buttons onto more rows (Added beyond Figma, team 2026-12-10). It
+ * shrinks to what the lines leave, never below its widest button; the buttons on each row grow to fill it, so the group
+ * stays one box with no gaps. ContentDivider marks where each button landed (data-wrap-*), which gives the box its four
+ * corners and draws the 1 px line between rows, as the line between neighbours. On one row none of this applies.
+ */
+.al-content-divider > .al-button-group {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+}
+
+.al-content-divider > .al-button-group > .al-button-group-item {
+  flex: 1 0 auto;
+}
+
+.al-content-divider > .al-button-group[data-wrapped] > .al-button-group-item {
+  border-radius: 0;
+}
+
+.al-content-divider > .al-button-group[data-wrapped] > .al-button-group-item[data-wrap-top][data-wrap-start] {
+  border-start-start-radius: var(--_radius);
+}
+
+.al-content-divider > .al-button-group[data-wrapped] > .al-button-group-item[data-wrap-top][data-wrap-end] {
+  border-start-end-radius: var(--_radius);
+}
+
+.al-content-divider > .al-button-group[data-wrapped] > .al-button-group-item[data-wrap-bottom][data-wrap-start] {
+  border-end-start-radius: var(--_radius);
+}
+
+.al-content-divider > .al-button-group[data-wrapped] > .al-button-group-item[data-wrap-bottom][data-wrap-end] {
+  border-end-end-radius: var(--_radius);
+}
+
+/* Below the first row: the leading line and a top line (a disabled item draws neither, as in the Button Group). */
+.al-content-divider > .al-button-group[data-wrapped] > .al-button-group-item:not([data-wrap-top], [data-disabled]) {
+  --_divider: inset 1px 0 0 var(--stroke-soft-200), inset 0 1px 0 var(--stroke-soft-200);
+}
+
+.al-content-divider > .al-button-group[data-wrapped] > .al-button-group-item:not([data-wrap-top], [data-disabled]):dir(rtl) {
+  --_divider: inset -1px 0 0 var(--stroke-soft-200), inset 0 1px 0 var(--stroke-soft-200);
+}
+
+.al-content-divider .al-content-divider-text {
+  margin: 0;
+  color: var(--text-soft-400);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-4);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* Text & Line: Subheading/2X Small, centred when it wraps. */
+.al-content-divider[data-type='text-line'] .al-content-divider-text {
+  font-size: var(--font-size-11);
+  line-height: var(--line-height-12);
+  letter-spacing: var(--letter-spacing-2);
+  text-align: center;
+}
+
+.al-content-divider[data-type='text'] {
+  display: block;
+  padding: var(--spacing-4) var(--spacing-8);
+}
+
+.al-content-divider[data-type='solid-text'] {
+  display: block;
+  padding: var(--spacing-6) 1.25rem;
+  background: var(--bg-weak-50);
+}
+
+.al-content-divider:is([data-type='text'], [data-type='solid-text']) .al-content-divider-text {
+  display: block;
+  text-align: start;
+}

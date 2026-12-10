@@ -1,0 +1,20 @@
+T-017 · /design-system/content-divider · what the agent bridge sees and presses (lesson T-013: every Built on and Accessibility claim acted) · 1440 x 900 · light (Gray Blue) · read 2026-12-10T09:09:27Z in Orca's browser
+
+bridge snapshot: 25 entries {"dialog":1,"segmented-control":1,"select":3,"popover":1,"button":18,"switch":1}; separator entries: 0
+DOM: 29 dividers (3 of them ContrastFlags pictures), 12 buttons inside dividers
+bridge lists the divider buttons: c17 button "Add" [press] in no section; c24 button "Add" [press] in no section; c27 button "Previous" [press] in no section; c28 button "Add" [press] in no section; c29 button "Next" [press] in no section; c32 button "Add" [press] in no section; c35 button "Button" [press] in States > Actions; c36 button "Button" [press] in States > Actions; c37 button "Button" [press] in States > Actions; c54 button "Previous" [press] in no section; c55 button "Add" [press] in no section; c56 button "Next" [press] in no section
+bridge press c17 "Add" (no section): ok -> DOM click on: Add in icon-button
+bridge press c24 "Add" (no section): ok -> DOM click on: Add in icon-button
+bridge press c27 "Previous" (no section): ok -> DOM click on: Previous in icon-button-group
+bridge press c28 "Add" (no section): ok -> DOM click on: Add in icon-button-group
+bridge press c29 "Next" (no section): ok -> DOM click on: Next in icon-button-group
+bridge press c32 "Add" (no section): ok -> DOM click on: Add in text-button
+bridge press c35 "Button" (States > Actions): ok -> DOM click on: Button in text-button-group
+bridge press c36 "Button" (States > Actions): ok -> DOM click on: Button in text-button-group
+bridge press c37 "Button" (States > Actions): ok -> DOM click on: Button in text-button-group
+bridge press c54 "Previous" (no section): ok -> DOM click on: Previous in icon-button-group
+bridge press c55 "Add" (no section): ok -> DOM click on: Add in icon-button-group
+bridge press c56 "Next" (no section): ok -> DOM click on: Next in icon-button-group
+groups in the bridge: none (a Button Group lists its buttons)
+Do: recipient list aria-labelledby=cdv-recipients -> names it "Saved recipients" (a Text Divider with id, any div prop passes through)
+roles on live dividers and their lines: {"separator horizontal":6,"none":26,"no role":21}; focusable: 0

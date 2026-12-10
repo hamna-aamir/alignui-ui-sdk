@@ -1,5 +1,7 @@
 ## 2026-12-10
 
+- Content Divider is here, in Figma's nine types: a line, a spaced line, words between lines, a label alone or on a band, and a button or button group between two lines.
+- It has its own page on the design system site: a Playground, every type in light and dark, and what was added beyond Figma.
 - Switch is here, for turning a setting on or off at once.
 - It has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.
 - Checkbox is here, in two sizes: unchecked, checked or partly checked.
