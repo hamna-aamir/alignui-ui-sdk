@@ -58,5 +58,6 @@
 - "Wraps to N rows where the spec says N−1" → measure each item's own width (clone, position absolute) against the space the group gets: a 0.34 px shortfall is layout, not a bug (T-017)
 - Bridge proof "setValue works" on list rows → act by the row's label, not its value, with sublabel/badge on: without Select `items` the bridge names a row by all its text ("French FRA") and the label fails (T-019)
 - Open-list width walk → turn every Playground part on at once (Large, badge, shortcut, check, search, footer) at 390 @200: the default list passed while the full one crushed labels to one letter and scrolled sideways (T-019)
-- Touch-only CSS (pointer: coarse) in Orca → `set device` doesn't match coarse; reason from the layered CSS and list it under Unverified (T-019)
 - Bridge act inside an iframe walk takes ~700 ms (more with a re-render) → await it, never race it under 2 s, or lists read as "no list"; the hidden 1 px contrast probes show as overflow hits, so skip them (T-019)
+- React's nesting errors (a div in a p) show only in the console → read `orca console` on every changed page: UI SDK lists render in place, so an inline part inside a <p> logs two errors while every other read is clean (T-019)
+- Touch CSS in Orca → `orca viewport --mobile` does match pointer: coarse (set device did not), so 44 px rows can be read live (T-019)

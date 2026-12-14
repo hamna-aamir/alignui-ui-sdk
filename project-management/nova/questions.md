@@ -11,6 +11,8 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 
 
 ## Answered
+- 2026-12-14 · T-019 · Team review · Hamna: "Approve, done".
+- 2026-12-14 · Working mode · Hamna: "Okay work in auto mode" → no check-ins; small calls decided and recorded; design approval and team review stay hers.
 - 2026-12-10 · T-019 · Dropdown Items and Inline Select design · Hamna: "Approve".
 - 2026-12-10 · T-019 · The list's button row (Tab never reaches it in a Select) · Nova, from Hamna's "decide" on the row Button: it moves to the Dropdown menu (no. 42); in Select it appears only in pictures.
 - 2026-12-10 · T-019 · Button and Switch inside Select rows? · Hamna: "decide" → Nova: a Checkbox or Switch in a Select row is the row's selected mark (the row is the control); the Button appears only in the Dropdown menu (no. 42), and on T-019 only in the Every state pictures, listed on the page.
