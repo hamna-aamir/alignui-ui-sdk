@@ -1,0 +1,21 @@
+T-019, real mouse events; first as Orca sends them (pressure 0, read by UI SDK as a screen reader), then with a held button's 0.5.
+Orca's mouse: 0 1x1 detail 0
+{"open":true,"mod":"keyboard","hl":"Europe","ring":true,"rows":4,"focus":"option Europe"}
+## /design-system/dropdown-items with a held button's pressure
+open: {"open":true,"mod":"pointer","hl":"Europe","ring":false,"rows":4,"focus":"option Europe"}
+hover Africa: {"open":true,"mod":"pointer","hl":"Africa","ring":false,"rows":4,"focus":"option Africa"}
+arrow: {"open":true,"mod":"keyboard","hl":"Asia Pacific","ring":true,"rows":4,"focus":"option Asia Pacific"}
+mouse again: {"open":true,"mod":"pointer","hl":"Europe","ring":false,"rows":4,"focus":"option Europe"}
+search open: {"open":true,"mod":"pointer","hl":"Europe","ring":false,"q":"","rows":4,"empty":"","focus":"Search region "}
+zz: {"open":true,"mod":"keyboard","ring":null,"q":"zz","rows":0,"empty":"No results","focus":"Search region "}
+Clear: {"open":true,"mod":"pointer","hl":"Europe","ring":false,"q":"","rows":4,"empty":"","focus":"Search region "}
+a, down: {"open":true,"mod":"keyboard","hl":"Asia Pacific","ring":true,"q":"a","rows":3,"empty":"","focus":"Search region "}
+space: {"open":true,"mod":"keyboard","hl":"Americas","ring":true,"q":"a ","rows":3,"empty":"","focus":"Search region "}
+2
+enter: {"open":false,"focus":"combobox Americas"}
+Orca's mouse: 0 1x1 detail 0
+{"open":true,"mod":"keyboard","hl":"EnglishENG","ring":true,"rows":4,"focus":"option EnglishENG"}
+## /design-system/inline-select with a held button's pressure
+open: {"open":true,"mod":"pointer","hl":"EnglishENG","ring":false,"rows":4,"focus":"option EnglishENG"}
+hover German: {"open":true,"mod":"pointer","hl":"GermanDEU","ring":false,"rows":4,"focus":"option GermanDEU"}
+choose: {"open":false,"focus":"Language, active FRA"}

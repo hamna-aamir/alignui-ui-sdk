@@ -1,5 +1,5 @@
 /*
- * Sample pictures for the T-019 pages: Figma's own sample lists on the Select page (270:1084), exported as SVG from the
+ * Sample pictures for the Dropdown Items and Inline Select pages: Figma's own sample lists on the Select page (270:1084), exported as SVG from the
  * AlignUI Figma file on 2026-12-10, in their own plain colours (as the Tag's flag and logos). Docs samples only, never
  * part of a component; real flags and logos arrive with R-001.
  */

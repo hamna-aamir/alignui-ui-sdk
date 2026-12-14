@@ -1,16 +1,15 @@
 /*
  * The Dropdown Items and Inline Select pages' sample data, in one place: Figma's own sample lists on the Select page
- * (270:1084), one per type, and its default text ("Label", "(Sublabel)", "Descriptions", "Badge", "⌘1"). Build replaces
- * only this file's content when the pages move to src/screens/design-system.
+ * (270:1084), one per type, and its default text ("Label", "(Sublabel)", "Descriptions", "Badge", "⌘1").
  */
 import type { ReactNode } from 'react'
-import type { DropdownItemType } from '../components/DropdownItemDraft.tsx'
-import { ApexLogo, MondayLogo, UnitedStatesFlag } from '../../../design-system/tag/sample-pictures.tsx'
-import { Mastercard } from '../../../design-system/text-input/sample-pictures.tsx'
+import type { DropdownItemType } from '../../../components/ui/DropdownItems.tsx'
+import { ApexLogo, MondayLogo, UnitedStatesFlag } from '../tag/sample-pictures.tsx'
+import { Mastercard } from '../text-input/sample-pictures.tsx'
 import { AmexLogo, AppleMusicLogo, ApplePayLogo, AuroraLogo, AustriaFlag, BitcoinLogo, DeezerLogo, FranceFlag, GermanyFlag, GlobeIcon, PulseLogo, SynergyLogo, TidalLogo } from './sample-pictures.tsx'
 
-const AVATARS = import.meta.glob<string>('../../../design-system/avatar/samples/*-photo.webp', { eager: true, query: '?url', import: 'default' })
-export const photo = (person: string) => AVATARS[`../../../design-system/avatar/samples/${person}-photo.webp`]
+const AVATARS = import.meta.glob<string>('../avatar/samples/*-photo.webp', { eager: true, query: '?url', import: 'default' })
+export const photo = (person: string) => AVATARS[`../avatar/samples/${person}-photo.webp`]
 
 export type SampleRow = { value: string; label: string; media?: ReactNode; avatar?: { name: string; src?: string }; description: string }
 

@@ -1,0 +1,41 @@
+T-019 inline-select, 1440, dark. Live list used with the mouse; computed values. Orca presses with pressure 0, which UI SDK reads as a screen reader; corrected to 0.5, as a held button. A hover fill can be read mid-fade (200 ms). "CLICK FAILED" = Orca refuses to press the disabled value.
+inline-select mode=dark&neutral=slate&theme=purple
+Currency, default 75x20 icon rgb(113, 119, 132) value rgb(153, 160, 174) chevron rgb(153, 160, 174) gap 4px shadow none cursor pointer
+Currency, hover 75x20 icon rgb(113, 119, 132) value rgb(153, 160, 174) chevron rgb(153, 160, 174) gap 4px shadow none cursor pointer
+Language, active 73x20 icon rgb(255, 255, 255) value rgb(255, 255, 255) chevron rgb(153, 160, 174) gap 6px shadow none cursor pointer
+Language, focused 73x20 icon rgb(255, 255, 255) value rgb(255, 255, 255) chevron rgb(153, 160, 174) gap 6px shadow none cursor pointer
+Currency, disabled 75x20 icon rgb(82, 88, 102) value rgb(82, 88, 102) chevron rgb(82, 88, 102) gap 4px shadow none cursor not-allowed
+HOVER
+Currency, hover 75x20 icon rgb(153, 160, 174) value rgb(255, 255, 255) chevron rgb(255, 255, 255) gap 4px shadow none cursor pointer
+OPEN
+Language, active 73x20 icon rgb(255, 255, 255) value rgb(255, 255, 255) chevron rgb(255, 255, 255) gap 6px shadow none cursor pointer
+list 300x172 background-color:rgb(14, 18, 27); padding:8px; gap:normal; border-radius:16px; box-shadow:rgb(34, 37, 48) 0px 0px 0px 1px inset, rgba(14, 18, 27, 0.1) 0px 16px 32px -12px; opacity:1
+offset from trigger 10.1
+row EnglishENG [data-highlighted=null,aria-selected=true,data-disabled=null] 284x36 background-color:rgb(14, 18, 27); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+row FrenchFRA [data-highlighted=null,aria-selected=false,data-disabled=null] 284x36 background-color:rgb(14, 18, 27); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+row GermanDEU [data-highlighted=null,aria-selected=false,data-disabled=null] 284x36 background-color:rgb(14, 18, 27); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+row Austrian GermanAUT [data-highlighted=null,aria-selected=false,data-disabled=null] 284x36 background-color:rgb(14, 18, 27); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+  media 20x20 color:rgb(153, 160, 174); border-radius:0px; box-shadow:none
+  label 47.1x20 color:rgb(255, 255, 255); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px
+  sublabel 25.2x16 color:rgb(113, 119, 132); font-size:12px; line-height:16px; font-weight:400; letter-spacing:normal
+  description none
+  shortcut none
+  icon 20x20 color:rgb(153, 160, 174); border-radius:0px; box-shadow:none
+chose: {"open":false,"focus":"Language, active FRA","path":"/design-system/inline-select","h1":"Inline Select"}
+CLICK FAILED
+disabled pressed: {"open":false,"focus":"Language, active FRA","path":"/design-system/inline-select","h1":"Inline Select"}
+    - combobox "Neutral" [expanded=false, ref=e13362]: Slate
+    - combobox "Theme" [expanded=false, ref=e13364]: Purple
+          - combobox "Currency" [expanded=false, ref=e13426]: USD
+          - combobox "Type" [expanded=false, ref=e13428]: Icon
+              - combobox "Currency, default" [expanded=false, ref=e13496]: USD
+              - combobox "Currency, hover" [expanded=false, ref=e13497]: USD
+              - combobox "Language, active" [expanded=true, ref=e13498]: ENG
+                - listbox "Language, active" [ref=e13517]
+                  - option "English ENG" [selected, ref=e13518]
+                  - option "French FRA" [ref=e13519]
+                  - option "German DEU" [ref=e13520]
+                  - option "Austrian German AUT" [ref=e13521]
+              - combobox "Language, focused" [expanded=false, ref=e13499]: ENG
+              - combobox "Currency, disabled" [expanded=false, disabled, ref=e13500]: USD
+            - StaticText "A choice between two or three options people should see at once: use a Segmented Control or Radio."

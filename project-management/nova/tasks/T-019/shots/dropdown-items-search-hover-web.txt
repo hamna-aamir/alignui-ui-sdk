@@ -1,0 +1,10 @@
+T-019, search row, live in an open list, 2026-12-14. The last line of each mode was still under the mouse; Active without hover is in dropdown-items-open-list-web-*.txt.
+## search hover
+mode=light&neutral=gray&theme=blue default: fill rgb(255, 255, 255) icon rgb(163, 163, 163) placeholder rgb(163, 163, 163) text rgb(23, 23, 23) clear -
+hover: fill rgb(247, 247, 247) icon rgb(92, 92, 92) placeholder rgb(92, 92, 92) text rgb(23, 23, 23) clear -
+active hover: fill rgb(247, 247, 247) icon rgb(92, 92, 92) placeholder rgb(92, 92, 92) text rgb(23, 23, 23) clear rgb(163, 163, 163) Clear search
+active: fill rgb(247, 247, 247) icon rgb(92, 92, 92) placeholder rgb(92, 92, 92) text rgb(23, 23, 23) clear rgb(163, 163, 163) Clear search
+mode=dark&neutral=slate&theme=purple default: fill rgb(14, 18, 27) icon rgb(113, 119, 132) placeholder rgb(113, 119, 132) text rgb(255, 255, 255) clear -
+hover: fill rgb(34, 37, 48) icon rgb(153, 160, 174) placeholder rgb(153, 160, 174) text rgb(255, 255, 255) clear -
+active hover: fill rgb(34, 37, 48) icon rgb(153, 160, 174) placeholder rgb(153, 160, 174) text rgb(255, 255, 255) clear rgb(113, 119, 132) Clear search
+active: fill rgb(34, 37, 48) icon rgb(153, 160, 174) placeholder rgb(153, 160, 174) text rgb(255, 255, 255) clear rgb(113, 119, 132) Clear search

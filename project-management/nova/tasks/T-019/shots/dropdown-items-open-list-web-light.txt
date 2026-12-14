@@ -1,0 +1,49 @@
+T-019 dropdown-items, 1440, light. Live list used with the mouse; computed values. Orca presses with pressure 0, which UI SDK reads as a screen reader; corrected to 0.5, as a held button. A hover fill can be read mid-fade (200 ms). "CLICK FAILED" = Orca refuses to press the disabled value.
+dropdown-items mode=light&neutral=gray&theme=blue
+mouse open + hover Americas: {"open":true,"mod":"pointer","hl":"Americas","ring":false,"bg":"rgb(247, 247, 247)","tr":"0.2s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+list 300x172 background-color:rgb(255, 255, 255); padding:8px; gap:normal; border-radius:16px; box-shadow:rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(14, 18, 27, 0.1) 0px 16px 32px -12px; opacity:1
+offset from trigger 10.1
+row Europe [data-highlighted=null,aria-selected=true,data-disabled=null] 284x36 background-color:rgb(255, 255, 255); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+row Americas [data-highlighted=,aria-selected=false,data-disabled=null] 284x36 background-color:rgb(247, 247, 247); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+row Asia Pacific [data-highlighted=null,aria-selected=false,data-disabled=null] 284x36 background-color:rgb(255, 255, 255); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+row Africa [data-highlighted=null,aria-selected=false,data-disabled=null] 284x36 background-color:rgb(255, 255, 255); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+  media 20x20 color:rgb(92, 92, 92); border-radius:0px; box-shadow:none
+  label 46.4x20 color:rgb(23, 23, 23); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px
+  sublabel none
+  description none
+  shortcut none
+  icon 20x20 color:rgb(92, 92, 92); border-radius:0px; box-shadow:none
+chose by mouse: {"open":false,"focus":"combobox Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ds-header
+press outside: {"open":false,"focus":"combobox Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+large, all parts
+list 300x324 background-color:rgb(255, 255, 255); padding:8px; gap:normal; border-radius:16px; box-shadow:rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(14, 18, 27, 0.1) 0px 16px 32px -12px; opacity:1
+offset from trigger 10.1
+row Europe(Sublabel)EUR, GBP and CHF⌘1 [data-highlighted=null,aria-selected=false,data-disabled=null] 284x56 background-color:rgb(255, 255, 255); padding:8px; gap:4px 12px; border-radius:10px; box-shadow:none; opacity:1
+row Americas(Sublabel)USD, CAD and BRL⌘2 [data-highlighted=null,aria-selected=true,data-disabled=null] 284x56 background-color:rgb(255, 255, 255); padding:8px; gap:4px 12px; border-radius:10px; box-shadow:none; opacity:1
+row Asia Pacific(Sublabel)JPY, SGD and AUD⌘3 [data-highlighted=null,aria-selected=false,data-disabled=null] 284x56 background-color:rgb(255, 255, 255); padding:8px; gap:4px 12px; border-radius:10px; box-shadow:none; opacity:1
+row Africa(Sublabel)ZAR, NGN and KES⌘4 [data-highlighted=null,aria-selected=false,data-disabled=] 284x56 background-color:rgb(255, 255, 255); padding:8px; gap:4px 12px; border-radius:10px; box-shadow:none; opacity:1
+  media 40x40 color:rgb(92, 92, 92); border-radius:999px; box-shadow:rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px
+  label 46.9x20 color:rgb(23, 23, 23); font-size:14px; line-height:20px; font-weight:500; letter-spacing:-0.084px
+  sublabel 57.8x16 color:rgb(163, 163, 163); font-size:12px; line-height:16px; font-weight:400; letter-spacing:normal
+  description 175.9x16 color:rgb(92, 92, 92); font-size:12px; line-height:16px; font-weight:400; letter-spacing:normal
+  shortcut 28.1x20 color:rgb(92, 92, 92); font-size:12px; line-height:16px; font-weight:500; letter-spacing:normal
+  icon 0x0 color:rgb(92, 92, 92); border-radius:0px; box-shadow:none
+  disabled label 39.9x20 color:rgb(209, 209, 209); font-size:14px; line-height:20px; font-weight:500; letter-spacing:-0.084px
+search 284x36 color:rgb(23, 23, 23); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px; background-color:rgb(255, 255, 255); padding:8px
+search-icon 20x20 color:rgb(163, 163, 163); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px; background-color:rgba(0, 0, 0, 0); padding:0px
+search-input 240x20 color:rgb(23, 23, 23); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px; background-color:rgba(0, 0, 0, 0); padding:0px
+empty 284x0 color:rgb(163, 163, 163); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px; background-color:rgba(0, 0, 0, 0); padding:0px
+footer 284x36 color:rgb(163, 163, 163); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px; background-color:rgba(0, 0, 0, 0); padding:8px
+search focus: {"open":true,"mod":"pointer","ring":null,"bg":null,"tr":null,"sel":["Americas(Sublabel)USD, CAD and BRL⌘2"],"rows":["Europe(Sublabel)EUR, GBP and CHF⌘1","Americas(Sublabel)USD, CAD and BRL⌘2","Asia Pacific(Sublabel)JPY, SGD and AUD⌘3","Africa(Sublabel)ZAR, NGN and KES⌘4"],"q":"","empty":"","focus":"combobox Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+typed zz: {"open":true,"mod":"keyboard","ring":null,"bg":null,"tr":null,"sel":["Americas(Sublabel)USD, CAD and BRL⌘2"],"rows":[],"q":"zz","empty":"No results","focus":"Search region ","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+search 284x36 color:rgb(23, 23, 23); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px; background-color:rgb(255, 255, 255); padding:8px
+search-icon 20x20 color:rgb(92, 92, 92); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px; background-color:rgba(0, 0, 0, 0); padding:0px
+search-input 212x20 color:rgb(23, 23, 23); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px; background-color:rgba(0, 0, 0, 0); padding:0px
+search-clear 20x20 color:rgb(163, 163, 163); font-size:13.3333px; line-height:normal; font-weight:400; letter-spacing:normal; background-color:rgba(0, 0, 0, 0); padding:0px
+empty 284x36 color:rgb(163, 163, 163); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px; background-color:rgba(0, 0, 0, 0); padding:8px
+footer 284x36 color:rgb(163, 163, 163); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px; background-color:rgba(0, 0, 0, 0); padding:8px
+Clear pressed: {"open":true,"mod":"pointer","hl":"Europe(Sublabel)EUR, GBP and CHF⌘1","ring":false,"bg":"rgb(247, 247, 247)","tr":"0.2s","sel":["Americas(Sublabel)USD, CAD and BRL⌘2"],"rows":["Europe(Sublabel)EUR, GBP and CHF⌘1","Americas(Sublabel)USD, CAD and BRL⌘2","Asia Pacific(Sublabel)JPY, SGD and AUD⌘3","Africa(Sublabel)ZAR, NGN and KES⌘4"],"q":"","empty":"","focus":"Search region ","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+a, down: {"open":true,"mod":"keyboard","hl":"Asia Pacific(Sublabel)JPY, SGD and AUD⌘3","ring":true,"bg":"rgb(247, 247, 247)","tr":"0s","sel":["Americas(Sublabel)USD, CAD and BRL⌘2"],"rows":["Americas(Sublabel)USD, CAD and BRL⌘2","Asia Pacific(Sublabel)JPY, SGD and AUD⌘3","Africa(Sublabel)ZAR, NGN and KES⌘4"],"q":"a","empty":"","focus":"Search region ","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+space types: {"open":true,"mod":"keyboard","hl":"Americas(Sublabel)USD, CAD and BRL⌘2","ring":true,"bg":"rgb(247, 247, 247)","tr":"0s","sel":["Americas(Sublabel)USD, CAD and BRL⌘2"],"rows":["Americas(Sublabel)USD, CAD and BRL⌘2","Asia Pacific(Sublabel)JPY, SGD and AUD⌘3","Africa(Sublabel)ZAR, NGN and KES⌘4"],"q":"a ","empty":"","focus":"Search region ","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+esc: {"open":false,"focus":"combobox Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}

@@ -1,3 +1,14 @@
+## 2026-12-14
+
+- Open /design-system/dropdown-items and /design-system/inline-select, in light and dark.
+- On each, change the Playground's controls: the preview and its code follow.
+- Open a list and choose a row: the list closes and the select shows the choice. With several choices allowed, it stays open.
+- In Dropdown Items, type in the search: the rows filter, and text that matches nothing shows "No results".
+- In Inline Select, choose another country: the flag and short name follow.
+- With the keyboard, open with Enter, Space or the down arrow, move with the arrows, choose with Enter and close with Escape.
+- With a list open, press browser Back: the list closes and the previous page shows.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways.
+
 ## 2026-12-10
 
 - Open /design-system/content-divider, in light and dark.

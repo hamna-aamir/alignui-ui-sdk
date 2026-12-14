@@ -23,6 +23,8 @@ import { CHECKBOX_OUTLINE } from './checkbox/checkbox-outline.ts'
 import { CHECKBOX_LABEL_OUTLINE } from './checkbox-label/checkbox-label-outline.ts'
 import { SWITCH_OUTLINE } from './switch/switch-outline.ts'
 import { CONTENT_DIVIDER_OUTLINE } from './content-divider/content-divider-outline.ts'
+import { DROPDOWN_ITEMS_OUTLINE } from './dropdown-items/dropdown-items-outline.ts'
+import { INLINE_SELECT_OUTLINE } from './inline-select/inline-select-outline.ts'
 import { COLOURS_OUTLINE } from './colours/colours-outline.ts'
 import { GRADIENTS_OUTLINE, GRIDS_OUTLINE, RADIUS_OUTLINE, SHADOWS_OUTLINE, SPACING_OUTLINE } from './foundations/outlines.ts'
 import { TYPOGRAPHY_OUTLINE } from './typography/typography-outline.ts'
@@ -108,6 +110,8 @@ export const DOCS_PAGES: DocsPage[] = [
   { slug: 'checkbox', label: 'Checkbox', group: 'components', written: true, summary: 'A box people check or uncheck, in two sizes, with a mixed state for a partly checked list.', outline: CHECKBOX_OUTLINE, keywords: ['checkbox', 'check box', 'tick', 'check', 'select', 'multiple choice', 'indeterminate', 'mixed', 'select all', 'toggle', 'form'] },
   { slug: 'checkbox-label', label: 'Checkbox Label', group: 'components', written: true, summary: 'A Checkbox with its label, and an optional sublabel, badge, description and link, the box before or after the text.', outline: CHECKBOX_LABEL_OUTLINE, keywords: ['checkbox label', 'checkbox', 'label', 'agree', 'terms', 'consent', 'remember me', 'option', 'description', 'sublabel', 'badge', 'flip', 'settings'] },
   { slug: 'switch', label: 'Switch', group: 'components', written: true, summary: 'A setting people turn on or off, which takes effect at once.', outline: SWITCH_OUTLINE, keywords: ['switch', 'toggle', 'on', 'off', 'setting', 'preference', 'enable', 'disable', 'dark mode', 'notifications'] },
+  { slug: 'dropdown-items', label: 'Dropdown Items', group: 'components', written: true, summary: 'The rows of a select’s list, with a search row on top and small print under it.', outline: DROPDOWN_ITEMS_OUTLINE, keywords: ['dropdown', 'dropdown items', 'option', 'options', 'list', 'select', 'listbox', 'menu item', 'row', 'search', 'multi-select', 'checkbox', 'country', 'avatar', 'logo'] },
+  { slug: 'inline-select', label: 'Inline Select', group: 'components', written: true, summary: 'A select with no box that sits in a line of text, like a currency or a language.', outline: INLINE_SELECT_OUTLINE, keywords: ['inline select', 'select', 'dropdown', 'picker', 'currency', 'language', 'country', 'locale', 'chevron', 'inline'] },
   { slug: 'content-divider', label: 'Content Divider', group: 'components', written: true, summary: 'A line, a few words or a button between parts of a page, a list or a form, in nine types.', outline: CONTENT_DIVIDER_OUTLINE, keywords: ['content divider', 'divider', 'separator', 'line', 'rule', 'hr', 'or', 'section', 'heading', 'list heading', 'spacing', 'add'] },
   { slug: 'component-page-template', label: 'Component page template', group: 'contributing', written: true, summary: 'The sections every component page has, in order.', outline: TEMPLATE_OUTLINE, keywords: ['template', 'writing'] },
 ]

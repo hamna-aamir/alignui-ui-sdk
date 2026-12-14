@@ -1,0 +1,352 @@
+1
+1
+1
+## dropdown-items
+{
+ "controls": [
+  "Search docs",
+  "Mode",
+  "Neutral",
+  "Theme",
+  "Copy",
+  "Region",
+  "Size",
+  "Type",
+  "Mark",
+  "Right icon",
+  "Sublabel",
+  "Description (Large)",
+  "Badge on the first row",
+  "Shortcut",
+  "Search row",
+  "Caption under the list",
+  "Last row disabled",
+  "Copy",
+  "Region, hover",
+  "Country, selected",
+  "Region, several",
+  "Connected apps",
+  "Assignee, keyboard",
+  "Payment method"
+ ],
+ "regionClosed": {
+  "ref": "c8",
+  "component": "select",
+  "actions": [
+   "setOpen",
+   "setValue",
+   "clear",
+   "setQuery"
+  ],
+  "label": "Region",
+  "open": false,
+  "value": "europe",
+  "query": "",
+  "placeholder": "Pick one",
+  "items": [
+   {
+    "value": "europe",
+    "label": "Europe"
+   },
+   {
+    "value": "americas",
+    "label": "Americas"
+   },
+   {
+    "value": "asia-pacific",
+    "label": "Asia Pacific"
+   },
+   {
+    "value": "africa",
+    "label": "Africa"
+   }
+  ]
+ },
+ "set Americas": [
+  "ok",
+  "\"americas\"",
+  "Americas"
+ ],
+ "set europe": [
+  "ok",
+  "\"europe\"",
+  "Europe"
+ ],
+ "set Nowhere": [
+  "No item \"Nowhere\" in Region (c8). Its items: Europe, Americas, Asia Pacific, Africa.",
+  "\"europe\"",
+  "Europe"
+ ],
+ "set ": [
+  "No item \"\" in Region (c8). Its items: Europe, Americas, Asia Pacific, Africa.",
+  "\"europe\"",
+  "Europe"
+ ],
+ "setDisabled": [
+  "\"Africa\" in Region (c8) is disabled now.",
+  "\"europe\""
+ ],
+ "open": [
+  "ok",
+  [
+   "Europe",
+   "Americas",
+   "Asia Pacific",
+   "Africa"
+  ]
+ ],
+ "query asia": [
+  "ok",
+  [
+   "Asia Pacific"
+  ],
+  "",
+  "asia"
+ ],
+ "query zz": [
+  "ok",
+  [],
+  "No results",
+  "zz"
+ ],
+ "query ": [
+  "ok",
+  [
+   "Europe",
+   "Americas",
+   "Asia Pacific",
+   "Africa"
+  ],
+  "",
+  ""
+ ],
+ "hostile": {
+  "long": {
+   "val": 5000,
+   "rows": [],
+   "empty": "No results",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "longWords": {
+   "val": 3500,
+   "rows": [],
+   "empty": "No results",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "tabs": {
+   "val": 19,
+   "rows": [],
+   "empty": "No results",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "html": {
+   "val": 46,
+   "rows": [],
+   "empty": "No results",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "regex": {
+   "val": 9,
+   "rows": [],
+   "empty": "No results",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "spaces": {
+   "val": 3,
+   "rows": [
+    "Europe",
+    "Americas",
+    "Asia Pacific",
+    "Africa"
+   ],
+   "empty": "",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "padded": {
+   "val": 10,
+   "rows": [
+    "Europe"
+   ],
+   "empty": "",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "upper": {
+   "val": 6,
+   "rows": [
+    "Europe"
+   ],
+   "empty": "",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "accent": {
+   "val": 6,
+   "rows": [
+    "Europe"
+   ],
+   "empty": "",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "rtl": {
+   "val": 6,
+   "rows": [],
+   "empty": "No results",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "emoji": {
+   "val": 10,
+   "rows": [],
+   "empty": "No results",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "nul": {
+   "val": 2,
+   "rows": [],
+   "empty": "No results",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "pct": {
+   "val": 8,
+   "rows": [],
+   "empty": "No results",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  },
+  "proto": {
+   "val": 9,
+   "rows": [],
+   "empty": "No results",
+   "inner": 0,
+   "w": 300,
+   "page": 0,
+   "els": 0,
+   "clear": true,
+   "clearIn": true
+  }
+ },
+ "clear": [
+  "",
+  true,
+  [
+   "Europe",
+   "Americas",
+   "Asia Pacific",
+   "Africa"
+  ],
+  false
+ ],
+ "reopen": [
+  "ok",
+  "",
+  [
+   "Europe",
+   "Americas",
+   "Asia Pacific",
+   "Africa"
+  ]
+ ],
+ "multi": [
+  "ok",
+  "[\"europe\",\"asia-pacific\"]",
+  "Europe, Asia Pacific",
+  "ok",
+  "[\"americas\"]",
+  "No item \"Mars\" in Region, several (c23).",
+  "[\"americas\"]",
+  "ok",
+  "[]",
+  "Pick any"
+ ],
+ "bitcoin": [
+  "\"Bitcoin\" in Payment method (c26) is disabled now.",
+  "\"mastercard\""
+ ],
+ "type avatar": [
+  "TIMEOUT",
+  "Payment method"
+ ],
+ "type provider": [
+  "TIMEOUT",
+  "Payment method,Payment method,Assignee"
+ ],
+ "type brand": [
+  "ok",
+  "Connected app,Payment method,Assignee,Payment method"
+ ],
+ "type company": [
+  "ok",
+  "Workspace,Payment method,Assignee,Payment method,Connected app"
+ ],
+ "type country": [
+  "ok",
+  "Country,Payment method,Assignee,Payment method,Connected app,Workspace"
+ ]
+}
+1
+1
+1
+
+"type avatar/provider TIMEOUT" = slower than the walk's 3 s; rerun in 1.0 to 1.5 s, ok. A replaced list stays in the snapshot as offPage with no actions, and an act on it is refused.

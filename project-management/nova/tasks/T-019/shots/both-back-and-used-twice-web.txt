@@ -1,0 +1,32 @@
+T-019, Back and Forward with a list open, each route visited twice by the rail.
+1
+# visit 1
+nav → {"open":false,"focus":"H1 Dropdown Items","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+open → {"open":true,"mod":"keyboard","hl":"Europe","ring":true,"bg":"rgb(247, 247, 247)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Europe","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+chose → {"open":false,"focus":"combobox Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+reopened → {"open":true,"mod":"keyboard","hl":"Americas","ring":true,"bg":"rgb(247, 247, 247)","tr":"0s","sel":["Americas"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+back → {"open":false,"focus":"H1 Button","path":"/design-system/button","h1":"Button"}
+again → {"open":false,"focus":"H1 Dropdown Items","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+nav → {"open":false,"focus":"H1 Inline Select","path":"/design-system/inline-select","h1":"Inline Select"}
+open → {"open":true,"mod":"keyboard","hl":"EnglishENG","ring":true,"bg":"rgb(247, 247, 247)","tr":"0s","sel":["EnglishENG"],"rows":["EnglishENG","FrenchFRA","GermanDEU","Austrian GermanAUT"],"focus":"option EnglishENG","path":"/design-system/inline-select","h1":"Inline Select"}
+back → {"open":false,"focus":"H1 Dropdown Items","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+forward → {"open":false,"focus":"H1 Inline Select","path":"/design-system/inline-select","h1":"Inline Select"}
+open → {"open":true,"mod":"keyboard","hl":"USDUS dollar","ring":true,"bg":"rgb(247, 247, 247)","tr":"0s","sel":["USDUS dollar"],"rows":["USDUS dollar","EUREuro","GBPPound sterling","JPYJapanese yen"],"focus":"option USDUS dollar","path":"/design-system/inline-select","h1":"Inline Select"}
+3 lists in page
+leave → {"open":false,"focus":"H1 Button","path":"/design-system/button","h1":"Button"}
+0 lists left
+# visit 2
+nav → {"open":false,"focus":"H1 Dropdown Items","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+open → {"open":true,"mod":"keyboard","hl":"Europe","ring":true,"bg":"rgb(247, 247, 247)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Europe","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+chose → {"open":false,"focus":"combobox Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+reopened → {"open":true,"mod":"keyboard","hl":"Americas","ring":true,"bg":"rgb(247, 247, 247)","tr":"0s","sel":["Americas"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+back → {"open":false,"focus":"H1 Button","path":"/design-system/button","h1":"Button"}
+again → {"open":false,"focus":"H1 Dropdown Items","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+nav → {"open":false,"focus":"H1 Inline Select","path":"/design-system/inline-select","h1":"Inline Select"}
+open → {"open":true,"mod":"keyboard","hl":"EnglishENG","ring":true,"bg":"rgb(247, 247, 247)","tr":"0s","sel":["EnglishENG"],"rows":["EnglishENG","FrenchFRA","GermanDEU","Austrian GermanAUT"],"focus":"option EnglishENG","path":"/design-system/inline-select","h1":"Inline Select"}
+back → {"open":false,"focus":"H1 Dropdown Items","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+forward → {"open":false,"focus":"H1 Inline Select","path":"/design-system/inline-select","h1":"Inline Select"}
+open → {"open":true,"mod":"keyboard","hl":"USDUS dollar","ring":true,"bg":"rgb(247, 247, 247)","tr":"0s","sel":["USDUS dollar"],"rows":["USDUS dollar","EUREuro","GBPPound sterling","JPYJapanese yen"],"focus":"option USDUS dollar","path":"/design-system/inline-select","h1":"Inline Select"}
+3 lists in page
+leave → {"open":false,"focus":"H1 Button","path":"/design-system/button","h1":"Button"}
+0 lists left

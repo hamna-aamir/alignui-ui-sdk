@@ -1,9 +1,9 @@
 import { Select, SelectLabel, SelectList, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
 import { useCallback, useState, type ReactNode } from 'react'
-import { hrefFor, onLinkClick, useOnBack } from '../../../design-system/route.ts'
-import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, SpecTable, StateGrid, UsageLists } from '../../../design-system/docs-parts.tsx'
-import { ContrastFlags } from '../../../design-system/field-docs/ContrastFlags.tsx'
-import { ButtonPicture } from '../../../../components/ui/Button.tsx'
+import { hrefFor, onLinkClick, useOnBack } from '../route.ts'
+import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, SpecTable, StateGrid, UsageLists } from '../docs-parts.tsx'
+import { ContrastFlags } from '../field-docs/ContrastFlags.tsx'
+import { ButtonPicture } from '../../../components/ui/Button.tsx'
 import {
   ArrowRightIcon,
   DropdownContent,
@@ -17,7 +17,7 @@ import {
   type DropdownItemPictureState,
   type DropdownItemSize,
   type DropdownItemType,
-} from '../components/DropdownItemDraft.tsx'
+} from '../../../components/ui/DropdownItems.tsx'
 import { FIGMA_TEXT, LISTS, MEDIA_CODE, type SampleRow } from './samples.tsx'
 import { AddIcon, GlobeIcon } from './sample-pictures.tsx'
 import './dropdown-items-page.css'
@@ -146,7 +146,7 @@ function Specimen({ look, state, row = 0, label }: { look: ListLook; state: Drop
 function codeOf(look: ListLook) {
   const list = LISTS[look.type]
   const several = look.mark !== 'none'
-  const imports = ['DropdownContent', 'DropdownItem', look.search && 'DropdownSearch', look.search && 'DropdownEmpty', look.caption && 'DropdownFooter'].filter(Boolean).join(', ')
+  const imports = ['DropdownContent', 'DropdownItem', look.search && 'DropdownSearch', look.search && 'DropdownEmpty', look.caption && 'DropdownFooter', look.end === 'arrow' && 'ArrowRightIcon'].filter(Boolean).join(', ')
   const rows = list.rows.map((row, i) => {
     const p = rowParts(look, row, i)
     const props = [
@@ -167,8 +167,9 @@ function codeOf(look: ListLook) {
   })
   return [
     `import { Select, SelectLabel, SelectList, SelectTrigger, SelectValue } from '@ui-sdk/react/select'`,
-    `import { ${imports} } from '@/components/ui/DropdownItem'`,
+    `import { ${imports} } from '@/components/ui/DropdownItems'`,
     '',
+    look.search && `const [query, setQuery] = useState('')`,
     '// The rows as data: the trigger shows a name before the list opens, and an agent can choose a row by it.',
     'const items = [',
     ...itemsOf(look).map((item) => `  { value: '${item.value}', label: '${item.label}'${item.disabled ? ', disabled: true' : ''} },`),
@@ -325,7 +326,7 @@ export function DropdownItemsPage() {
   return (
     <article className="dp-page ddi-page">
       <DocsPageHeader title="Dropdown Items" lede="The rows of a select’s list: an icon, flag, person or logo, a label, and any of a checkbox, sublabel, badge, shortcut, toggle or right icon. Two sizes, six types, and a search row to put above the rows and a line of small print to put under them. They look like AlignUI and behave like UI SDK’s Select items.">
-        <CodeBlock code="import { DropdownContent, DropdownItem, DropdownSearch, DropdownEmpty, DropdownFooter } from '@/components/ui/DropdownItem'" label="Import" />
+        <CodeBlock code="import { DropdownContent, DropdownItem, DropdownSearch, DropdownEmpty, DropdownFooter } from '@/components/ui/DropdownItems'" label="Import" />
       </DocsPageHeader>
 
       <DocsSection id="playground" title="Playground" lede="Pick a size, a type and the parts every row shows, then open the list and choose. The code under it follows what you pick. The trigger is UI SDK's own select trigger: the AlignUI Select has its own page.">
@@ -563,7 +564,7 @@ export function DropdownItemsPage() {
         </ul>
       </DocsSection>
 
-      <DocsSection id="api-reference" title="API reference" lede="Every prop, its type and what it does. DropdownItem’s value, label and disabled are UI SDK’s SelectItem’s; the rest are AlignUI’s.">
+      <DocsSection id="api-reference" title="API reference" lede="Every prop, its type and what it does. DropdownItem’s value, label, disabled, className and ref are UI SDK’s SelectItem’s; the rest are AlignUI’s.">
         <SpecTable
           caption="DropdownItem props"
           columns={['Prop', 'Type', 'Does']}
@@ -583,6 +584,8 @@ export function DropdownItemsPage() {
             [<code>trailingIcon</code>, <code>ReactNode</code>, 'Any other icon at the end. Figma: Right Icon.'],
             [<code>disabled</code>, <code>boolean</code>, 'Grey; the pointer and the keys pass it by. Figma: State Disabled.'],
             [<code>label</code>, <code>string</code>, 'The text the trigger shows and typing finds, when it isn’t the label. In an Inline Select it is the short value (FRA); typing and agents use the row’s name.'],
+            [<code>className</code>, <code>string</code>, 'A class for the row.'],
+            [<code>ref</code>, <code>Ref&lt;HTMLDivElement&gt;</code>, 'The row, the option in the list.'],
           ]}
         />
         <SpecTable
@@ -590,9 +593,9 @@ export function DropdownItemsPage() {
           columns={['Part', 'Props', 'Does']}
           rows={[
             [<code>DropdownContent</code>, <>UI SDK’s <code>SelectContent</code> props; <code>sideOffset</code> default 10</>, 'The list frame, 300 px wide, 10 px under its trigger. Holds a SelectList of rows.'],
-            [<code>DropdownSearch</code>, <><code>query</code>, <code>onClear</code>, <code>placeholder</code> (default "Search..."), <code>clearLabel</code> (default "Clear search"), <code>aria-label</code></>, 'The search row, UI SDK’s SelectInput. Pass the Select’s query, and empty it in onClear.'],
+            [<code>DropdownSearch</code>, <><code>query</code>, <code>onClear</code>, <code>placeholder</code> (default "Search..."), <code>clearLabel</code> (default "Clear search"), <code>aria-label</code>, and UI SDK’s <code>SelectInput</code> props, but for <code>className</code></>, 'The search row. Pass the Select’s query, and empty it in onClear.'],
             [<code>DropdownEmpty</code>, <>UI SDK’s <code>SelectEmpty</code> props; <code>children</code> default "No results"</>, 'What a search says when no row matches. Put it before the SelectList.'],
-            [<code>DropdownFooter</code>, <><code>children</code>: the text</>, 'A line of small print under the list. Figma’s button row has no part here: use the Dropdown menu.'],
+            [<code>DropdownFooter</code>, <><code>children</code>: the text, and a <code>div</code>’s props</>, 'A line of small print under the list. Figma’s button row has no part here: use the Dropdown menu.'],
           ]}
         />
       </DocsSection>

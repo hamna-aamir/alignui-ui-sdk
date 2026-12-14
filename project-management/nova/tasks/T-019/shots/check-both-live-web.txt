@@ -1,0 +1,13 @@
+T-019 build QA, live reads in Orca's browser, 2026-12-14.
+States against the saved Figma reads (size, padding, gap, radius, fill, text, icon, circle, check, opacity, ring): Dropdown Items 1014 checks light Gray Blue, 1014 dark Slate Purple, 0 wrong; Inline Select 80 and 80, 0 wrong.
+Contrast read live: Dropdown Items 7 of 11 below AA light, 6 of 11 dark; Inline Select 2 of 6 and 1 of 6.
+Console, /design-system/inline-select on load: error "In HTML, <div> cannot be a descendant of <p>. This will cause a hydration error." and "<p> cannot contain a nested <div>": p.ils-line > div.al-dropdown-content. The mock logs the same. /design-system/dropdown-items: no errors.
+State cards at 320, 200% text: mock names 0 px wide, 195 to 468 px high, pictures 37 to 41 px past the card; built names 203 px wide, one line, pictures inside.
+Placeholder bench (nothing chosen): Country "Pick a language", Icon "Pick", controlled null "None"; after choosing French "FRA" with its flag; form reset brings the placeholder back; required blocks the empty submit.
+Keys: Enter, Space open on the chosen row; arrows wrap; Home, End; Enter chooses with focus back on the trigger; Esc; Tab moves on.
+Letters while closed, Language: d leaves ENG, g gives DEU.
+Search (opened by keyboard): a filters, down moves, azz gives "No results" 36 px role=status, Clear empties it with focus in the field.
+Back with a list open: list closed, page whole, nothing left expanded, both pages.
+Touch (pointer: coarse matched): rows 44 px, Inline Select touch area 44 px. Reduced motion: transitions 0s.
+Bridge: Region "Asia Pacific", several [europe, africa], Amex, "French", "de" taken; "Nowhere", "Spanish", disabled Bitcoin and the disabled select refused.
+Layout shift on load at 390 and 1440: none above 0.0000.

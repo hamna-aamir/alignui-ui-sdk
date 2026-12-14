@@ -1,8 +1,7 @@
-/* DRAFT (T-019): the mock's own checks, for Build to move beside the built pages' tests. */
 import { act, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
-import { DropdownItemsPage } from './dropdown-items-page/DropdownItemsPage.tsx'
-import { InlineSelectPage } from './inline-select-page/InlineSelectPage.tsx'
+import type { DropdownItemProps } from '../../../components/ui/DropdownItems.tsx'
+import { DropdownItemsPage } from './DropdownItemsPage.tsx'
 
 afterEach(() => history.replaceState(null, '', '/'))
 
@@ -18,6 +17,19 @@ const openList = async (trigger: HTMLElement) => {
   return screen.findByRole('listbox')
 }
 
+// Typed by the props, so a prop added or dropped fails the typecheck until the list follows.
+const PROPS: Record<keyof DropdownItemProps<string>, true> = {
+  value: true, children: true, size: true, type: true, media: true, avatar: true,
+  sublabel: true, description: true, badge: true, shortcut: true, mark: true, check: true,
+  trailingIcon: true, disabled: true, label: true, className: true, ref: true,
+}
+
+test('The DropdownItem API table lists every public prop, once', () => {
+  render(<DropdownItemsPage />)
+  const heads = screen.getByRole('table', { name: 'DropdownItem props' }).querySelectorAll('tbody th code')
+  expect([...heads].map((c) => c.textContent).sort()).toEqual(Object.keys(PROPS).sort())
+})
+
 test('Back with a Dropdown Items list open closes the list and stays on the page', async () => {
   history.pushState(null, '', '/design-system/dropdown-items')
   history.pushState(null, '', '/design-system/dropdown-items#playground')
@@ -28,18 +40,6 @@ test('Back with a Dropdown Items list open closes the list and stays on the page
   await back()
   expect(screen.queryByRole('listbox')).toBeNull()
   expect(screen.getByRole('heading', { level: 1, name: 'Dropdown Items' })).toBeTruthy()
-})
-
-test('Back with an Inline Select open closes its list', async () => {
-  history.pushState(null, '', '/design-system/inline-select')
-  history.pushState(null, '', '/design-system/inline-select#playground')
-  render(<InlineSelectPage />)
-  const currency = screen.getByRole('combobox', { name: 'Currency' })
-  await openList(currency)
-  expect(currency.getAttribute('aria-expanded')).toBe('true')
-  await back()
-  expect(screen.queryByRole('listbox')).toBeNull()
-  expect(currency.getAttribute('aria-expanded')).toBe('false')
 })
 
 test('A row is one option: its checkbox mark is hidden and nothing inside it is pressable', async () => {
@@ -54,15 +54,12 @@ test('A row is one option: its checkbox mark is hidden and nothing inside it is 
   expect(within(list).getByRole('option', { name: 'Europe' }).getAttribute('aria-selected')).toBe('true')
 })
 
-test('No picture on either page takes focus', () => {
-  for (const Page of [DropdownItemsPage, InlineSelectPage]) {
-    const { container, unmount } = render(<Page />)
-    const pictures = container.querySelectorAll('[role="img"]')
-    expect(pictures.length).toBeGreaterThan(10)
-    for (const picture of pictures) {
-      expect(picture.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).toHaveLength(0)
-    }
-    unmount()
+test('No picture on the page takes focus', () => {
+  const { container } = render(<DropdownItemsPage />)
+  const pictures = container.querySelectorAll('[role="img"]')
+  expect(pictures.length).toBeGreaterThan(80)
+  for (const picture of pictures) {
+    expect(picture.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).toHaveLength(0)
   }
 })
 

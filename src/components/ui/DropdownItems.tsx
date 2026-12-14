@@ -1,7 +1,6 @@
 /*
- * DRAFT (T-019) of the AlignUI Dropdown Items, Figma "Dropdown Items [1.1]" (379:6629) and "Dropdown Misc Items [1.1]"
- * (414:8031), Dropdown page, read 2026-12-10. Build moves it to src/components/ui/DropdownItem.tsx (its CSS to
- * dropdown-item.css) when the design is approved.
+ * The AlignUI Dropdown Items, Figma "Dropdown Items [1.1]" (379:6629) and "Dropdown Misc Items [1.1]" (414:8031),
+ * Dropdown page, read 2026-12-10.
  *
  * The rows of a select's list, on UI SDK's Select: each row is a SelectItem (an option in a listbox), the list frame is
  * SelectContent with the items in SelectList, the Search row is SelectInput. The row is the control: its Checkbox and
@@ -10,15 +9,15 @@
  * Tab closes a select's list before it reaches a button, so the Dropdown menu (no. 42) gets both (decided 2026-12-10).
  */
 import { SelectContent, SelectEmpty, SelectInput, SelectItem, SelectItemIcon, type SelectContentProps } from '@ui-sdk/react/select'
-import { type ComponentProps, type ReactNode } from 'react'
-import { Avatar, AvatarPicture } from '../../../../components/ui/Avatar.tsx'
-import { Badge } from '../../../../components/ui/Badge.tsx'
-import { ButtonPicture } from '../../../../components/ui/Button.tsx'
-import { CheckboxPicture } from '../../../../components/ui/Checkbox.tsx'
-import { LinkButtonPicture } from '../../../../components/ui/LinkButton.tsx'
-import { SwitchPicture } from '../../../../components/ui/Switch.tsx'
+import type { ComponentProps, ReactNode, Ref } from 'react'
+import { Avatar, AvatarPicture } from './Avatar.tsx'
+import { Badge } from './Badge.tsx'
+import { ButtonPicture } from './Button.tsx'
+import { CheckboxPicture } from './Checkbox.tsx'
+import { LinkButtonPicture } from './LinkButton.tsx'
+import { SwitchPicture } from './Switch.tsx'
 import { ArrowRightIcon, CheckIcon, CloseIcon, SearchIcon } from './dropdown-icons.tsx'
-import './dropdown-item-draft.css'
+import './dropdown-items.css'
 
 /** Figma: Size. Small is 36 px high, Large 56 with a description line. */
 export type DropdownItemSize = 'small' | 'large'
@@ -69,6 +68,7 @@ export type DropdownItemProps<T> = Look & {
    */
   label?: string
   className?: string
+  ref?: Ref<HTMLDivElement>
 }
 
 type RowState = { highlighted: boolean; selected: boolean; disabled: boolean; preview?: 'hover' | 'focus' }
@@ -156,10 +156,11 @@ function Parts({ look, state, button }: { look: Look & { preview?: boolean }; st
  * One row of a select's list (Figma: Dropdown Items), on UI SDK's SelectItem: an option the pointer, arrow keys and
  * typing reach, chosen with a press, Enter or Space. Put rows in a DropdownContent, inside UI SDK's Select.
  */
-export function DropdownItem<T = string>({ value, label, className, disabled, ...look }: DropdownItemProps<T>) {
+export function DropdownItem<T = string>({ value, label, className, disabled, ref, ...look }: DropdownItemProps<T>) {
   const size = look.size ?? 'small'
   return (
     <SelectItem<T>
+      ref={ref}
       value={value}
       label={label ?? look.children}
       disabled={disabled}

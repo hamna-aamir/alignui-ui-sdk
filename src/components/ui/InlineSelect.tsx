@@ -1,6 +1,5 @@
 /*
- * DRAFT (T-019) of the AlignUI Inline Select, Figma "Inline Select [1.1]" (332:4537), Select page, read 2026-12-10.
- * Build moves it to src/components/ui/InlineSelect.tsx (its CSS to inline-select.css) when the design is approved.
+ * The AlignUI Inline Select, Figma "Inline Select [1.1]" (332:4537), Select page, read 2026-12-10.
  *
  * A select that sits in a line of text, on UI SDK's Select: the trigger is SelectTrigger (a combobox button) holding the
  * Left Icon or the chosen row's flag, SelectValue and the chevron; the list is the Dropdown Items' DropdownContent.
@@ -9,10 +8,10 @@
  */
 import { Select, SelectList, SelectTrigger, SelectValue, SelectValueIcon, type SelectOptions, type SelectValueChangeReason } from '@ui-sdk/react/select'
 import type { ChangeDetails } from '@ui-sdk/core'
-import { Children, isValidElement, type ReactNode } from 'react'
+import { Children, isValidElement, type ReactNode, type Ref } from 'react'
 import { ArrowDownIcon, ArrowUpIcon } from './dropdown-icons.tsx'
-import { DropdownContent, DropdownItem, type DropdownItemProps } from './DropdownItemDraft.tsx'
-import './inline-select-draft.css'
+import { DropdownContent, DropdownItem, type DropdownItemProps } from './DropdownItems.tsx'
+import './inline-select.css'
 
 /** Figma: Type. Icon: a fixed icon before the value. Country: the chosen row's flag before the value. */
 export type InlineSelectType = 'icon' | 'country'
@@ -41,6 +40,8 @@ export type InlineSelectProps = Omit<SelectOptions<string, false>, 'multiple' | 
     'aria-label'?: string
     'aria-labelledby'?: string
     className?: string
+    /** The trigger button, which takes focus. */
+    ref?: Ref<HTMLButtonElement>
   }
 
 function Chevron() {
@@ -61,19 +62,20 @@ function rowsOf(children: ReactNode) {
 
 /**
  * The AlignUI Inline Select: a value in a sentence or a toolbar ("Show prices in USD"), pressed to pick another from a
- * Dropdown Items list. Name it with aria-label. Pass value and onValueChange, or defaultValue.
+ * Dropdown Items list. Name it with aria-label. Pass value and onValueChange, or defaultValue. Put the line it sits in
+ * in a <div>, not a <p>: its list is a <div> rendered beside it, which a paragraph can't hold (React logs an error).
  */
-export function InlineSelect({ type = 'icon', icon, children, className, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, onValueChange, ...select }: InlineSelectProps) {
+export function InlineSelect({ type = 'icon', icon, children, className, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, onValueChange, ref, ...select }: InlineSelectProps) {
   const rows = rowsOf(children)
   const items = rows?.map((row) => ({ value: row.value, label: row.children, disabled: row.disabled }))
   const shown = new Map(rows?.map((row) => [row.value, row.label ?? row.children]))
   return (
     <Select<string> {...select} items={items} onValueChange={onValueChange}>
-      <SelectTrigger className={['al-inline-select', className].filter(Boolean).join(' ')} data-type={type} aria-label={ariaLabel} aria-labelledby={ariaLabelledby}>
+      <SelectTrigger ref={ref} className={['al-inline-select', className].filter(Boolean).join(' ')} data-type={type} aria-label={ariaLabel} aria-labelledby={ariaLabelledby}>
         {type === 'icon' && icon && <span className="al-inline-select-icon" aria-hidden="true">{icon}</span>}
         {type === 'country' && <SelectValueIcon className="al-inline-select-flag" />}
         <span className="al-inline-select-text">
-          <SelectValue className="al-inline-select-value">{(state) => shown.get(state.value as string) ?? state.label}</SelectValue>
+          <SelectValue className="al-inline-select-value">{(state) => (state.placeholder ? select.placeholder : shown.get(state.value as string) ?? state.label)}</SelectValue>
           <Chevron />
         </span>
       </SelectTrigger>

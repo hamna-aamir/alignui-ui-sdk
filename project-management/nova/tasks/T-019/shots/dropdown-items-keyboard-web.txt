@@ -1,0 +1,39 @@
+T-019, real key presses, state read after each.
+1
+## dropdown-items, single
+focus Region: Europe
+ArrowDown → {"open":true,"mod":"keyboard","hl":"Europe","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Europe","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"Americas","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"Asia Pacific","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Asia Pacific","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"Africa","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Africa","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"Europe","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Europe","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ArrowUp → {"open":true,"mod":"keyboard","hl":"Africa","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Africa","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Home → {"open":true,"mod":"keyboard","hl":"Europe","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Europe","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+End → {"open":true,"mod":"keyboard","hl":"Africa","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Africa","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+a → {"open":true,"mod":"keyboard","hl":"Americas","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Escape → {"open":false,"focus":"combobox Europe","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Enter → {"open":true,"mod":"keyboard","hl":"Europe","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Europe","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"Americas","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Enter → {"open":false,"focus":"combobox Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Space → {"open":true,"mod":"keyboard","hl":"Americas","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Americas"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"Asia Pacific","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Americas"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Asia Pacific","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Space → {"open":false,"focus":"combobox Asia Pacific","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"Asia Pacific","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Asia Pacific"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Asia Pacific","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Tab → {"open":false,"focus":"combobox Small (36)","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+## disabled row
+focus Payment method: Mastercard
+Enter → {"open":true,"mod":"keyboard","hl":"Mastercard","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Mastercard"],"rows":["Mastercard","Amex","Apple Pay","Bitcoin"],"focus":"option Mastercard","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+End → {"open":true,"mod":"keyboard","hl":"Apple Pay","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Mastercard"],"rows":["Mastercard","Amex","Apple Pay","Bitcoin"],"focus":"option Apple Pay","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"Mastercard","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Mastercard"],"rows":["Mastercard","Amex","Apple Pay","Bitcoin"],"focus":"option Mastercard","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+b → {"open":true,"mod":"keyboard","hl":"Mastercard","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Mastercard"],"rows":["Mastercard","Amex","Apple Pay","Bitcoin"],"focus":"option Mastercard","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Escape → {"open":false,"focus":"combobox Mastercard","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+## several
+focus Region, several: Europe
+Enter → {"open":true,"mod":"keyboard","hl":"Europe","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Europe","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"Americas","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Enter → {"open":true,"mod":"keyboard","hl":"Americas","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe","Americas"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Space → {"open":true,"mod":"keyboard","hl":"Americas","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"Asia Pacific","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Asia Pacific","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Space → {"open":true,"mod":"keyboard","hl":"Asia Pacific","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["Europe","Asia Pacific"],"rows":["Europe","Americas","Asia Pacific","Africa"],"focus":"option Asia Pacific","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Escape → {"open":false,"focus":"combobox Europe, Asia Pacific","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+1

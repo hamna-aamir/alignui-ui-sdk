@@ -1,11 +1,9 @@
-import type { OutlineEntry } from '../../../design-system/docs-pages.ts'
+import type { OutlineEntry } from '../docs-pages.ts'
 
-export const DROPDOWN_ITEMS_OUTLINE = [
+export const INLINE_SELECT_OUTLINE = [
   { id: 'playground', title: 'Playground' },
   { id: 'states', title: 'States' },
   { id: 'state-table', title: 'Every state', level: 3 },
-  { id: 'parts', title: 'Parts' },
-  { id: 'extra-rows', title: 'Search, button and caption rows', level: 3 },
   { id: 'usage', title: 'Usage' },
   { id: 'do-and-dont', title: "Do and don't" },
   { id: 'accessibility', title: 'Accessibility' },

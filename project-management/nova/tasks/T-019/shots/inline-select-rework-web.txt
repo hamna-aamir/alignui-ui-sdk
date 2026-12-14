@@ -1,0 +1,5 @@
+T-019 build rework, live reads in Orca's browser, 2026-12-14, after the mock folder was deleted.
+Console, /design-system/inline-select: on load, then with each of the 5 enabled selects opened and closed: 0 errors, 0 warnings (only Vite's and React DevTools' own lines). "p div" matches 0. /design-system/dropdown-items on load: 0 errors.
+Live lines (div.ils-line) compute as the picture lines that stay p.ils-line: 14px / 20px, same colour, margin 0.
+API tables, 320, 390, 721, 1025, 1281, 1440 x 100/125/150/200%: at 100% no table is wider than its frame at any width. With enlarged text from 721 up, the Inline Select table scrolls inside its own frame, as the Tag Input's and Counter Input's do (1440 @200%: 782 px, against 804 and 891).
+Page width: the page-level numbers are the same on Inline Select, Dropdown Items, Tag Input, Button and Counter Input (for example 280 px at 1440 @200%), so they come from the docs shell with text enlarged through html font-size, not from these pages.

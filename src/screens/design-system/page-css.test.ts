@@ -27,3 +27,11 @@ test("the Content Divider page's stage rules outweigh docs-page.css's small stag
   expect(stageRules.length).toBeGreaterThanOrEqual(3)
   for (const r of stageRules) expect(Math.max(...r.selectorText.split(',').map(weight)), r.selectorText).toBeGreaterThan(2)
 })
+
+// At 320 and 390 with enlarged text a state's name had no room beside its picture: one letter a line, the picture past its card.
+test("the Inline Select page's state cards put the picture under its name when the card is narrow", () => {
+  const css = sheets['./inline-select/inline-select-page.css']
+  expect(css).toMatch(/\.ils-card \{[^}]*container-type: inline-size/)
+  expect(css).toMatch(/@container \(max-width: 13rem\) \{\s*\.ils-card dl \{\s*grid-template-columns: minmax\(0, 1fr\);/)
+  expect(css).toMatch(/\.ils-matrix \{[^}]*padding: min\([^;]*10%\);/)
+})

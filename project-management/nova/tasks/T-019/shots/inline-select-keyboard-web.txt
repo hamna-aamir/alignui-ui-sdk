@@ -1,0 +1,17 @@
+T-019, real key presses, state read after each. (The last line: focus cannot reach the disabled value, so Enter went to the value focused before it.)
+## inline-select
+focus Language, active: ENG
+g → {"open":false,"focus":"Language, active DEU","path":"/design-system/inline-select","h1":"Inline Select"}
+f → {"open":false,"focus":"Language, active FRA","path":"/design-system/inline-select","h1":"Inline Select"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"FrenchFRA","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["FrenchFRA"],"rows":["EnglishENG","FrenchFRA","GermanDEU","Austrian GermanAUT"],"focus":"option FrenchFRA","path":"/design-system/inline-select","h1":"Inline Select"}
+ArrowDown → {"open":true,"mod":"keyboard","hl":"GermanDEU","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["FrenchFRA"],"rows":["EnglishENG","FrenchFRA","GermanDEU","Austrian GermanAUT"],"focus":"option GermanDEU","path":"/design-system/inline-select","h1":"Inline Select"}
+Enter → {"open":false,"focus":"Language, active DEU","path":"/design-system/inline-select","h1":"Inline Select"}
+Space → {"open":true,"mod":"keyboard","hl":"GermanDEU","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["GermanDEU"],"rows":["EnglishENG","FrenchFRA","GermanDEU","Austrian GermanAUT"],"focus":"option GermanDEU","path":"/design-system/inline-select","h1":"Inline Select"}
+End → {"open":true,"mod":"keyboard","hl":"Austrian GermanAUT","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["GermanDEU"],"rows":["EnglishENG","FrenchFRA","GermanDEU","Austrian GermanAUT"],"focus":"option Austrian GermanAUT","path":"/design-system/inline-select","h1":"Inline Select"}
+Escape → {"open":false,"focus":"Language, active DEU","path":"/design-system/inline-select","h1":"Inline Select"}
+Enter → {"open":true,"mod":"keyboard","hl":"GermanDEU","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["GermanDEU"],"rows":["EnglishENG","FrenchFRA","GermanDEU","Austrian GermanAUT"],"focus":"option GermanDEU","path":"/design-system/inline-select","h1":"Inline Select"}
+Tab → {"open":false,"focus":"Language, focused ENG","path":"/design-system/inline-select","h1":"Inline Select"}
+focus Language, active: DEU
+## disabled
+focus Currency, disabled: USD
+Enter → {"open":true,"mod":"keyboard","hl":"GermanDEU","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["GermanDEU"],"rows":["EnglishENG","FrenchFRA","GermanDEU","Austrian GermanAUT"],"focus":"option GermanDEU","path":"/design-system/inline-select","h1":"Inline Select"}

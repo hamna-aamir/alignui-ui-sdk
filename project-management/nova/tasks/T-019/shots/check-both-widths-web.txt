@@ -1,0 +1,73 @@
+T-019 build QA, width walk, 2026-12-14: both pages in an iframe, 15 px scrollbar, every Playground part on and its list open. past = parts past their parent (the al-dropdown-item SPAN hits are the hidden 1 px contrast probes); scr = code blocks, which scroll on every docs page.
+dropdown-items · 320 · 100 · light · page0 · fs16px · past:al-dropdown-item|SPAN 319;al-dropdown-item|SPAN 319;al-dropdown-item|SPAN 319;al-dropdown-item|SPAN 319 · scr:PRE 925/271;PRE 788/271 ·  · list:8 297 sw0 past0 lab115
+dropdown-items · 320 · 125 · light · page0 · fs20px · past:al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399 · scr:PRE 1156/263;PRE 985/263 ·  · list:8 297 sw0 past0 lab166
+dropdown-items · 320 · 150 · light · page0 · fs24px · past:al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479 · scr:PRE 1387/255;PRE 1182/255 ·  · list:8 297 sw0 past0 lab126
+dropdown-items · 320 · 200 · light · page0 · fs32px · past:al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639 · scr:PRE 1850/239;PRE 1576/239 ·  · list:8 297 sw0 past0 lab154
+dropdown-items · 360 · 100 · light · page0 · fs16px · past:al-dropdown-item|SPAN 319;al-dropdown-item|SPAN 319;al-dropdown-item|SPAN 319;al-dropdown-item|SPAN 319 · scr:PRE 925/311;PRE 788/311 ·  · list:33 333 sw0 past0 lab126
+dropdown-items · 360 · 125 · light · page0 · fs20px · past:al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399 · scr:PRE 1156/303;PRE 985/303 ·  · list:8 337 sw0 past0 lab112
+dropdown-items · 360 · 150 · light · page0 · fs24px · past:al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479 · scr:PRE 1387/295;PRE 1182/295 ·  · list:8 337 sw0 past0 lab166
+dropdown-items · 360 · 200 · light · page0 · fs32px · past:al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639 · scr:PRE 1850/279;PRE 1576/279 ·  · list:8 337 sw0 past0 lab194
+dropdown-items · 390 · 100 · light · page0 · fs16px · past: · scr:PRE 925/341;PRE 788/341 ·  · list:38 338 sw0 past0 lab126
+dropdown-items · 390 · 100 · dark · page0 · fs16px · past: · scr:PRE 925/341;PRE 788/341 ·  · list:38 338 sw0 past0 lab126
+dropdown-items · 390 · 125 · light · page0 · fs20px · past:al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399 · scr:PRE 1156/333;PRE 985/333 ·  · list:8 367 sw0 past0 lab142
+dropdown-items · 390 · 125 · dark · page0 · fs20px · past:al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399;al-dropdown-item|SPAN 399 · scr:PRE 1156/333;PRE 985/333 ·  · list:8 367 sw0 past0 lab142
+dropdown-items · 390 · 150 · light · page0 · fs24px · past:al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479 · scr:PRE 1387/325;PRE 1182/325 ·  · list:8 367 sw0 past0 lab211
+dropdown-items · 390 · 150 · dark · page0 · fs24px · past:al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479;al-dropdown-item|SPAN 479 · scr:PRE 1387/325;PRE 1182/325 ·  · list:8 367 sw0 past0 lab211
+dropdown-items · 390 · 200 · light · page0 · fs32px · past:al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639 · scr:PRE 1850/309;PRE 1576/309 ·  · list:8 367 sw0 past0 lab146
+dropdown-items · 390 · 200 · dark · page0 · fs32px · past:al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639;al-dropdown-item|SPAN 639 · scr:PRE 1850/309;PRE 1576/309 ·  · list:8 367 sw0 past0 lab146
+dropdown-items · 721 · 100 · light · page0 · fs16px · past: · scr:PRE 989/672;PRE 852/672 ·  · list:203 503 sw0 past0 lab126
+dropdown-items · 721 · 125 · light · page0 · fs20px · past: · scr:PRE 1156/664;PRE 985/664 ·  · list:166 541 sw0 past0 lab158
+dropdown-items · 721 · 150 · light · page0 · fs24px · past: · scr:PRE 1387/656;PRE 1182/656 ·  · list:128 578 sw0 past0 lab190
+dropdown-items · 721 · 200 · light · page0 · fs32px · past: · scr:PRE 1850/640;PRE 1576/640 ·  · list:65 665 sw0 past0 lab237
+dropdown-items · 1025 · 100 · light · page0 · fs16px · past: · scr:PRE 989/656;PRE 852/656 ·  · list:499 799 sw0 past0 lab126
+dropdown-items · 1025 · 125 · light · page0 · fs20px · past: · scr:PRE 1236/968;PRE 1065/968 ·  · list:318 693 sw0 past0 lab158
+dropdown-items · 1025 · 150 · light · page0 · fs24px · past: · scr:PRE 1387/960;PRE 1182/960 ·  · list:280 730 sw0 past0 lab190
+dropdown-items · 1025 · 200 · light · page0 · fs32px · past: · scr:PRE 1850/944;PRE 1576/944 ·  · list:205 805 sw0 past0 lab237
+dropdown-items · 1281 · 100 · light · page0 · fs16px · past: · scr:PRE 989/656;PRE 852/656 ·  · list:499 799 sw0 past0 lab126
+dropdown-items · 1281 · 125 · light · page0 · fs20px · past: · scr:PRE 1236/824;PRE 1065/824 ·  · list:626 1001 sw0 past0 lab158
+dropdown-items · 1281 · 150 · light · page0 · fs24px · past: · scr:PRE 1483/1216;PRE 1278/1216 ·  · list:408 858 sw0 past0 lab190
+dropdown-items · 1281 · 200 · light · page0 · fs32px · past: · scr:PRE 1850/1200;PRE 1576/1200 ·  · list:333 933 sw0 past0 lab237
+dropdown-items · 1440 · 100 · light · page0 · fs16px · past: · scr:PRE 989/815;PRE 852/815 ·  · list:579 879 sw0 past0 lab126
+dropdown-items · 1440 · 100 · dark · page0 · fs16px · past: · scr:PRE 989/815;PRE 852/815 ·  · list:579 879 sw0 past0 lab126
+dropdown-items · 1440 · 125 · light · page0 · fs20px · past: · scr:PRE 1236/983;PRE 1065/983 ·  · list:705 1080 sw0 past0 lab158
+dropdown-items · 1440 · 125 · dark · page0 · fs20px · past: · scr:PRE 1236/983;PRE 1065/983 ·  · list:705 1080 sw0 past0 lab158
+dropdown-items · 1440 · 150 · light · page0 · fs24px · past: · scr:PRE 1483/1375 ·  · list:488 938 sw0 past0 lab190
+dropdown-items · 1440 · 150 · dark · page0 · fs24px · past: · scr:PRE 1483/1375 ·  · list:488 938 sw0 past0 lab190
+dropdown-items · 1440 · 200 · light · page0 · fs32px · past: · scr:PRE 1978/1359;PRE 1704/1359 ·  · list:413 1013 sw0 past0 lab237
+dropdown-items · 1440 · 200 · dark · page0 · fs32px · past: · scr:PRE 1978/1359;PRE 1704/1359 ·  · list:413 1013 sw0 past0 lab237
+inline-select · 320 · 100 · light · page0 · fs16px · past: · scr:PRE 457/271;PRE 594/271 · 123.7421875/1.0256410256410255 cols 123.742px 75.2578px · list:8 297 sw0 past0 lab229
+inline-select · 320 · 125 · light · page0 · fs20px · past: · scr:PRE 571/263;PRE 742/263 · 210/0.9846153846153847 cols 210px · list:8 297 sw0 past0 lab214
+inline-select · 320 · 150 · light · page0 · fs24px · past: · scr:PRE 685/255;PRE 890/255 · 203.609375/0.9914529914529915 cols 203.609px · list:8 297 sw0 past0 lab199
+inline-select · 320 · 200 · light · page0 · fs32px · past: · scr:PRE 914/239;PRE 1187/239 · 190.8125/1 cols 190.812px · list:8 297 sw0 past0 lab169
+inline-select · 360 · 100 · light · page0 · fs16px · past: · scr:PRE 457/311;PRE 594/311 · 163.7421875/1.0256410256410255 cols 163.742px 75.2578px · list:37 337 sw0 past0 lab240
+inline-select · 360 · 125 · light · page0 · fs20px · past: · scr:PRE 571/303;PRE 742/303 · 243/0.9846153846153847 cols 243px · list:8 337 sw0 past0 lab254
+inline-select · 360 · 150 · light · page0 · fs24px · past: · scr:PRE 685/295;PRE 890/295 · 235.609375/0.9914529914529915 cols 235.609px · list:8 337 sw0 past0 lab239
+inline-select · 360 · 200 · light · page0 · fs32px · past: · scr:PRE 914/279;PRE 1187/279 · 222.8125/1 cols 222.812px · list:8 337 sw0 past0 lab209
+inline-select · 390 · 100 · light · page0 · fs16px · past: · scr:PRE 457/341;PRE 594/341 · 193.7421875/1.0256410256410255 cols 193.742px 75.2578px · list:67 367 sw0 past0 lab240
+inline-select · 390 · 100 · dark · page0 · fs16px · past: · scr:PRE 457/341;PRE 594/341 · 193.7421875/1.0256410256410255 cols 193.742px 75.2578px · list:67 367 sw0 past0 lab240
+inline-select · 390 · 125 · light · page0 · fs20px · past: · scr:PRE 571/333;PRE 742/333 · 148.9296875/0.9846153846153847 cols 148.93px 94.0703px · list:8 367 sw0 past0 lab284
+inline-select · 390 · 125 · dark · page0 · fs20px · past: · scr:PRE 571/333;PRE 742/333 · 148.9296875/0.9846153846153847 cols 148.93px 94.0703px · list:8 367 sw0 past0 lab284
+inline-select · 390 · 150 · light · page0 · fs24px · past: · scr:PRE 685/325;PRE 890/325 · 259.609375/0.9914529914529915 cols 259.609px · list:8 367 sw0 past0 lab269
+inline-select · 390 · 150 · dark · page0 · fs24px · past: · scr:PRE 685/325;PRE 890/325 · 259.609375/0.9914529914529915 cols 259.609px · list:8 367 sw0 past0 lab269
+inline-select · 390 · 200 · light · page0 · fs32px · past: · scr:PRE 914/309;PRE 1187/309 · 246.8125/1 cols 246.812px · list:8 367 sw0 past0 lab239
+inline-select · 390 · 200 · dark · page0 · fs32px · past: · scr:PRE 914/309;PRE 1187/309 · 246.8125/1 cols 246.812px · list:8 367 sw0 past0 lab239
+inline-select · 721 · 100 · light · page0 · fs16px · past: · scr: · 200.7421875/1.0256410256410255 cols 200.742px 75.2578px · list:364 664 sw0 past0 lab240
+inline-select · 721 · 125 · light · page0 · fs20px · past: · scr:PRE 742/664 · 479.9296875/0.9846153846153847 cols 479.93px 94.0703px · list:323 698 sw0 past0 lab300
+inline-select · 721 · 150 · light · page0 · fs24px · past: · scr:PRE 685/656;PRE 890/656 · 435.1171875/0.9914529914529915 cols 435.117px 112.883px · list:248 698 sw0 past0 lab360
+inline-select · 721 · 200 · light · page0 · fs32px · past: · scr:PRE 914/640;PRE 1187/640 · 345.4921875/1 cols 345.492px 150.508px · list:98 698 sw0 past0 lab480
+inline-select · 1025 · 100 · light · page0 · fs16px · past: · scr:PRE 658/656 · 192.7421875/1.0256410256410255 cols 192.742px 75.2578px · list:660 960 sw0 past0 lab240
+inline-select · 1025 · 125 · light · page0 · fs20px · past: · scr: · 314.9296875/0.9846153846153847 cols 314.93px 94.0703px · list:517 892 sw0 past0 lab300
+inline-select · 1025 · 150 · light · page0 · fs24px · past: · scr: · 277.1171875/0.9914529914529915 cols 277.117px 112.883px · list:517 967 sw0 past0 lab360
+inline-select · 1025 · 200 · light · page0 · fs32px · past: · scr:PRE 1187/944 · 649.4921875/1 cols 649.492px 150.508px · list:402 1002 sw0 past0 lab480
+inline-select · 1281 · 100 · light · page0 · fs16px · past: · scr:PRE 658/656 · 192.7421875/1.0256410256410255 cols 192.742px 75.2578px · list:660 960 sw0 past0 lab240
+inline-select · 1281 · 125 · light · page0 · fs20px · past: · scr: · 242.9296875/0.9846153846153847 cols 242.93px 94.0703px · list:825 1200 sw0 past0 lab300
+inline-select · 1281 · 150 · light · page0 · fs24px · past: · scr: · 405.1171875/0.9914529914529915 cols 405.117px 112.883px · list:645 1095 sw0 past0 lab360
+inline-select · 1281 · 200 · light · page0 · fs32px · past: · scr: · 329.4921875/1 cols 329.492px 150.508px · list:648 1248 sw0 past0 lab480
+inline-select · 1440 · 100 · light · page0 · fs16px · past: · scr: · 272.2421875/1.0256410256410255 cols 272.242px 75.2578px · list:740 1040 sw0 past0 lab240
+inline-select · 1440 · 100 · dark · page0 · fs16px · past: · scr: · 272.2421875/1.0256410256410255 cols 272.242px 75.2578px · list:740 1040 sw0 past0 lab240
+inline-select · 1440 · 125 · light · page0 · fs20px · past: · scr: · 322.4296875/0.9846153846153847 cols 322.43px 94.0703px · list:904 1279 sw0 past0 lab300
+inline-select · 1440 · 125 · dark · page0 · fs20px · past: · scr: · 322.4296875/0.9846153846153847 cols 322.43px 94.0703px · list:904 1279 sw0 past0 lab300
+inline-select · 1440 · 150 · light · page0 · fs24px · past: · scr: · 261.4453125/0.9914529914529915 cols 261.445px 112.883px · list:725 1175 sw0 past0 lab360
+inline-select · 1440 · 150 · dark · page0 · fs24px · past: · scr: · 261.4453125/0.9914529914529915 cols 261.445px 112.883px · list:725 1175 sw0 past0 lab360
+inline-select · 1440 · 200 · light · page0 · fs32px · past: · scr: · 408.9921875/1 cols 408.992px 150.508px · list:728 1328 sw0 past0 lab480
+inline-select · 1440 · 200 · dark · page0 · fs32px · past: · scr: · 408.9921875/1 cols 408.992px 150.508px · list:728 1328 sw0 past0 lab480

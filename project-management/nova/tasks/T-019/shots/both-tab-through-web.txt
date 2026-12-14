@@ -1,0 +1,19 @@
+T-019, Tab from the h1 through each page, the ring read at every stop, 2026-12-14. Never reached: only the switches' hidden form inputs (tabindex -1), and the disabled value.
+# TAB WALK
+## dropdown-items
+import { DropdownContent, Dr ✓ > Copy ✓ > Region ✓ > Size ✓ > Type ✓ > Mark ✓ > Right icon ✓ > Sublabel ✓ > Description (Large) ✓ > Badge on the first row ✓ > Shortcut ✓ > Search row ✓ > Caption under the list ✓ > Last row disabled ✓ > import { Select, SelectLabel ✓ > Copy ✓ > Region, hover ✓ > Country, selected ✓ > Region, several ✓ > Connected apps ✓ > Assignee, keyboard ✓ > Payment method ✓ > Added beyond Figma ✓ > Playground ✓ > States ✓ > Every state ✓ > Parts ✓ > Search, button and caption r ✓ > Usage ✓ > Do and don't ✓ > Accessibility ✓ > Colour pairs below AA ✓ > Built on ✓ > Added beyond Figma ✓ > API reference ✓ > Skip to content ✓ > AlignUIDesign system ✓ > Search docs⁦⌘K⁩ ✓ > Dark ✓ > Neutral ✓ > Theme ✓ > Overview ✓ > Colours ✓ > Typography ✓
+expected in main: 28
+## inline-select
+Copy ✓ > Currency ✓ > Type ✓ > Left icon (Icon type) ✓ > Disabled ✓ > Copy ✓ > Currency, default ✓ > Currency, hover ✓ > Language, active ✓ > Language, focused ✓ > Dropdown Items’ ✓ > Dropdown Items ✓ > Added beyond Figma ✓ > Playground ✓ > States ✓ > Every state ✓ > Usage ✓ > Do and don't ✓ > Accessibility ✓ > Colour pairs below AA ✓ > Built on ✓ > Added beyond Figma ✓ > API reference ✓ > Skip to content ✓ > AlignUIDesign system ✓ > Search docs⁦⌘K⁩ ✓ > Dark ✓ > Neutral ✓ > Theme ✓ > Overview ✓ > Colours ✓ > Typography ✓ > Spacing ✓ > Radius ✓ > Shadows ✓ > Gradients ✓ > Layout grids ✓ > Button ✓ > Compact Button ✓ > Link Button ✓ > Fancy Button ✓ > Social Button ✓ > Button Group ✓ > Avatar ✓
+expected in main: 15
+## dropdown-items never focused:
+<input data-slot="switch-input" aria-hidden="true" tabindex="-1" type="checkbox" value="on" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px
+<input data-slot="switch-input" aria-hidden="true" tabindex="-1" type="checkbox" value="on" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px
+<input data-slot="switch-input" aria-hidden="true" tabindex="-1" type="checkbox" value="on" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px
+<input data-slot="switch-input" aria-hidden="true" tabindex="-1" type="checkbox" value="on" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px
+<input data-slot="switch-input" aria-hidden="true" tabindex="-1" type="checkbox" value="on" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px
+<input data-slot="switch-input" aria-hidden="true" tabindex="-1" type="checkbox" value="on" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px
+<input data-slot="switch-input" aria-hidden="true" tabindex="-1" type="checkbox" value="on" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px
+## inline-select never focused:
+<input data-slot="switch-input" aria-hidden="true" tabindex="-1" type="checkbox" value="on" checked="" style="position: absolute; width: 1px; height: 1px; margin: -1px; p
+<input data-slot="switch-input" aria-hidden="true" tabindex="-1" type="checkbox" value="on" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px

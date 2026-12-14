@@ -1,7 +1,7 @@
 /*
- * DRAFT (T-019): the Remix icons (20 px) the Dropdown Items and the Inline Select draw themselves, exported as SVG from
- * the AlignUI Figma file on 2026-12-10 and painted in currentColor, so each part sets its own colour. Build moves this to
- * src/components/ui/dropdown-icons.tsx. The leading icon (Figma's Pick Left) is the caller's, never one of these.
+ * The Remix icons (20 px) the Dropdown Items and the Inline Select draw themselves, exported as SVG from
+ * the AlignUI Figma file on 2026-12-10 and painted in currentColor, so each part sets its own colour. The
+ * leading icon (Figma's Pick Left) is the caller's, never one of these.
  */
 const svg = (d: string) => (
   <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">

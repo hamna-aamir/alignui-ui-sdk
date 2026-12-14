@@ -19,12 +19,14 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   gap: calc(var(--s) * 6);
-  padding: calc(var(--s) * 6);
+  /* 10% only wins on a phone with enlarged text, where the full padding leaves a card too narrow for its picture. */
+  padding: min(calc(var(--s) * 6), 10%);
   border: 1px solid var(--stroke-soft-200);
   background: var(--bg-white-0);
 }
 
 .ils-card {
+  container-type: inline-size;
   min-inline-size: 0;
 }
 
@@ -52,6 +54,14 @@
 
 .ils-card dd {
   margin: 0;
+}
+
+/* Too narrow for a name beside its picture (a phone with enlarged text): the picture goes under the name. */
+@container (max-width: 13rem) {
+  .ils-card dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 2);
+  }
 }
 
 .ils-picture {

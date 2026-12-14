@@ -1,0 +1,35 @@
+T-019, both pages, read live 2026-12-14. Touch: Orca's browser as a 390 x 844 phone, (pointer: coarse) matches. Reduced motion: switched on in the browser. Forced colours: the browser can't switch them on, so the CSS rules were applied by hand; this shows which rules win, not how the system paints them.
+Reduced motion on, transitions: row none 0s, search none 0s, Inline Select value, chevron and icon none 0s (off: 0.2s each); a Toggle's knob keeps only its colour and shadow fade
+# TOUCH 390 mobile
+coarse true
+Small: {"mod":"keyboard","list":[45,345,450,654],"vw":390,"rows":["Europe 284x44.0","Americas 284x44.0","Asia Pacific 284x44.0","Africa 284x44.0"],"anim":0,"tr":"all 0s","page":0}
+tapped row 2: {"open":false,"focus":"combobox Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Large: {"mod":"keyboard","list":[45,345,450,702],"vw":390,"rows":["Europe 284x56.0","Americas 284x56.0","Asia Pacific 284x56.0","Africa 284x56.0"],"anim":0,"tr":"all 0s","page":0}
+tapped row 2: {"open":false,"focus":"combobox Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+Currency, default box 75.3x20.0 pressable 44 high; before 44px absolute
+Language, active box 73.2x20.0 pressable 44 high; before 44px absolute
+Currency, disabled box 75.3x20.0 pressable 44 high; before 44px absolute
+open: {"mod":"keyboard","list":[41,341,442,646],"vw":390,"rows":["EnglishENG 284x44.0","FrenchFRA 284x44.0","GermanDEU 284x44.0","Austrian Germa 284x44.0"],"anim":0,"tr":"all 0s","page":0}
+tapped French: {"open":false,"focus":"Language, active FRA","path":"/design-system/inline-select","h1":"Inline Select"}
+# tap 10 px above the box
+{
+  "id": "d24a7b3d-a394-4561-be71-a787826570e7",
+  "ok": true,
+  "result": {
+  {"open":true,"mod":"keyboard","hl":"FrenchFRA","ring":true,"bg":"rgb(34, 37, 48)","tr":"0s","sel":["FrenchFRA"],"rows":["EnglishENG","FrenchFRA","GermanDEU","Austrian GermanAUT"],"focus":"option FrenchFRA","path":"/design-system/inline-select","h1":"Inline Select"}
+
+# REDUCED MOTION
+dropdown-items:Region {"mod":"keyboard","list":[586,886,554,726],"vw":1440,"rows":["Europe 284x36.0","Americas 284x36.0","Asia Pacific 284x36.0","Africa 284x36.0"],"anim":0,"tr":"all 0s","page":0}
+row: 0s
+{"open":false,"focus":"combobox Americas","path":"/design-system/dropdown-items","h1":"Dropdown Items"}
+inline-select:Language, active {"mod":"keyboard","list":[684,984,470,642],"vw":1440,"rows":["EnglishENG 284x36.0","FrenchFRA 284x36.0","GermanDEU 284x36.0","Austrian Germa 284x36.0"],"anim":0,"tr":"all 0s","page":0}
+row: 0s
+{"open":false,"focus":"Language, active FRA","path":"/design-system/inline-select","h1":"Inline Select"}
+# FORCED COLOURS rules applied by hand
+rules: 19
+highlighted: solid 2px rgba(179, 215, 255, 0.8) off -2px | border 0px none rgb(255, 255, 255)
+other row: none 3px rgb(255, 255, 255) off 0px | border 0px none rgb(255, 255, 255)
+list: none 3px rgb(255, 255, 255) off 0px | border 1px solid rgb(255, 255, 255)
+rules: 19
+focused: true fv true solid 2px rgba(179, 215, 255, 0.8) off 2px | border 0px none rgb(255, 255, 255)
+not focused: none 3px rgb(153, 160, 174) off 0px | border 0px none rgb(153, 160, 174)

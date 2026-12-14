@@ -1,3 +1,9 @@
+## 2026-12-14
+
+- Dropdown Items is here: the rows of a select's list, in six types and two sizes, with search and a caption under the list.
+- Inline Select is here: a select that sits in a line of text, with an icon or a country flag.
+- Each has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.
+
 ## 2026-12-10
 
 - Content Divider is here, in Figma's nine types: a line, a spaced line, words between lines, a label alone or on a band, and a button or button group between two lines.

@@ -34,7 +34,8 @@ export type SwitchPictureState = 'default' | 'hover' | 'pressed' | 'focus' | 'di
 
 /**
  * A picture of the Switch in one state, for docs: the same markup and CSS, but spans, so it is no control, takes no
- * focus and stays out of the agent bridge. Not for product screens.
+ * focus and stays out of the agent bridge. Not for product screens, with one exception: a Dropdown Items row draws its
+ * mark with it, since an option may hold no control.
  */
 export function SwitchPicture({ state = 'default', checked = false }: { state?: SwitchPictureState; checked?: boolean }) {
   return (

@@ -23,6 +23,7 @@ import { KeyIcon } from '@/components/ui/KeyIcon'
 import { PaymentIcon } from '@/components/ui/PaymentIcon'
 import { Checkbox } from '@/components/ui/Checkbox'
 import { Switch } from '@/components/ui/Switch'
+import { InlineSelect } from '@/components/ui/InlineSelect'
 import { ContentDivider } from '@/components/ui/ContentDivider'
 import { Button as UiButton } from '@ui-sdk/react/button'
 import App from './App'
@@ -86,6 +87,8 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/checkbox',
     '/design-system/checkbox-label',
     '/design-system/switch',
+    '/design-system/dropdown-items',
+    '/design-system/inline-select',
     '/design-system/content-divider',
     '/design-system/component-page-template',
   ])
@@ -393,6 +396,48 @@ test('/design-system/checkbox-label opens its page in the shell, live, its impor
   expect(code()).toContain("import { LinkButton } from '@/components/ui/LinkButton'")
 })
 
+// Dropdown Items' snippet also imports UI SDK's Select, and its imports follow the controls, so it has its own test.
+test('/design-system/dropdown-items opens its page in the shell, live, its imports resolve, and its code imports and declares what each control adds', async () => {
+  const { container } = openAt('/design-system/dropdown-items')
+  expect(title()).toBe('Dropdown Items')
+  expect(container.querySelectorAll('#content .ddi-trigger [role="combobox"]').length).toBeGreaterThan(0)
+  const expectImportsResolve = async () => {
+    const imports = [...container.querySelectorAll('#content .dp-code code')].flatMap((c) => [...(c.textContent ?? '').matchAll(/import \{ ([^}]+) \} from '(@\/components\/ui\/[^']+)'/g)])
+    expect(imports.length).toBeGreaterThanOrEqual(2)
+    for (const [, names, from] of imports) {
+      const module = await import(/* @vite-ignore */ from)
+      for (const n of names.split(',')) expect(module[n.trim()], `${n} from ${from}`).toBeDefined()
+    }
+  }
+  const code = () => within(screen.getByRole('group', { name: 'Dropdown Items playground code' })).getByRole('code').textContent ?? ''
+  const controls = within(screen.getByRole('group', { name: 'Dropdown Items playground controls' }))
+  const pick = async (select: string, option: string) => {
+    await act(async () => controls.getByRole('combobox', { name: select }).click())
+    await act(async () => within(await screen.findByRole('listbox')).getByRole('option', { name: option }).click())
+  }
+  await expectImportsResolve()
+  expect(code()).toContain("import { DropdownContent, DropdownItem } from '@/components/ui/DropdownItems'")
+  expect(code()).not.toContain('useState')
+
+  await pick('Right icon', 'Arrow')
+  expect(code()).toContain("import { DropdownContent, DropdownItem, ArrowRightIcon } from '@/components/ui/DropdownItems'")
+  expect(code()).toContain('trailingIcon={<ArrowRightIcon />}')
+
+  await act(async () => controls.getByRole('switch', { name: 'Search row' }).click())
+  await act(async () => controls.getByRole('switch', { name: 'Caption under the list' }).click())
+  expect(code()).toContain("const [query, setQuery] = useState('')")
+  expect(code()).toContain('query={query} onQueryChange={setQuery}')
+  expect(code()).toContain("import { DropdownContent, DropdownItem, DropdownSearch, DropdownEmpty, DropdownFooter, ArrowRightIcon } from '@/components/ui/DropdownItems'")
+  expect(code()).toContain('<DropdownFooter>v.1.5.69 · Terms & Conditions</DropdownFooter>')
+  await expectImportsResolve()
+
+  await pick('Right icon', 'Check')
+  await pick('Mark', 'Checkbox: pick several')
+  expect(code()).toContain("<Select items={items} multiple defaultValue={['europe']}")
+  expect(code()).toContain('mark="checkbox"')
+  expect(code()).not.toContain('ArrowRightIcon')
+})
+
 // The field pages' snippets import several components (Label, Text Input, Hint Text…), so each is checked to come from
 // @/components/ui/<Name> and resolve to that export, the page's own among them. A select control picks an option.
 const FIELD_PAGES = [
@@ -404,6 +449,7 @@ const FIELD_PAGES = [
   { slug: 'text-area', title: 'Text Area', name: 'TextArea', component: TextArea, live: '.al-text-area textarea', control: { switch: 'Counter' }, before: ['<TextArea maxLength={200}'], after: ['<TextArea counter={false}'] },
   { slug: 'tag-input', title: 'Tag Input', name: 'TagInput', component: TagInput, live: '.al-tag-input .al-tag-input-editor', control: { switch: 'Error' }, before: ['<TextInputField name="cities">'], after: ['<TextInputField name="cities" invalid>'] },
   { slug: 'counter-input', title: 'Counter Input', name: 'CounterInput', component: CounterInput, live: '.al-counter-input input', control: { switch: 'Min and max' }, before: ['min={1} max={8}'], after: ['<CounterInput placeholder="2" defaultValue={2} />'] },
+  { slug: 'inline-select', title: 'Inline Select', name: 'InlineSelect', component: InlineSelect, live: '.al-inline-select[role="combobox"]', control: { switch: 'Disabled' }, before: ['defaultValue="USD">'], after: ['defaultValue="USD" disabled>'] },
   { slug: 'content-divider', title: 'Content Divider', name: 'ContentDivider', component: ContentDivider, live: '.al-content-divider[role="separator"]', control: { switch: 'Decorative' }, before: ['<ContentDivider />'], after: ['<ContentDivider decorative />'] },
 ]
 

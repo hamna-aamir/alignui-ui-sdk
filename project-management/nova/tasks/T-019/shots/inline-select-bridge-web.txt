@@ -1,0 +1,151 @@
+## inline-select
+{
+ "controls": [
+  "Search docs",
+  "Mode",
+  "Neutral",
+  "Theme",
+  "Copy",
+  "Currency",
+  "Type",
+  "Left icon (Icon type)",
+  "Disabled",
+  "Copy",
+  "Currency, default",
+  "Currency, hover",
+  "Language, active",
+  "Language, focused",
+  "Currency, disabled"
+ ],
+ "closed": {
+  "ref": "c15",
+  "component": "select",
+  "actions": [
+   "setOpen",
+   "setValue",
+   "clear",
+   "setQuery"
+  ],
+  "label": "Language, active",
+  "row": "Language Active Press it, or Tab to it and press Enter, Space or ↓: the list opens and the chevron turns up.",
+  "open": false,
+  "value": "en",
+  "query": "",
+  "items": [
+   {
+    "value": "en",
+    "label": "English"
+   },
+   {
+    "value": "fr",
+    "label": "French"
+   },
+   {
+    "value": "de",
+    "label": "German"
+   },
+   {
+    "value": "at",
+    "label": "Austrian German"
+   }
+  ]
+ },
+ "set French": [
+  "ok",
+  "\"fr\"",
+  "FRA",
+  1
+ ],
+ "set german": [
+  "ok",
+  "\"de\"",
+  "DEU",
+  1
+ ],
+ "set en": [
+  "ok",
+  "\"en\"",
+  "ENG",
+  1
+ ],
+ "set FRA": [
+  "No item \"FRA\" in Language, active (c15). Its items: English, French, German, Austrian German.",
+  "\"en\"",
+  "ENG",
+  1
+ ],
+ "set Spanish": [
+  "No item \"Spanish\" in Language, active (c15). Its items: English, French, German, Austrian German.",
+  "\"en\"",
+  "ENG",
+  1
+ ],
+ "open": [
+  "ok",
+  [
+   "EnglishENG",
+   "FrenchFRA",
+   "GermanDEU",
+   "Austrian GermanAUT"
+  ],
+  "ok",
+  false
+ ],
+ "cur": [
+  "ok",
+  "\"JPY\"",
+  "JPY"
+ ],
+ "dis": [
+  "select c17 takes no setValue now. It takes: nothing.",
+  "\"USD\"",
+  "select c17 takes no setOpen now. It takes: nothing.",
+  false,
+  {
+   "ref": "c17",
+   "component": "select",
+   "actions": [],
+   "label": "Currency, disabled",
+   "row": "Show prices in Disabled Disable it: grey, it doesn’t open, and Tab skips it.",
+   "open": false,
+   "value": "USD",
+   "query": "",
+   "items": [
+    {
+     "value": "USD",
+     "label": "USD"
+    },
+    {
+     "value": "EUR",
+     "label": "EUR"
+    },
+    {
+     "value": "GBP",
+     "label": "GBP"
+    },
+    {
+     "value": "JPY",
+     "label": "JPY"
+    }
+   ],
+   "disabled": true
+  }
+ ],
+ "play": [
+  [
+   "TIMEOUT",
+   "ENG"
+  ],
+  [
+   "ok",
+   "USD"
+  ],
+  [
+   "ok",
+   true,
+   "<InlineSelect icon={<GlobeIcon />} aria-label=\"Currency\" defaultValue=\"USD\" disabled>\n  <DropdownItem value=\"USD\" sublabel=\"US dollar\" check>USD</DropdownItem>\n  <DropdownItem value=\"EUR\" sublabel=\"Euro\" check>EUR</DropdownItem>\n  <DropdownItem value=\"GBP\" sublabel=\"Pound sterling\" check>GBP</DropdownItem>\n  <DropdownItem value=\"JPY\" sublabel=\"Japanese yen\" check>JPY</DropdownItem>\n</InlineSelect>"
+  ]
+ ]
+}
+
+"Type TIMEOUT" = slower than the walk's 3 s; rerun in 1.0 to 1.5 s, ok.

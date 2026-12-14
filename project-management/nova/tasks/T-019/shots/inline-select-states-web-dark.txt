@@ -1,0 +1,12 @@
+T-019 inline-select, 1440, dark. Every state picture, computed, read live 2026-12-14.
+Inline Select, Icon, default | 75x20 | icon rgb(113, 119, 132) | value rgb(153, 160, 174) | chevron rgb(153, 160, 174) | flag op - | shadow none
+Inline Select, Icon, hover | 75x20 | icon rgb(153, 160, 174) | value rgb(255, 255, 255) | chevron rgb(255, 255, 255) | flag op - | shadow none
+Inline Select, Icon, active (open) | 75x20 | icon rgb(153, 160, 174) | value rgb(255, 255, 255) | chevron rgb(255, 255, 255) | flag op - | shadow none
+Inline Select, Icon, focused | 75x20 | icon rgb(113, 119, 132) | value rgb(153, 160, 174) | chevron rgb(153, 160, 174) | flag op - | shadow rgb(14, 18, 27) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16) 0px 0px 0px 4px
+Inline Select, Icon, disabled | 75x20 | icon rgb(82, 88, 102) | value rgb(82, 88, 102) | chevron rgb(82, 88, 102) | flag op - | shadow none
+Inline Select, Country, default | 73x20 | icon - | value rgb(255, 255, 255) | chevron rgb(153, 160, 174) | flag op 1 | shadow none
+Inline Select, Country, hover | 73x20 | icon - | value rgb(255, 255, 255) | chevron rgb(255, 255, 255) | flag op 1 | shadow none
+Inline Select, Country, active (open) | 73x20 | icon - | value rgb(255, 255, 255) | chevron rgb(255, 255, 255) | flag op 1 | shadow none
+Inline Select, Country, focused | 73x20 | icon - | value rgb(255, 255, 255) | chevron rgb(153, 160, 174) | flag op 1 | shadow rgb(14, 18, 27) 0px 0px 0px 2px, rgba(153, 160, 174, 0.16) 0px 0px 0px 4px
+Inline Select, Country, disabled | 73x20 | icon - | value rgb(82, 88, 102) | chevron rgb(82, 88, 102) | flag op 0.48 | shadow none
+contrast: Dark, Slate, Purple: 1 of 6 pairs are below AA.

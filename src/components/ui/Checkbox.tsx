@@ -56,7 +56,8 @@ export type CheckboxPictureState = 'default' | 'hover' | 'focus' | 'disabled'
 
 /**
  * A picture of the Checkbox in one state, for docs: the same markup and CSS, but spans, so it is no control, takes no
- * focus and stays out of the agent bridge. Not for product screens.
+ * focus and stays out of the agent bridge. Not for product screens, with one exception: a Dropdown Items row draws its
+ * mark with it, since an option may hold no control.
  */
 export function CheckboxPicture({ size = 'medium', state = 'default', checked = false }: { size?: CheckboxSize; state?: CheckboxPictureState; checked?: boolean | 'indeterminate' }) {
   const on = checked === true || checked === 'indeterminate'

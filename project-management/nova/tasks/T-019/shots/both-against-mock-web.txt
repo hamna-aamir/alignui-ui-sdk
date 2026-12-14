@@ -1,0 +1,169 @@
+T-019, the real pages against the approved mock: 19 computed properties of every element in main, and the text. diffs = differing properties.
+[
+ {
+  "pg": "dropdown-items",
+  "w": 1440,
+  "m": "light",
+  "n": [
+   2778,
+   2778
+  ],
+  "textOnlyReal": [
+   "import { DropdownContent, DropdownItem, DropdownSearch, DropdownEmpty, DropdownFooter } from '@/components/ui/DropdownItems'",
+   "import { DropdownContent, DropdownItem } from '@/components/ui/DropdownItems'"
+  ],
+  "textOnlyMock": [
+   "import { DropdownContent, DropdownItem, DropdownSearch, DropdownEmpty, DropdownFooter } from '@/components/ui/DropdownItem'",
+   "import { DropdownContent, DropdownItem } from '@/components/ui/DropdownItem'"
+  ],
+  "diffs": 0,
+  "ex": []
+ },
+ {
+  "pg": "dropdown-items",
+  "w": 1440,
+  "m": "dark",
+  "n": [
+   2767,
+   2767
+  ],
+  "textOnlyReal": [
+   "import { DropdownContent, DropdownItem, DropdownSearch, DropdownEmpty, DropdownFooter } from '@/components/ui/DropdownItems'",
+   "import { DropdownContent, DropdownItem } from '@/components/ui/DropdownItems'"
+  ],
+  "textOnlyMock": [
+   "import { DropdownContent, DropdownItem, DropdownSearch, DropdownEmpty, DropdownFooter } from '@/components/ui/DropdownItem'",
+   "import { DropdownContent, DropdownItem } from '@/components/ui/DropdownItem'"
+  ],
+  "diffs": 0,
+  "ex": []
+ },
+ {
+  "pg": "dropdown-items",
+  "w": 390,
+  "m": "light",
+  "n": [
+   2778,
+   2778
+  ],
+  "textOnlyReal": [
+   "import { DropdownContent, DropdownItem, DropdownSearch, DropdownEmpty, DropdownFooter } from '@/components/ui/DropdownItems'",
+   "import { DropdownContent, DropdownItem } from '@/components/ui/DropdownItems'"
+  ],
+  "textOnlyMock": [
+   "import { DropdownContent, DropdownItem, DropdownSearch, DropdownEmpty, DropdownFooter } from '@/components/ui/DropdownItem'",
+   "import { DropdownContent, DropdownItem } from '@/components/ui/DropdownItem'"
+  ],
+  "diffs": 0,
+  "ex": []
+ },
+ {
+  "pg": "dropdown-items",
+  "w": 390,
+  "m": "dark",
+  "n": [
+   2767,
+   2767
+  ],
+  "textOnlyReal": [
+   "import { DropdownContent, DropdownItem, DropdownSearch, DropdownEmpty, DropdownFooter } from '@/components/ui/DropdownItems'",
+   "import { DropdownContent, DropdownItem } from '@/components/ui/DropdownItems'"
+  ],
+  "textOnlyMock": [
+   "import { DropdownContent, DropdownItem, DropdownSearch, DropdownEmpty, DropdownFooter } from '@/components/ui/DropdownItem'",
+   "import { DropdownContent, DropdownItem } from '@/components/ui/DropdownItem'"
+  ],
+  "diffs": 0,
+  "ex": []
+ },
+ {
+  "pg": "inline-select",
+  "w": 1440,
+  "m": "light",
+  "n": [
+   936,
+   936
+  ],
+  "textOnlyReal": [
+   "import { DropdownItem } from '@/components/ui/DropdownItems'",
+   "value\tstring | null\tThe chosen value, for a controlled select.",
+   "defaultValue\tstring | null\tThe value it starts with. A form reset returns to it."
+  ],
+  "textOnlyMock": [
+   "import { DropdownItem } from '@/components/ui/DropdownItem'",
+   "value\tT | null\tThe chosen value, for a controlled select.",
+   "defaultValue\tT | null\tThe value it starts with. A form reset returns to it."
+  ],
+  "diffs": 0,
+  "ex": []
+ },
+ {
+  "pg": "inline-select",
+  "w": 1440,
+  "m": "dark",
+  "n": [
+   925,
+   925
+  ],
+  "textOnlyReal": [
+   "import { DropdownItem } from '@/components/ui/DropdownItems'",
+   "value\tstring | null\tThe chosen value, for a controlled select.",
+   "defaultValue\tstring | null\tThe value it starts with. A form reset returns to it."
+  ],
+  "textOnlyMock": [
+   "import { DropdownItem } from '@/components/ui/DropdownItem'",
+   "value\tT | null\tThe chosen value, for a controlled select.",
+   "defaultValue\tT | null\tThe value it starts with. A form reset returns to it."
+  ],
+  "diffs": 0,
+  "ex": []
+ },
+ {
+  "pg": "inline-select",
+  "w": 390,
+  "m": "light",
+  "n": [
+   936,
+   936
+  ],
+  "textOnlyReal": [
+   "import { DropdownItem } from '@/components/ui/DropdownItems'",
+   "string | null",
+   "string | null"
+  ],
+  "textOnlyMock": [
+   "import { DropdownItem } from '@/components/ui/DropdownItem'",
+   "T | null",
+   "T | null"
+  ],
+  "diffs": 2,
+  "ex": [
+   "CODE. width: 93.6094px / 57.6094px",
+   "CODE. width: 93.6094px / 57.6094px"
+  ]
+ },
+ {
+  "pg": "inline-select",
+  "w": 390,
+  "m": "dark",
+  "n": [
+   925,
+   925
+  ],
+  "textOnlyReal": [
+   "import { DropdownItem } from '@/components/ui/DropdownItems'",
+   "string | null",
+   "string | null"
+  ],
+  "textOnlyMock": [
+   "import { DropdownItem } from '@/components/ui/DropdownItem'",
+   "T | null",
+   "T | null"
+  ],
+  "diffs": 2,
+  "ex": [
+   "CODE. width: 93.6094px / 57.6094px",
+   "CODE. width: 93.6094px / 57.6094px"
+  ]
+ }
+]

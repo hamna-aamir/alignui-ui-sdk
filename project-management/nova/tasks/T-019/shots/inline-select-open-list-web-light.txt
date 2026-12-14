@@ -1,0 +1,26 @@
+T-019 inline-select, 1440, light. Live list used with the mouse; computed values. Orca presses with pressure 0, which UI SDK reads as a screen reader; corrected to 0.5, as a held button. A hover fill can be read mid-fade (200 ms). "CLICK FAILED" = Orca refuses to press the disabled value.
+inline-select mode=light&neutral=gray&theme=blue
+Currency, default 75x20 icon rgb(163, 163, 163) value rgb(92, 92, 92) chevron rgb(92, 92, 92) gap 4px shadow none cursor pointer
+Currency, hover 75x20 icon rgb(163, 163, 163) value rgb(92, 92, 92) chevron rgb(92, 92, 92) gap 4px shadow none cursor pointer
+Language, active 73x20 icon rgb(23, 23, 23) value rgb(23, 23, 23) chevron rgb(92, 92, 92) gap 6px shadow none cursor pointer
+Language, focused 73x20 icon rgb(23, 23, 23) value rgb(23, 23, 23) chevron rgb(92, 92, 92) gap 6px shadow none cursor pointer
+Currency, disabled 75x20 icon rgb(209, 209, 209) value rgb(209, 209, 209) chevron rgb(209, 209, 209) gap 4px shadow none cursor not-allowed
+HOVER
+Currency, hover 75x20 icon rgb(92, 92, 92) value rgb(23, 23, 23) chevron rgb(23, 23, 23) gap 4px shadow none cursor pointer
+OPEN
+Language, active 73x20 icon rgb(23, 23, 23) value rgb(23, 23, 23) chevron rgb(23, 23, 23) gap 6px shadow none cursor pointer
+list 300x172 background-color:rgb(255, 255, 255); padding:8px; gap:normal; border-radius:16px; box-shadow:rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(14, 18, 27, 0.1) 0px 16px 32px -12px; opacity:1
+offset from trigger 10.1
+row EnglishENG [data-highlighted=null,aria-selected=true,data-disabled=null] 284x36 background-color:rgb(255, 255, 255); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+row FrenchFRA [data-highlighted=null,aria-selected=false,data-disabled=null] 284x36 background-color:rgb(255, 255, 255); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+row GermanDEU [data-highlighted=null,aria-selected=false,data-disabled=null] 284x36 background-color:rgb(255, 255, 255); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+row Austrian GermanAUT [data-highlighted=null,aria-selected=false,data-disabled=null] 284x36 background-color:rgb(255, 255, 255); padding:8px; gap:4px 8px; border-radius:8px; box-shadow:none; opacity:1
+  media 20x20 color:rgb(92, 92, 92); border-radius:0px; box-shadow:none
+  label 47.1x20 color:rgb(23, 23, 23); font-size:14px; line-height:20px; font-weight:400; letter-spacing:-0.084px
+  sublabel 25.2x16 color:rgb(163, 163, 163); font-size:12px; line-height:16px; font-weight:400; letter-spacing:normal
+  description none
+  shortcut none
+  icon 20x20 color:rgb(92, 92, 92); border-radius:0px; box-shadow:none
+chose: {"open":false,"focus":"Language, active FRA","path":"/design-system/inline-select","h1":"Inline Select"}
+CLICK FAILED
+disabled pressed: {"open":false,"focus":"Language, active FRA","path":"/design-system/inline-select","h1":"Inline Select"}

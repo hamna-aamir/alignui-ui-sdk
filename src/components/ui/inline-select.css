@@ -1,5 +1,5 @@
 /*
- * DRAFT (T-019) of the AlignUI Inline Select, Figma "Inline Select [1.1]" (332:4537), read 2026-12-10. Unlayered on
+ * The AlignUI Inline Select, Figma "Inline Select [1.1]" (332:4537), read 2026-12-10. Unlayered on
  * purpose: it must beat UI SDK's layered select trigger (its box, padding, 12rem width and drawn chevron).
  *
  * No box: it hugs its content, 20 high, centred. Icon: the Left Icon 4 before the text; Country: the chosen flag (16 px)

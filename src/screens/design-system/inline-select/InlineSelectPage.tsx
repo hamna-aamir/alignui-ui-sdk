@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react'
-import { hrefFor, onLinkClick, useOnBack } from '../../../design-system/route.ts'
-import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, SpecTable, StateGrid, UsageLists } from '../../../design-system/docs-parts.tsx'
-import { ContrastFlags } from '../../../design-system/field-docs/ContrastFlags.tsx'
-import { DropdownItem } from '../components/DropdownItemDraft.tsx'
-import { InlineSelect, InlineSelectPicture, type InlineSelectPictureState, type InlineSelectType } from '../components/InlineSelectDraft.tsx'
-import { CURRENCIES, LANGUAGES } from '../dropdown-items-page/samples.tsx'
-import { GlobeIcon } from '../dropdown-items-page/sample-pictures.tsx'
+import { hrefFor, onLinkClick, useOnBack } from '../route.ts'
+import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, SpecTable, StateGrid, UsageLists } from '../docs-parts.tsx'
+import { ContrastFlags } from '../field-docs/ContrastFlags.tsx'
+import { DropdownItem } from '../../../components/ui/DropdownItems.tsx'
+import { InlineSelect, InlineSelectPicture, type InlineSelectPictureState, type InlineSelectType } from '../../../components/ui/InlineSelect.tsx'
+import { CURRENCIES, LANGUAGES } from '../dropdown-items/samples.tsx'
+import { GlobeIcon } from '../dropdown-items/sample-pictures.tsx'
 import './inline-select-page.css'
 
 const TYPES: { value: InlineSelectType; label: string }[] = [
@@ -46,7 +46,7 @@ function codeOf(p: Props) {
   if (p.type === 'country') {
     return [
       `import { InlineSelect } from '@/components/ui/InlineSelect'`,
-      `import { DropdownItem } from '@/components/ui/DropdownItem'`,
+      `import { DropdownItem } from '@/components/ui/DropdownItems'`,
       '',
       '// Each row brings its flag; the chosen one shows in the trigger. label is what the trigger shows.',
       `<InlineSelect type="country" aria-label="Language" defaultValue="en"${p.disabled ? ' disabled' : ''}>`,
@@ -56,7 +56,7 @@ function codeOf(p: Props) {
   }
   return [
     `import { InlineSelect } from '@/components/ui/InlineSelect'`,
-    `import { DropdownItem } from '@/components/ui/DropdownItem'`,
+    `import { DropdownItem } from '@/components/ui/DropdownItems'`,
     '',
     `<InlineSelect${p.icon ? ' icon={<GlobeIcon />}' : ''} aria-label="Currency" defaultValue="USD"${p.disabled ? ' disabled' : ''}>`,
     ...CURRENCIES.map((c) => `  <DropdownItem value="${c.value}" sublabel="${c.description}" check>${c.label}</DropdownItem>`),
@@ -71,10 +71,10 @@ function InlineSelectPlayground() {
     <Playground
       label="Inline Select playground"
       live={
-        <p className="ils-line">
+        <div className="ils-line">
           {p.type === 'icon' ? 'Show prices in ' : 'Language '}
           <Sample key={p.type} type={p.type} icon={p.icon} disabled={p.disabled} />
-        </p>
+        </div>
       }
       code={codeOf(p)}
       controls={
@@ -156,11 +156,11 @@ export function InlineSelectPage() {
       <DocsSection id="states" title="States" lede="Every state, live in a line of text, then pictures of every state of both types.">
         <StateGrid
           states={[
-            { name: 'Default', how: 'At rest: the value and its chevron.', specimen: <p className="ils-line">Show prices in <Sample type="icon" label="Currency, default" /></p> },
-            { name: 'Hover', how: 'Point at it with a mouse: the value and the chevron darken.', specimen: <p className="ils-line">Show prices in <Sample type="icon" label="Currency, hover" /></p> },
-            { name: 'Active', how: 'Press it, or Tab to it and press Enter, Space or ↓: the list opens and the chevron turns up.', specimen: <p className="ils-line">Language <Sample type="country" label="Language, active" /></p> },
-            { name: 'Focused', how: 'Tab to it: a focus ring shows around it.', specimen: <p className="ils-line">Language <Sample type="country" label="Language, focused" /></p> },
-            { name: 'Disabled', how: 'Disable it: grey, it doesn’t open, and Tab skips it.', specimen: <p className="ils-line">Show prices in <Sample type="icon" disabled label="Currency, disabled" /></p> },
+            { name: 'Default', how: 'At rest: the value and its chevron.', specimen: <div className="ils-line">Show prices in <Sample type="icon" label="Currency, default" /></div> },
+            { name: 'Hover', how: 'Point at it with a mouse: the value and the chevron darken.', specimen: <div className="ils-line">Show prices in <Sample type="icon" label="Currency, hover" /></div> },
+            { name: 'Active', how: 'Press it, or Tab to it and press Enter, Space or ↓: the list opens and the chevron turns up.', specimen: <div className="ils-line">Language <Sample type="country" label="Language, active" /></div> },
+            { name: 'Focused', how: 'Tab to it: a focus ring shows around it.', specimen: <div className="ils-line">Language <Sample type="country" label="Language, focused" /></div> },
+            { name: 'Disabled', how: 'Disable it: grey, it doesn’t open, and Tab skips it.', specimen: <div className="ils-line">Show prices in <Sample type="icon" disabled label="Currency, disabled" /></div> },
           ]}
         />
         <div className="dp-example" id="state-table">
@@ -189,6 +189,10 @@ export function InlineSelectPage() {
           <div>
             <dt>Its name</dt>
             <dd>The text beside it doesn’t name it for a screen reader, so give it an <code>aria-label</code> that says what it picks, like “Currency”.</dd>
+          </div>
+          <div>
+            <dt>Its line</dt>
+            <dd>Put it in a <code>div</code>, not a <code>p</code>, also when it sits in a sentence. Its list is a <code>div</code> beside the value, which HTML doesn’t allow in a paragraph, so React logs an error.</dd>
           </div>
         </dl>
         <UsageLists
@@ -231,7 +235,7 @@ export function InlineSelectPage() {
           rows={[
             [<kbd>Tab</kbd>, 'Moves to it. A disabled one is skipped.'],
             [<><kbd>Enter</kbd> <kbd>Space</kbd> <kbd>↓</kbd></>, 'Opens its list on the chosen row.'],
-            ['Letters', 'While closed, choose the next row whose label starts with them, as a native select.'],
+            ['Letters', 'While closed, choose the next row whose name starts with them, as a native select.'],
             [<kbd>Esc</kbd>, 'Closes the list without choosing; focus stays on it.'],
           ]}
         />
@@ -255,7 +259,7 @@ export function InlineSelectPage() {
           </p>
           <ul>
             <li><b>Opening.</b> A press, Enter, Space or ↓ opens the list on the chosen row; Esc, a press outside or choosing closes it and puts focus back on the value.</li>
-            <li><b>Typing.</b> While closed, typing chooses the next row whose label starts with the letters, like a native select.</li>
+            <li><b>Typing.</b> While closed, typing chooses the next row whose name starts with the letters, like a native select.</li>
             <li><b>Works in forms.</b> <code>name</code> submits the value, <code>required</code> blocks the form until one is chosen, a reset puts back <code>defaultValue</code>, and a disabled fieldset disables it.</li>
             <li><b>Touch.</b> On a touch screen, it can be pressed 44 px high.</li>
             <li><b>Readable by agents.</b> In development it joins UI SDK’s agent bridge by its name, so an agent can read its value and rows, open it and choose a row by its name (“French”) or its value (“fr”). The names come from the rows themselves, so pass them as direct children.</li>
@@ -291,7 +295,7 @@ export function InlineSelectPage() {
         </ul>
       </DocsSection>
 
-      <DocsSection id="api-reference" title="API reference" lede="Every prop, its type and what it does. The first three are AlignUI’s; the rest are UI SDK’s Select’s own.">
+      <DocsSection id="api-reference" title="API reference" lede="Every prop, its type and what it does. The first three are AlignUI’s; the rest are UI SDK’s Select’s and its trigger’s own.">
         <SpecTable
           caption="Inline Select props"
           columns={['Prop', 'Type', 'Does']}
@@ -300,13 +304,39 @@ export function InlineSelectPage() {
             [<code>icon</code>, <code>ReactNode</code>, 'The Icon type’s 20 px icon, in currentColor. Leave it out for none. Figma: Left Icon, Pick Left.'],
             [<code>children</code>, <code>ReactNode</code>, 'The rows: DropdownItems, each with check, given directly. For Country, each with its flag as media.'],
             [<code>aria-label</code>, <code>string</code>, 'Its name, like "Currency".'],
-            [<code>value</code>, <code>T | null</code>, 'The chosen value, for a controlled select.'],
-            [<code>defaultValue</code>, <code>T | null</code>, 'The value it starts with. A form reset returns to it.'],
+            [<code>aria-labelledby</code>, <code>string</code>, 'The id of the text that names it, instead of aria-label.'],
+            [<code>placeholder</code>, <code>string</code>, 'What it shows while nothing is chosen.'],
+            [<code>value</code>, <code>string | null</code>, 'The chosen value, for a controlled select.'],
+            [<code>defaultValue</code>, <code>string | null</code>, 'The value it starts with. A form reset returns to it.'],
             [<code>onValueChange</code>, <code>(value, details) =&gt; void</code>, 'Runs when a press, a key, a reset or a controller changes the value, with why.'],
             [<code>open</code>, <code>boolean</code>, 'Whether the list is open, to control it, with onOpenChange.'],
+            [<code>defaultOpen</code>, <code>boolean</code>, 'Whether the list starts open. Default false.'],
+            [<code>onOpenChange</code>, <code>(open, details) =&gt; void</code>, 'Runs when the list wants to open or close, with why.'],
+            [<code>onOpenChangeComplete</code>, <code>(open) =&gt; void</code>, 'Runs once the list has finished opening or closing.'],
             [<code>disabled</code>, <code>boolean</code>, 'Grey, doesn’t open, out of the tab order and the form. Figma: State Disabled.'],
             [<code>name</code>, <code>string</code>, 'The name it submits under.'],
+            [<code>readOnly</code>, <code>boolean</code>, 'Focusable and submitted, but its value can’t be changed.'],
             [<code>required</code>, <code>boolean</code>, 'Blocks its form until a value is chosen.'],
+            [<code>form</code>, <code>string</code>, 'The id of a form to join, when it isn’t inside it.'],
+            [<code>autoComplete</code>, <code>string</code>, 'A hint for the browser’s autofill, like "country".'],
+            [<code>controller</code>, <code>SelectController</code>, 'Opens, closes, reads or sets it from elsewhere. Create one with createSelectController().'],
+            [<code>loop</code>, <code>boolean</code>, 'Whether the arrow keys wrap from the last row to the first. Default true.'],
+            [<code>virtualFocus</code>, <code>boolean</code>, 'Keeps focus on the value while the list is open, as a native select does. Default false.'],
+            [<code>onHighlight</code>, <code>(value, details) =&gt; void</code>, 'Runs when the highlight moves to another row.'],
+            [<code>modal</code>, <code>boolean | "pointer"</code>, 'What a press outside does while the list is open: "pointer" only closes it, true also locks the page, false lets the press through. Default "pointer".'],
+            [<code>presentation</code>, <code>"popover" | "sheet" | "auto"</code>, 'How the list shows: by the value, as a sheet from the bottom, or as a sheet on small touch screens only. Default "popover".'],
+            [<code>container</code>, <code>Element</code>, 'The element the list renders into, instead of beside the value.'],
+            [<code>dismissible</code>, <code>boolean</code>, 'Whether Esc, a press outside or focus leaving can close the list. Default true.'],
+            [<code>onDismissAttempt</code>, <code>(details) =&gt; void</code>, 'Runs when dismissible is false and someone tries to close the list.'],
+            [<code>status</code>, <code>AsyncOptionsStatus</code>, 'Whether the rows are loading or failed. While loading, the list is marked busy for screen readers.'],
+            [<code>onLoadMore</code>, <code>() =&gt; void</code>, 'Runs when the highlight or scrolling reaches the last row, to load more.'],
+            [<code>itemToValue</code>, <code>(value) =&gt; string</code>, 'The text a value submits as, when it isn’t the value itself.'],
+            [<code>itemToLabel</code>, <code>(value) =&gt; string</code>, 'The text a value shows when none of the rows has it.'],
+            [<code>isItemEqualToValue</code>, <code>(itemValue, value) =&gt; boolean</code>, 'Whether a row’s value is the chosen one, when they aren’t the same text.'],
+            [<><code>query</code><br /><code>defaultQuery</code><br /><code>onQueryChange</code><br /><code>filter</code><br /><code>emptyItems</code><br /><code>announcement</code></>, 'UI SDK’s search props', 'For a list with a search row, which this one doesn’t have: leave them out, and use the Select when a list needs a search.'],
+            [<code>debug</code>, <code>boolean</code>, 'Logs every change and its reason to the console, in development.'],
+            [<code>className</code>, <code>string</code>, 'A class for the value’s button.'],
+            [<code>ref</code>, <code>Ref&lt;HTMLButtonElement&gt;</code>, 'The value’s button, which takes focus.'],
           ]}
         />
       </DocsSection>
