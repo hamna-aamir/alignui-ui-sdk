@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-14 11:53 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-14 12:06 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,7 +10,7 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-020 | AlignUI Checkbox Card | Hamna Amir | feature | R-003 | 2026-12-14 | being designed |
+| T-020 | AlignUI Checkbox Card | Hamna Amir | feature | R-003 | 2026-12-14 | design paused; mock-up built, checks partly done |
 
 ## In review
 

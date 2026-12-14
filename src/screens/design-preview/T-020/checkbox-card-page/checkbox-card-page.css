@@ -1,0 +1,212 @@
+/* The Checkbox Card docs page's own parts (cbc-), on the template's metrics (docs-page.css), as the other component pages'. */
+
+/* A card in a stage: Figma's 360 px wide, never wider than the stage. */
+.cbc-sample,
+.cbc-picture,
+.cbc-list {
+  inline-size: min(100%, 22.5rem);
+}
+
+.cbc-page .dp-playground-stage {
+  justify-content: center;
+}
+
+.cbc-page .dp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 80)), 1fr));
+}
+
+/* A named list of cards, 12 apart. */
+.cbc-list,
+.cbc-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  min-inline-size: 0;
+}
+
+/* Every type and state: one block per type, its four states under each other, as many blocks to a row as fit. */
+.cbc-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 75)), 1fr));
+  gap: calc(var(--s) * 10) calc(var(--s) * 8);
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+}
+
+.cbc-types > section {
+  min-inline-size: 0;
+}
+
+.cbc-types h4 {
+  margin: 0 0 calc(var(--s) * 3);
+  font-weight: var(--font-weight-550);
+}
+
+.cbc-types ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cbc-types li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 1.5);
+}
+
+.cbc-state-name {
+  color: var(--text-sub-600);
+}
+
+.cbc-picture {
+  display: block;
+}
+
+/* Two pictures of one state, unchecked and checked. */
+.cbc-picture.cbc-pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+/* Added beyond Figma › narrow cards: too narrow for ten characters beside the picture. */
+.cbc-picture.cbc-picture-narrow {
+  inline-size: min(100%, 13rem);
+}
+
+/* Usage › which part: a term beside its line, stacked under the narrow break. */
+.cbc-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.cbc-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 28) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.cbc-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.cbc-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+.cbc-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cbc-notes,
+.cbc-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.cbc-notes {
+  margin-block-end: calc(var(--s) * 4);
+}
+
+.cbc-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.cbc-built p {
+  margin: 0;
+}
+
+.cbc-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cbc-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 90)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.cbc-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.cbc-added > li > div:only-child {
+  grid-column: 1 / -1;
+}
+
+.cbc-added p {
+  margin: 0;
+}
+
+.cbc-added-how {
+  color: var(--text-sub-600);
+}
+
+/* Contrast probes: the card's own lines, read as an edge (::after), and its ring. */
+.cbc-probe-edge,
+.cbc-probe-ring {
+  display: block;
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.cbc-probe-edge::after {
+  border-block-start: 1px solid var(--stroke-soft-200);
+  content: '';
+}
+
+.cbc-probe-edge.cbc-probe-active::after {
+  border-block-start-color: var(--primary-base);
+}
+
+.cbc-probe-ring {
+  box-shadow: var(--box-shadow-components-buttons-primary-focus);
+}
+
+@media (width < 45em) {
+  .cbc-page .dp-guidance,
+  .cbc-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cbc-types {
+    padding: min(calc(var(--s) * 4), 5%);
+  }
+
+  .cbc-page .dp-playground > .dp-playground-stage {
+    padding: min(calc(var(--s) * 4), 5%);
+  }
+
+  /* Narrow and at large text the cards need the room: half the stage's padding. */
+  .cbc-page :is(.dp-states, .dp-guidance, .cbc-added) li > .dp-stage {
+    padding: min(calc(var(--s) * 3), 5%);
+  }
+
+  .cbc-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+}

@@ -1,0 +1,208 @@
+/*
+ * DRAFT (T-020) of choice-card.css: the AlignUI choice cards' look, from Figma "Checkbox Card [1.1]" (261:3896), read
+ * 2026-12-14. Unlayered on purpose: it must beat UI SDK's layered web.css (which lays a field out as a column).
+ *
+ * One card: 16 in, radius-12, its parts top aligned and 14 apart: the picture, the text (which fills), the control at
+ * the far end. The title row is the Label (Label/Small), the sublabel (Paragraph/X Small) and the Badge, 4 apart; the
+ * description (Paragraph/X Small) is 4 under it. Default has a stroke/soft-200 line and the x-small shadow; Hover drops
+ * both for a bg/weak-50 fill; Active (the control is checked) has a primary-base line and no shadow; Disabled keeps
+ * Default's line and greys the text. Figma dissolves between them: 200 ms to Hover and back, 250 ms to Active.
+ * data-preview="hover" or "focus" shows a state without a person causing it (docs pictures); not for product screens.
+ */
+.al-choice-card {
+  --_fill: var(--bg-white-0);
+  --_line: var(--stroke-soft-200);
+  --_shadow: var(--box-shadow-regular-shadow-x-small);
+  --_name: var(--text-strong-950);
+  --_sub: var(--text-sub-600);
+  --_cursor: pointer;
+
+  position: relative;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: var(--spacing-12) var(--spacing-14);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--spacing-16);
+  border-radius: var(--radius-12);
+  background: var(--_fill);
+  /* Figma's 1 px inside stroke, then the state's shadow. */
+  box-shadow:
+    inset 0 0 0 1px var(--_line),
+    var(--_shadow);
+  font-family: var(--font-family-inter);
+  font-variation-settings: 'opsz' var(--font-opsz-inter);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  text-align: start;
+  transition:
+    background-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.al-choice-card .al-choice-card-media {
+  display: flex;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+
+.al-choice-card .al-choice-card-media[data-type='provider'] {
+  inline-size: 2rem;
+  block-size: 1.5rem;
+}
+
+.al-choice-card .al-choice-card-media > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/*
+ * The text and the control. The text asks for 10 characters of room. With less (a narrow phone with enlarged text), the
+ * two move under the picture, and if that isn't enough, the control moves under the text, at the far end: the label is
+ * never crushed to a few letters a line (Added beyond Figma).
+ */
+.al-choice-card .al-choice-card-body {
+  display: flex;
+  flex: 1 1 calc(10ch + var(--spacing-14) + 1.25rem);
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-12) var(--spacing-14);
+  min-inline-size: 0;
+}
+
+.al-choice-card .al-choice-card-text {
+  display: flex;
+  flex: 1 1 10ch;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}
+
+/* The far end, on the text's line or under it. */
+.al-choice-card .al-choice-card-body > :not(.al-choice-card-text) {
+  margin-inline-start: auto;
+}
+
+/* The title row wraps as a sentence would: a long label breaks inside itself, then the sublabel and badge follow. */
+.al-choice-card .al-choice-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--spacing-4);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--line-height-20);
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-500);
+  letter-spacing: var(--letter-spacing-minus-0-6);
+  overflow-wrap: anywhere;
+}
+
+/* The label's press area is the whole card, so the card is one control: a press anywhere toggles it once. */
+.al-choice-card label.al-choice-card-title::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  cursor: var(--_cursor);
+  content: '';
+}
+
+.al-choice-card .al-choice-card-name {
+  min-inline-size: 0;
+  color: var(--_name);
+}
+
+.al-choice-card .al-choice-card-sublabel,
+.al-choice-card .al-choice-card-description {
+  margin: 0;
+  color: var(--_sub);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-400);
+  letter-spacing: var(--letter-spacing-0);
+  overflow-wrap: anywhere;
+}
+
+/*
+ * States, weakest first: every rule weighs the same (two classes; :where adds nothing), so the later one wins.
+ * Hover only where there is a mouse, so a tapped card never stays looking hovered on a phone (as the Checkbox).
+ */
+@media (hover: hover) {
+  .al-choice-card:hover {
+    --_fill: var(--bg-weak-50);
+    --_line: transparent;
+    --_shadow: 0 0 transparent;
+  }
+}
+
+.al-choice-card[data-preview='hover'] {
+  --_fill: var(--bg-weak-50);
+  --_line: transparent;
+  --_shadow: 0 0 transparent;
+}
+
+/* Active: the control is checked (or mixed). It wins over Hover: Figma's Active card doesn't change under the pointer. */
+.al-choice-card.al-choice-card:where(:has(.al-choice-card-body > :is([data-checked], [data-indeterminate]))) {
+  --_fill: var(--bg-white-0);
+  --_line: var(--primary-base);
+  --_shadow: 0 0 transparent;
+
+  transition-duration: 250ms;
+}
+
+/*
+ * Focused (Added beyond Figma, which draws no focus for the card): the Primary Button's focus ring around the card, and
+ * the control inside takes its own Focused look. At once, with no fade: it answers a key.
+ */
+.al-choice-card.al-choice-card:where(:has(:focus-visible), [data-preview='focus']) {
+  --_shadow: var(--box-shadow-components-buttons-primary-focus);
+
+  transition: none;
+}
+
+/* Disabled: by itself, or by the field set or checkbox group it is in (which marks the control, not the card). */
+.al-choice-card.al-choice-card:where([data-disabled], :has(.al-choice-card-body > [data-disabled])) {
+  --_fill: var(--bg-white-0);
+  --_line: var(--stroke-soft-200);
+  --_shadow: 0 0 transparent;
+  --_name: var(--text-sub-600);
+  --_sub: var(--text-soft-400);
+  --_cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-choice-card.al-choice-card {
+    transition: none;
+  }
+}
+
+/*
+ * Forced colours (Windows contrast themes) drop fills and shadows, so the card would lose its edge, its Active line and
+ * its focus: there an outline draws each in the system's colours.
+ */
+@media (forced-colors: active) {
+  .al-choice-card {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .al-choice-card.al-choice-card:where(:has(.al-choice-card-body > :is([data-checked], [data-indeterminate]))) {
+    outline-color: Highlight;
+  }
+
+  .al-choice-card.al-choice-card:where([data-disabled], :has(.al-choice-card-body > [data-disabled])) {
+    outline-color: GrayText;
+  }
+
+  .al-choice-card.al-choice-card:where(:has(:focus-visible)) {
+    outline: var(--spacing-2) solid CanvasText;
+    outline-offset: var(--spacing-2);
+  }
+}
