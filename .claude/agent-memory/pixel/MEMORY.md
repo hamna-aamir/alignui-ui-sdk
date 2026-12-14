@@ -77,3 +77,5 @@
 - A States cell holding a closed select trigger shows none of a list row's states → for a part that lives inside a popup, put a picture of the state over the live sample, and widen this page's .dp-states cells to a row's width (T-019)
 - A docs key table said Tab reaches a select list's footer button; UI SDK's Select closes on Tab → press every key a page claims, with `orca keypress`, before writing it (T-019)
 - The agent bridge names a SelectItem by all its text ("English ENG") → give the Select `items` {value,label}; show a shorter value with SelectValue's function child (T-019)
+- A hand-off named a component file after its part (DropdownItem.tsx) while its page is dropdown-items; docs-coverage.test.ts maps file name to slug and would fail → run slugForComponent on every planned file name before writing spec.md (T-019)
+- "UI SDK keeps the closed list mounted" was true only a tick after the first render → prove a mount or aria claim with a throwaway test that logs to a file (vitest hides console.log), and delete it (T-019)

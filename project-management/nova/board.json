@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-10T13:47:18.791Z",
+  "generatedAt": "2026-12-14T07:28:48.132Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -1549,14 +1549,14 @@
       "title": "AlignUI Dropdown Items and Inline Select",
       "type": "feature",
       "lane": "FULL",
-      "status": "DESIGN",
+      "status": "BUILD",
       "column": "in-progress",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-10",
-      "updated": "2026-12-10",
-      "note": "design approved; writing the hand-off",
+      "updated": "2026-12-14",
+      "note": "design approved; being built",
       "summary": "Component list nos. 31 and 35: Dropdown Items (the rows of every select and menu popup; needs Checkbox, Switch, Badge, Avatar, Button, Link Button) and Inline Select (on UI SDK Select; Icon and Country types). Pulled forward on 2026-12-10 for the Synergy sign-up screen (the ENG language picker). Starts after T-016 and T-018 are built.",
       "brief": "Component list nos. 31 and 35: Dropdown Items (the rows of every select and menu popup; needs Checkbox, Switch, Badge, Avatar, Button, Link Button) and Inline Select (on UI SDK Select; Icon and Country types). Pulled forward on 2026-12-10 for the Synergy sign-up screen (the ENG language picker). Starts after T-016 and T-018 are built.\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [
