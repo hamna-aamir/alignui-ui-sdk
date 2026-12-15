@@ -1,0 +1,55 @@
+Button page, /design-system/button, 1440, light. orca snapshot of the Playground controls:
+        - group "Button playground controls"
+          - generic [ref=e11595] clickable [onclick]
+            - StaticText "Kind"
+          - combobox "Kind" [expanded=false, ref=e11596]: Primary
+            - StaticText "Primary"
+          - generic [ref=e11597] clickable [onclick]
+            - StaticText "Style"
+          - combobox "Style" [expanded=false, ref=e11598]: Filled
+            - StaticText "Filled"
+          - generic [ref=e11599] clickable [onclick]
+            - StaticText "Size"
+          - combobox "Size" [expanded=false, ref=e11600]: Medium (40)
+            - StaticText "Medium (40)"
+          - generic [ref=e11601] clickable [onclick]
+            - StaticText "Icons"
+          - combobox "Icons" [expanded=false, ref=e11602]: None
+            - StaticText "None"
+          - LabelText [ref=e11603] clickable [onclick]
+            - StaticText "Label"
+          - generic [ref=e11604] hint="in:Button Runs an action, in one of three kinds " clickable [onclick]
+            - textbox "Label" [ref=e11622]: Save
+              - StaticText "Save"
+          - LabelText [ref=e11605] clickable [cursor:pointer]
+            - StaticText "Icon only"
+            - switch "Icon only" [checked=false, ref=e11623]
+          - LabelText [ref=e11606] clickable [cursor:pointer]
+            - StaticText "Disabled"
+            - switch "Disabled" [checked=false, ref=e11624]
+          - LabelText [ref=e11607] clickable [cursor:pointer]
+            - StaticText "Pending on press"
+            - switch "Pending on press" [checked=false, ref=e11625]
+        - group "Button playground code"
+          - code
+
+Keyboard (real orca keypresses, focus on the Disabled switch):
+before: <Button>Save</Button>
+Space → Disabled checked=true, code: <Button disabled>Save</Button>
+Enter → no change (false,true,false)
+Space → false,false,false
+click Label, select all, type 'Send now' → input 'Send now', live button 'Send now', code <Button>Send now</Button>
+Tab from the text field → switch 'Icon only'
+
+Agent bridge (window.__uiAgent):
+setChecked Disabled true → ok true | <Button disabled>Send now</Button>
+setValue Label Bridge → ok true | <Button disabled>Bridge</Button>
+clear Label → ok true | <Button disabled>Button</Button>
+reset → <Button>Save</Button> | snapshot: [{"ref":"c13","component":"input","actions":["setValue","clear"],"label":"Label","value":"Save"},{"ref":"c17","component":"switch","actions":["setChecked"],"label":"Disabled","checked":false}]
+
+Used twice (shell link away and back, twice, no reload):
+visit 1: switches 3, click Disabled → true | <Button disabled>Save</Button> | input id ui-sdk-_r_2h_-control
+visit 2: switches 3, click Disabled → true | <Button disabled>Save</Button> | input id ui-sdk-_r_4j_-control
+
+Hostile input at 320 @200% (196 characters, unbroken, with a tab and markup, set through the bridge):
+page over 0 | input box 65-255 in controls 32-288 | value len 196

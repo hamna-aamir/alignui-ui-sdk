@@ -1,9 +1,9 @@
 import { Button } from '@ui-sdk/react/button'
-import { Field, FieldLabel } from '@ui-sdk/react/field'
-import { Input } from '@ui-sdk/react/input'
 import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
-import { Switch, SwitchThumb } from '@ui-sdk/react/switch'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Label } from '../../components/ui/Label.tsx'
+import { Switch } from '../../components/ui/Switch.tsx'
+import { TextInput, TextInputField } from '../../components/ui/TextInput.tsx'
 import { Icon } from './icons.tsx'
 import { useOnBack } from './route.ts'
 
@@ -104,25 +104,23 @@ export function PlaygroundSelect<T extends string>({ label, value, options, onCh
   )
 }
 
-/** A prop that is on or off: UI SDK's Switch, inside its label. */
+/** A prop that is on or off: the AlignUI Switch, inside its label. */
 export function PlaygroundSwitch({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <label className="dp-control dp-control-switch">
       {label}
-      <Switch checked={checked} onCheckedChange={(next) => onChange(next)}>
-        <SwitchThumb />
-      </Switch>
+      <Switch checked={checked} onCheckedChange={(next) => onChange(next)} />
     </label>
   )
 }
 
-/** Text the component shows: UI SDK's Input in a Field. */
+/** Text the component shows: the AlignUI Text Input (Small, the Select's 36 px) under its Label, in a Text Input field. */
 export function PlaygroundText({ label, value, placeholder, onChange }: { label: string; value: string; placeholder: string; onChange: (v: string) => void }) {
   return (
-    <Field className="dp-control">
-      <FieldLabel>{label}</FieldLabel>
-      <Input value={value} placeholder={placeholder} onValueChange={(v) => onChange(v)} autoComplete="off" />
-    </Field>
+    <TextInputField>
+      <Label>{label}</Label>
+      <TextInput size="small" value={value} placeholder={placeholder} onValueChange={(v) => onChange(v)} autoComplete="off" />
+    </TextInputField>
   )
 }
 

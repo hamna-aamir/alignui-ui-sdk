@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-15T09:11:03.055Z",
+  "generatedAt": "2026-12-15T09:23:33.443Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -1788,14 +1788,14 @@
       "title": "Playground controls on AlignUI components",
       "type": "chore",
       "lane": "FAST",
-      "status": "BUILD QA",
-      "column": "in-progress",
+      "status": "COMMIT",
+      "column": "in-review",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-002",
       "opened": "2026-12-15",
       "updated": "2026-12-15",
-      "note": "built, ready for build QA",
+      "note": "approved by the team, ready to commit",
       "summary": "Hamna, 2026-12-15: \"update the playground doc template accoridng to new components as well\" · \"i mean that now we have align ui switch so you can use that etc\".",
       "brief": "Hamna, 2026-12-15: \"update the playground doc template accoridng to new components as well\" · \"i mean that now we have align ui switch so you can use that etc\".\n\nThe Playground's controls (src/screens/design-system/docs-parts.tsx: PlaygroundSwitch, PlaygroundText, PlaygroundSelect) were built before the AlignUI components existed and use plain UI SDK parts. Every component page and the component page template use them. Now:\n- PlaygroundSwitch uses the AlignUI Switch (src/components/ui/Switch.tsx), its label beside it as today.\n- PlaygroundText uses the AlignUI Text Input with the AlignUI Label (src/components/ui/TextInput.tsx, Label.tsx).\n- PlaygroundSelect keeps UI SDK's Select (Hamna, 2026-12-15: \"Keep UI SDK Select\" until the AlignUI Select, no. 32, is built).\nWhat each control does stays as it is: same labels, values, keyboard, the agent bridge's names and actions, Back closing an open list. No new component, token or layout; the controls take the components as they are.",
       "acceptance": [
@@ -1816,8 +1816,24 @@
           "done": false
         }
       ],
-      "whereToSee": [],
-      "approvals": [],
+      "whereToSee": [
+        {
+          "label": "Switch page Playground",
+          "url": "http://localhost:3400/design-system/switch#playground"
+        },
+        {
+          "label": "Text Input page Playground",
+          "url": "http://localhost:3400/design-system/text-input#playground"
+        }
+      ],
+      "approvals": [
+        {
+          "kind": "team",
+          "date": "2026-12-15",
+          "name": "Hamna Amir, done: \"Approve\"; label sizes: \"Leave until Select\" (B-Y1 waived until no. 32)",
+          "notes": ""
+        }
+      ],
       "history": [],
       "file": "project-management/nova/tasks/T-022.md",
       "shots": [],
@@ -1830,6 +1846,10 @@
         {
           "date": "2026-12-15",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "in-review"
         }
       ],
       "doneAt": ""

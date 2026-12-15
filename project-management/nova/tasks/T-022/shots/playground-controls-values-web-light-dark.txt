@@ -1,0 +1,39 @@
+Computed values, Button Playground controls, light then dark, 1440:
+== button light
+switch 32x20 rgba(0, 0, 0, 0) 0px
+track 28x16 rgb(234, 236, 240)
+knob 12x12 rgb(255, 255, 255) rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px
+switch-label 160.6x36 rgb(14, 18, 27) 13px 500
+input 160.6x36 rgb(255, 255, 255) 8px rgba(10, 13, 20, 0.03) 0px 1px 2px 0px
+input-text 142.6x20 rgb(14, 18, 27) 14px 20px rgba(0, 0, 0, 0) 0px
+label 35.9x20 rgb(14, 18, 27) 14px 500 20px
+gap 4px
+select-label 160.6x18 rgb(82, 88, 102) 12px 500
+== button dark
+switch 32x20 rgba(0, 0, 0, 0) 0px
+track 28x16 rgb(43, 48, 59)
+knob 12x12 rgb(255, 255, 255) rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px
+switch-label 160.6x36 rgb(255, 255, 255) 13px 500
+input 160.6x36 rgb(14, 18, 27) 8px rgba(10, 13, 20, 0.03) 0px 1px 2px 0px
+input-text 142.6x20 rgb(255, 255, 255) 14px 20px rgba(0, 0, 0, 0) 0px
+label 35.9x20 rgb(255, 255, 255) 14px 500 20px
+gap 4px
+select-label 160.6x18 rgb(153, 160, 174) 12px 500
+
+Reference, the components on their own pages (light):
+== switch light (reference)
+switch 32x20 rgba(0, 0, 0, 0) 0px
+track 28x16 rgb(234, 236, 240)
+knob 12x12 rgb(255, 255, 255) rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px
+input missing
+input-text missing
+label missing
+== text-input light (reference)
+switch 32x20 rgba(0, 0, 0, 0) 0px
+track 28x16 rgb(125, 82, 244)
+knob 12x12 rgb(255, 255, 255) rgba(27, 28, 29, 0.06) 0px 4px 8px 0px, rgba(14, 18, 27, 0.08) 0px 2px 4px 0px
+input 160.6x36 rgb(255, 255, 255) 8px rgba(10, 13, 20, 0.03) 0px 1px 2px 0px
+input-text 142.6x20 rgb(14, 18, 27) 14px 20px rgba(0, 0, 0, 0) 0px
+label 63.3x20 rgb(14, 18, 27) 14px 500 20px
+
+Playground switch, text input and label read the same box, colours, radius, shadow and type as the AlignUI components on their own pages; dark comes from the tokens.

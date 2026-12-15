@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-15 09:11 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-15 09:23 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -11,12 +11,13 @@ _Nothing here._
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
 | T-021 | AlignUI Radio and Radio Label | Hamna Amir | feature | R-003 | 2026-12-15 | being built |
-| T-022 | Playground controls on AlignUI components | Hamna Amir | chore | R-002 | 2026-12-15 | built, ready for build QA |
 | T-024 | Finance & Banking login page, with a light/dark switch | Hamna Amir | feature | - | 2026-12-15 | being designed |
 
 ## In review
 
-_Nothing here._
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-022 | Playground controls on AlignUI components | Hamna Amir | chore | R-002 | 2026-12-15 | approved by the team, ready to commit |
 
 ## Client approval
 

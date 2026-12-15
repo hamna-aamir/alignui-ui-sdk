@@ -1,5 +1,9 @@
 ## 2026-12-15
 
+- Open any component page in light and dark (for example /design-system/button) and look at the Playground: on/off controls are the AlignUI Switch, text controls the AlignUI Text Input with its Label.
+- Press a switch or its label: it flips once and the code follows. Type in a text control: the preview and code follow.
+- With the keyboard, Tab through the controls and press Space on a switch: it flips.
+- Check at phone width and at 200% text: the page does not scroll sideways.
 - Open /design-system/checkbox-card, in light and dark.
 - Change the Playground's Type, Label, Checked, Sublabel, Badge and Disabled: the preview and its code follow.
 - Press anywhere on a card (name, description, badge, empty space or the box): it toggles once. A disabled card does nothing.

@@ -65,6 +65,7 @@ Long token names; many tokens in one group; a page reached by a direct link open
 ## Cards
 - T-005 · Docs shell, component page template, DESIGN.md and coverage test
 - Foundations pages: carried by R-001's cards T-001 to T-004, one page each
+- T-022 · Playground controls on AlignUI components
 
 ## History
 - 2026-12-02 · drafted from chat for Hamna Amir

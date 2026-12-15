@@ -254,28 +254,20 @@
   margin: 0;
 }
 
-.dp-control :is([data-slot='select-label'], [data-slot='field-label']) {
+.dp-control [data-slot='select-label'] {
   color: var(--text-sub-600);
   font-weight: 500;
 }
 
-.ds-site .dp-control :is([data-slot='select-trigger'], [data-slot='input']) {
+/* A picked value that wraps (320 px at 200% text) makes its trigger taller rather than spilling out of it. */
+.ds-site .dp-control [data-slot='select-trigger'] {
   inline-size: 100%;
   min-inline-size: 0;
-  block-size: calc(var(--s) * 9);
+  block-size: auto;
+  min-block-size: calc(var(--s) * 9);
   border-color: var(--stroke-soft-200);
   background: var(--bg-white-0);
   color: var(--text-strong-950);
-}
-
-/* A picked value that wraps (320 px at 200% text) makes its trigger taller rather than spilling out of it. */
-.ds-site .dp-control [data-slot='select-trigger'] {
-  block-size: auto;
-  min-block-size: calc(var(--s) * 9);
-}
-
-.ds-site .dp-control [data-slot='input']::placeholder {
-  color: var(--text-soft-400);
 }
 
 /* A switch sits after its label on the same line, at the controls' height, so the row's baselines meet; with very large text it drops under its label rather than past the frame. */
@@ -291,22 +283,22 @@
   cursor: pointer;
 }
 
-/* Off: a grey thumb on an outlined track (thumb 3:1 or more against the track, WCAG 1.4.11); on: a white thumb on the strong fill. */
-.ds-site .dp-control-switch [data-slot='switch'] {
+/* UI SDK's own Switch, still used by Badge's in-label sample (the Playground's is the AlignUI Switch, which draws itself). Off: a grey thumb on an outlined track (thumb 3:1 or more against the track, WCAG 1.4.11); on: a white thumb on the strong fill. */
+.ds-site .dp-control-switch [data-slot='switch']:not(.al-switch) {
   border-color: var(--text-soft-400);
   background: var(--bg-white-0);
 }
 
-.ds-site .dp-control-switch [data-slot='switch'][data-checked] {
+.ds-site .dp-control-switch [data-slot='switch']:not(.al-switch)[data-checked] {
   border-color: var(--bg-strong-950);
   background: var(--bg-strong-950);
 }
 
-.ds-site .dp-control-switch [data-slot='switch-thumb'] {
+.ds-site .dp-control-switch [data-slot='switch-thumb']:not(.al-switch-thumb) {
   background: var(--text-sub-600);
 }
 
-.ds-site .dp-control-switch [data-slot='switch-thumb'][data-checked] {
+.ds-site .dp-control-switch [data-slot='switch-thumb']:not(.al-switch-thumb)[data-checked] {
   background: var(--bg-white-0);
 }
 

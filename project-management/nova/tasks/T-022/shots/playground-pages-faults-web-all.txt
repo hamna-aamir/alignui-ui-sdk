@@ -1,0 +1,33 @@
+Faults walk: 29 pages (every component page with a Playground, and the component page template) x 320, 390, 1440 x 100, 125, 150, 200 percent text x light, dark, classic 15 px scrollbar: 696 rows.
+Per row: document scrollWidth - clientWidth; any element ending past the viewport outside a scroller; every Playground switch has .al-switch; every Playground text box sits in .al-text-input under an .al-label; every control label narrower than about 1 character or taller than 4.5 lines, or past its control box (names at 320 @200).
+faults: none
+Playground switches / text boxes per page (1440, 100, light):
+  button: 3 switches, 1 text
+  compact-button: 3 switches, 1 text
+  link-button: 4 switches, 1 text
+  fancy-button: 2 switches, 1 text
+  social-button: 3 switches, 1 text
+  button-group: 2 switches, 1 text
+  avatar: 1 switches, 0 text
+  tag: 3 switches, 1 text
+  label: 5 switches, 2 text
+  hint-text: 1 switches, 1 text
+  password-strength: 0 switches, 1 text
+  text-input: 6 switches, 1 text
+  character-counter: 2 switches, 0 text
+  text-area: 6 switches, 1 text
+  tag-input: 5 switches, 1 text
+  counter-input: 5 switches, 1 text
+  digit-input: 2 switches, 1 text
+  inline-input: 4 switches, 2 text
+  badge: 1 switches, 1 text
+  key-icon: 1 switches, 0 text
+  payment-icon: 1 switches, 0 text
+  checkbox: 1 switches, 0 text
+  checkbox-label: 6 switches, 1 text
+  checkbox-card: 4 switches, 1 text
+  switch: 1 switches, 0 text
+  dropdown-items: 7 switches, 0 text
+  inline-select: 2 switches, 0 text
+  content-divider: 1 switches, 0 text
+  component-page-template: 2 switches, 1 text
