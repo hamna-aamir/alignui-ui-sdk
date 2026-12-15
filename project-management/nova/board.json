@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-15T08:32:24.585Z",
+  "generatedAt": "2026-12-15T09:11:03.055Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -1726,14 +1726,14 @@
       "title": "AlignUI Radio and Radio Label",
       "type": "feature",
       "lane": "FULL",
-      "status": "DESIGN",
+      "status": "BUILD",
       "column": "in-progress",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-15",
       "updated": "2026-12-15",
-      "note": "being designed",
+      "note": "being built",
       "summary": "Group 4 of R-003, first two (component list nos. 24 and 25), next in the approved build order (Most-used first): Radio (on UI SDK Radio; Figma `515:4242`; default, hover, focused, disabled, each off and on) and Radio Label (on Radio; Figma `515:4282`; needs Badge (19) and Link Button (3), both built; selected, description on or off, flipped). Same shape as the built Checkbox and Checkbox Label (T-016): follow their pages and API where Figma agrees. Radio Card (26) is its own card later, on the frame T-020 shares.",
       "brief": "Group 4 of R-003, first two (component list nos. 24 and 25), next in the approved build order (Most-used first): Radio (on UI SDK Radio; Figma `515:4242`; default, hover, focused, disabled, each off and on) and Radio Label (on Radio; Figma `515:4282`; needs Badge (19) and Link Button (3), both built; selected, description on or off, flipped). Same shape as the built Checkbox and Checkbox Label (T-016): follow their pages and API where Figma agrees. Radio Card (26) is its own card later, on the frame T-020 shares.\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [
@@ -1759,7 +1759,14 @@
         }
       ],
       "whereToSee": [],
-      "approvals": [],
+      "approvals": [
+        {
+          "kind": "design",
+          "date": "2026-12-15",
+          "name": "Hamna Amir: \"Approve\"; fades: \"Fade both\" (Radio keeps Figma's fades; the Checkbox gets them on its own card)",
+          "notes": ""
+        }
+      ],
       "history": [],
       "file": "project-management/nova/tasks/T-021.md",
       "shots": [],
@@ -1775,6 +1782,194 @@
         }
       ],
       "doneAt": ""
+    },
+    {
+      "id": "T-022",
+      "title": "Playground controls on AlignUI components",
+      "type": "chore",
+      "lane": "FAST",
+      "status": "BUILD QA",
+      "column": "in-progress",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-002",
+      "opened": "2026-12-15",
+      "updated": "2026-12-15",
+      "note": "built, ready for build QA",
+      "summary": "Hamna, 2026-12-15: \"update the playground doc template accoridng to new components as well\" · \"i mean that now we have align ui switch so you can use that etc\".",
+      "brief": "Hamna, 2026-12-15: \"update the playground doc template accoridng to new components as well\" · \"i mean that now we have align ui switch so you can use that etc\".\n\nThe Playground's controls (src/screens/design-system/docs-parts.tsx: PlaygroundSwitch, PlaygroundText, PlaygroundSelect) were built before the AlignUI components existed and use plain UI SDK parts. Every component page and the component page template use them. Now:\n- PlaygroundSwitch uses the AlignUI Switch (src/components/ui/Switch.tsx), its label beside it as today.\n- PlaygroundText uses the AlignUI Text Input with the AlignUI Label (src/components/ui/TextInput.tsx, Label.tsx).\n- PlaygroundSelect keeps UI SDK's Select (Hamna, 2026-12-15: \"Keep UI SDK Select\" until the AlignUI Select, no. 32, is built).\nWhat each control does stays as it is: same labels, values, keyboard, the agent bridge's names and actions, Back closing an open list. No new component, token or layout; the controls take the components as they are.",
+      "acceptance": [
+        {
+          "text": "Every Playground's on/off control is the AlignUI Switch and every text control the AlignUI Text Input with its Label, on every page that has them and on the component page template, light and dark.",
+          "done": false
+        },
+        {
+          "text": "Each control still works as before: by mouse and keyboard, through the agent bridge (same names and actions), and the code block follows it.",
+          "done": false
+        },
+        {
+          "text": "No sideways scroll at 320, 390 and 1440 with 100–200% text; the console is clean on every page.",
+          "done": false
+        },
+        {
+          "text": "Lint, typecheck and every test pass.",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-022.md",
+      "shots": [],
+      "prdTitle": "AlignUI design system documentation site",
+      "moves": [
+        {
+          "date": "2026-12-15",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "in-progress"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-023",
+      "title": "Checkbox fades between states",
+      "type": "chore",
+      "lane": "QUICK",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-15",
+      "updated": "2026-12-15",
+      "note": "the Checkbox fades between states as in Figma (16d7720)",
+      "summary": "Hamna Amir, 2026-12-15, at T-021's design gate: \"Fade both\" (the Radio keeps Figma's 200 ms fades, and the Checkbox gets them too).",
+      "brief": "Hamna Amir, 2026-12-15, at T-021's design gate: \"Fade both\" (the Radio keeps Figma's 200 ms fades, and the Checkbox gets them too).",
+      "acceptance": [
+        {
+          "text": "The Checkbox fades between its states as its Figma prototype says (200 ms dissolves, read in project-management/nova/tasks/T-021/figma/515-4242.md › Prototype for the Radio; the Checkbox's own prototype on Figma page 261), as the Radio's do; none on keyboard focus.",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/done/T-023.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-15",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "done"
+        }
+      ],
+      "doneAt": "2026-12-15"
+    },
+    {
+      "id": "T-024",
+      "title": "Finance & Banking login page, with a light/dark switch",
+      "type": "feature",
+      "lane": "FULL",
+      "status": "DESIGN",
+      "column": "in-progress",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-15",
+      "updated": "2026-12-15",
+      "note": "being designed",
+      "summary": "Hamna Amir, 2026-12-15: \"if you have the components to create this https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK?node-id=3969-30780 then pleazse create it and add switch to switch betwwen dark and light mode\". Her answers the same day: no PRD (\"no prd\"); it lives in the docs; the form is look only; the switch sits in the top bar, on the right.",
+      "brief": "Hamna Amir, 2026-12-15: \"if you have the components to create this https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK?node-id=3969-30780 then pleazse create it and add switch to switch betwwen dark and light mode\". Her answers the same day: no PRD (\"no prd\"); it lives in the docs; the form is look only; the switch sits in the top bar, on the right.\n\nThe Figma frame `3969:30780` \"Login Page [Finance & Banking]\", 1440×900: a top bar (Apex logo; \"Don't have an account?\" + Link Button), the Login card 440 wide (Key Icon 2X-Large stroke gray in a custom icon frame, title \"Login to your account\" and \"Enter your details to login.\", Content Divider line, Email and Password Text Inputs Medium with Label and Hint Text, Password Strength under the password, Checkbox Label + gray Link Button, Fancy Button Primary Medium full width), a background pattern, and a footer (\"© 2024 Apex Financial\" + Inline Select with the globe icon). Every one of those components is built in src/components/ui; use them as they are. The Apex logo and the pattern are Figma vectors with no component: take them from Figma as SVG.\n\nLook only: the fields, password strength, checkbox, links and the switch work; Login checks the fields (as the Text Input's own error state shows) and signs in to nothing. The light/dark switch is the AlignUI Switch in the top bar, at the right, and changes the same mode the docs' own mode control does. Desktop 1440 and phone 390, 100–200% text, no sideways scroll; Figma's colours exactly; tokens only. In the docs: a page in the /design-system rail (a new Examples group, as an entry in docs-pages.ts), how it sits in the shell is the design's call.",
+      "acceptance": [
+        {
+          "text": "The page matches the Figma frame at 1440 in light and dark, built only from the AlignUI components and tokens.",
+          "done": false
+        },
+        {
+          "text": "The top-bar switch flips light and dark for the page and the docs, and is kept as the docs' mode is.",
+          "done": false
+        },
+        {
+          "text": "Fields, password strength, checkbox, links, currency picker and switch work by mouse, keyboard and screen reader; Login checks the fields and goes nowhere.",
+          "done": false
+        },
+        {
+          "text": "At 390 and with 100–200% text it reads well with no sideways scroll; the console is clean.",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/T-024.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-15",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "in-progress"
+        }
+      ],
+      "doneAt": ""
+    },
+    {
+      "id": "T-025",
+      "title": "Checkbox page: what names a group",
+      "type": "bug",
+      "lane": "QUICK",
+      "status": "DONE",
+      "column": "done",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "",
+      "opened": "2026-12-15",
+      "updated": "2026-12-15",
+      "note": "the Checkbox page says what names a group (0600a34)",
+      "summary": "Found at T-021's design QA (D-Y1), 2026-12-15: the Checkbox page says a heading can name a group of checkboxes (src/screens/design-system/checkbox/CheckboxPage.tsx:219). Only a field label, a legend, aria-label, or aria-labelledby pointing at a heading names it; the Radio page now says so.",
+      "brief": "Found at T-021's design QA (D-Y1), 2026-12-15: the Checkbox page says a heading can name a group of checkboxes (src/screens/design-system/checkbox/CheckboxPage.tsx:219). Only a field label, a legend, aria-label, or aria-labelledby pointing at a heading names it; the Radio page now says so.",
+      "acceptance": [
+        {
+          "text": "The Checkbox page says what names a group as the Radio page does, and nothing else on it changes.",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [],
+      "history": [],
+      "file": "project-management/nova/tasks/done/T-025.md",
+      "shots": [],
+      "prdTitle": "",
+      "moves": [
+        {
+          "date": "2026-12-15",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "in-progress"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "done"
+        }
+      ],
+      "doneAt": "2026-12-15"
     }
   ],
   "prds": [
@@ -1852,7 +2047,8 @@
       "cards": [
         "T-005",
         "T-001",
-        "T-004"
+        "T-004",
+        "T-022"
       ],
       "approvals": [
         {
@@ -1869,7 +2065,7 @@
           "text": "drafted from chat for Hamna Amir"
         }
       ],
-      "body": "# AlignUI design system documentation site\n\n- **Id:** R-002\n- **Status:** building\n- **Summary:** A public documentation site at /design-system where anyone can browse every AlignUI foundation and component, see it live in light and dark, and read how to use it.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-02 (\"I want you to create proper design system documentation as well like we do in other projects\"); model: the Girudo project's /design-system docs and its DESIGN.md\n- **Module:** foundations\n- **Opened:** 2026-12-02\n- **Updated:** 2026-12-02\n\n## Problem\nTokens and components in code are only useful if people can find them and know how to use them. Without docs, the next person rebuilds what already exists or uses it wrongly.\n\n## Users\nDesigners and developers using AlignUI on UI SDK, and anyone the team sends the link to.\n\n## Scope\n- A docs site at `/design-system`, shipped in the production build, structured like Girudo's: a side rail of every page, search, an \"On this page\" list for each page, and a light/dark toggle.\n- Docs pages for the foundations from R-001 (colours, typography, spacing, radius, shadows, UI SDK theming), each showing live tokens with names and values.\n- A page template for components, so each later component PRD adds its page: live examples of every variant and state, usage notes, do and don't.\n- `DESIGN.md` at the project root: the written rules for using the system, kept in step with the docs.\n- A rule and a test that every component in `src/components/ui` has a docs page in the same change.\n\n## Out of scope\n- The component pages themselves (each comes with its component's PRD).\n- Hosting and deployment.\n\n## Requirements\n### 1. Docs shell\nAcceptance:\n- [ ] `/design-system` opens in the production build with a side rail listing every docs page.\n- [ ] Search finds a page or section by name.\n- [ ] Each page has an \"On this page\" list of its sections that follows scrolling.\n- [ ] A light/dark toggle switches the whole site and the live examples, and is remembered.\n- [ ] Works at 1440 and 390, keyboard only included.\n\n### 2. Foundations pages\nAcceptance:\n- [ ] One page per foundation (colours, typography, spacing, radius, shadows, UI SDK theming) showing every R-001 token or text style, live, with name and value, in light and dark.\n\n### 3. Component page template\nAcceptance:\n- [ ] A documented template for component pages: live examples per variant and state, usage, do and don't.\n\n### 4. DESIGN.md and the coverage rule\nAcceptance:\n- [ ] `DESIGN.md` exists and covers how tokens, text styles and components are used.\n- [ ] A test fails when a component in `src/components/ui` has no docs page.\n\n## States\nLight and dark throughout; a search with no results says so.\n\n## Edge cases\nLong token names; many tokens in one group; a page reached by a direct link opens at its section.\n\n## Open questions\n- Model the docs on Girudo's /design-system? (asked 2026-12-02) → Hamna Amir: \"Yes, like Girudo\"\n- Public or dev only? (asked 2026-12-02) → Hamna Amir: \"Shipped, public route\"\n- Order with R-001? (asked 2026-12-02) → Hamna Amir: \"New PRD R-002, shell first\"\n\n## Approvals\n- Team: approved 2026-12-02 by Hamna Amir: \"Approve\" (may approve her own until a second teammate joins; client: none)\n\n## Cards\n- T-005 · Docs shell, component page template, DESIGN.md and coverage test\n- Foundations pages: carried by R-001's cards T-001 to T-004, one page each\n\n## History\n- 2026-12-02 · drafted from chat for Hamna Amir",
+      "body": "# AlignUI design system documentation site\n\n- **Id:** R-002\n- **Status:** building\n- **Summary:** A public documentation site at /design-system where anyone can browse every AlignUI foundation and component, see it live in light and dark, and read how to use it.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-02 (\"I want you to create proper design system documentation as well like we do in other projects\"); model: the Girudo project's /design-system docs and its DESIGN.md\n- **Module:** foundations\n- **Opened:** 2026-12-02\n- **Updated:** 2026-12-02\n\n## Problem\nTokens and components in code are only useful if people can find them and know how to use them. Without docs, the next person rebuilds what already exists or uses it wrongly.\n\n## Users\nDesigners and developers using AlignUI on UI SDK, and anyone the team sends the link to.\n\n## Scope\n- A docs site at `/design-system`, shipped in the production build, structured like Girudo's: a side rail of every page, search, an \"On this page\" list for each page, and a light/dark toggle.\n- Docs pages for the foundations from R-001 (colours, typography, spacing, radius, shadows, UI SDK theming), each showing live tokens with names and values.\n- A page template for components, so each later component PRD adds its page: live examples of every variant and state, usage notes, do and don't.\n- `DESIGN.md` at the project root: the written rules for using the system, kept in step with the docs.\n- A rule and a test that every component in `src/components/ui` has a docs page in the same change.\n\n## Out of scope\n- The component pages themselves (each comes with its component's PRD).\n- Hosting and deployment.\n\n## Requirements\n### 1. Docs shell\nAcceptance:\n- [ ] `/design-system` opens in the production build with a side rail listing every docs page.\n- [ ] Search finds a page or section by name.\n- [ ] Each page has an \"On this page\" list of its sections that follows scrolling.\n- [ ] A light/dark toggle switches the whole site and the live examples, and is remembered.\n- [ ] Works at 1440 and 390, keyboard only included.\n\n### 2. Foundations pages\nAcceptance:\n- [ ] One page per foundation (colours, typography, spacing, radius, shadows, UI SDK theming) showing every R-001 token or text style, live, with name and value, in light and dark.\n\n### 3. Component page template\nAcceptance:\n- [ ] A documented template for component pages: live examples per variant and state, usage, do and don't.\n\n### 4. DESIGN.md and the coverage rule\nAcceptance:\n- [ ] `DESIGN.md` exists and covers how tokens, text styles and components are used.\n- [ ] A test fails when a component in `src/components/ui` has no docs page.\n\n## States\nLight and dark throughout; a search with no results says so.\n\n## Edge cases\nLong token names; many tokens in one group; a page reached by a direct link opens at its section.\n\n## Open questions\n- Model the docs on Girudo's /design-system? (asked 2026-12-02) → Hamna Amir: \"Yes, like Girudo\"\n- Public or dev only? (asked 2026-12-02) → Hamna Amir: \"Shipped, public route\"\n- Order with R-001? (asked 2026-12-02) → Hamna Amir: \"New PRD R-002, shell first\"\n\n## Approvals\n- Team: approved 2026-12-02 by Hamna Amir: \"Approve\" (may approve her own until a second teammate joins; client: none)\n\n## Cards\n- T-005 · Docs shell, component page template, DESIGN.md and coverage test\n- Foundations pages: carried by R-001's cards T-001 to T-004, one page each\n- T-022 · Playground controls on AlignUI components\n\n## History\n- 2026-12-02 · drafted from chat for Hamna Amir",
       "file": "project-management/requirements/modules/foundations/features/R-002-design-system-documentation-site.md",
       "moves": [
         {
