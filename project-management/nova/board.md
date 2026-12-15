@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-15 10:01 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-15 11:43 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,13 +10,13 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-024 | Finance & Banking login page, with a light/dark switch | Hamna Amir | feature | - | 2026-12-15 | designed, waiting on design QA |
+| T-026 | AlignUI Radio Card | Hamna Amir | feature | R-003 | 2026-12-15 | being built |
 
 ## In review
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-021 | AlignUI Radio and Radio Label | Hamna Amir | feature | R-003 | 2026-12-15 | approved; being committed |
+| T-024 | Finance & Banking login page, with a light/dark switch | Hamna Amir | feature | - | 2026-12-15 | approved; being committed |
 
 ## Client approval
 
@@ -27,6 +27,7 @@ _Nothing here._
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
 | T-020 | AlignUI Checkbox Card | Hamna Amir | feature | R-003 | 2026-12-15 | approved by the team; being committed |
+| T-021 | AlignUI Radio and Radio Label | Hamna Amir | feature | R-003 | 2026-12-15 | Radio and Radio Label are live in the docs (96e0008) |
 | T-022 | Playground controls on AlignUI components | Hamna Amir | chore | R-002 | 2026-12-15 | every Playground uses the AlignUI Switch, Text Input and Label (a23976e) |
 | T-023 | Checkbox fades between states | Hamna Amir | chore | - | 2026-12-15 | the Checkbox fades between states as in Figma (16d7720) |
 | T-025 | Checkbox page: what names a group | Hamna Amir | bug | - | 2026-12-15 | the Checkbox page says what names a group (0600a34) |
@@ -56,5 +57,5 @@ _Nothing here._
 |---|---|---|---|---|---|---|
 | R-001 | AlignUI tokens and text styles in code | Approved (built) | Hamna Amir | foundations | 2026-12-04 | T-001, T-002, T-003, T-004 |
 | R-002 | AlignUI design system documentation site | Approved (building) | Hamna Amir | foundations | 2026-12-02 | T-005, T-001, T-004, T-022 |
-| R-003 | AlignUI components built on UI SDK | Approved (building) | Hamna Amir | components | 2026-12-04 | T-004, T-007, T-008, T-009, T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018, T-019, T-020, T-021 |
+| R-003 | AlignUI components built on UI SDK | Approved (building) | Hamna Amir | components | 2026-12-04 | T-004, T-007, T-008, T-009, T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018, T-019, T-020, T-021, T-026 |
 

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-15T10:01:23.697Z",
+  "generatedAt": "2026-12-15T11:43:48.240Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -1726,14 +1726,14 @@
       "title": "AlignUI Radio and Radio Label",
       "type": "feature",
       "lane": "FULL",
-      "status": "COMMIT",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-15",
       "updated": "2026-12-15",
-      "note": "approved; being committed",
+      "note": "Radio and Radio Label are live in the docs (96e0008)",
       "summary": "Group 4 of R-003, first two (component list nos. 24 and 25), next in the approved build order (Most-used first): Radio (on UI SDK Radio; Figma `515:4242`; default, hover, focused, disabled, each off and on) and Radio Label (on Radio; Figma `515:4282`; needs Badge (19) and Link Button (3), both built; selected, description on or off, flipped). Same shape as the built Checkbox and Checkbox Label (T-016): follow their pages and API where Figma agrees. Radio Card (26) is its own card later, on the frame T-020 shares.",
       "brief": "Group 4 of R-003, first two (component list nos. 24 and 25), next in the approved build order (Most-used first): Radio (on UI SDK Radio; Figma `515:4242`; default, hover, focused, disabled, each off and on) and Radio Label (on Radio; Figma `515:4282`; needs Badge (19) and Link Button (3), both built; selected, description on or off, flipped). Same shape as the built Checkbox and Checkbox Label (T-016): follow their pages and API where Figma agrees. Radio Card (26) is its own card later, on the frame T-020 shares.\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [
@@ -1788,7 +1788,7 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-021.md",
+      "file": "project-management/nova/tasks/done/T-021.md",
       "shots": [],
       "prdTitle": "AlignUI components built on UI SDK",
       "moves": [
@@ -1803,9 +1803,13 @@
         {
           "date": "2026-12-15",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-15"
     },
     {
       "id": "T-022",
@@ -1930,14 +1934,14 @@
       "title": "Finance & Banking login page, with a light/dark switch",
       "type": "feature",
       "lane": "FULL",
-      "status": "DESIGN",
-      "column": "in-progress",
+      "status": "COMMIT",
+      "column": "in-review",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "",
       "opened": "2026-12-15",
       "updated": "2026-12-15",
-      "note": "designed, waiting on design QA",
+      "note": "approved; being committed",
       "summary": "Hamna Amir, 2026-12-15: \"if you have the components to create this https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK?node-id=3969-30780 then pleazse create it and add switch to switch betwwen dark and light mode\". Her answers the same day: no PRD (\"no prd\"); it lives in the docs; the form is look only; the switch sits in the top bar, on the right.",
       "brief": "Hamna Amir, 2026-12-15: \"if you have the components to create this https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK?node-id=3969-30780 then pleazse create it and add switch to switch betwwen dark and light mode\". Her answers the same day: no PRD (\"no prd\"); it lives in the docs; the form is look only; the switch sits in the top bar, on the right.\n\nThe Figma frame `3969:30780` \"Login Page [Finance & Banking]\", 1440×900: a top bar (Apex logo; \"Don't have an account?\" + Link Button), the Login card 440 wide (Key Icon 2X-Large stroke gray in a custom icon frame, title \"Login to your account\" and \"Enter your details to login.\", Content Divider line, Email and Password Text Inputs Medium with Label and Hint Text, Password Strength under the password, Checkbox Label + gray Link Button, Fancy Button Primary Medium full width), a background pattern, and a footer (\"© 2024 Apex Financial\" + Inline Select with the globe icon). Every one of those components is built in src/components/ui; use them as they are. The Apex logo and the pattern are Figma vectors with no component: take them from Figma as SVG.\n\nLook only: the fields, checkbox, links and the switch work; Login checks the fields (as the Text Input's own error state shows) and signs in to nothing. The light/dark switch is the AlignUI Switch in the top bar, at the right, and changes the same mode the docs' own mode control does. Desktop 1440 and phone 390, 100–200% text, no sideways scroll; Figma's colours exactly; tokens only. In the docs: a page in the /design-system rail (a new Examples group, as an entry in docs-pages.ts), how it sits in the shell is the design's call.",
       "acceptance": [
@@ -1958,9 +1962,38 @@
           "done": false
         }
       ],
-      "whereToSee": [],
-      "approvals": [],
-      "history": [],
+      "whereToSee": [
+        {
+          "label": "Finance & Banking login",
+          "url": "http://localhost:3400/design-system/finance-banking-login"
+        },
+        {
+          "label": "Figma: Login Page",
+          "url": "https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK?node-id=3969-30780"
+        }
+      ],
+      "approvals": [
+        {
+          "kind": "design",
+          "date": "2026-12-15",
+          "name": "Hamna Amir",
+          "notes": "Approve"
+        },
+        {
+          "kind": "team",
+          "date": "2026-12-15",
+          "name": "Hamna Amir",
+          "notes": "Approve",
+          "route": "done"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-15",
+          "stage": "team",
+          "text": "Hamna Amir asked for changes: \"can we use icons intead of text for dark light mode\" → \"One icon that swaps\" (one icon before the switch: a sun in light, a moon in dark; the switch keeps \"Dark mode\" as its accessible name)"
+        }
+      ],
       "file": "project-management/nova/tasks/T-024.md",
       "shots": [],
       "prdTitle": "",
@@ -1972,6 +2005,10 @@
         {
           "date": "2026-12-15",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "in-review"
         }
       ],
       "doneAt": ""
@@ -2018,6 +2055,68 @@
         }
       ],
       "doneAt": "2026-12-15"
+    },
+    {
+      "id": "T-026",
+      "title": "AlignUI Radio Card",
+      "type": "feature",
+      "lane": "FULL",
+      "status": "BUILD",
+      "column": "in-progress",
+      "badge": "",
+      "requestedBy": "Hamna Amir",
+      "prd": "R-003",
+      "opened": "2026-12-15",
+      "updated": "2026-12-15",
+      "note": "being built",
+      "summary": "Component list no. 26: Radio Card (Figma `515:4347`, on UI SDK Radio), every type and state the list names: Basic, Left Icon, Avatar, Card Provider, Brand, Company; default, hover, active, disabled. It holds the built Radio (24), Badge (19), Key Icon (20) and Avatar (7). Next in the approved build order. Built on the choice-card frame the Checkbox Card (T-020) made for the Radio and Switch Cards (src/components/ui/choice-card.tsx and .css): reuse it, and follow the Checkbox Card's page and API where Figma agrees. The Radio's fades (T-021) apply.",
+      "brief": "Component list no. 26: Radio Card (Figma `515:4347`, on UI SDK Radio), every type and state the list names: Basic, Left Icon, Avatar, Card Provider, Brand, Company; default, hover, active, disabled. It holds the built Radio (24), Badge (19), Key Icon (20) and Avatar (7). Next in the approved build order. Built on the choice-card frame the Checkbox Card (T-020) made for the Radio and Switch Cards (src/components/ui/choice-card.tsx and .css): reuse it, and follow the Checkbox Card's page and API where Figma agrees. The Radio's fades (T-021) apply.\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
+      "acceptance": [
+        {
+          "text": "Each component matches its Figma component in light and dark: every variant, size and state.",
+          "done": false
+        },
+        {
+          "text": "Each works by keyboard and with a screen reader as its UI SDK base does, and can be read and driven through the UI SDK agent bridge in development.",
+          "done": false
+        },
+        {
+          "text": "Tokens and text styles only, no raw values (plain Figma values with no variable excepted, as answered).",
+          "done": false
+        },
+        {
+          "text": "Each docs page has the Playground, every state live, light and dark, and how to use it.",
+          "done": false
+        },
+        {
+          "text": "Each docs page says what it is built on, in plain words, and lists anything added beyond Figma (R-003 requirement 4).",
+          "done": false
+        }
+      ],
+      "whereToSee": [],
+      "approvals": [
+        {
+          "kind": "design",
+          "date": "2026-12-15",
+          "name": "Hamna Amir: \"Approve\" (Company, disabled drawn Disabled and flagged on the page)",
+          "notes": ""
+        }
+      ],
+      "history": [],
+      "file": "project-management/nova/tasks/T-026.md",
+      "shots": [],
+      "prdTitle": "AlignUI components built on UI SDK",
+      "moves": [
+        {
+          "date": "2026-12-15",
+          "to": "backlog"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "in-progress"
+        }
+      ],
+      "doneAt": ""
     }
   ],
   "prds": [
@@ -2152,7 +2251,8 @@
         "T-018",
         "T-019",
         "T-020",
-        "T-021"
+        "T-021",
+        "T-026"
       ],
       "approvals": [
         {
@@ -2199,7 +2299,7 @@
           "text": "Hamna Amir added to requirement 4: \"add what beviours you used to create a new components in documnetaion of these componets pages if you are using ui sdk compone then mention that as well and if creating new from behaviours then mnetin the behaviours os i ca undertsind things\""
         }
       ],
-      "body": "# AlignUI components built on UI SDK\n\n- **Id:** R-003\n- **Status:** building\n- **Summary:** Every AlignUI component exists in code, looking exactly like the AlignUI Figma file and behaving like UI SDK, each with its own page on the design system site.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-04 (\"what I need you to do is to build all the align UI components okay but using uisdk as base or like its bevaiours\"); reference: AlignUI Figma file https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK\n- **Module:** components\n- **Opened:** 2026-12-04\n- **Updated:** 2026-12-04\n\n## Problem\nThe AlignUI foundations (colours, type, spacing, radius, shadows, gradients, layout grids) are in code, but there are no AlignUI components yet. Anyone building a screen today would get UI SDK's default look, or would restyle components one by one and drift from the Figma file.\n\n## Users\nWhoever builds AlignUI screens in this project, and the people using those screens, who expect them to look like AlignUI and to work with a keyboard, a screen reader, light and dark.\n\n## Scope\n- Every component in the AlignUI Figma file, with every variant, size and state the file defines.\n- The look comes from the AlignUI Figma file and the foundations tokens only; the behaviour (focus, keyboard, screen reader, open and close) comes from UI SDK.\n- Where UI SDK ships a matching component, the AlignUI component is built on it. Where it doesn't, the component is built from UI SDK's core behaviours, the way UI SDK's own docs describe (answered 2026-12-04).\n- No global UI SDK theme: each AlignUI component takes its look from the tokens itself (dropped 2026-12-04).\n- Colours are Figma's exactly, even where a pair falls below WCAG AA contrast (error text, control edges, the focus ring halo, white text on primary in some dark themes); each such pair is flagged on the component's page (answered 2026-12-04).\n- Each component has its own page on the design system site, from the component page template (R-002).\n- Built most-used first: buttons, then text inputs, checkbox, radio, switch and select, then overlays (dialog, popover, menu, tooltip, toast), then the rest (answered 2026-12-04).\n\n## Out of scope\n- Icons and illustrations (R-001).\n- Publishing the components as a package (R-001).\n- Changing or patching UI SDK itself: it stays at its pinned version, unpatched.\n- Screens and templates made from the components.\n- UI SDK components that AlignUI has none of: left as they are, with no design work, docs page or checks (answered 2026-12-04).\n\n## Requirements\n### 1. UI SDK takes the AlignUI look (dropped 2026-12-04)\nDropped by Hamna Amir: \"Drop it, go to components\". Kept here as a record; its acceptance no longer applies.\nUI SDK's default styles are replaced by the AlignUI tokens through UI SDK's own theming, without forking or patching it.\nAcceptance:\n- [ ] A plain UI SDK component on a page shows AlignUI colour, type, radius and focus ring, not UI SDK's defaults, in light and dark.\n- [ ] It follows the site's neutral and theme colour switch.\n- [ ] UI SDK stays at its pinned version (0.1.0-beta.23), unpatched.\n\n### 2. The component list\nThe full list of AlignUI components in the Figma file, each matched to the UI SDK component it builds on or marked \"built from UI SDK core\", in build order.\nAcceptance:\n- [ ] Every component in the Figma file is on the list, none missing, none invented.\n- [ ] A teammate has approved the list and its order before any component after the buttons is built.\n\n### 3. Each AlignUI component\nEach component on the list, in code, with every variant, size and state the Figma file shows.\nAcceptance:\n- [ ] It matches the Figma component in light and dark: every variant, size and state.\n- [ ] It works by keyboard and with a screen reader as UI SDK's component does (or, built from core, as UI SDK's docs describe for that kind of component).\n- [ ] It uses tokens and text styles only, no raw values.\n- [ ] Its behaviour can be read and driven through UI SDK's agent bridge in development.\n\n### 4. A page per component\nEach component has its page on the design system site, from the component page template.\nAcceptance:\n- [ ] The page shows every variant, size and state, live, in light and dark, with how to use it.\n- [ ] The page says what the component is built on: the UI SDK component it uses, or, when built from UI SDK core, each behaviour it takes from it (for example focus handling, keyboard navigation, open and close), in plain words (asked 2026-12-04).\n- [ ] When the Figma file is missing a behaviour or state the component needs (a loading look, focus on a disabled control), the crew adds it, and the page lists each one under \"Added beyond Figma\" (asked 2026-12-04).\n- [ ] The page has a Playground: a live component with a control for each of its props (kind, style, size, icons, label, disabled, loading and the like) and the code below it, which changes with the controls. It takes the place of separate example blocks, and stays simple (asked 2026-12-04).\n\n## States\nEvery component in light and dark, with the site's neutral and theme colour; each interactive state the Figma file defines (default, hover, focus, pressed, disabled, error, loading where it exists), plus any state it lacks that the component needs, listed on its page as added beyond Figma.\n\n## Edge cases\nLong labels and values, right-to-left text, 200% text size, narrow screens (320 px), many items in lists and menus, an overlay opened on a phone.\n\n## Success measures\nA screen can be built from AlignUI components alone, with no restyling and no raw values, and it looks like the Figma file.\n\n## Open questions\n- AlignUI colour pairs below WCAG AA (error text 3.65:1, control edges 1.52:1, focus halo 1.13:1, white on primary in dark Blue, Purple, Orange, Green 2.78 to 3.61:1): keep or swap? (asked 2026-12-04) → Hamna Amir: \"Keep Figma exact\", flagged on each page\n- UI SDK components AlignUI has none of: theme them to match, or leave them? (asked 2026-12-04) → Hamna Amir: \"Leave them alone\" (no design work, docs or checks for them)\n- Does the component list (requirement 2) come back to the team before building goes past the first group? (asked 2026-12-04) → Hamna Amir: \"Yes, approve it first\"\n\n## Approvals\n- Team: approved 2026-12-04 by Hamna Amir: \"Approve\"\n\n## Cards\n- T-004 · UI SDK themed with the AlignUI foundations (dropped 2026-12-04)\n- T-007 · AlignUI component list matched to UI SDK\n- T-008 · AlignUI Button\n- T-009 · AlignUI Compact, Link, Fancy, Social buttons and Button Group\n- T-011 · AlignUI Avatar and Tag\n- T-012 · AlignUI Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area\n- T-013 · AlignUI Digit Input and Inline Input\n- T-014 · AlignUI Badge, Key Icon and Payment Icon\n- T-015 · AlignUI Tag Input and Counter Input\n- The other component groups get their cards once the T-007 list is approved\n- T-016 · AlignUI Checkbox and Checkbox Label\n- T-017 · AlignUI Content Divider\n- T-018 · AlignUI Switch\n- T-019 · AlignUI Dropdown Items and Inline Select\n- T-020 · AlignUI Checkbox Card\n- T-021 · AlignUI Radio and Radio Label\n\n## History\n- 2026-12-04 · team · Hamna Amir: one playground instead of separate examples: \"give apkyagorund and the code belwo will chnage accoidngly simple\"\n- 2026-12-04 · team · Hamna Amir added to requirement 4: \"add a playground as well in docs if you havenot added for each component doc\"\n- 2026-12-04 · team · Hamna Amir added to requirement 4: \"if you think any behavior is missing add taht and mention\"\n- 2026-12-04 · drafted from chat for Hamna Amir; R-001 requirement 4 (UI SDK theming) and its card T-004 moved here at her request (\"Fold it into the PRD\")\n- 2026-12-04 · team · Hamna Amir approved it (client: none); split into T-004, T-007, T-008\n- 2026-12-04 · team · Hamna Amir dropped requirement 1 (UI SDK theming, T-004): \"Drop it, go to components\"; colours stay Figma exact, low-contrast pairs flagged\n- 2026-12-04 · team · Hamna Amir added to requirement 4: \"add what beviours you used to create a new components in documnetaion of these componets pages if you are using ui sdk compone then mention that as well and if creating new from behaviours then mnetin the behaviours os i ca undertsind things\"",
+      "body": "# AlignUI components built on UI SDK\n\n- **Id:** R-003\n- **Status:** building\n- **Summary:** Every AlignUI component exists in code, looking exactly like the AlignUI Figma file and behaving like UI SDK, each with its own page on the design system site.\n- **Requested by:** Hamna Amir\n- **Source:** chat 2026-12-04 (\"what I need you to do is to build all the align UI components okay but using uisdk as base or like its bevaiours\"); reference: AlignUI Figma file https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK\n- **Module:** components\n- **Opened:** 2026-12-04\n- **Updated:** 2026-12-04\n\n## Problem\nThe AlignUI foundations (colours, type, spacing, radius, shadows, gradients, layout grids) are in code, but there are no AlignUI components yet. Anyone building a screen today would get UI SDK's default look, or would restyle components one by one and drift from the Figma file.\n\n## Users\nWhoever builds AlignUI screens in this project, and the people using those screens, who expect them to look like AlignUI and to work with a keyboard, a screen reader, light and dark.\n\n## Scope\n- Every component in the AlignUI Figma file, with every variant, size and state the file defines.\n- The look comes from the AlignUI Figma file and the foundations tokens only; the behaviour (focus, keyboard, screen reader, open and close) comes from UI SDK.\n- Where UI SDK ships a matching component, the AlignUI component is built on it. Where it doesn't, the component is built from UI SDK's core behaviours, the way UI SDK's own docs describe (answered 2026-12-04).\n- No global UI SDK theme: each AlignUI component takes its look from the tokens itself (dropped 2026-12-04).\n- Colours are Figma's exactly, even where a pair falls below WCAG AA contrast (error text, control edges, the focus ring halo, white text on primary in some dark themes); each such pair is flagged on the component's page (answered 2026-12-04).\n- Each component has its own page on the design system site, from the component page template (R-002).\n- Built most-used first: buttons, then text inputs, checkbox, radio, switch and select, then overlays (dialog, popover, menu, tooltip, toast), then the rest (answered 2026-12-04).\n\n## Out of scope\n- Icons and illustrations (R-001).\n- Publishing the components as a package (R-001).\n- Changing or patching UI SDK itself: it stays at its pinned version, unpatched.\n- Screens and templates made from the components.\n- UI SDK components that AlignUI has none of: left as they are, with no design work, docs page or checks (answered 2026-12-04).\n\n## Requirements\n### 1. UI SDK takes the AlignUI look (dropped 2026-12-04)\nDropped by Hamna Amir: \"Drop it, go to components\". Kept here as a record; its acceptance no longer applies.\nUI SDK's default styles are replaced by the AlignUI tokens through UI SDK's own theming, without forking or patching it.\nAcceptance:\n- [ ] A plain UI SDK component on a page shows AlignUI colour, type, radius and focus ring, not UI SDK's defaults, in light and dark.\n- [ ] It follows the site's neutral and theme colour switch.\n- [ ] UI SDK stays at its pinned version (0.1.0-beta.23), unpatched.\n\n### 2. The component list\nThe full list of AlignUI components in the Figma file, each matched to the UI SDK component it builds on or marked \"built from UI SDK core\", in build order.\nAcceptance:\n- [ ] Every component in the Figma file is on the list, none missing, none invented.\n- [ ] A teammate has approved the list and its order before any component after the buttons is built.\n\n### 3. Each AlignUI component\nEach component on the list, in code, with every variant, size and state the Figma file shows.\nAcceptance:\n- [ ] It matches the Figma component in light and dark: every variant, size and state.\n- [ ] It works by keyboard and with a screen reader as UI SDK's component does (or, built from core, as UI SDK's docs describe for that kind of component).\n- [ ] It uses tokens and text styles only, no raw values.\n- [ ] Its behaviour can be read and driven through UI SDK's agent bridge in development.\n\n### 4. A page per component\nEach component has its page on the design system site, from the component page template.\nAcceptance:\n- [ ] The page shows every variant, size and state, live, in light and dark, with how to use it.\n- [ ] The page says what the component is built on: the UI SDK component it uses, or, when built from UI SDK core, each behaviour it takes from it (for example focus handling, keyboard navigation, open and close), in plain words (asked 2026-12-04).\n- [ ] When the Figma file is missing a behaviour or state the component needs (a loading look, focus on a disabled control), the crew adds it, and the page lists each one under \"Added beyond Figma\" (asked 2026-12-04).\n- [ ] The page has a Playground: a live component with a control for each of its props (kind, style, size, icons, label, disabled, loading and the like) and the code below it, which changes with the controls. It takes the place of separate example blocks, and stays simple (asked 2026-12-04).\n\n## States\nEvery component in light and dark, with the site's neutral and theme colour; each interactive state the Figma file defines (default, hover, focus, pressed, disabled, error, loading where it exists), plus any state it lacks that the component needs, listed on its page as added beyond Figma.\n\n## Edge cases\nLong labels and values, right-to-left text, 200% text size, narrow screens (320 px), many items in lists and menus, an overlay opened on a phone.\n\n## Success measures\nA screen can be built from AlignUI components alone, with no restyling and no raw values, and it looks like the Figma file.\n\n## Open questions\n- AlignUI colour pairs below WCAG AA (error text 3.65:1, control edges 1.52:1, focus halo 1.13:1, white on primary in dark Blue, Purple, Orange, Green 2.78 to 3.61:1): keep or swap? (asked 2026-12-04) → Hamna Amir: \"Keep Figma exact\", flagged on each page\n- UI SDK components AlignUI has none of: theme them to match, or leave them? (asked 2026-12-04) → Hamna Amir: \"Leave them alone\" (no design work, docs or checks for them)\n- Does the component list (requirement 2) come back to the team before building goes past the first group? (asked 2026-12-04) → Hamna Amir: \"Yes, approve it first\"\n\n## Approvals\n- Team: approved 2026-12-04 by Hamna Amir: \"Approve\"\n\n## Cards\n- T-004 · UI SDK themed with the AlignUI foundations (dropped 2026-12-04)\n- T-007 · AlignUI component list matched to UI SDK\n- T-008 · AlignUI Button\n- T-009 · AlignUI Compact, Link, Fancy, Social buttons and Button Group\n- T-011 · AlignUI Avatar and Tag\n- T-012 · AlignUI Label, Hint Text, Password Strength, Text Input, Character Counter and Text Area\n- T-013 · AlignUI Digit Input and Inline Input\n- T-014 · AlignUI Badge, Key Icon and Payment Icon\n- T-015 · AlignUI Tag Input and Counter Input\n- The other component groups get their cards once the T-007 list is approved\n- T-016 · AlignUI Checkbox and Checkbox Label\n- T-017 · AlignUI Content Divider\n- T-018 · AlignUI Switch\n- T-019 · AlignUI Dropdown Items and Inline Select\n- T-020 · AlignUI Checkbox Card\n- T-021 · AlignUI Radio and Radio Label\n- T-026 · AlignUI Radio Card\n\n## History\n- 2026-12-04 · team · Hamna Amir: one playground instead of separate examples: \"give apkyagorund and the code belwo will chnage accoidngly simple\"\n- 2026-12-04 · team · Hamna Amir added to requirement 4: \"add a playground as well in docs if you havenot added for each component doc\"\n- 2026-12-04 · team · Hamna Amir added to requirement 4: \"if you think any behavior is missing add taht and mention\"\n- 2026-12-04 · drafted from chat for Hamna Amir; R-001 requirement 4 (UI SDK theming) and its card T-004 moved here at her request (\"Fold it into the PRD\")\n- 2026-12-04 · team · Hamna Amir approved it (client: none); split into T-004, T-007, T-008\n- 2026-12-04 · team · Hamna Amir dropped requirement 1 (UI SDK theming, T-004): \"Drop it, go to components\"; colours stay Figma exact, low-contrast pairs flagged\n- 2026-12-04 · team · Hamna Amir added to requirement 4: \"add what beviours you used to create a new components in documnetaion of these componets pages if you are using ui sdk compone then mention that as well and if creating new from behaviours then mnetin the behaviours os i ca undertsind things\"",
       "file": "project-management/requirements/modules/components/features/R-003-alignui-components-on-ui-sdk.md",
       "moves": [
         {

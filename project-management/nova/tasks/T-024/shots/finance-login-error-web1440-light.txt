@@ -1,0 +1,13 @@
+T-024 · finance-login · error and valid Login · web 1440 · light · read 2026-12-15T10:26Z on the real route (Orca tab, real keypresses and clicks)
+Each line: the action → aria-invalid and the visible text named in each field's aria-describedby, where focus is, the URL, and role=alert/status count in the frame.
+
+load → email invalid=null msg="" · password invalid=null msg="" · url /design-system/finance-banking-login?mode=light · alerts 0
+empty, Enter on Login (keyboard) → email invalid=true "Enter your email address." · password invalid=true "Enter your password." · focus Email Address (the first bad field) · url unchanged · alerts 0
+typed "hello", Login → email invalid=true "Enter an email address like hello@alignui.com." · password invalid=true "Enter your password." · focus Email Address
+email changed to hello@alignui.com (no Login yet) → email invalid=null msg="" (the error clears as it is fixed) · password still "Enter your password."
+Login (click) → email valid · password invalid=true "Enter your password." · focus Password (now the first bad field)
+typed a password, Login → both valid, no messages · focus Login · url unchanged · alerts 0 · frame text length 178 → 178 (nothing said)
+Login again (used twice) → the same: nothing signs in, nothing said, url unchanged
+Show password → input type password → text · Keep me logged in: Space false/true, a click on its label text true/false (checked, data-checked follow)
+Register and Forgot password? clicked → url and history.length unchanged (11 → 11): buttons that do nothing
+Structure in the error state: the same tree as finance-login-default-web1440-light.txt; the two textboxes carry required (snapshot) and aria-invalid true.

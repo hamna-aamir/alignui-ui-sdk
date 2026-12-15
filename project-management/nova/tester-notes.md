@@ -1,5 +1,13 @@
 ## 2026-12-15
 
+- Open /design-system/finance-banking-login (Examples group, last in the left list), in light and dark.
+- Press the switch at the top right, or the sun or moon beside it: the page and the whole site turn dark or light, and the docs' Mode control follows. Reload: the choice is kept.
+- Press Login with empty fields: both fields show an error and the email field gets focus. Type "hello" as the email: it asks for an address like hello@alignui.com. Fix the fields: the errors go. A valid form does nothing and says nothing.
+- Press the eye to show the password. Press "Keep me logged in" or its text: it checks once.
+- Pick another language in the footer list (ENG, FRA, DEU, AUT). With the list open, press browser Back: it closes and the previous page shows.
+- With the keyboard, Tab through: Register, the switch, email, password, Show password, the checkbox, Forgot password?, Login, language. Space flips the switch.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways, and there is no On this page column on this page.
+
 - Open /design-system/radio and /design-system/radio-label, in light and dark.
 - Change the Playground's Label, Checked, Description, Badge, Link Button, Flip and Disabled: the preview and its code follow.
 - Press the name of a radio: it checks once. Pressing the description or the empty space beside it does nothing.

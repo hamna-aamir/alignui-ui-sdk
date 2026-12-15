@@ -1,0 +1,22 @@
+T-024 · Build job 3 · hostile input · real route /design-system/finance-banking-login · 1440 and 390 · light
+Each email pasted (native setter + InputEvent insertFromPaste), the password pasted as "pass\tword\n" + "🔒x" x 800, then Login. spikes/T-024/build3/paste.js, geo.js.
+
+email pasted                               | value kept             | Login result                                         | 1440 card/boxes/sx | 390 card/boxes/sx
+"  hello@alignui.com\t\n" (spreadsheet)   | hello@alignui.com (17) | valid, silent                                        | 440 / 326,298 / 0  | 324 / 274,246 / 0
+"<b>x</b>@alignui.com" (markup)            | as text, no <b> node   | "Enter an email address like hello@alignui.com.", focus email | same     | same
+"a" x 300 + "@alignui.com" (very long)     | 312 chars              | valid, silent; box width unchanged, text scrolls     | same               | same
+"hëllo@alignui.com" (non-ASCII)            | as typed               | typeMismatch copy, focus email                       | same               | same
+"hello@alignui.com.png" (file suffix)      | as typed               | valid (a legal address), silent                      | same               | same
+"https://x.com/../../%2e%2e/etc/passwd"    | as typed               | typeMismatch copy, focus email                       | same               | same
+Password with tab, new line and 1,600 emoji chars: never an error, box 298 / 246 unchanged.
+No element of the card ends past it, except UI SDK's own 1 x 1 hidden checkbox input (opacity 0, aria-hidden), 1 px left of the unpadded 390 card; the built Checkbox page reads the same (input 32, label 33).
+A value the database refuses: n.a. (no backend; the form refuses only what UI SDK's validation refuses, in the Hint Text's words).
+
+Links (goto at 1440):
+/design-system/finance-banking-login/                      -> the page
+/design-system/x/../finance-banking-login                  -> the page (browser resolves the dot segment)
+/design-system/finance-banking-login.json                  -> "No page here"
+/design-system/Finance-Banking-Login                       -> "No page here"
+/design-system/%66inance-banking-login                     -> "No page here" (the shell's rule: /design-system/%62utton reads the same)
+?mode=<script>alert(1)</script>&text=999                   -> the page, light, sx 0, nothing injected
+#<img src=x onerror=alert(1)>                              -> the page, no img[src=x]

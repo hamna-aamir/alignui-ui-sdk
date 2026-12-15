@@ -40,6 +40,7 @@ import { SwitchPage } from './switch/SwitchPage.tsx'
 import { DropdownItemsPage } from './dropdown-items/DropdownItemsPage.tsx'
 import { InlineSelectPage } from './inline-select/InlineSelectPage.tsx'
 import { ContentDividerPage } from './content-divider/ContentDividerPage.tsx'
+import { FinanceLoginPage } from './examples/finance-banking-login/FinanceLoginPage.tsx'
 import { headingOf, hrefFor, onLinkClick, sectionOf, useOnBack, useRoute } from './route.ts'
 import './docs-shell.css'
 import './docs-page.css'
@@ -84,6 +85,7 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   'dropdown-items': DropdownItemsPage,
   'inline-select': InlineSelectPage,
   'content-divider': ContentDividerPage,
+  'finance-banking-login': FinanceLoginPage,
   'component-page-template': TemplatePage,
 }
 
@@ -164,13 +166,13 @@ export function DocsShell() {
         <DocsSearch landOn={landOn} />
         <AppearanceControls />
       </header>
-      <div className="ds-body">
+      <div className="ds-body" data-wide={page?.group === 'examples' ? '' : undefined}>
         <DocsRail current={slug} />
         <main id="content" className="ds-main" tabIndex={-1}>
           <DocsTocBar key={`bar-${slug}`} outline={outline} headingOf={headingOf} />
           <PageContent key={slug} page={page} />
         </main>
-        <DocsToc key={slug} outline={outline} />
+        {page?.group !== 'examples' && <DocsToc key={slug} outline={outline} />}
       </div>
     </div>
   )

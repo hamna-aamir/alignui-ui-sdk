@@ -573,6 +573,13 @@ body {
   opacity: 0;
 }
 
+/* From 80em, where the shell has three columns, an example page spans the content and On this page columns. */
+@media (width >= 80em) {
+  .ds-body[data-wide] {
+    grid-template-columns: var(--docs-rail-width) minmax(0, 1fr);
+  }
+}
+
 /*
  * Under 80em (1280 px): On this page becomes a bar pinned under the header. It names the section being read, and
  * opens the list under itself. Anchored sections keep clear of it through --docs-header-offset.

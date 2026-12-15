@@ -1,0 +1,76 @@
+T-024 · finance-login · reflow walk (standing rule no-sideways-scroll) · real route /design-system/finance-banking-login?mode=&text= in iframes, classic 15 px scrollbar injected, text size by the docs' ?text= aid (root size + em media queries rewritten)
+Columns: mode text% width · sw/cw (document scrollWidth/clientWidth) · frame left-right · card width · Forgot password? right minus card right (<= 0 inside) · ds-toc present · data-wide · phone layout (card padding 0) · faults (element past the frame, clipped text, word broken mid-word, text < 1.2 ch wide or > 4.5 lines)
+
+## main walk: 320/390/721/1025/1281/1440 × 100/125/150/200 × light/dark (48 loads)
+light 100% 320 · sw/cw 305/305 · frame 16-289 · card 255 · link-card -137 · toc False · wide True · phone True · faults none
+light 100% 390 · sw/cw 375/375 · frame 16-359 · card 309 · link-card 0 · toc False · wide True · phone True · faults none
+light 100% 721 · sw/cw 706/706 · frame 16-690 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+light 100% 1025 · sw/cw 1010/1010 · frame 320-978 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+light 100% 1281 · sw/cw 1266/1266 · frame 320-1234 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+light 100% 1440 · sw/cw 1425/1425 · frame 320-1393 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+light 125% 320 · sw/cw 305/305 · frame 0-305 · card 285 · link-card -137 · toc False · wide True · phone True · faults none
+light 125% 390 · sw/cw 375/375 · frame 0-375 · card 355 · link-card 0 · toc False · wide True · phone True · faults none
+light 125% 721 · sw/cw 706/706 · frame 20-686 · card 550 · link-card 0 · toc False · wide True · phone True · faults none
+light 125% 1025 · sw/cw 1010/1010 · frame 20-990 · card 550 · link-card -40 · toc False · wide True · phone False · faults none
+light 125% 1281 · sw/cw 1266/1266 · frame 400-1226 · card 550 · link-card -40 · toc False · wide True · phone False · faults none
+light 125% 1440 · sw/cw 1425/1425 · frame 400-1385 · card 550 · link-card -40 · toc False · wide True · phone False · faults none
+light 150% 320 · sw/cw 305/305 · frame 0-305 · card 281 · link-card -103 · toc False · wide True · phone True · faults none
+light 150% 390 · sw/cw 375/375 · frame 0-375 · card 351 · link-card -173 · toc False · wide True · phone True · faults none
+light 150% 721 · sw/cw 706/706 · frame 24-682 · card 608 · link-card 0 · toc False · wide True · phone True · faults none
+light 150% 1025 · sw/cw 1010/1010 · frame 24-986 · card 660 · link-card -48 · toc False · wide True · phone False · faults none
+light 150% 1281 · sw/cw 1266/1266 · frame 24-1242 · card 660 · link-card -48 · toc False · wide True · phone False · faults none
+light 150% 1440 · sw/cw 1425/1425 · frame 24-1401 · card 660 · link-card -48 · toc False · wide True · phone False · faults none
+light 200% 320 · sw/cw 305/305 · frame 0-305 · card 273 · link-card -36 · toc False · wide True · phone True · faults none
+light 200% 390 · sw/cw 375/375 · frame 0-375 · card 343 · link-card -106 · toc False · wide True · phone True · faults none
+light 200% 721 · sw/cw 706/706 · frame 32-674 · card 576 · link-card 0 · toc False · wide True · phone True · faults none
+light 200% 1025 · sw/cw 1010/1010 · frame 32-978 · card 880 · link-card 0 · toc False · wide True · phone True · faults none
+light 200% 1281 · sw/cw 1266/1266 · frame 32-1234 · card 880 · link-card -64 · toc False · wide True · phone False · faults none
+light 200% 1440 · sw/cw 1425/1425 · frame 32-1393 · card 880 · link-card -64 · toc False · wide True · phone False · faults none
+dark 100% 320 · sw/cw 305/305 · frame 16-289 · card 255 · link-card -137 · toc False · wide True · phone True · faults none
+dark 100% 390 · sw/cw 375/375 · frame 16-359 · card 309 · link-card 0 · toc False · wide True · phone True · faults none
+dark 100% 721 · sw/cw 706/706 · frame 16-690 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+dark 100% 1025 · sw/cw 1010/1010 · frame 320-978 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+dark 100% 1281 · sw/cw 1266/1266 · frame 320-1234 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+dark 100% 1440 · sw/cw 1425/1425 · frame 320-1393 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+dark 125% 320 · sw/cw 305/305 · frame 0-305 · card 285 · link-card -137 · toc False · wide True · phone True · faults none
+dark 125% 390 · sw/cw 375/375 · frame 0-375 · card 355 · link-card 0 · toc False · wide True · phone True · faults none
+dark 125% 721 · sw/cw 706/706 · frame 20-686 · card 550 · link-card 0 · toc False · wide True · phone True · faults none
+dark 125% 1025 · sw/cw 1010/1010 · frame 20-990 · card 550 · link-card -40 · toc False · wide True · phone False · faults none
+dark 125% 1281 · sw/cw 1266/1266 · frame 400-1226 · card 550 · link-card -40 · toc False · wide True · phone False · faults none
+dark 125% 1440 · sw/cw 1425/1425 · frame 400-1385 · card 550 · link-card -40 · toc False · wide True · phone False · faults none
+dark 150% 320 · sw/cw 305/305 · frame 0-305 · card 281 · link-card -103 · toc False · wide True · phone True · faults none
+dark 150% 390 · sw/cw 375/375 · frame 0-375 · card 351 · link-card -173 · toc False · wide True · phone True · faults none
+dark 150% 721 · sw/cw 706/706 · frame 24-682 · card 608 · link-card 0 · toc False · wide True · phone True · faults none
+dark 150% 1025 · sw/cw 1010/1010 · frame 24-986 · card 660 · link-card -48 · toc False · wide True · phone False · faults none
+dark 150% 1281 · sw/cw 1266/1266 · frame 24-1242 · card 660 · link-card -48 · toc False · wide True · phone False · faults none
+dark 150% 1440 · sw/cw 1425/1425 · frame 24-1401 · card 660 · link-card -48 · toc False · wide True · phone False · faults none
+dark 200% 320 · sw/cw 305/305 · frame 0-305 · card 273 · link-card -36 · toc False · wide True · phone True · faults none
+dark 200% 390 · sw/cw 375/375 · frame 0-375 · card 343 · link-card -106 · toc False · wide True · phone True · faults none
+dark 200% 721 · sw/cw 706/706 · frame 32-674 · card 576 · link-card 0 · toc False · wide True · phone True · faults none
+dark 200% 1025 · sw/cw 1010/1010 · frame 32-978 · card 880 · link-card 0 · toc False · wide True · phone True · faults none
+dark 200% 1281 · sw/cw 1266/1266 · frame 32-1234 · card 880 · link-card -64 · toc False · wide True · phone False · faults none
+dark 200% 1440 · sw/cw 1425/1425 · frame 32-1393 · card 880 · link-card -64 · toc False · wide True · phone False · faults none
+
+## breakpoint steps: 321 (20em), 590/594 (frame 543/547 around the 34rem container step), 1024 (64em), 1280 (80em) × 100/200 × light/dark (20 loads)
+light 100% 321 · sw/cw 306/306 · frame 16-290 · card 256 · link-card -138 · toc False · wide True · phone True · faults none
+light 100% 590 · sw/cw 575/575 · frame 16-559 · card 440 · link-card 0 · toc False · wide True · phone True · faults none
+light 100% 594 · sw/cw 579/579 · frame 16-563 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+light 100% 1024 · sw/cw 1009/1009 · frame 320-977 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+light 100% 1280 · sw/cw 1265/1265 · frame 320-1233 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+light 200% 321 · sw/cw 306/306 · frame 0-306 · card 274 · link-card -37 · toc False · wide True · phone True · faults none
+light 200% 590 · sw/cw 575/575 · frame 0-575 · card 543 · link-card -306 · toc False · wide True · phone True · faults none
+light 200% 594 · sw/cw 579/579 · frame 0-579 · card 547 · link-card -310 · toc False · wide True · phone True · faults none
+light 200% 1024 · sw/cw 1009/1009 · frame 32-977 · card 879 · link-card 0 · toc False · wide True · phone True · faults none
+light 200% 1280 · sw/cw 1265/1265 · frame 32-1233 · card 880 · link-card -64 · toc False · wide True · phone False · faults none
+dark 100% 321 · sw/cw 306/306 · frame 16-290 · card 256 · link-card -138 · toc False · wide True · phone True · faults none
+dark 100% 590 · sw/cw 575/575 · frame 16-559 · card 440 · link-card 0 · toc False · wide True · phone True · faults none
+dark 100% 594 · sw/cw 579/579 · frame 16-563 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+dark 100% 1024 · sw/cw 1009/1009 · frame 320-977 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+dark 100% 1280 · sw/cw 1265/1265 · frame 320-1233 · card 440 · link-card -32 · toc False · wide True · phone False · faults none
+dark 200% 321 · sw/cw 306/306 · frame 0-306 · card 274 · link-card -37 · toc False · wide True · phone True · faults none
+dark 200% 590 · sw/cw 575/575 · frame 0-575 · card 543 · link-card -306 · toc False · wide True · phone True · faults none
+dark 200% 594 · sw/cw 579/579 · frame 0-579 · card 547 · link-card -310 · toc False · wide True · phone True · faults none
+dark 200% 1024 · sw/cw 1009/1009 · frame 32-977 · card 879 · link-card 0 · toc False · wide True · phone True · faults none
+dark 200% 1280 · sw/cw 1265/1265 · frame 32-1233 · card 880 · link-card -64 · toc False · wide True · phone False · faults none
+
+Result: 68 loads, sw = cw on every row, no element past the frame, no clipped or broken text, no On this page column (ds-toc absent, data-wide set) at every width.

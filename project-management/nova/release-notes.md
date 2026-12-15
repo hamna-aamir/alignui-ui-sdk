@@ -1,5 +1,6 @@
 ## 2026-12-15
 
+- The design system site has a new Examples group with a Finance & Banking login page, built from the AlignUI components. Its switch at the top turns the whole site light or dark, and the choice is remembered.
 - Radio is here: one round choice from a group, unchecked or checked, with hover, focus and disabled looks.
 - Radio Label is here: a radio with its text, and optionally a badge, a description and a link, on either side.
 - Each has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.

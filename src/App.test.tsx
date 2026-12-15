@@ -93,9 +93,24 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/dropdown-items',
     '/design-system/inline-select',
     '/design-system/content-divider',
+    '/design-system/finance-banking-login',
     '/design-system/component-page-template',
   ])
   expect(rail.querySelector('[aria-current="page"]')?.textContent).toBe('Overview')
+})
+
+test('/design-system/finance-banking-login opens the example in the shell, under Examples, with no On this page', () => {
+  const { container } = openAt('/design-system/finance-banking-login')
+  expect(title()).toBe('Finance & Banking login')
+  const rail = screen.getByRole('navigation', { name: 'Docs pages' })
+  expect([...rail.querySelectorAll('.ds-rail-label')].map((l) => l.textContent)).toContain('Examples')
+  expect(rail.querySelector('[aria-current="page"]')?.textContent).toBe('Finance & Banking login')
+  expect(document.title).toBe('Finance & Banking login | AlignUI design system')
+  // No On this page column at all (an empty outline still renders an empty .ds-toc), and the body spans its room.
+  expect(container.querySelector('.ds-toc')).toBeNull()
+  expect(container.querySelector('.ds-body')?.hasAttribute('data-wide')).toBe(true)
+  const frame = screen.getByRole('region', { name: 'Example: Finance & Banking login' })
+  expect(within(frame).getByRole('switch', { name: 'Dark mode' })).toBeTruthy()
 })
 
 test('/design-system/colours shows the Colours page in the shell, with or without a trailing slash', () => {

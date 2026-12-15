@@ -1,0 +1,16 @@
+T-024 · Build job 3 · used twice · real route /design-system/finance-banking-login · 1440 · light (and dark where named) · Orca tab, dev server 3400
+Reached from the rail link on /design-system/button (history 2), one tab, no reload unless named. Reads from spikes/T-024/build3/state.js.
+
+1 fresh: email "", password 0, no errors, keep false, ENG, switch false, sun, copies 1, sx 0
+2 "hello" + "secret" + keep + Login: email aria-invalid true, error "Enter an email address like hello@alignui.com.", focus email, password valid
+3 Login again: the same one error (not doubled), focus email, nothing else changed
+4 email fixed to hello@alignui.com: error gone before any Login, aria-invalid cleared
+5 valid Login: no errors, no status or alert, URL unchanged, focus stays on Login
+6 valid Login again: identical to 5
+7 language ENG -> FRA, then FRA -> DEU: footer reads FRA then DEU, list closed after each (aria-expanded false)
+8 switch x4: dark/moon -> light/sun -> dark/moon -> light/sun; html data-mode and localStorage alignui-docs-appearance follow each time
+9 left in dark by the rail to Button (window mark kept = no reload, .fbl-screen 0), back by the rail link (2nd visit): fresh form (email "", password 0, no errors, keep false, ENG), switch true + moon (mode kept), copies 1
+10 history.back -> /design-system/button, .fbl-screen 0; history.forward (3rd visit): same fresh form, switch true + moon, copies 1
+11 switch on the 3rd visit -> light; empty Login: both errors "Enter your email address." / "Enter your password.", focus email
+Two copies mounted: n.a. (Vite SPA, one route mounted at a time; #fbl-title count 1 on every visit). Leave mid-save: n.a. (nothing saves).
+Console (fresh tab, all of the above and the hostile run): 27 entries, debug 18 + info 9 (vite and React DevTools), 0 warnings, 0 errors.

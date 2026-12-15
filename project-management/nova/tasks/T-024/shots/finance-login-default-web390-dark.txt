@@ -1,0 +1,32 @@
+T-024 · finance-login · default · web 390 (and 320) · dark · read 2026-12-15T10:26Z on the real route, viewport 390x844 then 320x800
+
+## Values (computed, 390)
+w 390 · mode dark · html font 16px
+frame: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 0px · gap normal · radius 24px · border 1px rgb(38, 38, 38) · shadow none · box 358x651@16,260
+screen: color rgb(255, 255, 255) · bg rgb(23, 23, 23) · font 13px/19.5px 400 · pad 16px · gap 32px normal · radius 0px · border 0px rgb(255, 255, 255) · shadow none · box 356x649@17,261 · rows 72px 461px 20px · row-gap 32px · min-h 0px
+pattern: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 0px · gap normal · radius 0px · border 0px rgb(255, 255, 255) · shadow none · box 0x0@0,0 · display none · stop rgb(123, 123, 123)
+logo: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 0px · gap normal · radius 0px · border 0px rgb(255, 255, 255) · shadow none · box 40x40@33,277 · circle var(--blue-500)
+account text: color rgb(163, 163, 163) · bg rgba(0, 0, 0, 0) · font 14px/20px 400 · pad 0px · gap normal · radius 0px · border 0px rgb(163, 163, 163) · shadow none · box 153.9x20@143,287 · align end
+register: color rgb(77, 130, 255) · bg rgba(0, 0, 0, 0) · font 14px/20px 500 · pad 0px · gap 4px · radius 4px · border 0px rgb(77, 130, 255) · shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px · box 54.4x20@303,287 · variant primary
+mode: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 0px · gap normal · radius 0px · border 0px rgb(255, 255, 255) · shadow none · box 324x20@33,329 · margin-start 0px · basis 100%
+mode icon: color rgb(163, 163, 163) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 0px · gap normal · radius 0px · border 0px rgb(163, 163, 163) · shadow none · box 20x20@297,329 · data-icon moon · svg 20x20@297,329 hidden true
+switch: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 0px · gap normal · radius 999px · border 0px rgb(255, 255, 255) · shadow none · box 32x20@325,329 · checked true · name Dark mode
+card: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 0px · gap 24px · radius 0px · border 0px rgb(255, 255, 255) · shadow none · box 324x461@33,381 · outline rgba(0, 0, 0, 0) solid 1px -1px
+key circle: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.443137 0.466667 0.517647 / 0.1), rgba(0, 0, 0, 0)) · font 13px/19.5px 400 · pad 16px · gap normal · radius 999px · border 0px rgb(255, 255, 255) · shadow none · box 96x96@147,381
+key icon: color rgb(163, 163, 163) · bg rgb(23, 23, 23) · font 13px/19.5px 400 · pad 0px · gap normal · radius 999px · border 0px rgb(163, 163, 163) · shadow rgb(38, 38, 38) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px · box 64x64@163,397
+title h2: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 24px/32px 500 · pad 0px · gap normal · radius 0px · border 0px rgb(255, 255, 255) · shadow none · box 324x32@33,485
+lede: color rgb(163, 163, 163) · bg rgba(0, 0, 0, 0) · font 16px/24px 400 · pad 0px · gap normal · radius 0px · border 0px rgb(163, 163, 163) · shadow none · box 324x24@33,521
+divider: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 0px · gap normal · radius 0px · border 1px rgb(38, 38, 38) · shadow none · box 324x1@33,569
+fields: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 0px · gap 12px · radius 0px · border 0px rgb(255, 255, 255) · shadow none · box 324x140@33,594
+email input: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 14px/20px 400 · pad 0px · gap normal · radius 0px · border 0px rgb(255, 255, 255) · shadow none · box 274x20@73,628 · required true · ac username
+password input: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 14px/20px 400 · pad 0px · gap normal · radius 0px · border 0px rgb(255, 255, 255) · shadow none · box 246x20@73,704 · required true
+support: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 0px · gap 12px · radius 0px · border 0px rgb(255, 255, 255) · shadow none · box 324x20@33,758
+forgot: color rgb(163, 163, 163) · bg rgba(0, 0, 0, 0) · font 14px/20px 500 · pad 0px · gap 4px · radius 4px · border 0px rgb(163, 163, 163) · shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px · box 118.5x20@239,758 · variant gray
+login: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) linear-gradient(rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%), linear-gradient(rgb(77, 130, 255), rgb(77, 130, 255)) · font 14px/20px 500 · pad 10px · gap 4px · radius 10px · border 0px rgb(255, 255, 255) · shadow rgba(14, 18, 27, 0.24) 0px 1px 2px 0px, rgb(77, 130, 255) 0px 0px 0px 1px · box 324x40@33,802
+foot: color rgb(255, 255, 255) · bg rgba(0, 0, 0, 0) · font 13px/19.5px 400 · pad 0px · gap 12px · radius 0px · border 0px rgb(255, 255, 255) · shadow none · box 324x20@33,874 · min-h 0px
+copyright: color rgb(163, 163, 163) · bg rgba(0, 0, 0, 0) · font 14px/20px 400 · pad 0px · gap normal · radius 0px · border 0px rgb(163, 163, 163) · shadow none · box 150x20@33,874
+language: color rgb(163, 163, 163) · bg rgba(0, 0, 0, 0) · font 14px/20px 400 · pad 0px · gap 4px · radius 4px · border 0px rgb(163, 163, 163) · shadow none · box 75.2x20@282,874 · text ENG
+
+## Faults
+390: w 390 cw 390 sw 390 · faults: none
+320: w 320 cw 320 sw 320 · faults: none

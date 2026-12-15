@@ -53,12 +53,13 @@ export type DocsPage = {
   keywords?: string[]
 }
 
-export type GroupId = 'start' | 'foundations' | 'components' | 'contributing'
+export type GroupId = 'start' | 'foundations' | 'components' | 'examples' | 'contributing'
 
 export const GROUPS: { id: GroupId; label: string | null; empty?: string }[] = [
   { id: 'start', label: null },
   { id: 'foundations', label: 'Foundations' },
   { id: 'components', label: 'Components', empty: 'None yet. Each component adds its page when it ships.' },
+  { id: 'examples', label: 'Examples' },
   { id: 'contributing', label: 'Contributing' },
 ]
 
@@ -119,6 +120,7 @@ export const DOCS_PAGES: DocsPage[] = [
   { slug: 'dropdown-items', label: 'Dropdown Items', group: 'components', written: true, summary: 'The rows of a select’s list, with a search row on top and small print under it.', outline: DROPDOWN_ITEMS_OUTLINE, keywords: ['dropdown', 'dropdown items', 'option', 'options', 'list', 'select', 'listbox', 'menu item', 'row', 'search', 'multi-select', 'checkbox', 'country', 'avatar', 'logo'] },
   { slug: 'inline-select', label: 'Inline Select', group: 'components', written: true, summary: 'A select with no box that sits in a line of text, like a currency or a language.', outline: INLINE_SELECT_OUTLINE, keywords: ['inline select', 'select', 'dropdown', 'picker', 'currency', 'language', 'country', 'locale', 'chevron', 'inline'] },
   { slug: 'content-divider', label: 'Content Divider', group: 'components', written: true, summary: 'A line, a few words or a button between parts of a page, a list or a form, in nine types.', outline: CONTENT_DIVIDER_OUTLINE, keywords: ['content divider', 'divider', 'separator', 'line', 'rule', 'hr', 'or', 'section', 'heading', 'list heading', 'spacing', 'add'] },
+  { slug: 'finance-banking-login', label: 'Finance & Banking login', group: 'examples', written: true, summary: 'A login page for a bank, Apex Financial, built from the AlignUI components, in light and dark.', outline: [], keywords: ['example', 'login', 'log in', 'sign in', 'finance', 'banking', 'bank', 'apex', 'page', 'screen', 'form', 'dark mode'] },
   { slug: 'component-page-template', label: 'Component page template', group: 'contributing', written: true, summary: 'The sections every component page has, in order.', outline: TEMPLATE_OUTLINE, keywords: ['template', 'writing'] },
 ]
 

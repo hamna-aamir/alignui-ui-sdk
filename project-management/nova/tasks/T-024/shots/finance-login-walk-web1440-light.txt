@@ -1,0 +1,25 @@
+T-024 · finance-login · keyboard, mode switch, Back, console · web 1440 · read 2026-12-15T10:26Z on the real route
+
+## Keyboard (real Tab keypresses from the page's h1; activeElement after each)
+Tab 1 Register [button] · 2 Dark mode [switch] · 3 Email Address* [input] · 4 Password* [input] · 5 Show password [button] · 6 Keep me logged in [checkbox] · 7 Forgot password? [button] · 8 Login [button] · 9 Language [combobox] · 10 leaves the example
+= the spec's order. Focus ring not read live (Orca window focus, build lesson T-009); reach proven by activeElement.
+
+## Mode switch against the docs' Mode control (header SegmentedControl "Mode", role radiogroup)
+start → html light · switch false · icon sun · docs Mode Light=true,Dark=false · saved {"mode":"light",...}
+Space on the focused switch → html dark · switch true · icon moon · docs Mode Light=false,Dark=true · saved {"mode":"dark",...}
+docs Mode "Light" clicked → html light · switch false · icon sun · docs Light=true · saved light
+docs Mode "Dark" clicked → html dark · switch true · icon moon · docs Dark=true · saved dark
+real click on the mode icon (the label wraps it) → html light · switch false · icon sun · saved light
+click the switch, then reload with no ?mode → html dark · switch true · icon moon · docs Dark=true (kept, as the docs' mode is)
+then another docs page (/design-system/button) → html dark (the whole site)
+
+## Language list and Back
+reached by the rail link from /design-system/button (history has a page to go back to, lesson T-011)
+click Language → expanded true · list open: English ENG ✓, French FRA, German DEU, Austrian German AUT
+history.back() → /design-system/button, h1 Button, no listbox left: the list closes with the page it was over (the shell's rule, route.ts useOnBack: "Back or Forward closes an open layer with the page it was over")
+Back with nothing open → back a page as usual
+keyboard: Enter on Language → open, focus on English ENG ✓ · ArrowDown, Enter → closed, shows FRA, focus Language · Enter, Escape → closed, FRA kept, focus Language
+
+## Console (orca console buffer, cleared first)
+fresh load of /design-system/button?mode=dark → rail link to the page → empty Login → switch → eye → Language open → Back → Forward:
+3 entries · debug 2, info 1 (vite connected, React DevTools) · errors 0 · warnings 0. Over the whole session's loads before it: 30 entries, debug/info only, errors 0.
