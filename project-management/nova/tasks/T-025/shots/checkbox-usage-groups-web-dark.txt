@@ -1,0 +1,6 @@
+T-025 · /design-system/checkbox › Usage › Groups · web · dark · 2026-12-15 · Orca tab, dev server :3400
+Text read from the page (dt, dd):
+Groups: Put related boxes in a CheckboxGroup with a name, so the form gets one list of checked values, and name the group with a field label (FieldLabel), a legend (FieldSet and FieldLegend), aria-label, or aria-labelledby pointing at a heading: a heading alone names nothing.
+Same naming words as the Radio mock page's Groups line (design-preview/T-021 RadioPage.tsx:194).
+Faults: 1440 px · dd 640x59 · faults: none | 390 px · dd 358x98 · faults: none (page width, dd inside viewport, no spilling text or code)
+Only this one line changed (git diff: CheckboxPage.tsx, 1 line).

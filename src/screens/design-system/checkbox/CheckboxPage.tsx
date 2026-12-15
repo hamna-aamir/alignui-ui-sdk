@@ -216,7 +216,7 @@ export function CheckboxPage() {
           </div>
           <div>
             <dt>Groups</dt>
-            <dd>Put related boxes in a <code>CheckboxGroup</code> with a name, so the form gets one list of checked values, and name the group with a heading or a legend.</dd>
+            <dd>Put related boxes in a <code>CheckboxGroup</code> with a name, so the form gets one list of checked values, and name the group with a field label (<code>FieldLabel</code>), a legend (<code>FieldSet</code> and <code>FieldLegend</code>), <code>aria-label</code>, or <code>aria-labelledby</code> pointing at a heading: a heading alone names nothing.</dd>
           </div>
         </dl>
         <UsageLists
