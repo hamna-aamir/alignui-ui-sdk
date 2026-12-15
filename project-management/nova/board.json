@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-15T09:26:15.737Z",
+  "generatedAt": "2026-12-15T10:01:23.697Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -1726,14 +1726,14 @@
       "title": "AlignUI Radio and Radio Label",
       "type": "feature",
       "lane": "FULL",
-      "status": "BUILD",
-      "column": "in-progress",
+      "status": "COMMIT",
+      "column": "in-review",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-15",
       "updated": "2026-12-15",
-      "note": "being built",
+      "note": "approved; being committed",
       "summary": "Group 4 of R-003, first two (component list nos. 24 and 25), next in the approved build order (Most-used first): Radio (on UI SDK Radio; Figma `515:4242`; default, hover, focused, disabled, each off and on) and Radio Label (on Radio; Figma `515:4282`; needs Badge (19) and Link Button (3), both built; selected, description on or off, flipped). Same shape as the built Checkbox and Checkbox Label (T-016): follow their pages and API where Figma agrees. Radio Card (26) is its own card later, on the frame T-020 shares.",
       "brief": "Group 4 of R-003, first two (component list nos. 24 and 25), next in the approved build order (Most-used first): Radio (on UI SDK Radio; Figma `515:4242`; default, hover, focused, disabled, each off and on) and Radio Label (on Radio; Figma `515:4282`; needs Badge (19) and Link Button (3), both built; selected, description on or off, flipped). Same shape as the built Checkbox and Checkbox Label (T-016): follow their pages and API where Figma agrees. Radio Card (26) is its own card later, on the frame T-020 shares.\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [
@@ -1758,13 +1758,33 @@
           "done": false
         }
       ],
-      "whereToSee": [],
+      "whereToSee": [
+        {
+          "label": "Radio docs page",
+          "url": "http://localhost:3400/design-system/radio"
+        },
+        {
+          "label": "Radio Label docs page",
+          "url": "http://localhost:3400/design-system/radio-label"
+        },
+        {
+          "label": "Figma: Radio",
+          "url": "https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK?node-id=515-4242"
+        }
+      ],
       "approvals": [
         {
           "kind": "design",
           "date": "2026-12-15",
           "name": "Hamna Amir: \"Approve\"; fades: \"Fade both\" (Radio keeps Figma's fades; the Checkbox gets them on its own card)",
           "notes": ""
+        },
+        {
+          "kind": "team",
+          "date": "2026-12-15",
+          "name": "Hamna Amir",
+          "notes": "Approve",
+          "route": "done"
         }
       ],
       "history": [],
@@ -1779,6 +1799,10 @@
         {
           "date": "2026-12-15",
           "to": "in-progress"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "in-review"
         }
       ],
       "doneAt": ""

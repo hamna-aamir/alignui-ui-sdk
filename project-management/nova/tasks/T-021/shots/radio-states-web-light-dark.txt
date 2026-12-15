@@ -1,0 +1,190 @@
+# Radio · every state, light and dark · web · 1440 × 900 · 2026-12-15
+
+## Structure (orca snapshot, light, 1440: Playground and States, refs and hints dropped)
+      - region "Playground"
+        - sectionheader
+          - heading "Playground" [level=2]
+          - paragraph
+            - StaticText "Check it and turn disabled on or off. The code under it follows what you pick; press the radio, or Tab to it and press Space, to try it. A press checks a radio but never unchecks it: only picking another option in its group does."
+        - radiogroup "Delivery speed"
+          - radio "Express delivery" [checked=false]
+        - group "Radio playground controls"
+          - LabelText clickable [cursor:pointer]
+            - StaticText "Checked"
+            - switch "Checked" [checked=false]
+          - LabelText clickable [cursor:pointer]
+            - StaticText "Disabled"
+            - switch "Disabled" [checked=false]
+        - group "Radio playground code"
+          - code
+            - StaticText "import { RadioGroup } from '@ui-sdk/react/radio'\nimport { Radio } from '@/components/ui/Radio'\n\n// A Radio on its own has no text: aria-label names it. With text beside it, use the Radio Label.\n<RadioGroup aria-label=\"Delivery speed\">\n  <Radio value=\"express\" aria-label=\"Express delivery\" />\n</RadioGroup>"
+          - button "Copy"
+          - status
+      - region "States"
+        - sectionheader
+          - heading "States" [level=2]
+          - paragraph
+            - StaticText "Every state, live, then every state laid out as the Figma component set is."
+        - list
+          - listitem [level=1]
+            - radiogroup "Default"
+              - radio "Default, first" [checked=false]
+              - radio "Default, second" [checked=true]
+            - StaticText "Default"
+            - StaticText "Unchecked and checked, at rest. Press the first: it takes the dot from the second."
+          - listitem [level=1]
+            - radiogroup "Hover"
+              - radio "Hover, first" [checked=false]
+              - radio "Hover, second" [checked=true]
+            - StaticText "Hover"
+            - StaticText "Point at a radio with a mouse: an unchecked ring turns a shade stronger, a checked ring a shade deeper."
+          - listitem [level=1]
+            - radiogroup "Focused"
+              - radio "Focused, first" [checked=false]
+              - radio "Focused, second" [checked=false]
+            - StaticText "Focused"
+            - StaticText "Tab to this group, which starts with nothing checked: the first ring turns the theme colour. Press Space: checked and focused, it goes to the darkest shade."
+          - listitem [level=1]
+            - radiogroup "Disabled" [disabled]
+              - radio "Disabled, first" [checked=false, disabled]
+              - radio "Disabled, second" [checked=true, disabled]
+            - StaticText "Disabled"
+            - StaticText "Disable the group or one radio: grey, it can’t change, and Tab and the arrow keys skip it."
+          - listitem [level=1]
+            - radiogroup "Choose your dietary preference, state"
+              - radio "Vegetarian" [checked=false]
+              - LabelText clickable [onclick]
+                - StaticText "Vegetarian"
+              - radio "Non-vegetarian" [checked=false]
+              - LabelText clickable [onclick]
+                - StaticText "Non-vegetarian"
+              - radio "Vegan" [checked=false]
+              - LabelText clickable [onclick]
+                - StaticText "Vegan"
+            - StaticText "One from a list"
+            - StaticText "Pick a diet, then use the arrow keys: the choice moves with them (UI SDK’s RadioGroup)."
+        - generic
+          - heading "Every state" [level=3]
+          - paragraph
+            - StaticText "Pictures of each state, so hover and focus show without pointing or typing. The Radio has one size, 20."
+          - table "Radio (20)"
+            - caption
+              - StaticText "Radio (20)"
+            - rowgroup
+              - row
+                - cell
+                - columnheader "Unchecked"
+                - columnheader "Checked"
+            - row
+              - rowheader "Default"
+              - cell "Radio, default, unchecked"
+                - image "Radio, default, unchecked"
+              - cell "Radio, default, checked"
+                - image "Radio, default, checked"
+            - row
+              - rowheader "Hover"
+              - cell "Radio, hover, unchecked"
+                - image "Radio, hover, unchecked"
+              - cell "Radio, hover, checked"
+                - image "Radio, hover, checked"
+            - row
+              - rowheader "Focused"
+              - cell "Radio, focused, unchecked"
+                - image "Radio, focused, unchecked"
+              - cell "Radio, focused, checked"
+                - image "Radio, focused, checked"
+            - row
+              - rowheader "Disabled"
+              - cell "Radio, disabled, unchecked"
+                - image "Radio, disabled, unchecked"
+              - cell "Radio, disabled, checked"
+                - image "Radio, disabled, checked"
+
+/design-system/radio in Orca's browser (dev server 3400). Light = Gray Blue, dark = Slate Purple, set by ?mode=&neutral=&theme=. Each read names its colour by the token it resolves to live (a probe with background: var(--token)), and is checked against spec.md › Radio (box 20, ring 16 at 2 in, face 13, dot 8, ring/face/dot per state table). 'MISS' marks a read that differs.
+Tokens resolved: light soft-200 rgb(235,235,235) · sub-300 rgb(209,209,209) · white-0 rgb(255,255,255) · primary-base rgb(51,92,255) · primary-dark rgb(37,71,208) · primary-darkest rgb(31,59,173). Dark: soft-200 rgb(43,48,59) · sub-300 rgb(82,88,102) · white-0 rgb(14,18,27) (#0E121B, the dark dot) · primary-base rgb(140,113,246) (#8C71F6) · primary-dark rgb(91,44,201) · primary-darkest rgb(76,37,167).
+
+Structure (live samples and pictures): States › Default (Default, first · Default, second checked), Hover (same), Focused (two, none checked), Disabled (disabled group, second checked), One from a list (Vegetarian, Non-vegetarian, Vegan, none checked); Every state: 8 pictures role=img 'Radio, <state>, <unchecked|checked>'; Playground: one radio 'Express delivery', unchecked.
+
+## light (neutral=gray&theme=blue) · 1440 × 900 · /design-system/radio
+### at rest (transitions held off with an injected transition:none so every read is the settled look)
+live Default: Default, first [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Default: Default, second [default, checked] box 20.0x20.0 · ring 16.0x16.0 primary-base r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Hover: Hover, first [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Hover: Hover, second [default, checked] box 20.0x20.0 · ring 16.0x16.0 primary-base r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Focused: Focused, first [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Focused: Focused, second [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Disabled: Disabled, first [disabled, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor not-allowed · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Disabled: Disabled, second [disabled, checked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor not-allowed · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live One from a list: Vegetarian [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live One from a list: Non-vegetarian [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live One from a list: Vegan [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, default, unchecked [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, default, checked [default, checked] box 20.0x20.0 · ring 16.0x16.0 primary-base r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, hover, unchecked [hover, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/sub-300 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, hover, checked [hover, checked] box 20.0x20.0 · ring 16.0x16.0 primary-dark r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, focused, unchecked [focus, unchecked] box 20.0x20.0 · ring 16.0x16.0 primary-base r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, focused, checked [focus, checked] box 20.0x20.0 · ring 16.0x16.0 primary-darkest r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, disabled, unchecked [disabled, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor not-allowed · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, disabled, checked [disabled, checked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor not-allowed · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+playground: Express delivery [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+misses: 0 of 20
+### transitions as built (no injection)
+.al-radio-ring: background-color 0.2s ease-out, opacity 0.2s ease-out | .al-radio-face: background-color 0.2s ease-out, opacity 0.2s ease-out | .al-radio-dot: background-color 0.2s ease-out, opacity 0.2s ease-out
+### Hover: real pointer (orca hover) over 'Hover, first', then 'Hover, second'; read 0.6 s after
+Hover, first [hover, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/sub-300 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition background-color ease-out, opacity ease-out / 0s,0s,0s · focus-visible false hover true → as spec
+ring transition-duration while hovered: 0s
+Hover, second [hover, checked] box 20.0x20.0 · ring 16.0x16.0 primary-dark r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor pointer · transition background-color 0.2s ease-out, opacity 0.2s ease-out / 0.2s, 0.2s,0.2s, 0.2s,0.2s, 0.2s · focus-visible false hover true → as spec
+Disabled, first [disabled, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor not-allowed · transition background-color 0.2s ease-out, opacity 0.2s ease-out / 0.2s, 0.2s,0.2s, 0.2s,0.2s, 0.2s · focus-visible false hover true → as spec
+### Focused: orca focus on 'Hover, second', then real Tab (keyboard modality) → the Focused group
+activeElement: Focused, first · document.hasFocus false
+Focused, first [focus, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition background-color 0.2s ease-out, opacity 0.2s ease-out / 0.2s, 0.2s,0.2s, 0.2s,0.2s, 0.2s · focus-visible false hover false → MISS ring bg/soft-200 want primary-base
+### ArrowDown (real key): the check moves to 'Focused, second', focus with it
+activeElement: Focused, second
+Focused, second [focus, checked] box 20.0x20.0 · ring 16.0x16.0 rgb(81, 115, 252) r999px · face 13.0x13.0 op 0.161894 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0.838106 bg/white-0 · cursor pointer · transition background-color 0.2s ease-out, opacity 0.2s ease-out / 0.2s, 0.2s,0.2s, 0.2s,0.2s, 0.2s · focus-visible false hover false → MISS ring rgb(81, 115, 252) want primary-darkest, face op 0.161894, dot op 0.838106
+Focused, first aria-checked false
+### Tab again: leaves the group (one stop) and skips the disabled group
+activeElement: Vegetarian
+## dark (neutral=slate&theme=purple) · 1440 × 900 · /design-system/radio
+### at rest (transitions held off with an injected transition:none so every read is the settled look)
+live Default: Default, first [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Default: Default, second [default, checked] box 20.0x20.0 · ring 16.0x16.0 primary-base r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Hover: Hover, first [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Hover: Hover, second [default, checked] box 20.0x20.0 · ring 16.0x16.0 primary-base r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Focused: Focused, first [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Focused: Focused, second [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Disabled: Disabled, first [disabled, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor not-allowed · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live Disabled: Disabled, second [disabled, checked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor not-allowed · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live One from a list: Vegetarian [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live One from a list: Non-vegetarian [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+live One from a list: Vegan [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, default, unchecked [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, default, checked [default, checked] box 20.0x20.0 · ring 16.0x16.0 primary-base r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, hover, unchecked [hover, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/sub-300 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, hover, checked [hover, checked] box 20.0x20.0 · ring 16.0x16.0 primary-dark r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, focused, unchecked [focus, unchecked] box 20.0x20.0 · ring 16.0x16.0 primary-base r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, focused, checked [focus, checked] box 20.0x20.0 · ring 16.0x16.0 primary-darkest r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor auto · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, disabled, unchecked [disabled, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor not-allowed · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+picture: Radio, disabled, checked [disabled, checked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor not-allowed · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+playground: Express delivery [default, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition none / 0s,0s,0s · focus-visible false hover false → as spec
+misses: 0 of 20
+### transitions as built (no injection)
+.al-radio-ring: background-color 0.2s ease-out, opacity 0.2s ease-out | .al-radio-face: background-color 0.2s ease-out, opacity 0.2s ease-out | .al-radio-dot: background-color 0.2s ease-out, opacity 0.2s ease-out
+### Hover: real pointer (orca hover) over 'Hover, first', then 'Hover, second'; read 0.6 s after
+Hover, first [hover, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/sub-300 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition background-color ease-out, opacity ease-out / 0s,0s,0s · focus-visible false hover true → as spec
+ring transition-duration while hovered: 0s
+Hover, second [hover, checked] box 20.0x20.0 · ring 16.0x16.0 primary-dark r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor pointer · transition background-color 0.2s ease-out, opacity 0.2s ease-out / 0.2s, 0.2s,0.2s, 0.2s,0.2s, 0.2s · focus-visible false hover true → as spec
+Disabled, first [disabled, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor not-allowed · transition background-color 0.2s ease-out, opacity 0.2s ease-out / 0.2s, 0.2s,0.2s, 0.2s,0.2s, 0.2s · focus-visible false hover true → as spec
+### Focused: orca focus on 'Hover, second', then real Tab (keyboard modality) → the Focused group
+activeElement: Focused, first · document.hasFocus false
+Focused, first [focus, unchecked] box 20.0x20.0 · ring 16.0x16.0 bg/soft-200 r999px · face 13.0x13.0 op 1 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 0 bg/white-0 · cursor pointer · transition background-color 0.2s ease-out, opacity 0.2s ease-out / 0.2s, 0.2s,0.2s, 0.2s,0.2s, 0.2s · focus-visible false hover false → MISS ring bg/soft-200 want primary-base
+### ArrowDown (real key): the check moves to 'Focused, second', focus with it
+activeElement: Focused, second
+Focused, second [focus, checked] box 20.0x20.0 · ring 16.0x16.0 primary-base r999px · face 13.0x13.0 op 0 bg/white-0 shadow rgba(27, 28, 29, 0.12) 0px 2px 4px -2px · dot 8.0x8.0 op 1 bg/white-0 · cursor pointer · transition background-color 0.2s ease-out, opacity 0.2s ease-out / 0.2s, 0.2s,0.2s, 0.2s,0.2s, 0.2s · focus-visible false hover false → MISS ring primary-base want primary-darkest
+Focused, first aria-checked false
+### Tab again: leaves the group (one stop) and skips the disabled group
+activeElement: Vegetarian
+
+## Reading the focus lines
+document.hasFocus() is false in Orca's tab (the Orca window lacks focus), so :focus-visible never matches live even after a real Tab: the two 'MISS' lines under Focused are that, not the component (lesson T-009). The keys themselves are proven by activeElement: Tab lands on 'Focused, first' (none checked), ArrowDown moves the check and focus to 'Focused, second' and unchecks the first, Tab leaves the group in one stop and skips the Disabled group (next stop: Vegetarian). The focused look is proven by the Every state pictures, which match the same selector (radio.css:88 and :92, :is(:focus-visible, [data-preview='focus'])): primary-base unchecked, primary-darkest checked, as spec, in both modes. The light ArrowDown read was mid-fade (face op 0.16): without :focus-visible the 200 ms fade runs and the background tab paints slowly; the dark read, settled, is primary-base checked.
+
+faults: none (1440 and 390 × light and dark: see radio-and-radio-label-widths-web-light-dark.txt)

@@ -1,5 +1,8 @@
 ## 2026-12-15
 
+- Radio is here: one round choice from a group, unchecked or checked, with hover, focus and disabled looks.
+- Radio Label is here: a radio with its text, and optionally a badge, a description and a link, on either side.
+- Each has its own page on the design system site: a Playground, every state in light and dark, and what was added beyond Figma.
 - The Playground's on/off and text controls on every component page now use the AlignUI Switch, Text Input and Label.
 - Checkbox Card is here: a card people check, pressable all over, with an icon, a person or a logo beside its label.
 - It has its own page on the design system site: a Playground, every type and state in light and dark, and what was added beyond Figma.

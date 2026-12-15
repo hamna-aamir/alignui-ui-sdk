@@ -1,0 +1,95 @@
+# Radio and Radio Label · widths × text sizes × light and dark · web · 2026-12-15
+
+Standing rule no-sideways-scroll. One async iframe walk in Orca's browser on the real routes: /design-system/radio and /radio-label at 320, 390, 721 and 1025 (just above the 45em and docs-sidebar breaks) and 1440 × 100, 125, 150, 200% text (?text=, the html font size) × light Gray Blue and dark Slate Purple = 80 runs, each with a classic always-shown 15 px scrollbar injected (so 320 reads cw 305). On the Radio page the Playground's Checked is on; on the Radio Label page Checked, Description and Flip are on and the Label is 'Vegan, with nothing made with wheat, barley or rye'. Per run: document scrollWidth vs clientWidth; every element in main past the viewport outside a scrolling box; every part of each Radio Label inside its row; each .al-radio square and 1.25rem (20 px at 100%, 40 at 200%); every name, sublabel, description, link, state caption and table cell not under 1.2 characters wide, not over 4 lines for a short name, and no word of 3+ letters split across lines; boxes that scroll sideways.
+
+## Rows (raw)
+radio 320 @100 ligh cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+31 ; narrow 13  ; narrow 8  scrollboxes=PRE.@,PRE.@playground
+radio 320 @100 dark cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+31 ; narrow 13  ; narrow 8  scrollboxes=PRE.@,PRE.@playground
+radio 320 @125 ligh cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+115 ; narrow 16  ; narrow 10  scrollboxes=PRE.@,PRE.@playground
+radio 320 @125 dark cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+115 ; narrow 16  ; narrow 10  scrollboxes=PRE.@,PRE.@playground
+radio 320 @150 ligh cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+199 ; narrow 20  ; narrow 12  scrollboxes=PRE.@,PRE.@playground
+radio 320 @150 dark cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+199 ; narrow 20  ; narrow 12  scrollboxes=PRE.@,PRE.@playground
+radio 320 @200 ligh cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+367 ; broken Vegetarian ; broken vegetarian ; narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+radio 320 @200 dark cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+367 ; broken Vegetarian ; broken vegetarian ; narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+radio 390 @100 ligh cw=375 sw=375 ok names=63 radios=37 faults=narrow 13  ; narrow 8  scrollboxes=PRE.@,PRE.@playground
+radio 390 @100 dark cw=375 sw=375 ok names=63 radios=37 faults=narrow 13  ; narrow 8  scrollboxes=PRE.@,PRE.@playground
+radio 390 @125 ligh cw=375 sw=375 ok names=63 radios=37 faults=screen:DIV@accessibility+45 ; narrow 16  ; narrow 10  scrollboxes=PRE.@,PRE.@playground
+radio 390 @125 dark cw=375 sw=375 ok names=63 radios=37 faults=screen:DIV@accessibility+45 ; narrow 16  ; narrow 10  scrollboxes=PRE.@,PRE.@playground
+radio 390 @150 ligh cw=375 sw=375 ok names=63 radios=37 faults=screen:DIV@accessibility+129 ; narrow 20  ; narrow 12  scrollboxes=PRE.@,PRE.@playground
+radio 390 @150 dark cw=375 sw=375 ok names=63 radios=37 faults=screen:DIV@accessibility+129 ; narrow 20  ; narrow 12  scrollboxes=PRE.@,PRE.@playground
+radio 390 @200 ligh cw=375 sw=375 ok names=63 radios=37 faults=screen:DIV@accessibility+297 ; narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground
+radio 390 @200 dark cw=375 sw=375 ok names=63 radios=37 faults=screen:DIV@accessibility+297 ; narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground
+radio 721 @100 ligh cw=706 sw=706 ok names=63 radios=37 faults=narrow 13  ; narrow 8  scrollboxes=PRE.@playground
+radio 721 @100 dark cw=706 sw=706 ok names=63 radios=37 faults=narrow 13  ; narrow 8  scrollboxes=PRE.@playground
+radio 721 @125 ligh cw=706 sw=706 ok names=63 radios=37 faults=narrow 16  ; narrow 10  scrollboxes=PRE.@playground
+radio 721 @125 dark cw=706 sw=706 ok names=63 radios=37 faults=narrow 16  ; narrow 10  scrollboxes=PRE.@playground
+radio 721 @150 ligh cw=706 sw=706 ok names=63 radios=37 faults=narrow 20  ; narrow 12  scrollboxes=PRE.@playground
+radio 721 @150 dark cw=706 sw=706 ok names=63 radios=37 faults=narrow 20  ; narrow 12  scrollboxes=PRE.@playground
+radio 721 @200 ligh cw=706 sw=706 ok names=63 radios=37 faults=narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground
+radio 721 @200 dark cw=706 sw=706 ok names=63 radios=37 faults=narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground
+radio 1025 @100 ligh cw=1010 sw=1010 ok names=63 radios=37 faults=narrow 13  ; narrow 8  scrollboxes=PRE.@playground
+radio 1025 @100 dark cw=1010 sw=1010 ok names=63 radios=37 faults=narrow 13  ; narrow 8  scrollboxes=PRE.@playground
+radio 1025 @125 ligh cw=1010 sw=1010 ok names=63 radios=37 faults=narrow 16  ; narrow 10  scrollboxes=PRE.@playground
+radio 1025 @125 dark cw=1010 sw=1010 ok names=63 radios=37 faults=narrow 16  ; narrow 10  scrollboxes=PRE.@playground
+radio 1025 @150 ligh cw=1010 sw=1010 ok names=63 radios=37 faults=narrow 20  ; narrow 12  scrollboxes=PRE.@playground
+radio 1025 @150 dark cw=1010 sw=1010 ok names=63 radios=37 faults=narrow 20  ; narrow 12  scrollboxes=PRE.@playground
+radio 1025 @200 ligh cw=1010 sw=1010 ok names=63 radios=37 faults=narrow 26  ; narrow 16  scrollboxes=PRE.@playground
+radio 1025 @200 dark cw=1010 sw=1010 ok names=63 radios=37 faults=narrow 26  ; narrow 16  scrollboxes=PRE.@playground
+radio 1440 @100 ligh cw=1425 sw=1425 ok names=63 radios=37 faults=narrow 13  ; narrow 8  scrollboxes=none
+radio 1440 @100 dark cw=1425 sw=1425 ok names=63 radios=37 faults=narrow 13  ; narrow 8  scrollboxes=none
+radio 1440 @125 ligh cw=1425 sw=1425 ok names=63 radios=37 faults=narrow 16  ; narrow 10  scrollboxes=PRE.@playground
+radio 1440 @125 dark cw=1425 sw=1425 ok names=63 radios=37 faults=narrow 16  ; narrow 10  scrollboxes=PRE.@playground
+radio 1440 @150 ligh cw=1425 sw=1425 ok names=63 radios=37 faults=narrow 20  ; narrow 12  scrollboxes=none
+radio 1440 @150 dark cw=1425 sw=1425 ok names=63 radios=37 faults=narrow 20  ; narrow 12  scrollboxes=none
+radio 1440 @200 ligh cw=1425 sw=1425 ok names=63 radios=37 faults=narrow 26  ; narrow 16  scrollboxes=PRE.@playground
+radio 1440 @200 dark cw=1425 sw=1425 ok names=63 radios=37 faults=narrow 26  ; narrow 16  scrollboxes=PRE.@playground
+radio-label 320 @100 ligh cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+31 ; screen:al-radio-label@accessibility+31 ; past row: svg in playground -231.0 ; past row: circle in playground -233.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 320 @100 dark cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+31 ; screen:al-radio-label@accessibility+31 ; past row: svg in playground -231.0 ; past row: circle in playground -233.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 320 @125 ligh cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+115 ; screen:al-radio-label@accessibility+115 ; past row: svg in playground -213.0 ; past row: circle in playground -215.5 scrollboxes=PRE.@,PRE.@playground
+radio-label 320 @125 dark cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+115 ; screen:al-radio-label@accessibility+115 ; past row: svg in playground -213.0 ; past row: circle in playground -215.5 scrollboxes=PRE.@,PRE.@playground
+radio-label 320 @150 ligh cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+199 ; screen:al-radio-label@accessibility+199 ; past row: svg in playground -195.0 ; past row: circle in playground -198.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 320 @150 dark cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+199 ; screen:al-radio-label@accessibility+199 ; past row: svg in playground -195.0 ; past row: circle in playground -198.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 320 @200 ligh cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+367 ; screen:al-radio-label@accessibility+367 ; screen:al-radio-label-description@accessibility+71 ; past row: svg in playground -159.0 ; past row: circle in playground -163.0 ; broken Vegetarian ; broken vegetarian ; broken description scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+radio-label 320 @200 dark cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+367 ; screen:al-radio-label@accessibility+367 ; screen:al-radio-label-description@accessibility+71 ; past row: svg in playground -159.0 ; past row: circle in playground -163.0 ; broken Vegetarian ; broken vegetarian ; broken description scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+radio-label 390 @100 ligh cw=375 sw=375 ok names=79 radios=31 faults=past row: svg in playground -292.0 ; past row: circle in playground -294.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 390 @100 dark cw=375 sw=375 ok names=79 radios=31 faults=past row: svg in playground -292.0 ; past row: circle in playground -294.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 390 @125 ligh cw=375 sw=375 ok names=79 radios=31 faults=screen:DIV@accessibility+45 ; screen:al-radio-label@accessibility+45 ; past row: svg in playground -283.0 ; past row: circle in playground -285.5 scrollboxes=PRE.@,PRE.@playground
+radio-label 390 @125 dark cw=375 sw=375 ok names=79 radios=31 faults=screen:DIV@accessibility+45 ; screen:al-radio-label@accessibility+45 ; past row: svg in playground -283.0 ; past row: circle in playground -285.5 scrollboxes=PRE.@,PRE.@playground
+radio-label 390 @150 ligh cw=375 sw=375 ok names=79 radios=31 faults=screen:DIV@accessibility+129 ; screen:al-radio-label@accessibility+129 ; past row: svg in playground -265.0 ; past row: circle in playground -268.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 390 @150 dark cw=375 sw=375 ok names=79 radios=31 faults=screen:DIV@accessibility+129 ; screen:al-radio-label@accessibility+129 ; past row: svg in playground -265.0 ; past row: circle in playground -268.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 390 @200 ligh cw=375 sw=375 ok names=79 radios=31 faults=screen:DIV@accessibility+297 ; screen:al-radio-label@accessibility+297 ; screen:al-radio-label-description@accessibility+1 ; past row: svg in playground -229.0 ; past row: circle in playground -233.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 390 @200 dark cw=375 sw=375 ok names=79 radios=31 faults=screen:DIV@accessibility+297 ; screen:al-radio-label@accessibility+297 ; screen:al-radio-label-description@accessibility+1 ; past row: svg in playground -229.0 ; past row: circle in playground -233.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 721 @100 ligh cw=706 sw=706 ok names=79 radios=31 faults=past row: svg in playground -292.0 ; past row: circle in playground -294.0 scrollboxes=PRE.@playground
+radio-label 721 @100 dark cw=706 sw=706 ok names=79 radios=31 faults=past row: svg in playground -292.0 ; past row: circle in playground -294.0 scrollboxes=PRE.@playground
+radio-label 721 @125 ligh cw=706 sw=706 ok names=79 radios=31 faults=past row: svg in playground -365.0 ; past row: circle in playground -367.5 scrollboxes=PRE.@playground
+radio-label 721 @125 dark cw=706 sw=706 ok names=79 radios=31 faults=past row: svg in playground -365.0 ; past row: circle in playground -367.5 scrollboxes=PRE.@playground
+radio-label 721 @150 ligh cw=706 sw=706 ok names=79 radios=31 faults=past row: svg in playground -438.0 ; past row: circle in playground -441.0 scrollboxes=PRE.@playground
+radio-label 721 @150 dark cw=706 sw=706 ok names=79 radios=31 faults=past row: svg in playground -438.0 ; past row: circle in playground -441.0 scrollboxes=PRE.@playground
+radio-label 721 @200 ligh cw=706 sw=706 ok names=79 radios=31 faults=past row: svg in playground -560.0 ; past row: circle in playground -564.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 721 @200 dark cw=706 sw=706 ok names=79 radios=31 faults=past row: svg in playground -560.0 ; past row: circle in playground -564.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 1025 @100 ligh cw=1010 sw=1010 ok names=79 radios=31 faults=past row: svg in playground -292.0 ; past row: circle in playground -294.0 scrollboxes=PRE.@playground
+radio-label 1025 @100 dark cw=1010 sw=1010 ok names=79 radios=31 faults=past row: svg in playground -292.0 ; past row: circle in playground -294.0 scrollboxes=PRE.@playground
+radio-label 1025 @125 ligh cw=1010 sw=1010 ok names=79 radios=31 faults=past row: svg in playground -365.0 ; past row: circle in playground -367.5 scrollboxes=none
+radio-label 1025 @125 dark cw=1010 sw=1010 ok names=79 radios=31 faults=past row: svg in playground -365.0 ; past row: circle in playground -367.5 scrollboxes=none
+radio-label 1025 @150 ligh cw=1010 sw=1010 ok names=79 radios=31 faults=past row: svg in playground -438.0 ; past row: circle in playground -441.0 scrollboxes=PRE.@playground
+radio-label 1025 @150 dark cw=1010 sw=1010 ok names=79 radios=31 faults=past row: svg in playground -438.0 ; past row: circle in playground -441.0 scrollboxes=PRE.@playground
+radio-label 1025 @200 ligh cw=1010 sw=1010 ok names=79 radios=31 faults=past row: svg in playground -584.0 ; past row: circle in playground -588.0 scrollboxes=PRE.@playground
+radio-label 1025 @200 dark cw=1010 sw=1010 ok names=79 radios=31 faults=past row: svg in playground -584.0 ; past row: circle in playground -588.0 scrollboxes=PRE.@playground
+radio-label 1440 @100 ligh cw=1425 sw=1425 ok names=79 radios=31 faults=past row: svg in playground -292.0 ; past row: circle in playground -294.0 scrollboxes=none
+radio-label 1440 @100 dark cw=1425 sw=1425 ok names=79 radios=31 faults=past row: svg in playground -292.0 ; past row: circle in playground -294.0 scrollboxes=none
+radio-label 1440 @125 ligh cw=1425 sw=1425 ok names=79 radios=31 faults=past row: svg in playground -365.0 ; past row: circle in playground -367.5 scrollboxes=none
+radio-label 1440 @125 dark cw=1425 sw=1425 ok names=79 radios=31 faults=past row: svg in playground -365.0 ; past row: circle in playground -367.5 scrollboxes=none
+radio-label 1440 @150 ligh cw=1425 sw=1425 ok names=79 radios=31 faults=past row: svg in playground -438.0 ; past row: circle in playground -441.0 scrollboxes=none
+radio-label 1440 @150 dark cw=1425 sw=1425 ok names=79 radios=31 faults=past row: svg in playground -438.0 ; past row: circle in playground -441.0 scrollboxes=none
+radio-label 1440 @200 ligh cw=1425 sw=1425 ok names=79 radios=31 faults=past row: svg in playground -584.0 ; past row: circle in playground -588.0 scrollboxes=PRE.@playground
+radio-label 1440 @200 dark cw=1425 sw=1425 ok names=79 radios=31 faults=past row: svg in playground -584.0 ; past row: circle in playground -588.0 scrollboxes=PRE.@playground
+
+## Reading the flags
+- sw = cw in all 80 runs: no sideways scroll at any width, text size or mode. Every radio square at 1.25rem.
+- 'screen:DIV@accessibility' / 'al-radio-label@accessibility' / 'al-radio-label-description@accessibility': the contrast probes (div.fc-probes, aria-hidden, placed off screen by ContrastFlags on purpose, as on every built page); not seen, not a fault.
+- 'narrow 13 / 8' (and the scaled 16/10, 20/12, 26/16): the Every state pictures' empty face and dot spans, picked up by the 'td span' selector; they hold no text.
+- 'past row: svg/circle in playground -231…': the Link Button's hidden loading spinner (left of the row, not shown); Check noted the same at design QA.
+- scrollboxes PRE and dp-table-wrap: code blocks and the keys table, which scroll inside themselves by design (every docs page).
+- 'broken Vegetarian / vegetarian / description' at 320 @200% only: see radio-and-radio-label-names-web-at-320-text-200-light-dark.txt.
+
+Text sizes were set with the html font size, which drives rem sizes and rem container queries but not the 45em media queries (they use the browser default), so at 721 and up the wide layout was walked at 200% too; a browser text-size setting would show the narrow layout there, the layout proven at 320 and 390 (lesson T-001).

@@ -1,0 +1,16 @@
+# Radio and Radio Label · the real pages against the approved mock · web · light and dark · 2026-12-15
+
+1. Source: spikes/T-021/mock-archive (the approved mock, kept by job 1) diffed file by file against src, with the Draft names mapped. The only differences are the DRAFT header lines, `Radio as Radio`-style imports now plain, and import paths (../docs-parts.tsx, ../../../components/ui/...). radio-page.css and radio-label-page.css are identical.
+
+2. Live: the archive copied to src/screens/design-preview/T-021ref/ (same depth, so its imports resolve), each page loaded in an iframe in Orca's browser on the real route /design-system/<page> and on the mock route, at 1440 and 390 wide, light (Gray Blue) and dark (Slate Purple), 2.5 s after load. For every element in main#content, 19 computed properties (color, background-color, font-size, font-weight, line-height, letter-spacing, font-family, padding, margin, gap, border-radius, border, box-shadow, display, opacity, transition, outline, flex-direction, inset) and the box's width and height, plus main's text lines. Then the copy was deleted (only T-021ref; design-preview/ and T-024 kept).
+
+radio 1440 light: elements 646 real / 646 mock · differing properties 0 · text only on real 0 · only on mock 0 · mock console 0
+radio 1440 dark: elements 690 real / 690 mock · differing properties 0 · text only on real 0 · only on mock 0 · mock console 0
+radio 390 light: elements 646 real / 646 mock · differing properties 0 · text only on real 0 · only on mock 0 · mock console 0
+radio 390 dark: elements 690 real / 690 mock · differing properties 0 · text only on real 0 · only on mock 0 · mock console 0
+radio-label 1440 light: elements 768 real / 768 mock · differing properties 0 · text only on real 0 · only on mock 0 · mock console 0
+radio-label 1440 dark: elements 768 real / 768 mock · differing properties 0 · text only on real 0 · only on mock 0 · mock console 0
+radio-label 390 light: elements 768 real / 768 mock · differing properties 0 · text only on real 0 · only on mock 0 · mock console 0
+radio-label 390 dark: elements 768 real / 768 mock · differing properties 0 · text only on real 0 · only on mock 0 · mock console 0
+
+Result: 0 differences, so no deviation from the design.

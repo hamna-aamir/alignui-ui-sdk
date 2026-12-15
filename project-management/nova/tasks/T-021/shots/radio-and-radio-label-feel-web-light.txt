@@ -1,0 +1,70 @@
+# Radio and Radio Label · feel pass · web · 2026-12-15 (job 3)
+
+## Used twice (1440, Orca's browser, dev 3400)
+goto checkbox-card → {"h1":"Checkbox Card","path":"/design-system/checkbox-card","hl":2,"drawer":false,"lists":0,"search":false}
+rail link Radio → {"h1":"Radio","path":"/design-system/radio","hl":3,"drawer":false,"lists":0,"search":false}
+pg radio checked: true switch true,false
+rail link Radio Label → {"h1":"Radio Label","path":"/design-system/radio-label","hl":4,"drawer":false,"lists":0,"search":false}
+Back → {"h1":"Radio","path":"/design-system/radio","hl":4,"drawer":false,"lists":0,"search":false}
+pg radio after back: false
+second use: true code has defaultValue: true
+Forward → {"h1":"Radio Label","path":"/design-system/radio-label","hl":4,"drawer":false,"lists":0,"search":false}
+rl pg second visit: true code true
+radio names: 10 groups, 0 with input names, dup=0
+radio cross: 7 multi-radio groups; each after its 2nd clicked: 7 ok
+radio-label names: 10 groups, 0 with input names, dup=0
+radio-label cross: 7 multi-radio groups; each after its 2nd clicked: 7 ok
+Reached by the rail link from Checkbox Card. The Radio Playground radio checks (Checked switch follows); away to Radio Label and Back: the page opens fresh, unchecked, as it opens first time; checked again, the code gets defaultValue; Forward to Radio Label, its Playground checks and its code follows. Names: only the Radio Label Playground's group has an input name (playground-diet), every other group none, so no two groups share a name; in every group with two or more enabled radios, checking the second leaves exactly that one checked (7 of 7 on each page), so no group reaches another.
+
+## Back from every layer (Neutral list and search at 1440, the menu sheet at 390), each page reached by the rail link from Checkbox Card, against the built Checkbox page
+radio list
+  open → {"h1":"Radio","menu":false,"list":true,"search":0}
+  Back → {"h1":"Checkbox Card","menu":false,"list":false,"search":0}
+radio search
+  open → {"h1":"Radio","menu":false,"list":false,"search":1}
+  Back → {"h1":"Checkbox Card","menu":false,"list":false,"search":0}
+radio menu
+  open → {"h1":"Radio","menu":true,"list":false,"search":1}
+  Back → {"h1":"Checkbox Card","menu":false,"list":false,"search":0}
+radio-label list
+  open → {"h1":"Radio Label","menu":false,"list":true,"search":0}
+  Back → {"h1":"Checkbox Card","menu":false,"list":false,"search":0}
+radio-label search
+  open → {"h1":"Radio Label","menu":false,"list":false,"search":1}
+  Back → {"h1":"Checkbox Card","menu":false,"list":false,"search":0}
+radio-label menu
+  open → {"h1":"Radio Label","menu":true,"list":false,"search":1}
+  Back → {"h1":"Checkbox Card","menu":false,"list":false,"search":0}
+checkbox list
+  open → {"h1":"Checkbox","menu":false,"list":true,"search":0}
+  Back → {"h1":"Checkbox Card","menu":false,"list":false,"search":0}
+checkbox search
+  open → {"h1":"Checkbox","menu":false,"list":false,"search":1}
+  Back → {"h1":"Checkbox Card","menu":false,"list":false,"search":0}
+checkbox menu
+  open → {"h1":"Checkbox","menu":true,"list":false,"search":1}
+  Back → {"h1":"Checkbox Card","menu":false,"list":false,"search":0}
+Back closes each layer with the page it was over and lands on Checkbox Card, the shell's rule, the same on Radio, Radio Label and the built Checkbox. The pages themselves add no layer (no Select, dialog or menu of their own).
+
+## Hostile input: the Radio Label Playground's Label field, Description and Checked on, 200% text, classic scrollbar, at 1440 and 390
+1440 tabs+newlines: input="Vegan\tGluten-freeNo nutsNo soy" name="Vegan\tGluten-freeNo nutsNo soy" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    Vegan\tGluten-freeNo nutsNo soy"
+1440 markup: input="<b>Vegan</b><img src=x onerror=\"window name="<b>Vegan</b><img src=x onerror=\"window.__xss=1\" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    {\"<b>Vegan</b><img src=x onerror=\\\"window.__xss=1\\\"> {`x`} <
+1440 heading: input="# Vegan## Menu" name="# Vegan## Menu" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    # Vegan## Menu"
+1440 long: input="Vegan Vegan Vegan Vegan Vegan Vegan Veg name="Vegan Vegan Vegan Vegan Vegan Vegan Vegan Vegan V elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    Vegan Vegan Vegan Vegan Vegan Vegan Vegan Vegan Vegan Vegan Vegan
+1440 unbroken: input="https://example.com/menus/vegan/gluten- name="https://example.com/menus/vegan/gluten-free/aaaaa elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    https://example.com/menus/vegan/gluten-free/aaaaaaaaaaaaaaaaaaaaa
+1440 dots: input="../../etc/passwd%2e%2e%2fmenu.pdf" name="../../etc/passwd%2e%2e%2fmenu.pdf" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    ../../etc/passwd%2e%2e%2fmenu.pdf"
+1440 quotes: input="He said \"it's {vegan}\" & <ok>" name="He said \"it's {vegan}\" & <ok>" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    {\"He said \\\"it's {vegan}\\\" & <ok>\"}"
+1440 emoji+rtl: input="🌱 نباتي vegan 素食" name="🌱 نباتي vegan 素食" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    🌱 نباتي vegan 素食"
+1440 spaces: input="    " name="Vegan" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    Vegan"
+1440 : input="undefined" name="undefined" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    undefined"
+390 tabs+newlines: input="Vegan\tGluten-freeNo nutsNo soy" name="Vegan\tGluten-freeNo nutsNo soy" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    Vegan\tGluten-freeNo nutsNo soy"
+390 markup: input="<b>Vegan</b><img src=x onerror=\"window name="<b>Vegan</b><img src=x onerror=\"window.__xss=1\" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    {\"<b>Vegan</b><img src=x onerror=\\\"window.__xss=1\\\"> {`x`} <
+390 heading: input="# Vegan## Menu" name="# Vegan## Menu" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    # Vegan## Menu"
+390 long: input="Vegan Vegan Vegan Vegan Vegan Vegan Veg name="Vegan Vegan Vegan Vegan Vegan Vegan Vegan Vegan V elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    Vegan Vegan Vegan Vegan Vegan Vegan Vegan Vegan Vegan Vegan Vegan
+390 unbroken: input="https://example.com/menus/vegan/gluten- name="https://example.com/menus/vegan/gluten-free/aaaaa elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    https://example.com/menus/vegan/gluten-free/aaaaaaaaaaaaaaaaaaaaa
+390 dots: input="../../etc/passwd%2e%2e%2fmenu.pdf" name="../../etc/passwd%2e%2e%2fmenu.pdf" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    ../../etc/passwd%2e%2e%2fmenu.pdf"
+390 quotes: input="He said \"it's {vegan}\" & <ok>" name="He said \"it's {vegan}\" & <ok>" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    {\"He said \\\"it's {vegan}\\\" & <ok>\"}"
+390 emoji+rtl: input="🌱 نباتي vegan 素食" name="🌱 نباتي vegan 素食" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    🌱 نباتي vegan 素食"
+390 spaces: input="    " name="Vegan" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    Vegan"
+390 : input="undefined" name="undefined" elems-in-name=0 xss=false sw=cw:true past-row=0 radio=true code-line="    undefined"
+Every value stays text in the row (0 elements inside the name, the onerror never runs), the row and radio keep their state, nothing ends past the row, sw = cw. Tabs stay, new lines are dropped by the one-line field; long text and an unbroken URL wrap inside the row; markup, quotes and braces go into the code as a quoted {"…"} expression; emoji and right-to-left text show as typed; spaces only fall back to "Vegan". The last row ("undefined") is my script setting no value, not the page; the empty field is the "spaces" row's fallback and the page's opening state. The Radio page has no text field.

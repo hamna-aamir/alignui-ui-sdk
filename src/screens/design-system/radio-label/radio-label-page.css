@@ -1,0 +1,173 @@
+/* The Radio Label docs page's own parts (rdl-), on the template's metrics (docs-page.css), as the other component pages'. */
+
+/* A row in a stage: Figma's 300 px wide, never wider than the stage, so Flip shows its far end. */
+.rdl-sample {
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+.rdl-page .dp-playground-stage {
+  justify-content: center;
+}
+
+.rdl-page .dp-states {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 80)), 1fr));
+}
+
+/* A state's one row in its own group fills the stage, so Flip shows its far end. UI SDK's group is a column. */
+.rdl-page .dp-states li > .dp-stage > .rdl-one {
+  inline-size: 100%;
+}
+
+/* A list of Radio Labels in a group, 12 apart, as Figma's Examples frame. */
+.rdl-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+/* Figma's eight variants: two to a row, each at Figma's 300 px, one to a row when narrow. */
+.rdl-variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--s) * 75)), 1fr));
+  gap: calc(var(--s) * 8) calc(var(--s) * 12);
+  margin: 0;
+  padding: calc(var(--s) * 6);
+  border: 1px solid var(--stroke-soft-200);
+  background: var(--bg-white-0);
+  list-style: none;
+}
+
+.rdl-variants > li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  min-inline-size: 0;
+}
+
+.rdl-picture {
+  display: block;
+  inline-size: min(100%, calc(var(--s) * 75));
+}
+
+/* Added beyond Figma › Long labels wrap: a row narrow enough that the label, the description and the link each wrap. */
+.rdl-picture.rdl-picture-narrow {
+  inline-size: min(100%, calc(var(--s) * 48));
+}
+
+.rdl-picture > .al-radio-label {
+  inline-size: 100%;
+}
+
+.rdl-variant-name {
+  color: var(--text-sub-600);
+}
+
+/* Usage › which part: a term beside its line, stacked under the narrow break. */
+.rdl-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+  margin: 0 0 calc(var(--s) * 6);
+}
+
+.rdl-pick > div {
+  display: grid;
+  grid-template-columns: calc(var(--s) * 28) minmax(0, 1fr);
+  gap: calc(var(--s) * 4);
+}
+
+.rdl-pick dt {
+  font-weight: var(--font-weight-550);
+}
+
+.rdl-pick dd {
+  margin: 0;
+  color: var(--text-sub-600);
+}
+
+.rdl-page .dp-guidance {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rdl-notes,
+.rdl-built ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--s) * 5);
+}
+
+.rdl-notes {
+  margin-block-end: calc(var(--s) * 4);
+}
+
+.rdl-built {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 4);
+  max-inline-size: 48rem;
+}
+
+.rdl-built p {
+  margin: 0;
+}
+
+.rdl-added {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rdl-added > li {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--s) * 90)) minmax(0, 1fr);
+  gap: calc(var(--s) * 6);
+  align-items: start;
+}
+
+.rdl-added > li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s) * 2);
+  max-inline-size: 48rem;
+}
+
+.rdl-added p {
+  margin: 0;
+}
+
+.rdl-added-how {
+  color: var(--text-sub-600);
+}
+
+@media (width < 45em) {
+  .rdl-page .dp-guidance,
+  .rdl-added > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rdl-variants {
+    padding: calc(var(--s) * 4);
+  }
+
+  /* Narrow and at large text the rows need the room: half the stage's padding. */
+  .rdl-page :is(.dp-states, .dp-guidance, .rdl-added) li > .dp-stage {
+    padding: calc(var(--s) * 3);
+  }
+
+  .rdl-pick > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--s) * 0.5);
+  }
+}
+
+/* "Arrow keys" may wrap at its space, so the keys table's Key column stays narrow at 200% text; overflow-wrap stays normal, so no key name splits. */
+.rdl-page .dp-table kbd {
+  white-space: normal;
+}

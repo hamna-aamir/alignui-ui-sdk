@@ -1,0 +1,53 @@
+# Radio and Radio Label · names at 320 with 200% text · web · light and dark · 2026-12-15
+
+From the walk (radio-and-radio-label-widths-web-light-dark.txt), the 320 @200% rows with a classic 15 px scrollbar (content 305 px):
+radio 320 @200 ligh cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+367 ; broken Vegetarian ; broken vegetarian ; narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+radio 320 @200 dark cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+367 ; broken Vegetarian ; broken vegetarian ; narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+radio-label 320 @200 ligh cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+367 ; screen:al-radio-label@accessibility+367 ; screen:al-radio-label-description@accessibility+71 ; past row: svg in playground -159.0 ; past row: circle in playground -163.0 ; broken Vegetarian ; broken vegetarian ; broken description scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+radio-label 320 @200 dark cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+367 ; screen:al-radio-label@accessibility+367 ; screen:al-radio-label-description@accessibility+71 ; past row: svg in playground -159.0 ; past row: circle in playground -163.0 ; broken Vegetarian ; broken vegetarian ; broken description scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+
+Detail of the breaks (iframe, 320 @200%, light; dark is the same layout): 
+ broken Vegetarian in SPAN.al-radio-label-name w=135 sec=states probe=false text=Vegetarian 
+ broken vegetarian in SPAN.al-radio-label-name w=135 sec=states probe=false text=Non-vegetarian 
+ broken Vegetarian in SPAN.al-radio-label-name w=135 sec=do-and-dont probe=false text=Vegetarian 
+ broken vegetarian in SPAN.al-radio-label-name w=135 sec=do-and-dont probe=false text=Non-vegetarian scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+ broken Vegetarian in SPAN.al-radio-label-name w=135 sec=states probe=false text=Vegetarian 
+ broken vegetarian in SPAN.al-radio-label-name w=135 sec=states probe=false text=Non-vegetarian 
+ broken description in SPAN.al-radio-label-description w=119 sec=states probe=false text=Insert the checkbox description here. scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+
+Why: the diet lists sit in a docs stage with 24 px padding a side; at 305 px the row is 191 px and the name column (row − 40 px radio − 16 px gap) is 135 px, under the width of 'Vegetarian' at 28 px. Labels break with overflow-wrap: anywhere (spec.md › Radio Label: the title wraps, so no row spills), so the word splits rather than spilling. Chain for 'Vegetarian': name 135 > title 135 > text 135 > content 135 > al-radio-label 191 > rdo-list 191 > dp-stage 241 (pad 24+24) > dp-page 241.
+With an overlay scrollbar (a real phone at 320, as Pixel's and Check's walks ran with --mobile) the name column is 141 to 143 px and nothing breaks:
+radio scrollbar=true cw=305 broken=Vegetarian(135),vegetarian(135)
+radio scrollbar=false cw=320 broken=none
+radio-label scrollbar=true cw=305 broken=Vegetarian(135),vegetarian(135)
+radio-label scrollbar=false cw=320 broken=none
+checkbox-label scrollbar=true cw=305 broken=suggestions(135),workspace(135) 
+checkbox-label scrollbar=false cw=320 broken=suggestions(150) 
+checkbox-card scrollbar=true cw=305 broken=none 
+checkbox-card scrollbar=false cw=320 broken=none 
+
+The built Checkbox Label page, under the same docs stage, breaks the same way ('suggestions' at 135 px with the scrollbar and at 150 px without): this is the shared stage at 320 @200%, the approved mock's layout (radio-and-radio-label-vs-mock-web.txt: 0 differences), not a slip in this build. Not changed here; raised with Nova.
+
+Nothing else: no name narrower than 1.2 characters, none over 4 lines, every Radio Label part inside its row, sw = cw.
+
+## Re-proof after the rename (job 3, 2026-12-15)
+Nova's answer: rename the sample, no layout change. The diet lists now read Veggie, Halal, Vegan (Radio: SAMPLE.diets, used in States and Do and don't; Radio Label: SAMPLE.diets, States › In a group, descriptions "No meat or fish.", "Halal meat, and no pork.", "No meat, fish, eggs or dairy."). No CSS or layout touched.
+Walk: 2 pages × 320 and 390 × 150 and 200% × light (Gray Blue) and dark (Slate Purple), iframes with the classic 15 px scrollbar (project-management/nova/spikes/T-021/build3/walk.js, walk.out):
+radio 320 @150 ligh cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+199 ; narrow 20  ; narrow 12  scrollboxes=PRE.@,PRE.@playground
+radio 320 @150 dark cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+199 ; narrow 20  ; narrow 12  scrollboxes=PRE.@,PRE.@playground
+radio 320 @200 ligh cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+367 ; narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+radio 320 @200 dark cw=305 sw=305 ok names=63 radios=37 faults=screen:DIV@accessibility+367 ; narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+radio 390 @150 ligh cw=375 sw=375 ok names=63 radios=37 faults=screen:DIV@accessibility+129 ; narrow 20  ; narrow 12  scrollboxes=PRE.@,PRE.@playground
+radio 390 @150 dark cw=375 sw=375 ok names=63 radios=37 faults=screen:DIV@accessibility+129 ; narrow 20  ; narrow 12  scrollboxes=PRE.@,PRE.@playground
+radio 390 @200 ligh cw=375 sw=375 ok names=63 radios=37 faults=screen:DIV@accessibility+297 ; narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground
+radio 390 @200 dark cw=375 sw=375 ok names=63 radios=37 faults=screen:DIV@accessibility+297 ; narrow 26  ; narrow 16  scrollboxes=PRE.@,PRE.@playground
+radio-label 320 @150 ligh cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+199 ; screen:al-radio-label@accessibility+199 ; past row: svg in playground -195.0 ; past row: circle in playground -198.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 320 @150 dark cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+199 ; screen:al-radio-label@accessibility+199 ; past row: svg in playground -195.0 ; past row: circle in playground -198.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 320 @200 ligh cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+367 ; screen:al-radio-label@accessibility+367 ; screen:al-radio-label-description@accessibility+71 ; past row: svg in playground -159.0 ; past row: circle in playground -163.0 ; broken description in SPAN.al-radio-label-description w=119 sec=states probe=false text=Insert the checkbox description here. scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+radio-label 320 @200 dark cw=305 sw=305 ok names=79 radios=31 faults=screen:DIV@accessibility+367 ; screen:al-radio-label@accessibility+367 ; screen:al-radio-label-description@accessibility+71 ; past row: svg in playground -159.0 ; past row: circle in playground -163.0 ; broken description in SPAN.al-radio-label-description w=119 sec=states probe=false text=Insert the checkbox description here. scrollboxes=PRE.@,PRE.@playground,DIV.dp-table-wrap@accessibility
+radio-label 390 @150 ligh cw=375 sw=375 ok names=79 radios=31 faults=screen:DIV@accessibility+129 ; screen:al-radio-label@accessibility+129 ; past row: svg in playground -265.0 ; past row: circle in playground -268.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 390 @150 dark cw=375 sw=375 ok names=79 radios=31 faults=screen:DIV@accessibility+129 ; screen:al-radio-label@accessibility+129 ; past row: svg in playground -265.0 ; past row: circle in playground -268.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 390 @200 ligh cw=375 sw=375 ok names=79 radios=31 faults=screen:DIV@accessibility+297 ; screen:al-radio-label@accessibility+297 ; screen:al-radio-label-description@accessibility+1 ; past row: svg in playground -229.0 ; past row: circle in playground -233.0 scrollboxes=PRE.@,PRE.@playground
+radio-label 390 @200 dark cw=375 sw=375 ok names=79 radios=31 faults=screen:DIV@accessibility+297 ; screen:al-radio-label@accessibility+297 ; screen:al-radio-label-description@accessibility+1 ; past row: svg in playground -229.0 ; past row: circle in playground -233.0 scrollboxes=PRE.@,PRE.@playground
+Result: no diet name breaks mid-word in any of the 16 runs; sw = cw in all 16. The one break left is Figma's own picture text "Insert the checkbox description here." ("description", 119 px column) in the Radio Label States picture at 320 @200%, kept as Figma's and named on the page; not a name, so not renamed. The other flags are the ones read one by one in job 2 (contrast probes off screen by design, empty face and dot spans, the Link Button's hidden spinner, code blocks scrolling inside themselves).
+Console after the rename: both pages × light and dark × 100 and 200%, fresh loads: 0 errors or warnings (88 entries: Vite connect, React DevTools info).

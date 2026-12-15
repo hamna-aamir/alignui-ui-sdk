@@ -1,0 +1,370 @@
+# Radio Label · every state, light and dark, 1440 and 390 · web · 2026-12-15
+
+## Structure (orca snapshot, light, 1440: Playground and States, refs and hints dropped)
+      - region "Playground"
+        - sectionheader
+          - heading "Playground" [level=2]
+          - paragraph
+            - StaticText "Change the label, check it, turn each part on or off, flip it and disable it. The Link Button shows under a description, as Figma draws it, so turn Description on to see it. The code under it follows what you pick; press the radio or the label, or Tab to it and press Space, to try it."
+        - radiogroup "Choose your dietary preference"
+          - radio "Vegan (Gluten-free) NEW" [checked=false]
+          - LabelText clickable [onclick]
+            - StaticText "Vegan"
+            - StaticText "(Gluten-free)"
+            - StaticText "NEW"
+        - group "Radio Label playground controls"
+          - LabelText clickable [onclick]
+            - StaticText "Label"
+          - generic clickable [onclick]
+            - textbox "Label"
+          - LabelText clickable [cursor:pointer]
+            - StaticText "Checked"
+            - switch "Checked" [checked=false]
+          - LabelText clickable [cursor:pointer]
+            - StaticText "Sublabel"
+            - switch "Sublabel" [checked=true]
+          - LabelText clickable [cursor:pointer]
+            - StaticText "Badge"
+            - switch "Badge" [checked=true]
+          - LabelText clickable [cursor:pointer]
+            - StaticText "Description"
+            - switch "Description" [checked=false]
+          - LabelText clickable [cursor:pointer]
+            - StaticText "Link Button"
+            - switch "Link Button" [checked=true]
+          - LabelText clickable [cursor:pointer]
+            - StaticText "Flip"
+            - switch "Flip" [checked=false]
+          - LabelText clickable [cursor:pointer]
+            - StaticText "Disabled"
+            - switch "Disabled" [checked=false]
+        - group "Radio Label playground code"
+          - code
+            - StaticText "import { RadioGroup } from '@ui-sdk/react/radio'\nimport { RadioLabel } from '@/components/ui/RadioLabel'\nimport { Badge } from '@/components/ui/Badge'\n\n<RadioGroup aria-label=\"Choose your dietary preference\" name=\"diet\">\n  <RadioLabel\n    value=\"vegan\"\n    sublabel=\"(Gluten-free)\"\n    badge={<Badge variant=\"light\" color=\"blue\">New</Badge>}\n  >\n    Vegan\n  </RadioLabel>\n</RadioGroup>"
+          - button "Copy"
+          - status
+      - region "States"
+        - sectionheader
+          - heading "States" [level=2]
+          - paragraph
+            - StaticText "Every state, live, then Figma's eight variants with its own text."
+        - list
+          - listitem [level=1]
+            - radiogroup "Unchecked"
+              - radio "Vegan (Gluten-free)" [checked=false]
+              - LabelText clickable [onclick]
+                - StaticText "Vegan"
+                - StaticText "(Gluten-free)"
+            - StaticText "Unchecked"
+            - StaticText "As it first renders."
+          - listitem [level=1]
+            - radiogroup "Checked"
+              - radio "Vegan (Gluten-free)" [checked=true]
+              - LabelText clickable [onclick]
+                - StaticText "Vegan"
+                - StaticText "(Gluten-free)"
+            - StaticText "Checked"
+            - StaticText "Press the radio or the label, or Tab to it and press Space."
+          - listitem [level=1]
+            - radiogroup "Hover and focus"
+              - radio "Vegan NEW" [checked=false]
+              - LabelText clickable [onclick]
+                - StaticText "Vegan"
+                - StaticText "NEW"
+            - StaticText "Hover and focus"
+            - StaticText "Point at the radio with a mouse, or Tab to it: the radio shows its Hover or Focused look."
+          - listitem [level=1]
+            - radiogroup "With description and link"
+              - radio "Vegan" [checked=false]
+              - LabelText clickable [onclick]
+                - StaticText "Vegan"
+              - paragraph
+                - StaticText "No meat, fish, eggs or dairy, and nothing made with wheat."
+              - button "See the menu"
+                - StaticText "See the menu"
+            - StaticText "With description and link"
+            - StaticText "The label turns Medium, the description sits under it and the link under that."
+          - listitem [level=1]
+            - radiogroup "Flipped"
+              - radio "Vegan (Gluten-free)" [checked=true]
+              - LabelText clickable [onclick]
+                - StaticText "Vegan"
+                - StaticText "(Gluten-free)"
+            - StaticText "Flipped"
+            - StaticText "The radio at the far end of the row."
+          - listitem [level=1]
+            - radiogroup "Disabled"
+              - radio "Vegan (Gluten-free) NEW" [checked=true, disabled]
+              - LabelText clickable [onclick]
+                - StaticText "Vegan"
+                - StaticText "(Gluten-free)"
+                - StaticText "NEW"
+            - StaticText "Disabled"
+            - StaticText "Disable it: radio and text grey, and Tab and the arrow keys skip it (see Added beyond Figma)."
+          - listitem [level=1]
+            - radiogroup "Long label"
+              - radio "Vegan, with nothing made with wheat, barley or rye, cooked in a kitchen kept apart from the others (Gluten-free)" [checked=false]
+              - LabelText clickable [onclick]
+                - StaticText "Vegan, with nothing made with wheat, barley or rye, cooked in a kitchen kept apart from the others"
+                - StaticText "(Gluten-free)"
+            - StaticText "Long label"
+            - StaticText "A label longer than its row wraps; the radio stays on the first line."
+          - listitem [level=1]
+            - radiogroup "Your diet"
+              - radio "Vegetarian" [checked=false]
+              - LabelText clickable [onclick]
+                - StaticText "Vegetarian"
+              - paragraph
+                - StaticText "No meat or fish."
+              - radio "Non-vegetarian" [checked=false]
+              - LabelText clickable [onclick]
+                - StaticText "Non-vegetarian"
+              - paragraph
+                - StaticText "Everything on the menu."
+              - radio "Vegan" [checked=false]
+              - LabelText clickable [onclick]
+                - StaticText "Vegan"
+              - paragraph
+                - StaticText "No meat, fish, eggs or dairy."
+            - StaticText "In a group"
+            - StaticText "Pick one, then use the arrow keys: the choice moves with them, and Tab leaves the list."
+        - generic
+          - heading "Every state" [level=3]
+          - paragraph
+            - StaticText "Figma's eight variants, with its own text (its description line is the one Figma wrote for the Checkbox Label): unchecked and checked, without and with a description, the radio before the text and flipped. Hover, focus and disabled are the "
+            - link "Radio's own"
+            - StaticText "."
+          - list
+            - listitem [level=1]
+              - image "Radio Label, unchecked, description off"
+                - StaticText "Label"
+                - StaticText "(Sublabel)"
+                - StaticText "NEW"
+              - StaticText "Unchecked"
+              - StaticText " · "
+              - StaticText "description off"
+            - listitem [level=1]
+              - image "Radio Label, checked, description off"
+                - StaticText "Label"
+                - StaticText "(Sublabel)"
+                - StaticText "NEW"
+              - StaticText "Checked"
+              - StaticText " · "
+              - StaticText "description off"
+            - listitem [level=1]
+              - image "Radio Label, unchecked, flipped, description off"
+                - StaticText "Label"
+                - StaticText "(Sublabel)"
+                - StaticText "NEW"
+              - StaticText "Unchecked, flipped"
+              - StaticText " · "
+              - StaticText "description off"
+            - listitem [level=1]
+              - image "Radio Label, checked, flipped, description off"
+                - StaticText "Label"
+                - StaticText "(Sublabel)"
+                - StaticText "NEW"
+              - StaticText "Checked, flipped"
+              - StaticText " · "
+              - StaticText "description off"
+            - listitem [level=1]
+              - image "Radio Label, unchecked, description on"
+                - StaticText "Label"
+                - StaticText "(Sublabel)"
+                - StaticText "NEW"
+                - StaticText "Insert the checkbox description here."
+                - StaticText "Link Button"
+              - StaticText "Unchecked"
+              - StaticText " · "
+              - StaticText "description on"
+            - listitem [level=1]
+              - image "Radio Label, checked, description on"
+                - StaticText "Label"
+                - StaticText "(Sublabel)"
+                - StaticText "NEW"
+                - StaticText "Insert the checkbox description here."
+                - StaticText "Link Button"
+              - StaticText "Checked"
+              - StaticText " · "
+              - StaticText "description on"
+            - listitem [level=1]
+              - image "Radio Label, unchecked, flipped, description on"
+                - StaticText "Label"
+                - StaticText "(Sublabel)"
+                - StaticText "NEW"
+                - StaticText "Insert the checkbox description here."
+                - StaticText "Link Button"
+              - StaticText "Unchecked, flipped"
+              - StaticText " · "
+              - StaticText "description on"
+            - listitem [level=1]
+              - image "Radio Label, checked, flipped, description on"
+                - StaticText "Label"
+                - StaticText "(Sublabel)"
+                - StaticText "NEW"
+                - StaticText "Insert the checkbox description here."
+                - StaticText "Link Button"
+              - StaticText "Checked, flipped"
+              - StaticText " · "
+              - StaticText "description on"
+
+/design-system/radio-label in Orca's browser. Light = Gray Blue, dark = Slate Purple; 390 × 844 with --mobile. Every Radio Label on the page (31: the Playground, 8 live state samples incl. the 3-row In a group list, 8 Every state pictures, Do and don't, Added beyond Figma; contrast probes left out) read with transitions held off, against spec.md › Radio Label: row flex/row gap 8 top-aligned, content gap 10, text gap 4, title Paragraph/Small 14/20 400 (Label/Small 500 with a description), name text/strong-950, sublabel and description Paragraph/X Small 12/16 400 text/sub-600, disabled name and text text/disabled-300, flip = radio order 1 and on the far side of the text, action only with a description. Colours named by the token they resolve to live.
+
+## light (light&neutral=gray&theme=blue) · 1440
+tokens: strong-950 rgb(23, 23, 23) · sub-600 rgb(92, 92, 92) · disabled-300 rgb(209, 209, 209) · letter-spacing-minus-0-6 -0.006em
+playground · "Vegan" (Gluten-free) [New] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states · "Vegan" (Gluten-free) · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 358x20 → as spec
+states · "Vegan" (Gluten-free) · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 358x20 → as spec
+states · "Vegan" [New] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 358x20 → as spec
+states · "Vegan" · desc · link "See the menu" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 358x82 → as spec
+states · "Vegan" (Gluten-free) · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 358x20 → as spec
+states · "Vegan" (Gluten-free) [New] · disabled · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/disabled-300 · sub 12px/16px text/disabled-300 · box 358x20 → as spec
+states · "Vegan, with nothing made with wheat, barley or rye, cooked in a kitchen kept apart from the others" (Gluten-free) · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 358x76 → as spec
+states · "Vegetarian" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states · "Non-vegetarian" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states · "Vegan" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states picture · "Label" (Sublabel) [NEW] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · flip · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · flip · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+do-and-dont · "Standard" · desc · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+do-and-dont · "Express" · desc · link "Delivery times" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+do-and-dont · "Standard: free, in 5 to 7 days" · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Express: $9, in 2 days when you order before noon, or 3 days after" · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x40 → as spec
+do-and-dont · "Light" · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Dark" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Same as the system" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Light" · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Dark" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Same as the system" · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+added-beyond-figma picture · "Vegan" (Gluten-free) [New] · desc · disabled · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/disabled-300 · sub 12px/16px text/disabled-300 · desc 12px/16px text/disabled-300 · box 300x56 → as spec
+added-beyond-figma picture · "Vegan, with no gluten at all" (Gluten-free) [New] · desc · link "How we keep it separate" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 192x102 → as spec
+rows: 31 · misses: 0
+## light (light&neutral=gray&theme=blue) · 390
+tokens: strong-950 rgb(23, 23, 23) · sub-600 rgb(92, 92, 92) · disabled-300 rgb(209, 209, 209) · letter-spacing-minus-0-6 -0.006em
+playground · "Vegan" (Gluten-free) [New] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states · "Vegan" (Gluten-free) · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 332x20 → as spec
+states · "Vegan" (Gluten-free) · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 332x20 → as spec
+states · "Vegan" [New] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 332x20 → as spec
+states · "Vegan" · desc · link "See the menu" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 332x82 → as spec
+states · "Vegan" (Gluten-free) · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 332x20 → as spec
+states · "Vegan" (Gluten-free) [New] · disabled · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/disabled-300 · sub 12px/16px text/disabled-300 · box 332x20 → as spec
+states · "Vegan, with nothing made with wheat, barley or rye, cooked in a kitchen kept apart from the others" (Gluten-free) · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 332x76 → as spec
+states · "Vegetarian" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states · "Non-vegetarian" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states · "Vegan" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states picture · "Label" (Sublabel) [NEW] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · flip · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · flip · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+do-and-dont · "Standard" · desc · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+do-and-dont · "Express" · desc · link "Delivery times" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+do-and-dont · "Standard: free, in 5 to 7 days" · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Express: $9, in 2 days when you order before noon, or 3 days after" · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x40 → as spec
+do-and-dont · "Light" · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Dark" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Same as the system" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Light" · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Dark" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Same as the system" · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+added-beyond-figma picture · "Vegan" (Gluten-free) [New] · desc · disabled · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/disabled-300 · sub 12px/16px text/disabled-300 · desc 12px/16px text/disabled-300 · box 300x56 → as spec
+added-beyond-figma picture · "Vegan, with no gluten at all" (Gluten-free) [New] · desc · link "How we keep it separate" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 192x102 → as spec
+rows: 31 · misses: 0
+## dark (dark&neutral=slate&theme=purple) · 1440
+tokens: strong-950 rgb(255, 255, 255) · sub-600 rgb(153, 160, 174) · disabled-300 rgb(82, 88, 102) · letter-spacing-minus-0-6 -0.006em
+playground · "Vegan" (Gluten-free) [New] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states · "Vegan" (Gluten-free) · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 358x20 → as spec
+states · "Vegan" (Gluten-free) · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 358x20 → as spec
+states · "Vegan" [New] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 358x20 → as spec
+states · "Vegan" · desc · link "See the menu" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 358x82 → as spec
+states · "Vegan" (Gluten-free) · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 358x20 → as spec
+states · "Vegan" (Gluten-free) [New] · disabled · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/disabled-300 · sub 12px/16px text/disabled-300 · box 358x20 → as spec
+states · "Vegan, with nothing made with wheat, barley or rye, cooked in a kitchen kept apart from the others" (Gluten-free) · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 358x76 → as spec
+states · "Vegetarian" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states · "Non-vegetarian" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states · "Vegan" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states picture · "Label" (Sublabel) [NEW] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · flip · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · flip · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+do-and-dont · "Standard" · desc · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+do-and-dont · "Express" · desc · link "Delivery times" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+do-and-dont · "Standard: free, in 5 to 7 days" · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Express: $9, in 2 days when you order before noon, or 3 days after" · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x40 → as spec
+do-and-dont · "Light" · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Dark" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Same as the system" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Light" · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Dark" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Same as the system" · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+added-beyond-figma picture · "Vegan" (Gluten-free) [New] · desc · disabled · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/disabled-300 · sub 12px/16px text/disabled-300 · desc 12px/16px text/disabled-300 · box 300x56 → as spec
+added-beyond-figma picture · "Vegan, with no gluten at all" (Gluten-free) [New] · desc · link "How we keep it separate" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 192x102 → as spec
+rows: 31 · misses: 0
+## dark (dark&neutral=slate&theme=purple) · 390
+tokens: strong-950 rgb(255, 255, 255) · sub-600 rgb(153, 160, 174) · disabled-300 rgb(82, 88, 102) · letter-spacing-minus-0-6 -0.006em
+playground · "Vegan" (Gluten-free) [New] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states · "Vegan" (Gluten-free) · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 332x20 → as spec
+states · "Vegan" (Gluten-free) · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 332x20 → as spec
+states · "Vegan" [New] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 332x20 → as spec
+states · "Vegan" · desc · link "See the menu" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 332x82 → as spec
+states · "Vegan" (Gluten-free) · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 332x20 → as spec
+states · "Vegan" (Gluten-free) [New] · disabled · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/disabled-300 · sub 12px/16px text/disabled-300 · box 332x20 → as spec
+states · "Vegan, with nothing made with wheat, barley or rye, cooked in a kitchen kept apart from the others" (Gluten-free) · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 332x76 → as spec
+states · "Vegetarian" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states · "Non-vegetarian" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states · "Vegan" · desc · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+states picture · "Label" (Sublabel) [NEW] · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · box 300x20 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · flip · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+states picture · "Label" (Sublabel) [NEW] · desc · link "Link Button" · flip · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+do-and-dont · "Standard" · desc · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x40 → as spec
+do-and-dont · "Express" · desc · link "Delivery times" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · desc 12px/16px text/sub-600 · box 300x66 → as spec
+do-and-dont · "Standard: free, in 5 to 7 days" · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Express: $9, in 2 days when you order before noon, or 3 days after" · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x40 → as spec
+do-and-dont · "Light" · flip · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Dark" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Same as the system" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Light" · radio true · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Dark" · flip · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+do-and-dont · "Same as the system" · radio false · row gap 8px · title 14px/20px 400 ls -0.084px · name text/strong-950 · box 300x20 → as spec
+added-beyond-figma picture · "Vegan" (Gluten-free) [New] · desc · disabled · radio true · row gap 8px · title 14px/20px 500 ls -0.084px · name text/disabled-300 · sub 12px/16px text/disabled-300 · desc 12px/16px text/disabled-300 · box 300x56 → as spec
+added-beyond-figma picture · "Vegan, with no gluten at all" (Gluten-free) [New] · desc · link "How we keep it separate" · radio false · row gap 8px · title 14px/20px 500 ls -0.084px · name text/strong-950 · sub 12px/16px text/sub-600 · desc 12px/16px text/sub-600 · box 192x102 → as spec
+rows: 31 · misses: 0
+
+## Presses, hover and keys (real mouse and keys, light, 1440)
+## at rest: With description and link: aria-checked=false ring=rgb(235, 235, 235) hover=false active=Radio Label | Hover and focus: aria-checked=false ring=rgb(235, 235, 235) hover=false active=Radio Label
+real click on the description of 'With description and link' at 962 450 → With description and link: aria-checked=false ring=rgb(235, 235, 235) hover=false active=On this pagePlaygroundRadio La
+real click on the link "See the menu" of 'With description and link' at 836 450 → With description and link: aria-checked=false ring=rgb(235, 235, 235) hover=false active=See the menu
+real click on the empty space 30 px right of the title of 'With description and link' at 869 450 → With description and link: aria-checked=false ring=rgb(235, 235, 235) hover=false active=On this pagePlaygroundRadio La
+real click on the name of 'With description and link' at 818 450 → With description and link: aria-checked=true ring=rgb(37, 71, 208) hover=true active=BUTTON
+real click on the name, again of 'With description and link' at 818 450 → With description and link: aria-checked=true ring=rgb(37, 71, 208) hover=true active=BUTTON
+real pointer over the name 'Vegan' of 'Hover and focus' → Hover and focus: aria-checked=false ring=rgb(209, 209, 209) hover=true active=BUTTON (bg/sub-300 is rgb(209, 209, 209))
+real click on the name of the Disabled sample → Disabled: aria-checked=true ring=rgb(235, 235, 235) hover=true active=On this pageStatesRadio LabelA
+## keys (real): focus the Your diet group's first radio, Space, ArrowDown, Tab
+Vegetarian=true Non-vegetarian=false Vegan=false · active Vegetarian
+after ArrowDown: Vegetarian=false Non-vegetarian=true Vegan=false · active Non-vegetarian
+after Enter: false true false · url /design-system/radio-label
+after Tab: active states Radio's own
+## Tab through the link sample: focus its radio, Tab, Tab
+Tab 1 → BUTTON See the menu in With description and link
+Tab 2 → BUTTON  in Flipped
+
+Notes: the Disabled sample is checked and stays checked under a press, its ring stays bg/soft-200 under the pointer (no hover look). Tab from the With description and link radio goes to its link, then on to the next group (Flipped): radio, link, out. :focus-visible can't match in Orca's tab (document.hasFocus false, lesson T-009); the radio's focused look is the Radio's own (radio-states-web-light-dark.txt).
+
+faults: none at 1440 and 390, light and dark (widths file).

@@ -1,0 +1,161 @@
+/*
+ * The AlignUI Radio, Figma "Radio [1.1]" (515:4242), read 2026-12-15. Unlayered on purpose: it must beat
+ * UI SDK's layered web.css. The control is Figma's whole 20 px frame; inside it, the ring (16 px, radius-full, 2 in) and
+ * either the face (13 px, 1.5 in from the ring's edge, bg/white-0 with a 0 2 4 -2 #1B1C1D 12% shadow, a plain Figma value
+ * with no variable) while unchecked, or the dot (8 px, bg/white-0) while checked. Each state sets --_ring; the face shows
+ * only on an enabled, unchecked radio. data-preview="hover" or "focus" shows a state without a person causing it (docs
+ * pictures); not for product screens. The radio's ::after stays UI SDK's: on a touch screen it is the 44 px area a finger
+ * can press.
+ */
+.al-radio {
+  --_ring: var(--bg-soft-200);
+  --_face: 1;
+  --_dot: 0;
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  outline: none;
+  background: none;
+  vertical-align: middle;
+}
+
+.al-radio .al-radio-ring {
+  position: absolute;
+  inset: 0.125rem;
+  border-radius: var(--radius-full);
+  background: var(--_ring);
+  pointer-events: none;
+}
+
+.al-radio .al-radio-face {
+  position: absolute;
+  inset: 0.09375rem;
+  display: block;
+  border-radius: var(--radius-full);
+  background: var(--bg-white-0);
+  box-shadow: 0 2px 4px -2px rgb(27 28 29 / 0.12);
+  opacity: var(--_face);
+}
+
+/* UI SDK's indicator, kept mounted: the 8 px dot, Figma's bg/white-0 (it follows dark mode, as Figma's does). */
+.al-radio .al-radio-dot {
+  position: absolute;
+  inset: 0.375rem;
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  border-radius: var(--radius-full);
+  background: var(--bg-white-0);
+  opacity: var(--_dot);
+  pointer-events: none;
+}
+
+.al-radio[data-checked] {
+  --_ring: var(--primary-base);
+  --_face: 0;
+  --_dot: 1;
+}
+
+/* Hover only where there is a mouse, so a tapped radio never stays looking hovered on a phone (as the Checkbox). */
+@media (hover: hover) {
+  .al-radio:hover:not([data-disabled]) {
+    --_ring: var(--bg-sub-300);
+  }
+
+  .al-radio[data-checked]:hover:not([data-disabled]) {
+    --_ring: var(--primary-dark);
+  }
+}
+
+.al-radio[data-preview='hover'] {
+  --_ring: var(--bg-sub-300);
+}
+
+.al-radio[data-checked][data-preview='hover'] {
+  --_ring: var(--primary-dark);
+}
+
+/* Focused, Figma's: keyboard focus only, and it wins over hover. */
+.al-radio:is(:focus-visible, [data-preview='focus']):not([data-disabled]) {
+  --_ring: var(--primary-base);
+}
+
+.al-radio[data-checked]:is(:focus-visible, [data-preview='focus']):not([data-disabled]) {
+  --_ring: var(--primary-darkest);
+}
+
+.al-radio[data-disabled] {
+  --_ring: var(--bg-soft-200);
+  --_face: 0;
+
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/*
+ * Figma's prototype dissolves between states in 200 ms, ease-out, except into Hover on an unchecked radio, which is at
+ * once. Colour and opacity only: nothing moves, so reduced motion keeps them (as the Switch keeps its colour fades).
+ * Focus shows at once: it answers a key (as the Checkbox Card).
+ */
+.al-radio .al-radio-ring,
+.al-radio .al-radio-face,
+.al-radio .al-radio-dot {
+  transition:
+    background-color 200ms ease-out,
+    opacity 200ms ease-out;
+}
+
+@media (hover: hover) {
+  .al-radio[data-unchecked]:hover:not([data-disabled]) :is(.al-radio-ring, .al-radio-face, .al-radio-dot) {
+    transition-duration: 0s;
+  }
+}
+
+.al-radio:focus-visible :is(.al-radio-ring, .al-radio-face, .al-radio-dot) {
+  transition-duration: 0s;
+}
+
+/*
+ * Forced colours (Windows contrast themes) drop fills and shadows, so the radio would vanish: there the ring gets an
+ * outline in the system's text colour, a checked radio fills with the system's highlight around a dot in its text
+ * colour, and focus adds a thicker outline.
+ */
+@media (forced-colors: active) {
+  .al-radio .al-radio-ring {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .al-radio[data-checked] .al-radio-ring {
+    forced-color-adjust: none;
+    background: Highlight;
+    outline-color: Highlight;
+  }
+
+  .al-radio[data-checked] .al-radio-dot {
+    forced-color-adjust: none;
+    background: HighlightText;
+  }
+
+  .al-radio[data-disabled] .al-radio-ring {
+    outline-color: GrayText;
+  }
+
+  .al-radio[data-disabled][data-checked] .al-radio-ring {
+    background: GrayText;
+  }
+
+  .al-radio:focus-visible {
+    outline: var(--spacing-2) solid CanvasText;
+    outline-offset: var(--spacing-2);
+  }
+}

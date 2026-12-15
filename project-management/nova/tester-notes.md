@@ -1,5 +1,12 @@
 ## 2026-12-15
 
+- Open /design-system/radio and /design-system/radio-label, in light and dark.
+- Change the Playground's Label, Checked, Description, Badge, Link Button, Flip and Disabled: the preview and its code follow.
+- Press the name of a radio: it checks once. Pressing the description or the empty space beside it does nothing.
+- With the keyboard, Tab to a group: it stops on the checked radio, or the first. Arrows move the choice, Space checks, Enter does not, and Tab leaves the group. Disabled radios are skipped.
+- Hover a radio with a mouse and move off it: the colours fade in 200 ms. Focus by keyboard shows at once.
+- With the Search list open, press browser Back: it closes and the previous page shows.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways (at 320 px some words in the docs text still split, as on the other pages).
 - Open any component page in light and dark (for example /design-system/button) and look at the Playground: on/off controls are the AlignUI Switch, text controls the AlignUI Text Input with its Label.
 - Press a switch or its label: it flips once and the code follows. Type in a text control: the preview and code follow.
 - With the keyboard, Tab through the controls and press Space on a switch: it flips.

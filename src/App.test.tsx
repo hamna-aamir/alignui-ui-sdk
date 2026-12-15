@@ -87,6 +87,8 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/checkbox',
     '/design-system/checkbox-label',
     '/design-system/checkbox-card',
+    '/design-system/radio',
+    '/design-system/radio-label',
     '/design-system/switch',
     '/design-system/dropdown-items',
     '/design-system/inline-select',
@@ -421,6 +423,53 @@ test('/design-system/checkbox-card opens its page in the shell, live, its import
   expect(code()).not.toContain('Badge')
   await act(async () => controls.getByRole('switch', { name: 'Disabled' }).click())
   expect(code()).toMatch(/^\s*disabled$/m)
+})
+
+// Every Radio snippet also imports UI SDK's RadioGroup, so the Radio pages have their own tests.
+const radioImportsResolve = async (container: HTMLElement) => {
+  for (const c of container.querySelectorAll('#content .dp-code code')) {
+    for (const m of (c.textContent ?? '').matchAll(/import \{ ([^}]+) \} from '([^']+)'/g)) {
+      expect(m[2]).toMatch(/^(@\/components\/ui\/[A-Z][A-Za-z]+|@ui-sdk\/react\/radio)$/)
+      const module = await import(/* @vite-ignore */ m[2])
+      for (const n of m[1].split(',')) expect(module[n.trim()], `${n} from ${m[2]}`).toBeDefined()
+    }
+  }
+}
+
+test('/design-system/radio opens its page in the shell, live, its imports resolve, and the code follows Checked and Disabled', async () => {
+  const { container } = openAt('/design-system/radio')
+  expect(title()).toBe('Radio')
+  expect(container.querySelectorAll('#content button.al-radio[role="radio"]').length).toBeGreaterThan(0)
+  await radioImportsResolve(container)
+  expect((await import('@ui-sdk/react/radio')).RadioGroup).toBeDefined()
+  const code = () => within(screen.getByRole('group', { name: 'Radio playground code' })).getByRole('code').textContent ?? ''
+  const controls = within(screen.getByRole('group', { name: 'Radio playground controls' }))
+  expect(code()).toContain("import { Radio } from '@/components/ui/Radio'")
+  expect(code()).toContain('<RadioGroup aria-label="Delivery speed">')
+  expect(code()).toContain('aria-label="Express delivery"')
+  expect(code()).not.toContain('defaultValue')
+  expect(code()).not.toContain('disabled')
+  await act(async () => controls.getByRole('switch', { name: 'Checked' }).click())
+  expect(code()).toContain('defaultValue="express"')
+  await act(async () => controls.getByRole('switch', { name: 'Disabled' }).click())
+  expect(code()).toContain('disabled')
+})
+
+test('/design-system/radio-label opens its page in the shell, live, its imports resolve, and the link shows in the code only with a description', async () => {
+  const { container } = openAt('/design-system/radio-label')
+  expect(title()).toBe('Radio Label')
+  expect(container.querySelectorAll('#content .al-radio-label').length).toBeGreaterThan(0)
+  await radioImportsResolve(container)
+  const code = () => within(screen.getByRole('group', { name: 'Radio Label playground code' })).getByRole('code').textContent ?? ''
+  expect(code()).toContain("import { RadioLabel } from '@/components/ui/RadioLabel'")
+  expect(code()).toContain("import { Badge } from '@/components/ui/Badge'")
+  expect(code()).toContain('name="diet"')
+  expect(code()).not.toContain('action=')
+  expect(code()).not.toContain('LinkButton')
+  await act(async () => within(screen.getByRole('group', { name: 'Radio Label playground controls' })).getByRole('switch', { name: 'Description' }).click())
+  expect(code()).toContain('description=')
+  expect(code()).toContain('action={<LinkButton variant="primary" size="small">')
+  expect(code()).toContain("import { LinkButton } from '@/components/ui/LinkButton'")
 })
 
 // Dropdown Items' snippet also imports UI SDK's Select, and its imports follow the controls, so it has its own test.
