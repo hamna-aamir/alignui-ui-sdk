@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-15T08:30:51.390Z",
+  "generatedAt": "2026-12-15T08:32:24.585Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -1640,8 +1640,8 @@
       "title": "AlignUI Checkbox Card",
       "type": "feature",
       "lane": "FULL",
-      "status": "COMMIT",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
@@ -1698,7 +1698,7 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-020.md",
+      "file": "project-management/nova/tasks/done/T-020.md",
       "shots": [],
       "prdTitle": "AlignUI components built on UI SDK",
       "moves": [
@@ -1713,9 +1713,13 @@
         {
           "date": "2026-12-15",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-15"
     },
     {
       "id": "T-021",

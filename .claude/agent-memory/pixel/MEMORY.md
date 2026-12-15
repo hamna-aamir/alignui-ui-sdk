@@ -79,3 +79,5 @@
 - The agent bridge names a SelectItem by all its text ("English ENG") → give the Select `items` {value,label}; show a shorter value with SelectValue's function child (T-019)
 - A hand-off named a component file after its part (DropdownItem.tsx) while its page is dropdown-items; docs-coverage.test.ts maps file name to slug and would fail → run slugForComponent on every planned file name before writing spec.md (T-019)
 - "UI SDK keeps the closed list mounted" was true only a tick after the first render → prove a mount or aria claim with a throwaway test that logs to a file (vitest hides console.log), and delete it (T-019)
+- In a background Orca tab document.hasFocus() is false, so neither :focus nor :focus-visible matches (a :focus probe rule failed too) → prove a focus look from the rule's selector + the same declarations on a data-preview="focus" picture + activeElement, and say so (T-020)
+- A shot script that cd's to the project root wrote a relative out folder at the root (look2/) → resolve the out path to the spikes folder in the script, and ls the folder after the first run (T-020)

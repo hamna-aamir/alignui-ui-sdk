@@ -66,3 +66,6 @@
 - testing that a UI SDK Select sits in valid HTML → with `items` its list mounts only on open (a Country one mounts closed), so open every select before asserting; React logs each nesting error once per run, so also assert `p div` is empty (T-019)
 - a docs API table → `tbody th` is nowrap: several prop names in one cell stretch it; put a <br /> between them (T-019)
 - reading the live console after breaking lines on purpose → an open tab hot-reloads the breaks and keeps their errors; read it in a fresh tab (T-019)
+- a moved test that 'no picture can be pressed or focused' with picture.querySelectorAll → it never checks the picture itself; include the element ([el, ...el.querySelectorAll('*')]) and break it once (T-020)
+- reading the console of a tab just made with `orca tab create` → it reads 0 entries (capture attaches late); goto the page again, then read (T-020)
+- a mock's 'Back closes the list, keeps the page' note → on the one-page mock route there is no page to go back to; on the real route Back goes back a page (shell useOnBack); compare against another built page before calling it a fault (T-020)

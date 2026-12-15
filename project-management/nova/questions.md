@@ -11,6 +11,8 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 
 
 ## Answered
+
+- 2026-12-15 · T-020 · Design gate · Hamna Amir approved the Checkbox Card design, 200 ms unchecking to be listed on the page
 - 2026-12-14 · T-019 · Team review · Hamna: "Approve, done".
 - 2026-12-14 · Working mode · Hamna: "Okay work in auto mode" → no check-ins; small calls decided and recorded; design approval and team review stay hers.
 - 2026-12-10 · T-019 · Dropdown Items and Inline Select design · Hamna: "Approve".

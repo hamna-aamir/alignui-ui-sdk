@@ -61,3 +61,5 @@
 - Bridge act inside an iframe walk takes ~700 ms (more with a re-render) → await it, never race it under 2 s, or lists read as "no list"; the hidden 1 px contrast probes show as overflow hits, so skip them (T-019)
 - React's nesting errors (a div in a p) show only in the console → read `orca console` on every changed page: UI SDK lists render in place, so an inline part inside a <p> logs two errors while every other read is clean (T-019)
 - Touch CSS in Orca → `orca viewport --mobile` does match pointer: coarse (set device did not), so 44 px rows can be read live (T-019)
+- Press test on a card with a stretched label press area → `orca click --selector <inner part>` did not toggle while a real `orca mouse click --x --y` at the same spot did, and `orca hover --selector` set no :hover while `orca mouse move` did: use coordinates before calling a press area broken (T-020)
+- Card or control test copied "as Checkbox.test.tsx does" → the copied pattern can carry a known weak spot (click after Space); judge the copy, not the source the spec named (T-020)

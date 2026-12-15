@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-15 08:30 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-15 08:32 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -14,9 +14,7 @@ _Nothing here._
 
 ## In review
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-020 | AlignUI Checkbox Card | Hamna Amir | feature | R-003 | 2026-12-15 | approved by the team; being committed |
+_Nothing here._
 
 ## Client approval
 
@@ -26,6 +24,7 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
+| T-020 | AlignUI Checkbox Card | Hamna Amir | feature | R-003 | 2026-12-15 | approved by the team; being committed |
 | T-019 | AlignUI Dropdown Items and Inline Select | Hamna Amir | feature | R-003 | 2026-12-14 | Dropdown Items and Inline Select are live in the docs |
 | T-015 | AlignUI Tag Input and Counter Input | Hamna Amir | feature | R-003 | 2026-12-10 | Tag Input and Counter Input are live in the docs |
 | T-016 | AlignUI Checkbox and Checkbox Label | Hamna Amir | feature | R-003 | 2026-12-10 | Checkbox and Checkbox Label are live in the docs |
