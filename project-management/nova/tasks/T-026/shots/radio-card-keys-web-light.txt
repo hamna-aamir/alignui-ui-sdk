@@ -1,0 +1,26 @@
+# Radio Card · Presses and keys · web · light · 2026-12-15 (real orca keypress and orca mouse click; Orca's window had focus)
+
+## Keys and presses (state of every #states radio after each step)
+start: Your team=off Standard=off Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=on Amex=off | active: H1 | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+Space on Default (focused, unchecked): Your team=on Standard=off Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=on Amex=off | active: Your team | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+Space again: Your team=on Standard=off Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=on Amex=off | active: Your team | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+ArrowDown in group: Your team=on Standard=off Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: Amex | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+ArrowDown again (wraps): Your team=on Standard=off Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=on Amex=off | active: Mastercard | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+ArrowUp: Your team=on Standard=off Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: Amex | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+Enter: Your team=on Standard=off Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: Amex | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+Tab (leaves group in one stop): Your team=on Standard=off Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: A | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+Shift+Tab (back on checked card): Your team=on Standard=off Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: Amex | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+Tab from Focused card (skips both Disabled): Your team=on Standard=off Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: Standard deliv | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+mouse press on Hover card's description: Your team=on Standard=on Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: Standard | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+mouse press again: Your team=on Standard=on Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: Standard | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+mouse press on Disabled, unchecked card: Your team=on Standard=on Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: MAIN | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+
+## Second run of the same script, fresh load (used twice)
+mouse press on Hover card's description: Your team=on Standard=on Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: Standard | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+mouse press again: Your team=on Standard=on Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: Standard | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+mouse press on Disabled, unchecked card: Your team=on Standard=on Synergy=on James Brow=off James Brow=on(dis) Express=off(dis) Standard d=off Mastercard=off Amex=on | active: MAIN | url /design-system/radio-card?mode=light&neutral=gray&theme=blue
+
+## What a press lands on (elementFromPoint at the description, badge, picture, padding and empty space of the 8 live cards; label = the card's own label)
+hit: desc:label media:label pad:label empty:label || desc:label badge:label pad:label empty:label || desc:label media:label pad:label empty:label || desc:label media:label pad:label empty:label || desc:label badge:label media:label pad:label empty:label || desc:label pad:label empty:label || desc:label media:label pad:label empty:label || desc:label media:label pad:label empty:label
+
+Against spec.md: Space checks a focused unchecked card, again keeps it ✓ · arrows move and check, wrap at the ends ✓ · Enter changes nothing and stays on the page ✓ · Tab leaves the group in one stop, Shift+Tab returns to the checked card ✓ · Tab from Focused skips both Disabled cards ✓ · a real press on a description checks the card once, again keeps it ✓ · a press on a disabled card does nothing ✓ · every point on 8 cards hits the label ✓

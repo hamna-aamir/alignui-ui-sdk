@@ -36,6 +36,7 @@ import { CheckboxLabelPage } from './checkbox-label/CheckboxLabelPage.tsx'
 import { CheckboxCardPage } from './checkbox-card/CheckboxCardPage.tsx'
 import { RadioPage } from './radio/RadioPage.tsx'
 import { RadioLabelPage } from './radio-label/RadioLabelPage.tsx'
+import { RadioCardPage } from './radio-card/RadioCardPage.tsx'
 import { SwitchPage } from './switch/SwitchPage.tsx'
 import { DropdownItemsPage } from './dropdown-items/DropdownItemsPage.tsx'
 import { InlineSelectPage } from './inline-select/InlineSelectPage.tsx'
@@ -81,6 +82,7 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   'checkbox-card': CheckboxCardPage,
   radio: RadioPage,
   'radio-label': RadioLabelPage,
+  'radio-card': RadioCardPage,
   switch: SwitchPage,
   'dropdown-items': DropdownItemsPage,
   'inline-select': InlineSelectPage,

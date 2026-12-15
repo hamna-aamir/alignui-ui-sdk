@@ -230,7 +230,7 @@ export function RadioLabelPage() {
           avoid={[
             <>Let people pick several: use the <a href={hrefFor('checkbox-label')} onClick={onLinkClick}>Checkbox Label</a>.</>,
             <>Turn a setting on or off at once: use a <a href={hrefFor('switch')} onClick={onLinkClick}>Switch</a>.</>,
-            'Make a whole card the option: use the Radio Card.',
+            <>Make a whole card the option: use the <a href={hrefFor('radio-card')} onClick={onLinkClick}>Radio Card</a>.</>,
           ]}
         />
       </DocsSection>

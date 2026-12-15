@@ -1,0 +1,15 @@
+Radio Card · hostile input in the Playground's Label field · web · light · Orca's tab, port 3400, the real route
+Script: spikes/T-026/build3/hostile.js (390 × 844, 100%) and hostile2.js (320 × 700, 200% text); value set through the input's native setter + input event, as a paste does; window.alert stubbed to count calls
+
+390 @100%:
+- spreadsheet "Line one<TAB>Tab<NL>Line two" → the text field drops the new line (browser), the tab stays: name "Line one\tTabLine two", 1 line, code line the same text
+- 300 × "x", no space → name wraps inside the card (258 px wide, 10 lines), 0 px past the card, page sw = cw, stage does not scroll
+- long words → name wraps at spaces, 3 lines
+- "<b>bold</b><script>alert(1)</script><h1>Head</h1>" → shown as text, 0 elements inside the name, 0 alert calls; code writes it as a JSX string {"<b>bold</b>…"} so the sample stays valid
+- "{alert(1)} </RadioCard> & &amp;" → shown as text; code {"{alert(1)} </RadioCard> & &amp;"}
+- "مرحبا 👋🏽 Hi" → shown whole, 1 line
+- "../../etc/%2e%2e/report.pdf" → shown as text, nothing resolved or fetched
+- "   " (spaces only) → falls back to "Standard", in the card and in the code
+320 @200%: 300 × "x" (164 px wide, 30 lines), markup (4 lines), RTL + emoji (2 lines): 0 elements in the name, 0 px past the card, sw = cw, stage 0, 0 alert calls
+Bridge: setValue "<b>bold</b>\tTab" on the Label field → the Delivery group lists the card as "<b>bold</b> Tab (Free) New" (text, no markup); clear → "Standard (Free) New"
+Refused values: n.a., the card holds no data and nothing is stored or sent

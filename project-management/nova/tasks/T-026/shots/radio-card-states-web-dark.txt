@@ -1,0 +1,55 @@
+# Radio Card · States (live) · web · dark · read 2026-12-15 on /design-system/radio-card (Orca tab, dev server 3400)
+
+## Values at 1440 (one eval; the eight state samples in page order: Default, Hover, Active, Focused, Disabled checked, Disabled unchecked, Long label, In a group #1/#2)
+mode dark · neutral slate · theme purple · w 1440
+tokens: bg-white-0=#0E121B bg-weak-50=#222530 stroke-soft-200=#222530 primary-base=#8C71F6 text-strong-950=#FFFFFF text-sub-600=#99A0AE text-soft-400=#717784
+?: bg rgb(14, 18, 27) · shadow rgb(34, 37, 48) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x72
+   name Your team rgb(255, 255, 255) 14px/20px 500 · sub (12 people) rgb(153, 160, 174) 12px/16px 400 · desc rgb(153, 160, 174) 12px/16px · media left-icon 40x40
+   radio 20x20 aria-checked=false data-checked=false data-disabled=false disabled=false · name "Your team(12 people)" · desc-by "Everyone in Design can comment."
+?: bg rgb(14, 18, 27) · shadow rgb(34, 37, 48) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x72
+   name Standard rgb(255, 255, 255) 14px/20px 500 · desc rgb(153, 160, 174) 12px/16px · badge New rgb(77, 130, 255) rgba(71, 108, 255, 0.24) · media none
+   radio 20x20 aria-checked=false data-checked=false data-disabled=false disabled=false · name "StandardNew" · desc-by "Arrives in 3 to 5 working days."
+?: bg rgb(14, 18, 27) · shadow rgb(140, 113, 246) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s ease-out, ease-out · box 358x72
+   name Synergy rgb(255, 255, 255) 14px/20px 500 · sub (24 members) rgb(153, 160, 174) 12px/16px 400 · desc rgb(153, 160, 174) 12px/16px · media company 40x40
+   radio 20x20 aria-checked=true data-checked=true data-disabled=false disabled=false · name "Synergy(24 members)" · desc-by "synergy.app"
+?: bg rgb(14, 18, 27) · shadow rgb(34, 37, 48) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x72
+   name James Brown rgb(255, 255, 255) 14px/20px 500 · sub (Owner) rgb(153, 160, 174) 12px/16px 400 · desc rgb(153, 160, 174) 12px/16px · media avatar 40x40
+   radio 20x20 aria-checked=false data-checked=false data-disabled=false disabled=false · name "James Brown(Owner)" · desc-by "@james"
+?: bg rgb(14, 18, 27) · shadow rgb(34, 37, 48) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s ease-out, ease-out · box 358x72
+   name James Brown rgb(153, 160, 174) 14px/20px 500 · desc rgb(113, 119, 132) 12px/16px · badge New rgb(82, 88, 102) rgba(0, 0, 0, 0) · media avatar 40x40
+   radio 20x20 aria-checked=true data-checked=true data-disabled=true disabled=true · name "James BrownNew" · desc-by "@james"
+?: bg rgb(14, 18, 27) · shadow rgb(34, 37, 48) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x72
+   name Express rgb(153, 160, 174) 14px/20px 500 · sub ($9) rgb(113, 119, 132) 12px/16px 400 · desc rgb(113, 119, 132) 12px/16px · media none
+   radio 20x20 aria-checked=false data-checked=false data-disabled=true disabled=true · name "Express($9)" · desc-by "Arrives tomorrow if you order by 2 pm."
+?: bg rgb(14, 18, 27) · shadow rgb(34, 37, 48) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x124
+   name Standard delivery to your door, or to a parcel locker near you rgb(255, 255, 255) 14px/20px 500 · sub (Free) rgb(153, 160, 174) 12px/16px 400 · desc rgb(153, 160, 174) 12px/16px · media left-icon 40x40
+   radio 20x20 aria-checked=false data-checked=false data-disabled=false disabled=false · name "Standard delivery to your door, or to a parcel locker near you(Free)" · desc-by "It arrives in 3 to 5 working days, and we text you a code the morning it comes."
+? #1: bg rgb(14, 18, 27) · shadow rgb(140, 113, 246) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s ease-out, ease-out · box 358x72
+   name Mastercard rgb(255, 255, 255) 14px/20px 500 · sub (Business) rgb(153, 160, 174) 12px/16px 400 · desc rgb(153, 160, 174) 12px/16px · media provider 32x24
+   radio 20x20 aria-checked=true data-checked=true data-disabled=false disabled=false · name "Mastercard(Business)" · desc-by "Ending in 4242, expires 08/29."
+? #2: bg rgb(14, 18, 27) · shadow rgb(34, 37, 48) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x72
+   name Amex rgb(255, 255, 255) 14px/20px 500 · sub (Personal) rgb(153, 160, 174) 12px/16px 400 · desc rgb(153, 160, 174) 12px/16px · media provider 32x24
+   radio 20x20 aria-checked=false data-checked=false data-disabled=false disabled=false · name "Amex(Personal)" · desc-by "Ending in 1005, expires 02/28."
+
+## Hover, a real pointer (orca hover on the Hover card's label, then on the checked Active card)
+dark HOVER (real pointer) card bg rgb(34, 37, 48) · shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · :hover true · radio parts rgba(0, 0, 0, 0)/none ; rgb(82, 88, 102)/none ; rgb(14, 18, 27)/rgba(27, 28, 29, 0.12) 0px 2px 4px -2px ; rgb(14, 18, 27)/none
+HOVER on checked (Active) card: bg rgb(14, 18, 27) · shadow rgb(140, 113, 246) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · :hover true · radio parts rgba(0, 0, 0, 0)/none ; rgb(91, 44, 201)/none ; rgb(14, 18, 27)/rgba(27, 28, 29, 0.12) 0px 2px 4px -2px ; rgb(14, 18, 27)/none
+radio ring unhovered (light): off rgb(235,235,235) bg/soft-200, on rgb(51,92,255) primary-base; hovered: off rgb(209,209,209) bg/sub-300, on rgb(37,71,208) primary-dark = the Radio's own Hover
+cursor: cursor default label default ::after pointer inset 0px | cursor disabled label default ::after not-allowed
+
+## Focused (the Primary Button's focus token, the two focus pictures, then the live card focused by script: Orca's window had focus, so :focus-visible matched)
+dark · token 0px 0px 0px 2px #0E121B,
+dark live focused unchecked: :focus-visible true · rgb(34, 37, 48) 0px 0px 0px 1px inset, rgb(14, 18, 27) 0px 0px 0px 2px, rgba(120, 77, 239, 0.1) 0px 0px 0px 4px · trans none 0s || live focused checked (Active): :focus-visible true · rgb(140, 113, 246) 0px 0px 0px 1px inset, rgb(14, 18, 27) 0px 0px 0px 2px, rgba(120, 77, 239, 0.1) 0px 0px 0px 4px · trans none 0s
+
+## Contrast flags (read live)
+dark · contrast: Card edge Edge stroke/soft-200 bg/white-0 (the page) 1.23:1 · AA needs 3:1 | Focus ring Focus ring alpha/primary-alpha-10 bg/white-0 (the page) 1.08:1 · AA needs 3:1 · flagged text: AlignUI's Figma colours are kept exactly (team decision, 2026-12-04). This reads the text, which needs 4.5:1 (1.4.3), and the card's edges and focus ring, which · variant table li 24 · differs caption: Company, every state > Disabled, differs from Figma
+
+## Faults (1440, 390, 320 × 100% and 200%; hidden-by-design parts skipped: visually hidden captions, UI SDK's aria-hidden form textarea, ContrastFlags' clipped probe holder)
+w 1440 cw 1440 sw 1440 · mode dark · text 16px · faults: none
+w 1440 cw 1440 sw 1440 · mode dark · text 32px · faults: none
+w 390 cw 390 sw 390 · mode dark · text 16px · faults: none
+w 390 cw 390 sw 390 · mode dark · text 32px · faults: none
+w 320 cw 320 sw 320 · mode dark · text 16px · faults: none
+w 320 cw 320 sw 320 · mode dark · text 32px · faults: none
+
+Against spec.md: Default bg/white-0 + stroke/soft-200 inset + x-small shadow, label text/strong-950, sublabel and description text/sub-600 ✓ · Hover bg/weak-50, no edge, no shadow, radio takes its own Hover ✓ · Active primary-base edge, no shadow, transition 200 ms ease-out ✓ · Hover on a checked card keeps Active ✓ · Focused = box-shadow-components-buttons-primary-focus around the card, transition none ✓ · Disabled: soft-200 edge, no shadow, label text/sub-600, sublabel and description text/soft-400, radio disabled, cursor not-allowed (label ::after), badge disabled ✓ · media 40x40, provider 32x24, radio 20x20 ✓ · names label+sublabel+badge, description through aria-describedby ✓

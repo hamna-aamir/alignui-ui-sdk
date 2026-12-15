@@ -89,6 +89,7 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/checkbox-card',
     '/design-system/radio',
     '/design-system/radio-label',
+    '/design-system/radio-card',
     '/design-system/switch',
     '/design-system/dropdown-items',
     '/design-system/inline-select',
@@ -485,6 +486,27 @@ test('/design-system/radio-label opens its page in the shell, live, its imports 
   expect(code()).toContain('description=')
   expect(code()).toContain('action={<LinkButton variant="primary" size="small">')
   expect(code()).toContain("import { LinkButton } from '@/components/ui/LinkButton'")
+})
+
+test('/design-system/radio-card opens its page in the shell, live, its imports resolve, and the code follows Checked, Badge and Disabled', async () => {
+  const { container } = openAt('/design-system/radio-card')
+  expect(title()).toBe('Radio Card')
+  expect(container.querySelectorAll('#content .al-radio-card').length).toBeGreaterThan(0)
+  await radioImportsResolve(container)
+  const code = () => within(screen.getByRole('group', { name: 'Radio Card playground code' })).getByRole('code').textContent ?? ''
+  const controls = within(screen.getByRole('group', { name: 'Radio Card playground controls' }))
+  expect(code()).toContain("import { RadioCard } from '@/components/ui/RadioCard'")
+  expect(code()).toContain("import { Badge } from '@/components/ui/Badge'")
+  expect(code()).toContain('<RadioGroup aria-label="Delivery" name="delivery">')
+  expect(code()).not.toContain('defaultValue')
+  expect(code()).not.toMatch(/^\s*disabled$/m)
+  await act(async () => controls.getByRole('switch', { name: 'Checked' }).click())
+  expect(code()).toContain('defaultValue="standard"')
+  await act(async () => controls.getByRole('switch', { name: 'Badge' }).click())
+  expect(code()).not.toContain('badge=')
+  expect(code()).not.toContain("import { Badge }")
+  await act(async () => controls.getByRole('switch', { name: 'Disabled' }).click())
+  expect(code()).toMatch(/^\s*disabled$/m)
 })
 
 // Dropdown Items' snippet also imports UI SDK's Select, and its imports follow the controls, so it has its own test.

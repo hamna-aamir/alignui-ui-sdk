@@ -1,0 +1,83 @@
+# Radio Card · Playground and agent bridge · web · light · 2026-12-15
+
+## Structure (orca snapshot, #playground, as it opens: nothing chosen)
+          - heading "Playground" [level=2, ref=e7346]
+          - paragraph
+            - StaticText "Pick a type, change the label, check the card, turn the sublabel and badge on or off, and disable it. The code under it follows what you pick. Press anywhere on the card, or Tab to it and press Space, to try it."
+        - radiogroup "Delivery"
+          - LabelText [ref=e7377] clickable [onclick]
+            - StaticText "Standard"
+            - StaticText "(Free)"
+            - StaticText "NEW"
+          - paragraph
+            - StaticText "Arrives in 3 to 5 working days."
+          - radio "Standard (Free) NEW" [checked=false, ref=e7378]
+        - group "Radio Card playground controls"
+          - generic [ref=e7347] clickable [onclick]
+            - StaticText "Type"
+          - combobox "Type" [expanded=false, ref=e7348]: Basic
+            - StaticText "Basic"
+          - LabelText [ref=e7349] clickable [onclick]
+            - StaticText "Label"
+          - generic [ref=e7350] hint="in:Radio Card A card people choose one of, press" clickable [onclick]
+            - textbox "Label" [ref=e7379]
+          - LabelText [ref=e7351] clickable [cursor:pointer]
+            - StaticText "Checked"
+            - switch "Checked" [checked=false, ref=e7380]
+          - LabelText [ref=e7352] clickable [cursor:pointer]
+            - StaticText "Sublabel"
+            - switch "Sublabel" [checked=true, ref=e7381]
+          - LabelText [ref=e7353] clickable [cursor:pointer]
+            - StaticText "Badge"
+            - switch "Badge" [checked=true, ref=e7382]
+          - LabelText [ref=e7354] clickable [cursor:pointer]
+            - StaticText "Disabled"
+            - switch "Disabled" [checked=false, ref=e7383]
+        - group "Radio Card playground code"
+          - code
+            - StaticText "import { RadioGroup } from '@ui-sdk/react/radio'\nimport { RadioCard } from '@/components/ui/RadioCard'\nimport { Badge } from '@/components/ui/Badge'\n\n<RadioGroup aria-label=\"Delivery\" name=\"delivery\">\n  <RadioCard\n    value=\"standard\"\n    sublabel=\"(Free)\"\n    badge={<Badge variant=\"light\" color=\"blue\">New</Badge>}\n    description=\"Arrives in 3 to 5 working days.\"\n  >\n    Standard\n  </RadioCard>\n</RadioGroup>"
+          - button "Copy" [ref=e7355] hint="in:Radio Card A card people choose one of, press"
+          - status
+      - region "States" [ref=e7284]
+        - sectionheader
+
+## Every Type picked through the bridge (Type select setValue): name · picture size · group name in the code · type= in the code
+{
+ "open0": 0,
+ "left-icon": "Your team · 40x40 · access · left-icon",
+ "avatar": "James Brown · 40x40 · assignee · avatar",
+ "provider": "Mastercard · 32x24 · card · provider",
+ "brand": "Spotify · 40x40 · music · brand",
+ "company": "Synergy · 40x40 · workspace · company",
+ "basic": "Standard · - · delivery · (no type)"
+}
+
+## Bridge (window.__uiAgent): radio groups listed, setValue on the Playground group, a state group, and a disabled group
+{
+ "radioEntries": [
+  "c9 radio \"Delivery\" value=null actions=setValue",
+  "c20 radio \"Default\" value=null actions=setValue",
+  "c22 radio \"Hover\" value=null actions=setValue",
+  "c24 radio \"Active\" value=\"synergy\" actions=setValue",
+  "c27 radio \"Focused\" value=null actions=setValue",
+  "c30 radio \"Disabled, checked\" value=\"james\" disabled actions=",
+  "c32 radio \"Disabled, unchecked\" value=null disabled actions=",
+  "c34 radio \"Long label\" value=null actions=setValue",
+  "c37 radio \"Pay with\" value=\"mastercard\" actions=setValue",
+  "c42 radio \"Assign to\" value=\"james\" actions=setValue",
+  "c45 radio \"Emails you get\" value=\"summary\" actions=setValue",
+  "c47 radio \"Who can open this\" value=null actions=setValue"
+ ],
+ "before": "aria-checked false · Checked switch false · code has defaultValue false",
+ "act": "{\"ok\":true,\"steps\":[{\"step\":0,\"ref\":\"c9\",\"changes\":[{\"component\":\"radio\",\"label\":\"Delivery\",\"key\":\"value\",\"value\":\"standard\"},{\"component\":\"switch\",\"label\":\"Che",
+ "after": "aria-checked true · group value \"standard\" · Checked switch true · code has defaultValue=\"standard\" true",
+ "defaultGroup": "c20 value null",
+ "actDefault": "{\"ok\":true,\"steps\":[{\"step\":0,\"ref\":\"c20\",\"changes\":[{\"component\":\"radio\",\"label\":\"Default\",\"key\":\"value\",\"value\":\"team\"",
+ "defaultAfter": "true",
+ "disabledEntry": "{\"ref\":\"c32\",\"component\":\"radio\",\"actions\":[],\"label\":\"Disabled, unchecked\",\"row\":\"Disabled, unchecked The same, with an empty radio.\",\"value\":null,\"items\":[{\"value\":\"express\",\"label\":\"Express ($9)\"}],\"disabled\":true}",
+ "actDisabled": "{\"ok\":false,\"error\":{\"step\":0,\"message\":\"radio c32 takes no setValue now. It takes: nothing.\"},\"steps\":[],\"appeared\":[],\"values\":{\"c3 Mode\":\"light\",\"c4 Neutral\":\"gray\",\"c5 Theme\":\"blue\",\"c9 Delivery\":",
+ "disabledAfter": "false"
+}
+["Delivery: standard=Standard (Free) New","Pay with: mastercard=Mastercard (Business), amex=Amex (Personal)","Assign to: james=James Brown (Owner), sophia=Sophia Williams (Editor)"]
+
+Against spec.md: the group joins by its name, lists each card by label + sublabel + badge ✓ · setValue checks a card, the Playground's Checked switch and code (defaultValue="standard") follow ✓ · a disabled card takes no action ("takes: nothing") and stays unchecked ✓ · opens Basic, unchecked, code with no defaultValue ✓

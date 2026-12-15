@@ -1,0 +1,2 @@
+# Radio Card · Console · 2026-12-15
+orca console of the job tab over the whole session (loads in light and dark at 1440, 390 and 320 × 100/200%, presses, keys twice, bridge acts, Back, focus and fault reads): 363 entries {'debug': 319, 'info': 44} · errors 0 warnings 0

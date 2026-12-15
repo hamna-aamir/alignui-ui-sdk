@@ -1,0 +1,5 @@
+# Radio Card · Back · web · light · 2026-12-15
+Reached Radio Card from Radio Label's "Radio Card" link (an in-app push), Type set to Brand, Type list opened through the bridge (1 listbox open), history.back():
+after Back: /design-system/radio-label h1 Radio Label · open lists 0. The list closed and Back went back a page.
+Same walk on the built Checkbox Card page (reached by its rail link): open 1 → after Back: /design-system/radio-card, open 0. Same shell rule (useOnBack in PlaygroundSelect, unchanged), so not this task's.
+Note: Pixel's "Back closes the list and keeps the page" was read on the one-page mock route, where there is no page to go back to (lesson T-020).

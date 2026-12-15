@@ -1,0 +1,10 @@
+Radio Card · used twice · web · light (Gray Blue) · 1440 × 900 · Orca's tab, port 3400, the real route
+Script: spikes/T-026/build3/twice.js (rail links, no reload)
+
+Radio Label → rail "Radio Card" (visit 1): h1 Radio Card · 12 radio groups · 5 checked (the page's checked samples) · Playground radio aria-checked false · Label field empty · code has no defaultValue · no "No page here"
+Used: real label click on the Playground card and on an unchecked States card → 7 checked · Playground true · code gains defaultValue="standard"
+Rail "Radio Label" → h1 Radio Label · rail "Radio Card" (visit 2, no reload): 12 groups · 5 checked · Playground false · Label empty · code without defaultValue (fresh, nothing kept from visit 1)
+Used again: Playground label click → checked true · 6 checked (only the Playground changed)
+history.back() → Radio Label · history.forward() → Radio Card, 12 groups, 5 checked, Playground false
+Group names: on every visit 1 named input (the Playground's "playground-card"), 0 duplicate names across the 12 groups; the shell mounts one page at a time, so no second copy shares it
+Console (orca console, this tab): 3 entries, 0 errors, 0 warnings

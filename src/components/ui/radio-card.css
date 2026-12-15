@@ -1,0 +1,13 @@
+/*
+ * The Radio Card's own rules on top of choice-card.css (the shared frame), from Figma "Radio Card [1.1]" (515:4347),
+ * read 2026-12-15. Every state, colour and size is the Checkbox Card's; the one difference is the fade into Active:
+ * Figma's Radio Card dissolves in 200 ms between every state (the Checkbox Card takes 250 ms into Active). These rules
+ * add a class to choice-card.css's own Active and Focused rules, so they win, and focus still shows at once.
+ */
+.al-choice-card.al-choice-card.al-radio-card:where(:has(.al-choice-card-body > [data-checked])) {
+  transition-duration: 200ms;
+}
+
+.al-choice-card.al-choice-card.al-radio-card:where(:has(:focus-visible), [data-preview='focus']) {
+  transition: none;
+}

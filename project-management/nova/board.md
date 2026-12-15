@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-15 11:46 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-15 11:53 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -8,13 +8,13 @@ _Nothing here._
 
 ## In progress
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-026 | AlignUI Radio Card | Hamna Amir | feature | R-003 | 2026-12-15 | being built |
+_Nothing here._
 
 ## In review
 
-_Nothing here._
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-026 | AlignUI Radio Card | Hamna Amir | feature | R-003 | 2026-12-15 | approved; being committed |
 
 ## Client approval
 

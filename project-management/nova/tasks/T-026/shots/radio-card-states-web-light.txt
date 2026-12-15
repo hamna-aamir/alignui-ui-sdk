@@ -1,0 +1,149 @@
+# Radio Card · States (live) · web · light · read 2026-12-15 on /design-system/radio-card (Orca tab, dev server 3400)
+
+## Structure (orca snapshot, #states)
+          - heading "States" [level=2, ref=e7356]
+          - paragraph
+            - StaticText "Every state, live, then Figma's six types in its four states with its own text."
+        - list
+          - listitem [level=1]
+            - radiogroup "Default"
+              - LabelText [ref=e7453] clickable [onclick]
+                - StaticText "Your team"
+                - StaticText "(12 people)"
+              - paragraph
+                - StaticText "Everyone in Design can comment."
+              - radio "Your team (12 people)" [checked=false, ref=e7454]
+            - StaticText "Default"
+            - StaticText "As it first renders: a grey edge and a faint shadow."
+          - listitem [level=1]
+            - radiogroup "Hover"
+              - LabelText [ref=e7455] clickable [onclick]
+                - StaticText "Standard"
+                - StaticText "NEW"
+              - paragraph
+                - StaticText "Arrives in 3 to 5 working days."
+              - radio "Standard NEW" [checked=false, ref=e7456]
+            - StaticText "Hover"
+            - StaticText "Point at the card with a mouse: a grey fill with no edge, and the radio takes its own Hover."
+          - listitem [level=1]
+            - radiogroup "Active"
+              - LabelText [ref=e7457] clickable [onclick]
+                - StaticText "Synergy"
+                - StaticText "(24 members)"
+              - paragraph
+                - StaticText "synergy.app"
+              - radio "Synergy (24 members)" [checked=true, ref=e7458]
+            - StaticText "Active"
+            - StaticText "Press the card, or Tab to it and press Space: an edge in the theme colour and a checked radio."
+          - listitem [level=1]
+            - radiogroup "Focused"
+              - LabelText [ref=e7459] hint="id:ui-sdk-_r_11_-label; in:@james Focused Tab to the card: a ring in the" clickable [onclick]
+                - StaticText "James Brown"
+                - StaticText "(Owner)"
+              - paragraph
+                - StaticText "@james"
+              - radio "James Brown (Owner)" [checked=false, ref=e7460] hint="id:ui-sdk-_r_11_-control; in:James Brown (Owner) @james Focused Tab to the"
+            - StaticText "Focused"
+            - StaticText "Tab to the card: a ring in the theme colour around it. Figma draws no focus; see Added beyond Figma."
+          - listitem [level=1]
+            - radiogroup "Disabled, checked"
+              - LabelText [ref=e7461] clickable [onclick]
+                - StaticText "James Brown"
+                - StaticText "NEW"
+              - paragraph
+                - StaticText "@james"
+              - radio "James Brown NEW" [checked=true, disabled, ref=e7462]
+            - StaticText "Disabled, checked"
+            - StaticText "Disable it: grey text, radio and badge. The picture keeps its colours, as Figma draws it. Tab skips the card."
+          - listitem [level=1]
+            - radiogroup "Disabled, unchecked"
+              - LabelText [ref=e7463] clickable [onclick]
+                - StaticText "Express"
+                - StaticText "($9)"
+              - paragraph
+                - StaticText "Arrives tomorrow if you order by 2 pm."
+              - radio "Express ($9)" [checked=false, disabled, ref=e7464]
+            - StaticText "Disabled, unchecked"
+            - StaticText "The same, with an empty radio."
+          - listitem [level=1]
+            - radiogroup "Long label"
+              - LabelText [ref=e7465] clickable [onclick]
+                - StaticText "Standard delivery to your door, or to a parcel locker near you"
+                - StaticText "(Free)"
+              - paragraph
+                - StaticText "It arrives in 3 to 5 working days, and we text you a code the morning it comes."
+              - radio "Standard delivery to your door, or to a parcel locker near you (Free)" [checked=false, ref=e7466]
+            - StaticText "Long label"
+            - StaticText "The label and description wrap; the radio and the picture stay level with the first line."
+          - listitem [level=1]
+            - StaticText "Pay with"
+            - radiogroup "Pay with"
+              - LabelText [ref=e7467] clickable [onclick]
+                - StaticText "Mastercard"
+                - StaticText "(Business)"
+              - paragraph
+                - StaticText "Ending in 4242, expires 08/29."
+              - radio "Mastercard (Business)" [checked=true, ref=e7468]
+              - LabelText [ref=e7469] clickable [onclick]
+                - StaticText "Amex"
+                - StaticText "(Personal)"
+              - paragraph
+                - StaticText "Ending in 1005, expires 02/28."
+              - radio "Amex (Personal)" [checked=false, ref=e7470]
+            - StaticText "In a group"
+            - StaticText "A list of cards in one RadioGroup: choosing one clears the other. Arrow keys move between them."
+        - generic
+
+## Values at 1440 (one eval; the eight state samples in page order: Default, Hover, Active, Focused, Disabled checked, Disabled unchecked, Long label, In a group #1/#2)
+mode light · neutral gray · theme blue · w 1440
+tokens: bg-white-0=#FFFFFF bg-weak-50=#F7F7F7 stroke-soft-200=#EBEBEB primary-base=#335CFF text-strong-950=#171717 text-sub-600=#5C5C5C text-soft-400=#A3A3A3
+?: bg rgb(255, 255, 255) · shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x72
+   name Your team rgb(23, 23, 23) 14px/20px 500 · sub (12 people) rgb(92, 92, 92) 12px/16px 400 · desc rgb(92, 92, 92) 12px/16px · media left-icon 40x40
+   radio 20x20 aria-checked=false data-checked=false data-disabled=false disabled=false · name "Your team(12 people)" · desc-by "Everyone in Design can comment."
+?: bg rgb(255, 255, 255) · shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x72
+   name Standard rgb(23, 23, 23) 14px/20px 500 · desc rgb(92, 92, 92) 12px/16px · badge New rgb(18, 35, 104) rgb(192, 213, 255) · media none
+   radio 20x20 aria-checked=false data-checked=false data-disabled=false disabled=false · name "StandardNew" · desc-by "Arrives in 3 to 5 working days."
+?: bg rgb(255, 255, 255) · shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s ease-out, ease-out · box 358x72
+   name Synergy rgb(23, 23, 23) 14px/20px 500 · sub (24 members) rgb(92, 92, 92) 12px/16px 400 · desc rgb(92, 92, 92) 12px/16px · media company 40x40
+   radio 20x20 aria-checked=true data-checked=true data-disabled=false disabled=false · name "Synergy(24 members)" · desc-by "synergy.app"
+?: bg rgb(255, 255, 255) · shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x72
+   name James Brown rgb(23, 23, 23) 14px/20px 500 · sub (Owner) rgb(92, 92, 92) 12px/16px 400 · desc rgb(92, 92, 92) 12px/16px · media avatar 40x40
+   radio 20x20 aria-checked=false data-checked=false data-disabled=false disabled=false · name "James Brown(Owner)" · desc-by "@james"
+?: bg rgb(255, 255, 255) · shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s ease-out, ease-out · box 358x72
+   name James Brown rgb(92, 92, 92) 14px/20px 500 · desc rgb(163, 163, 163) 12px/16px · badge New rgb(209, 209, 209) rgba(0, 0, 0, 0) · media avatar 40x40
+   radio 20x20 aria-checked=true data-checked=true data-disabled=true disabled=true · name "James BrownNew" · desc-by "@james"
+?: bg rgb(255, 255, 255) · shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x72
+   name Express rgb(92, 92, 92) 14px/20px 500 · sub ($9) rgb(163, 163, 163) 12px/16px 400 · desc rgb(163, 163, 163) 12px/16px · media none
+   radio 20x20 aria-checked=false data-checked=false data-disabled=true disabled=true · name "Express($9)" · desc-by "Arrives tomorrow if you order by 2 pm."
+?: bg rgb(255, 255, 255) · shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x124
+   name Standard delivery to your door, or to a parcel locker near you rgb(23, 23, 23) 14px/20px 500 · sub (Free) rgb(92, 92, 92) 12px/16px 400 · desc rgb(92, 92, 92) 12px/16px · media left-icon 40x40
+   radio 20x20 aria-checked=false data-checked=false data-disabled=false disabled=false · name "Standard delivery to your door, or to a parcel locker near you(Free)" · desc-by "It arrives in 3 to 5 working days, and we text you a code the morning it comes."
+? #1: bg rgb(255, 255, 255) · shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s ease-out, ease-out · box 358x72
+   name Mastercard rgb(23, 23, 23) 14px/20px 500 · sub (Business) rgb(92, 92, 92) 12px/16px 400 · desc rgb(92, 92, 92) 12px/16px · media provider 32x24
+   radio 20x20 aria-checked=true data-checked=true data-disabled=false disabled=false · name "Mastercard(Business)" · desc-by "Ending in 4242, expires 08/29."
+? #2: bg rgb(255, 255, 255) · shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px · pad 16px · gap 12px 14px · radius 12px · cursor auto · trans background-color, box-shadow 0.2s, 0.2s ease-out, ease-out · box 358x72
+   name Amex rgb(23, 23, 23) 14px/20px 500 · sub (Personal) rgb(92, 92, 92) 12px/16px 400 · desc rgb(92, 92, 92) 12px/16px · media provider 32x24
+   radio 20x20 aria-checked=false data-checked=false data-disabled=false disabled=false · name "Amex(Personal)" · desc-by "Ending in 1005, expires 02/28."
+
+## Hover, a real pointer (orca hover on the Hover card's label, then on the checked Active card)
+light HOVER (real pointer) card bg rgb(247, 247, 247) · shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · :hover true · radio parts rgba(0, 0, 0, 0)/none ; rgb(209, 209, 209)/none ; rgb(255, 255, 255)/rgba(27, 28, 29, 0.12) 0px 2px 4px -2px ; rgb(255, 255, 255)/none
+HOVER on checked (Active) card: bg rgb(255, 255, 255) · shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px · :hover true · radio parts rgba(0, 0, 0, 0)/none ; rgb(37, 71, 208)/none ; rgb(255, 255, 255)/rgba(27, 28, 29, 0.12) 0px 2px 4px -2px ; rgb(255, 255, 255)/none
+radio ring unhovered (light): off rgb(235,235,235) bg/soft-200, on rgb(51,92,255) primary-base; hovered: off rgb(209,209,209) bg/sub-300, on rgb(37,71,208) primary-dark = the Radio's own Hover
+cursor: cursor default label default ::after pointer inset 0px | cursor disabled label default ::after not-allowed
+
+## Focused (the Primary Button's focus token, the two focus pictures, then the live card focused by script: Orca's window had focus, so :focus-visible matched)
+light · token 0px 0px 0px 2px #FFFFFF,
+light live focused unchecked: :focus-visible true · rgb(235, 235, 235) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px · trans none 0s || live focused checked (Active): :focus-visible true · rgb(51, 92, 255) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px · trans none 0s
+
+## Contrast flags (read live)
+light · contrast: Card edge Edge stroke/soft-200 bg/white-0 (the page) 1.19:1 · AA needs 3:1 | Focus ring Focus ring alpha/primary-alpha-10 bg/white-0 (the page) 1.13:1 · AA needs 3:1 · flagged text: AlignUI's Figma colours are kept exactly (team decision, 2026-12-04). This reads the text, which needs 4.5:1 (1.4.3), and the card's edges and focus ring, which · variant table li 24 · differs caption: Company, every state > Disabled, differs from Figma
+
+## Faults (1440, 390, 320 × 100% and 200%; hidden-by-design parts skipped: visually hidden captions, UI SDK's aria-hidden form textarea, ContrastFlags' clipped probe holder)
+w 1440 cw 1440 sw 1440 · mode light · text 16px · faults: none
+w 1440 cw 1440 sw 1440 · mode light · text 32px · faults: none
+w 390 cw 390 sw 390 · mode light · text 16px · faults: none
+w 390 cw 390 sw 390 · mode light · text 32px · faults: none
+w 320 cw 320 sw 320 · mode light · text 16px · faults: none
+w 320 cw 320 sw 320 · mode light · text 32px · faults: none
+
+Against spec.md: Default bg/white-0 + stroke/soft-200 inset + x-small shadow, label text/strong-950, sublabel and description text/sub-600 ✓ · Hover bg/weak-50, no edge, no shadow, radio takes its own Hover ✓ · Active primary-base edge, no shadow, transition 200 ms ease-out ✓ · Hover on a checked card keeps Active ✓ · Focused = box-shadow-components-buttons-primary-focus around the card, transition none ✓ · Disabled: soft-200 edge, no shadow, label text/sub-600, sublabel and description text/soft-400, radio disabled, cursor not-allowed (label ::after), badge disabled ✓ · media 40x40, provider 32x24, radio 20x20 ✓ · names label+sublabel+badge, description through aria-describedby ✓

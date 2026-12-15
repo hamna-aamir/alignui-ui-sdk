@@ -1,0 +1,61 @@
+# Radio Card · Width walk · web · light (Gray Blue) and dark (Slate Purple) · 2026-12-15
+Each row: /design-system/radio-card in an iframe of that width, a classic 15 px scrollbar injected, html text 100–200%. sw = document scrollWidth, cw = clientWidth, stages = stages that scroll sideways, past = elements past their parent, broken = words split over two lines in card names, sublabels, descriptions, badges, state names, headings, labels and table heads, tiny = text under 1.2 characters wide or over 4.5 lines high.
+
+## Before the fix (first walk)
+320 @200% and 390 @150/200%: the keys table's "Arrow keys" key stayed on one line (159 px at 320 @200%), the Does column fell to 54 px, its text broke inside words ("Does", 743 px tall cell) and the table ran 4 px past its wrapper (245 > 241). The Radio and Radio Label pages let a key wrap at its space (.rdo-page/.rdl-page .dp-table kbd { white-space: normal }); the mock had no such rule.
+
+## Keys table column widths after the fix (cols Key/Does)
+radio-card 320@200: 127/114, kbd Arrow keys 95, table 241 = wrap 241 · radio 320@200: 127/114 (same) · radio-card 390@200: 129/182 · radio 390@200: 130/181 · radio-card 320@150: 98/159 · radio 320@150: 99/158
+
+## After the fix
+light 100%  320  sw 305 cw 305 stages 0 minText 124 past [] broken [] tiny [] ok
+light 100%  390  sw 375 cw 375 stages 0 minText 142 past [] broken [] tiny [] ok
+light 100%  721  sw 706 cw 706 stages 0 minText 142 past [] broken [] tiny [] ok
+light 100% 1025  sw 1010 cw 1010 stages 0 minText 142 past [] broken [] tiny [] ok
+light 100% 1281  sw 1266 cw 1266 stages 0 minText 142 past [] broken [] tiny [] ok
+light 100% 1440  sw 1425 cw 1425 stages 0 minText 142 past [] broken [] tiny [] ok
+light 125%  320  sw 305 cw 305 stages 0 minText 154 past [] broken [] tiny [] ok
+light 125%  390  sw 375 cw 375 stages 0 minText 150 past [] broken [] tiny [] ok
+light 125%  721  sw 706 cw 706 stages 0 minText 178 past [] broken [] tiny [] ok
+light 125% 1025  sw 1010 cw 1010 stages 0 minText 178 past [] broken [] tiny [] ok
+light 125% 1281  sw 1266 cw 1266 stages 0 minText 178 past [] broken [] tiny [] ok
+light 125% 1440  sw 1425 cw 1425 stages 0 minText 178 past [] broken [] tiny [] ok
+light 150%  320  sw 305 cw 305 stages 0 minText 181 past [] broken [] tiny [] ok
+light 150%  390  sw 375 cw 375 stages 0 minText 193 past [] broken [] tiny [] ok
+light 150%  721  sw 706 cw 706 stages 0 minText 213 past [] broken [] tiny [] ok
+light 150% 1025  sw 1010 cw 1010 stages 0 minText 213 past [] broken [] tiny [] ok
+light 150% 1281  sw 1266 cw 1266 stages 0 minText 213 past [] broken [] tiny [] ok
+light 150% 1440  sw 1425 cw 1425 stages 0 minText 213 past [] broken [] tiny [] ok
+light 200%  320  sw 305 cw 305 stages 0 minText 151 past [] broken ['Accessibility', 'beyond'] tiny ['tall:Checks the focus', 'tall:alpha/primary-al', 'tall:{ name: string; ', 'tall:Ref<HTMLButtonEl', 'tall:The radio itself'] FLAG
+light 200%  390  sw 375 cw 375 stages 0 minText 214 past [] broken [] tiny [] ok
+light 200%  721  sw 706 cw 706 stages 0 minText 284 past [] broken [] tiny [] ok
+light 200% 1025  sw 1010 cw 1010 stages 0 minText 284 past [] broken [] tiny [] ok
+light 200% 1281  sw 1266 cw 1266 stages 0 minText 284 past [] broken [] tiny [] ok
+light 200% 1440  sw 1425 cw 1425 stages 0 minText 284 past [] broken [] tiny [] ok
+dark  100%  320  sw 305 cw 305 stages 0 minText 124 past [] broken [] tiny [] ok
+dark  100%  390  sw 375 cw 375 stages 0 minText 142 past [] broken [] tiny [] ok
+dark  100%  721  sw 706 cw 706 stages 0 minText 142 past [] broken [] tiny [] ok
+dark  100% 1025  sw 1010 cw 1010 stages 0 minText 142 past [] broken [] tiny [] ok
+dark  100% 1281  sw 1266 cw 1266 stages 0 minText 142 past [] broken [] tiny [] ok
+dark  100% 1440  sw 1425 cw 1425 stages 0 minText 142 past [] broken [] tiny [] ok
+dark  125%  320  sw 305 cw 305 stages 0 minText 154 past [] broken [] tiny [] ok
+dark  125%  390  sw 375 cw 375 stages 0 minText 150 past [] broken [] tiny [] ok
+dark  125%  721  sw 706 cw 706 stages 0 minText 178 past [] broken [] tiny [] ok
+dark  125% 1025  sw 1010 cw 1010 stages 0 minText 178 past [] broken [] tiny [] ok
+dark  125% 1281  sw 1266 cw 1266 stages 0 minText 178 past [] broken [] tiny [] ok
+dark  125% 1440  sw 1425 cw 1425 stages 0 minText 178 past [] broken [] tiny [] ok
+dark  150%  320  sw 305 cw 305 stages 0 minText 181 past [] broken [] tiny [] ok
+dark  150%  390  sw 375 cw 375 stages 0 minText 193 past [] broken [] tiny [] ok
+dark  150%  721  sw 706 cw 706 stages 0 minText 213 past [] broken [] tiny [] ok
+dark  150% 1025  sw 1010 cw 1010 stages 0 minText 213 past [] broken [] tiny [] ok
+dark  150% 1281  sw 1266 cw 1266 stages 0 minText 213 past [] broken [] tiny [] ok
+dark  150% 1440  sw 1425 cw 1425 stages 0 minText 213 past [] broken [] tiny [] ok
+dark  200%  320  sw 305 cw 305 stages 0 minText 151 past [] broken ['Accessibility', 'beyond'] tiny ['tall:Checks the focus', 'tall:alpha/primary-al', 'tall:{ name: string; ', 'tall:Ref<HTMLButtonEl', 'tall:The radio itself'] FLAG
+dark  200%  390  sw 375 cw 375 stages 0 minText 214 past [] broken [] tiny [] ok
+dark  200%  721  sw 706 cw 706 stages 0 minText 284 past [] broken [] tiny [] ok
+dark  200% 1025  sw 1010 cw 1010 stages 0 minText 284 past [] broken [] tiny [] ok
+dark  200% 1281  sw 1266 cw 1266 stages 0 minText 284 past [] broken [] tiny [] ok
+dark  200% 1440  sw 1425 cw 1425 stages 0 minText 284 past [] broken [] tiny [] ok
+rows 48 flagged 2
+
+The two flagged rows (320 @200%, light and dark) hold only shared template text, the same on the built Checkbox Card page at 320 @200%: the h2s "Accessibility" and "Added beyond Figma" break inside a word at 241 px; long code in the API and contrast tables (alpha/primary-alpha-10, Ref<HTMLButtonElement>, { name: string; … }) and one keys cell run over 4.5 lines. Names at 320 @200%: no card name, sublabel, description, badge, state name or list name breaks.

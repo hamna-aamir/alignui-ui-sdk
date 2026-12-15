@@ -1,5 +1,15 @@
 ## 2026-12-15
 
+- Open /design-system/radio-card, in light and dark.
+- Change the Playground's Type, Label, Checked, Sublabel, Badge and Disabled: the preview and its code follow.
+- Press anywhere on a card (name, description, badge, empty space or the radio): it checks once. Pressing it again keeps it checked. A disabled card does nothing.
+- With the keyboard, Tab to a group: it stops on the checked card, or the first. Arrows move the choice, Space checks, Enter does not, and Tab leaves the group. Disabled cards are skipped.
+- Hover a card with a mouse and move off it: the colours fade in 200 ms. Focus by keyboard shows at once.
+- In the variant table, Company, Disabled is marked "differs from Figma": Figma draws it with an empty radio, the page draws it checked like the other five.
+- Open /design-system/radio-label: its "Radio Card" line is now a link to the new page.
+- With the Type list open, press browser Back: it closes and the previous page shows.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways (at 320 px some words in the docs tables still split, as on the other pages).
+
 - Open /design-system/finance-banking-login (Examples group, last in the left list), in light and dark.
 - Press the switch at the top right, or the sun or moon beside it: the page and the whole site turn dark or light, and the docs' Mode control follows. Reload: the choice is kept.
 - Press Login with empty fields: both fields show an error and the email field gets focus. Type "hello" as the email: it asks for an address like hello@alignui.com. Fix the fields: the errors go. A valid form does nothing and says nothing.

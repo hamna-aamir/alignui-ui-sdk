@@ -1,0 +1,7 @@
+# Radio Card · Code against the mock · 2026-12-15
+diff of spikes/T-026/mock-ref (the approved mock, copied before job 1 deleted it) against the real files:
+- RadioCardDraft.tsx → src/components/ui/RadioCard.tsx: import paths, the function name (RadioCardDraft → RadioCard) and the head comment (DRAFT note dropped). Nothing else.
+- radio-card-draft.css → src/components/ui/radio-card.css: head comment only (DRAFT note dropped). Both rules identical.
+- radio-card-page/RadioCardPage.tsx, samples.tsx, radio-card-outline.ts → src/screens/design-system/radio-card/: import paths only.
+- radio-card-page.css → radio-card-page.css: identical, plus one rule added in job 2: .rdc-page .dp-table kbd { white-space: normal } (the Radio page's rule; see radio-card-walk-web.txt).
+- Registry: docs-pages.ts entry and DocsShell CONTENT line match the mock's main.tsx entry and spec.md word for word; Radio Label's Avoid line is the link spec.md gives. src/screens/design-preview/T-026/ is gone, nothing imports it, no RadioCardDraft left in src.

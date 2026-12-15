@@ -1,5 +1,7 @@
 ## 2026-12-15
 
+- Radio Card is here: a card people choose one of, in six types, pressable all over, with an icon, a person or a logo beside its label.
+- It has its own page on the design system site: a Playground, every type and state in light and dark, and what was added beyond Figma.
 - The design system site has a new Examples group with a Finance & Banking login page, built from the AlignUI components. Its switch at the top turns the whole site light or dark, and the choice is remembered.
 - Radio is here: one round choice from a group, unchecked or checked, with hover, focus and disabled looks.
 - Radio Label is here: a radio with its text, and optionally a badge, a description and a link, on either side.
