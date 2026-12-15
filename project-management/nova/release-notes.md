@@ -1,3 +1,8 @@
+## 2026-12-15
+
+- Checkbox Card is here: a card people check, pressable all over, with an icon, a person or a logo beside its label.
+- It has its own page on the design system site: a Playground, every type and state in light and dark, and what was added beyond Figma.
+
 ## 2026-12-14
 
 - Dropdown Items is here: the rows of a select's list, in six types and two sizes, with search and a caption under the list.

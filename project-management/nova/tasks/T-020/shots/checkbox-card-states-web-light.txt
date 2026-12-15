@@ -1,0 +1,42 @@
+# Checkbox Card · states: hover, active, press, disabled, focused, keyboard · web · light · 2026-12-15, /design-system/checkbox-card in Orca's browser, 1440 × 900, light (Gray Blue)
+
+Real pointer (orca mouse move/click) and real keys (orca keypress), tab brought to the front; reads 1 s after each action so the 200/250 ms fades have settled. Live samples in States: 0 Your team (Default), 1 Weekly summary (Hover), 2 Synergy (Active), 3 James Brown (Focused), 4 James Brown (Disabled checked), 5 Weekly summary (Disabled unchecked).
+
+## at rest
+Your team: aria-checked=false focused=false hover=false | card bg rgb(255, 255, 255) | shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px | box rgba(0, 0, 0, 0) none
+Weekly summary: aria-checked=false focused=false hover=false | card bg rgb(255, 255, 255) | shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px | box rgba(0, 0, 0, 0) none
+Synergy: aria-checked=true focused=false hover=false | card bg rgb(255, 255, 255) | shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | box rgba(0, 0, 0, 0) none
+James Brown: aria-checked=false focused=false hover=false | card bg rgb(255, 255, 255) | shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px | box rgba(0, 0, 0, 0) none
+James Brown: aria-checked=true focused=false hover=false | card bg rgb(255, 255, 255) | shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | box rgba(0, 0, 0, 0) none
+Weekly summary: aria-checked=false focused=false hover=false | card bg rgb(255, 255, 255) | shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | box rgba(0, 0, 0, 0) none
+## Hover: real pointer over 'Weekly summary' (States › Hover)
+Weekly summary: aria-checked=false focused=false hover=true | card bg rgb(247, 247, 247) | shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | box rgba(0, 0, 0, 0) none
+## Hover on a checked card: pointer over 'Synergy' (States › Active)
+Synergy: aria-checked=true focused=false hover=true | card bg rgb(255, 255, 255) | shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | box rgba(0, 0, 0, 0) none
+## Press on the description of 'Your team' (real mouse), twice
+Your team: aria-checked=true focused=true hover=true | card bg rgb(255, 255, 255) | shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | box rgba(0, 0, 0, 0) none
+Your team: aria-checked=false focused=true hover=true | card bg rgb(247, 247, 247) | shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | box rgba(0, 0, 0, 0) none
+## Press on the empty padding corner of 'Your team'
+Your team: aria-checked=true focused=true hover=true | card bg rgb(255, 255, 255) | shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | box rgba(0, 0, 0, 0) none
+Your team: aria-checked=false focused=true hover=true | card bg rgb(247, 247, 247) | shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | box rgba(0, 0, 0, 0) none
+## Press on the name, badge and box of 'Weekly summary'
+.al-choice-card-name → Weekly summary: aria-checked=true focused=true hover=true 
+[data-slot=badge],.al-badge → Weekly summary: aria-checked=true focused=true hover=true 
+[role=checkbox] → Weekly summary: aria-checked=true focused=true hover=true 
+after each pressed twice → Weekly summary: aria-checked=false focused=true hover=true 
+## Press on the disabled cards
+James Brown: aria-checked=true focused=false hover=true 
+Weekly summary: aria-checked=false focused=false hover=true 
+## Keyboard: focus 'James Brown' (Focused sample) by Tab from the card before it
+James Brown: aria-checked=false focused=true hover=false | card bg rgb(255, 255, 255) | shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(71, 108, 255, 0.1) 0px 0px 0px 4px | box rgba(0, 0, 0, 0) none
+matches :has(:focus-visible) = true · document.hasFocus() = true
+## Space
+James Brown: aria-checked=true focused=true hover=false 
+## Enter
+James Brown: aria-checked=true focused=true hover=false 
+## Space again
+James Brown: aria-checked=false focused=true hover=false 
+## Tab twice: the disabled cards are skipped
+next stop: Send me a summary of everything my team finished, reviewed and shipped last week
+
+Reading: Hover = bg/weak-50 247 with the edge and shadow gone; a checked card under the pointer keeps Active (primary-base edge). A press on the description, the empty padding corner, the name, the badge and the box each toggles once (a second press puts it back). Unchecked under the pointer shows Hover. Disabled cards refuse a press. Tab lands on the Focused sample's checkbox; :focus-visible matched live this time (document.hasFocus() true) and the card computes the Primary Button's ring (2 px page colour, then 4 px primary-alpha-10). Space toggles, Enter does not. Tab after it skips both disabled cards.

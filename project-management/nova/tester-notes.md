@@ -1,3 +1,12 @@
+## 2026-12-15
+
+- Open /design-system/checkbox-card, in light and dark.
+- Change the Playground's Type, Label, Checked, Sublabel, Badge and Disabled: the preview and its code follow.
+- Press anywhere on a card (name, description, badge, empty space or the box): it toggles once. A disabled card does nothing.
+- With the keyboard, Tab to a card and press Space: it toggles. Enter does not. Tab skips disabled cards.
+- With the Type list open, press browser Back: the list closes and the previous page shows.
+- Check at desktop and phone width and at 200% text: the page does not scroll sideways.
+
 ## 2026-12-14
 
 - Open /design-system/dropdown-items and /design-system/inline-select, in light and dark.

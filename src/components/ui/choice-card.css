@@ -1,12 +1,13 @@
 /*
- * DRAFT (T-020) of choice-card.css: the AlignUI choice cards' look, from Figma "Checkbox Card [1.1]" (261:3896), read
+ * The AlignUI choice cards' look, from Figma "Checkbox Card [1.1]" (261:3896), read
  * 2026-12-14. Unlayered on purpose: it must beat UI SDK's layered web.css (which lays a field out as a column).
  *
  * One card: 16 in, radius-12, its parts top aligned and 14 apart: the picture, the text (which fills), the control at
  * the far end. The title row is the Label (Label/Small), the sublabel (Paragraph/X Small) and the Badge, 4 apart; the
  * description (Paragraph/X Small) is 4 under it. Default has a stroke/soft-200 line and the x-small shadow; Hover drops
  * both for a bg/weak-50 fill; Active (the control is checked) has a primary-base line and no shadow; Disabled keeps
- * Default's line and greys the text. Figma dissolves between them: 200 ms to Hover and back, 250 ms to Active.
+ * Default's line and greys the text. Figma dissolves between them: 200 ms to Hover and back, 250 ms to Active. The
+ * fades change colour only, nothing moves, so they stay with reduced motion on (as the Switch's colours do).
  * data-preview="hover" or "focus" shows a state without a person causing it (docs pictures); not for product screens.
  */
 .al-choice-card {
@@ -175,12 +176,6 @@
   --_name: var(--text-sub-600);
   --_sub: var(--text-soft-400);
   --_cursor: not-allowed;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .al-choice-card.al-choice-card {
-    transition: none;
-  }
 }
 
 /*

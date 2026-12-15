@@ -1,0 +1,158 @@
+# Checkbox Card · default · web 1440 × 900 · light (Gray Blue) · 2026-12-15, http://localhost:3400/design-system/checkbox-card in Orca's browser (dev server on 3400)
+
+## Structure (orca snapshot, the page header, Playground and States)
+    - article
+      - sectionheader
+        - heading "Checkbox Card" [level=1, ref=e196]
+        - paragraph
+          - StaticText "A card people check, pressable all over, for options worth a line of explanation or a picture: a person, a payment card, an app or a company. People can check as many cards as they like. It looks like AlignUI and behaves like UI SDK's Checkbox in a Field."
+        - group "Import"
+          - code
+            - StaticText "import { CheckboxCard } from '@/components/ui/CheckboxCard'"
+          - button "Copy" [ref=e199] hint="in:Checkbox Card A card people check, pressable "
+          - status
+      - region "Playground" [ref=e188]
+        - sectionheader
+          - heading "Playground" [level=2, ref=e200]
+          - paragraph
+            - StaticText "Pick a type, change the label, check the card, turn the sublabel and badge on or off, and disable it. The code under it follows what you pick. Press anywhere on the card, or Tab to it and press Space, to try it."
+        - LabelText [ref=e201] clickable [onclick]
+          - StaticText "Weekly summary"
+          - StaticText "(Optional)"
+          - StaticText "NEW"
+        - paragraph
+          - StaticText "What your team finished last week, every Monday."
+        - checkbox "Weekly summary (Optional) NEW" [checked=false, ref=e202]
+        - group "Checkbox Card playground controls"
+          - generic [ref=e203] clickable [onclick]
+            - StaticText "Type"
+          - combobox "Type" [expanded=false, ref=e204]: Basic
+            - StaticText "Basic"
+          - LabelText [ref=e205] clickable [onclick]
+            - StaticText "Label"
+          - textbox "Label" [ref=e206]
+          - LabelText [ref=e207] clickable [cursor:pointer]
+            - StaticText "Checked"
+            - switch "Checked" [checked=false, ref=e232]
+          - LabelText [ref=e208] clickable [cursor:pointer]
+            - StaticText "Sublabel"
+            - switch "Sublabel" [checked=true, ref=e233]
+          - LabelText [ref=e209] clickable [cursor:pointer]
+            - StaticText "Badge"
+            - switch "Badge" [checked=true, ref=e234]
+          - LabelText [ref=e210] clickable [cursor:pointer]
+            - StaticText "Disabled"
+            - switch "Disabled" [checked=false, ref=e235]
+        - group "Checkbox Card playground code"
+          - code
+            - StaticText "import { CheckboxCard } from '@/components/ui/CheckboxCard'\nimport { Badge } from '@/components/ui/Badge'\n\n<CheckboxCard\n  sublabel=\"(Optional)\"\n  badge={<Badge variant=\"light\" color=\"blue\">New</Badge>}\n  description=\"What your team finished last week, every Monday.\"\n  name=\"summary\"\n>\n  Weekly summary\n</CheckboxCard>"
+          - button "Copy" [ref=e211] hint="in:Checkbox Card A card people check, pressable "
+          - status
+      - region "States" [ref=e189]
+        - sectionheader
+          - heading "States" [level=2, ref=e212]
+          - paragraph
+            - StaticText "Every state, live, then Figma's six types in its four states with its own text."
+        - list
+          - listitem [level=1]
+            - LabelText [ref=e318] clickable [onclick]
+              - StaticText "Your team"
+              - StaticText "(12 people)"
+            - paragraph
+              - StaticText "Everyone in Design can comment."
+            - checkbox "Your team (12 people)" [checked=false, ref=e319]
+            - StaticText "Default"
+            - StaticText "As it first renders: a grey edge and a faint shadow."
+          - listitem [level=1]
+            - LabelText [ref=e320] clickable [onclick]
+              - StaticText "Weekly summary"
+              - StaticText "NEW"
+            - paragraph
+              - StaticText "What your team finished last week, every Monday."
+            - checkbox "Weekly summary NEW" [checked=false, ref=e321]
+            - StaticText "Hover"
+            - StaticText "Point at the card with a mouse: a grey fill with no edge, and the box takes its own Hover."
+          - listitem [level=1]
+            - LabelText [ref=e322] clickable [onclick]
+              - StaticText "Synergy"
+              - StaticText "(24 members)"
+            - paragraph
+              - StaticText "synergy.alignui.com"
+            - checkbox "Synergy (24 members)" [checked=true, ref=e323]
+            - StaticText "Active"
+            - StaticText "Press the card, or Tab to it and press Space: an edge in the theme colour and a checked box."
+          - listitem [level=1]
+            - LabelText [ref=e324] hint="id:ui-sdk-_r_v_-label; in:james@alignui.com Focused Tab to the card: a " clickable [onclick]
+              - StaticText "James Brown"
+              - StaticText "(Owner)"
+            - paragraph
+              - StaticText "james@alignui.com"
+            - checkbox "James Brown (Owner)" [checked=false, ref=e325] hint="id:ui-sdk-_r_v_-control; in:James Brown (Owner) james@alignui.com Focused"
+            - StaticText "Focused"
+            - StaticText "Tab to the card: a ring in the theme colour around it. Figma draws no focus; see Added beyond Figma."
+          - listitem [level=1]
+            - LabelText [ref=e326] clickable [onclick]
+              - StaticText "James Brown"
+              - StaticText "NEW"
+            - paragraph
+              - StaticText "james@alignui.com"
+            - checkbox "James Brown NEW" [checked=true, disabled, ref=e327]
+            - StaticText "Disabled, checked"
+            - StaticText "Disable it: grey text, box and badge. The picture keeps its colours, as Figma draws it. Tab skips the card."
+          - listitem [level=1]
+            - LabelText [ref=e328] clickable [onclick]
+              - StaticText "Weekly summary"
+              - StaticText "(Optional)"
+            - paragraph
+              - StaticText "What your team finished last week, every Monday."
+            - checkbox "Weekly summary (Optional)" [checked=false, disabled, ref=e329]
+            - StaticText "Disabled, unchecked"
+            - StaticText "The same, with an empty box."
+          - listitem [level=1]
+            - LabelText [ref=e330] clickable [onclick]
+              - StaticText "Send me a summary of everything my team finished, reviewed and shipped last week"
+              - StaticText "(Optional)"
+            - paragraph
+              - StaticText "It comes every Monday morning, in the language you use here, and you can stop it at any time from the email itself."
+            - checkbox "Send me a summary of everything my team finished, reviewed and shipped last week (Optional)" [checked=false, ref=e331]
+            - StaticText "Long label"
+            - StaticText "The label and description wrap; the box and the picture stay level with the first line."
+          - listitem [level=1]
+            - StaticText "Cards to keep on file"
+            - group "Cards to keep on file"
+              - LabelText [ref=e351] clickable [onclick]
+                - StaticText "Mastercard"
+                - StaticText "(Business)"
+              - paragraph
+                - StaticText "Ending in 4242, expires 08/29."
+              - checkbox "Mastercard (Business)" [checked=true, ref=e352]
+              - LabelText [ref=e353] clickable [onclick]
+                - StaticText "Amex"
+                - StaticText "(Personal)"
+              - paragraph
+                - StaticText "Ending in 1005, expires 02/28."
+              - checkbox "Amex (Personal)" [checked=false, ref=e354]
+            - StaticText "In a group"
+            - StaticText "A list of cards in one CheckboxGroup: check any number of them."
+        - generic
+          - heading "Every type and state" [level=3, ref=e213]
+          - paragraph
+
+## Values (values.js: every card on the page against the spec's state table, tokens resolved live)
+cards 46 · state misses 0
+playground | div | Weekly summary | default | 360x72 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px | name rgb(23, 23, 23) 14px/20px w500 | desc rgb(92, 92, 92) 12px/16px | = spec
+states | div | Your team | default | 358x72 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px | name rgb(23, 23, 23) 14px/20px w500 | desc rgb(92, 92, 92) 12px/16px | = spec
+states | div | Weekly summary | default | 358x72 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px | name rgb(23, 23, 23) 14px/20px w500 | desc rgb(92, 92, 92) 12px/16px | = spec
+states | div | Synergy | active | 358x72 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | name rgb(23, 23, 23) 14px/20px w500 | desc rgb(92, 92, 92) 12px/16px | = spec
+states | div | James Brown | default | 358x72 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px | name rgb(23, 23, 23) 14px/20px w500 | desc rgb(92, 92, 92) 12px/16px | = spec
+states | div | James Brown | disabled | 358x72 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | name rgb(92, 92, 92) 14px/20px w500 | desc rgb(163, 163, 163) 12px/16px | = spec
+states | div | Weekly summary | disabled | 358x72 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | name rgb(92, 92, 92) 14px/20px w500 | desc rgb(163, 163, 163) 12px/16px | = spec
+states | div | Send me a summary of e | default | 358x160 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px | name rgb(23, 23, 23) 14px/20px w500 | desc rgb(92, 92, 92) 12px/16px | = spec
+states | div | Mastercard | active | 358x72 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | name rgb(23, 23, 23) 14px/20px w500 | desc rgb(92, 92, 92) 12px/16px | = spec
+states | div | Amex | default | 358x72 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px | name rgb(23, 23, 23) 14px/20px w500 | desc rgb(92, 92, 92) 12px/16px | = spec
+added-beyond-figma | span | Synergy | default | 208x124 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(235, 235, 235) 0px 0px 0px 1px inset, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px | name rgb(23, 23, 23) 14px/20px w500 | desc rgb(92, 92, 92) 12px/16px | = spec
+added-beyond-figma | span | All teams | active | 310x72 pad 16px gap 12px 14px radius 12px | bg rgb(255, 255, 255) | edge+shadow rgb(51, 92, 255) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px | name rgb(23, 23, 23) 14px/20px w500 | desc rgb(92, 92, 92) 12px/16px | = spec
+w 1440 cw 1440 sw 1440 html 16px · cards 46 · imgs 7 · faults: none
+console: 6 entries, 0 errors or warnings
+
+faults.js excludes only the visually hidden table captions, ContrastFlags' hidden probes and UI SDK Select's 1 px form textarea (all hidden on purpose).

@@ -86,6 +86,7 @@ test('/design-system opens the Overview in the docs shell, with its rail of ever
     '/design-system/payment-icon',
     '/design-system/checkbox',
     '/design-system/checkbox-label',
+    '/design-system/checkbox-card',
     '/design-system/switch',
     '/design-system/dropdown-items',
     '/design-system/inline-select',
@@ -394,6 +395,32 @@ test('/design-system/checkbox-label opens its page in the shell, live, its impor
   expect(code()).toContain('description=')
   expect(code()).toContain('action={<LinkButton variant="primary" size="small">')
   expect(code()).toContain("import { LinkButton } from '@/components/ui/LinkButton'")
+})
+
+// Checkbox Card's snippet imports Badge too while Badge is on, so it has its own test.
+test('/design-system/checkbox-card opens its page in the shell, live, its imports resolve, and the code follows Badge and Disabled', async () => {
+  const { container } = openAt('/design-system/checkbox-card')
+  expect(title()).toBe('Checkbox Card')
+  expect(container.querySelectorAll('#content .al-choice-card').length).toBeGreaterThan(0)
+  for (const c of container.querySelectorAll('#content .dp-code code')) {
+    for (const m of (c.textContent ?? '').matchAll(/import \{ ([^}]+) \} from '([^']+)'/g)) {
+      expect(m[2]).toMatch(/^@\/components\/ui\/[A-Z][A-Za-z]+$/)
+      const module = await import(/* @vite-ignore */ m[2])
+      for (const n of m[1].split(',')) expect(module[n.trim()], `${n} from ${m[2]}`).toBeDefined()
+    }
+  }
+  const code = () => within(screen.getByRole('group', { name: 'Checkbox Card playground code' })).getByRole('code').textContent ?? ''
+  const controls = within(screen.getByRole('group', { name: 'Checkbox Card playground controls' }))
+  expect(code()).toContain("import { CheckboxCard } from '@/components/ui/CheckboxCard'")
+  expect(code()).toContain("import { Badge } from '@/components/ui/Badge'")
+  expect(code()).toContain('name="summary"')
+  expect(code()).not.toContain('defaultChecked')
+  expect(code()).not.toMatch(/^\s*disabled$/m)
+  await act(async () => controls.getByRole('switch', { name: 'Badge' }).click())
+  expect(code()).not.toContain('badge=')
+  expect(code()).not.toContain('Badge')
+  await act(async () => controls.getByRole('switch', { name: 'Disabled' }).click())
+  expect(code()).toMatch(/^\s*disabled$/m)
 })
 
 // Dropdown Items' snippet also imports UI SDK's Select, and its imports follow the controls, so it has its own test.

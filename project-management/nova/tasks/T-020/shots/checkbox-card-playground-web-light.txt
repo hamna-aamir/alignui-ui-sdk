@@ -1,0 +1,32 @@
+# Checkbox Card · Playground: opens with nothing chosen, every Type, the controls, the agent bridge · web · light · 2026-12-15, /design-system/checkbox-card in Orca's browser, 1440 × 900, light (Gray Blue)
+
+## Opens with nothing chosen
+Label value="" placeholder="Weekly summary" · switches: Checked=false, Sublabel=true, Badge=true, Disabled=false
+type=Basic · card: Weekly summary · media none · checked=false · code: import { CheckboxCard } from '@/components/ui/CheckboxCard' ⏎ import { Badge } from '@/components/ui/Badge' ⏎  ⏎ <CheckboxCard ⏎   sublabel="(Optional)" ⏎   badge={<Badge variant="light" color="blue">New</Badge>} ⏎   description="What your team finished last week, every Monday." ⏎   name="summary" ⏎ > ⏎   Weekly summary ⏎ </Chec
+list open: Basic/Left Icon/Avatar/Card Provider/Brand/Company
+## Left Icon
+type=Left Icon · card: Your team · media left-icon 40x40 aria-hidden=true · checked=false · code: import { CheckboxCard } from '@/components/ui/CheckboxCard' ⏎ import { Badge } from '@/components/ui/Badge' ⏎  ⏎ // UserLineIcon is your own icon, 20 px, painted in currentColor. ⏎ <CheckboxCard ⏎   type="left-icon" ⏎   media={<UserLineIcon />} ⏎   sublabel="(12 people)" ⏎   badge={<Badge variant="light" color="blue">New</Badge>
+list open: Basic/Left Icon/Avatar/Card Provider/Brand/Company
+## Avatar
+type=Avatar · card: James Brown · media avatar 40x40 aria-hidden=true · checked=false · code: import { CheckboxCard } from '@/components/ui/CheckboxCard' ⏎ import { Badge } from '@/components/ui/Badge' ⏎  ⏎ // jamesPhoto is the address of their photo; leave src out for their initials. ⏎ <CheckboxCard ⏎   type="avatar" ⏎   avatar={{ name: 'James Brown', src: jamesPhoto }} ⏎   sublabel="(Owner)" ⏎   badge={<Badge variant="
+list open: Basic/Left Icon/Avatar/Card Provider/Brand/Company
+## Card Provider
+type=Card Provider · card: Mastercard · media provider 32x24 aria-hidden=true · checked=false · code: import { CheckboxCard } from '@/components/ui/CheckboxCard' ⏎ import { Badge } from '@/components/ui/Badge' ⏎  ⏎ // MastercardLogo is your own picture of the card, 32 × 24. ⏎ <CheckboxCard ⏎   type="provider" ⏎   media={<MastercardLogo />} ⏎   sublabel="(Business)" ⏎   badge={<Badge variant="light" color="blue">New</Badge>} ⏎   
+list open: Basic/Left Icon/Avatar/Card Provider/Brand/Company
+## Brand
+type=Brand · card: Spotify · media brand 40x40 aria-hidden=true · checked=false · code: import { CheckboxCard } from '@/components/ui/CheckboxCard' ⏎ import { Badge } from '@/components/ui/Badge' ⏎  ⏎ // SpotifyLogo is your own logo, 40 px. ⏎ <CheckboxCard ⏎   type="brand" ⏎   media={<SpotifyLogo />} ⏎   sublabel="(Music)" ⏎   badge={<Badge variant="light" color="blue">New</Badge>} ⏎   description="Show what you ar
+list open: Basic/Left Icon/Avatar/Card Provider/Brand/Company
+## Company
+type=Company · card: Synergy · media company 40x40 aria-hidden=true · checked=false · code: import { CheckboxCard } from '@/components/ui/CheckboxCard' ⏎ import { Badge } from '@/components/ui/Badge' ⏎  ⏎ // SynergyLogo is your own logo, 40 px. ⏎ <CheckboxCard ⏎   type="company" ⏎   media={<SynergyLogo />} ⏎   sublabel="(24 members)" ⏎   badge={<Badge variant="light" color="blue">New</Badge>} ⏎   description="synergy.a
+list open: Basic/Left Icon/Avatar/Card Provider/Brand/Company
+## Basic
+type=Basic · card: Weekly summary · media none · checked=false · code: import { CheckboxCard } from '@/components/ui/CheckboxCard' ⏎ import { Badge } from '@/components/ui/Badge' ⏎  ⏎ <CheckboxCard ⏎   sublabel="(Optional)" ⏎   badge={<Badge variant="light" color="blue">New</Badge>} ⏎   description="What your team finished last week, every Monday." ⏎   name="summary" ⏎ > ⏎   Weekly summary ⏎ </Chec
+## Label typed, Checked/Badge/Disabled switched
+type=Basic · card: Monthly report · media none · checked=true · code: import { CheckboxCard } from '@/components/ui/CheckboxCard' ⏎  ⏎ <CheckboxCard ⏎   defaultChecked ⏎   sublabel="(Optional)" ⏎   description="What your team finished last week, every Monday." ⏎   disabled ⏎   name="summary" ⏎ > ⏎   Monthly report ⏎ </CheckboxCard>
+
+## Agent bridge (window.__uiAgent)
+bridge checkboxes 17, each named by label + sublabel + badge: c8 "Weekly summary (Optional) New" · c18 "Your team (12 people)" · c22 "Synergy (24 members)" checked · c28 "James Brown New" checked disabled · c30 "Weekly summary (Optional)" disabled · … (groups c38 "Cards to keep on file", c45 "Reviewers")
+setChecked(true) on c8 (the Playground card) → ok · card aria-checked=true · the Checked switch follows (true) · bridge reads true
+setChecked(false) on disabled c28 → ok:false "checkbox c28 takes no setChecked now. It takes: nothing." · stays checked
+
+Picture sizes per Type: left-icon, avatar, brand, company 40 × 40; provider 32 × 24; every picture aria-hidden. Code follows each Type (its comment line and media/avatar prop), the label typed (Monthly report), Checked (defaultChecked), Badge off (badge= and the Badge import gone) and Disabled (disabled).

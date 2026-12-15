@@ -1,11 +1,9 @@
-/* DRAFT (T-020): the mock's own checks, for Build to move beside the built component's and page's tests. */
 import { CheckboxGroup } from '@ui-sdk/react/checkbox'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
-import { Badge } from '../../../components/ui/Badge.tsx'
-import { CheckboxCardDraft as CheckboxCard } from './components/CheckboxCardDraft.tsx'
-import { CheckboxCardPage } from './checkbox-card-page/CheckboxCardPage.tsx'
+import { Badge } from './Badge.tsx'
+import { CheckboxCard } from './CheckboxCard.tsx'
 
 afterEach(() => vi.restoreAllMocks())
 
@@ -61,10 +59,19 @@ test('in a group it adds its value to the form, a parent card is mixed, a reset 
   for (const box of screen.getAllByRole('checkbox')) expect(box.hasAttribute('data-disabled')).toBe(true)
 })
 
-test('the page renders with no console error, and no picture on it can be pressed or focused', () => {
-  const error = vi.spyOn(console, 'error')
-  const { container } = render(<CheckboxCardPage />)
-  expect(error).not.toHaveBeenCalled()
-  for (const picture of container.querySelectorAll('#content [role="img"], .cbc-picture')) expect(picture.querySelectorAll('button, a, input, [tabindex]')).toHaveLength(0)
-  expect(container.querySelectorAll('.cbc-types li')).toHaveLength(24)
+test('Space toggles it, Enter never does', () => {
+  render(<CheckboxCard description="Every Monday.">Weekly summary</CheckboxCard>)
+  const box = screen.getByRole('checkbox', { name: 'Weekly summary' })
+  fireEvent.keyDown(box, { key: 'Enter' })
+  fireEvent.keyUp(box, { key: 'Enter' })
+  expect(box.getAttribute('aria-checked')).toBe('false')
+  fireEvent.keyDown(box, { key: ' ' })
+  fireEvent.keyUp(box, { key: ' ' })
+  fireEvent.click(box)
+  expect(box.getAttribute('aria-checked')).toBe('true')
+})
+
+test('defaultChecked="indeterminate" reads mixed', () => {
+  render(<CheckboxCard defaultChecked="indeterminate" description="Two of the three teams are included.">All teams</CheckboxCard>)
+  expect(screen.getByRole('checkbox', { name: 'All teams' }).getAttribute('aria-checked')).toBe('mixed')
 })

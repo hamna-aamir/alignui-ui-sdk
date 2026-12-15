@@ -1,13 +1,13 @@
 /*
- * DRAFT (T-020) of choice-card.tsx: the frame the AlignUI choice cards share. Figma draws the Checkbox Card (261:3896),
+ * The frame the AlignUI choice cards share. Figma draws the Checkbox Card (261:3896),
  * the Radio Card and the Switch Card the same: a picture, a title row with a sublabel and a Badge, a description, and
  * the control at the far end. This file holds the picture and the title row; choice-card.css holds the look. The card
  * itself (CheckboxCard) brings its own control. Lower case on purpose: it is no component of its own, so it has no docs page.
  */
 import type { ReactNode } from 'react'
-import { Avatar, AvatarPicture } from '../../../../components/ui/Avatar.tsx'
-import { KeyIcon } from '../../../../components/ui/KeyIcon.tsx'
-import './choice-card-draft.css'
+import { Avatar, AvatarPicture } from './Avatar.tsx'
+import { KeyIcon } from './KeyIcon.tsx'
+import './choice-card.css'
 
 /** Figma: Type: what sits at the card's start. */
 export type ChoiceCardType = 'basic' | 'left-icon' | 'avatar' | 'provider' | 'brand' | 'company'

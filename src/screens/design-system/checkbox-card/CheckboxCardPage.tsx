@@ -1,12 +1,12 @@
 import { CheckboxGroup, type CheckedState } from '@ui-sdk/react/checkbox'
 import { useId, useState, type ReactNode } from 'react'
-import { hrefFor, onLinkClick } from '../../../design-system/route.ts'
-import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, SpecTable, StateGrid, UsageLists } from '../../../design-system/docs-parts.tsx'
-import { jsxAttr, jsxText } from '../../../design-system/playground-code.ts'
-import { ContrastFlags } from '../../../design-system/field-docs/ContrastFlags.tsx'
-import { Badge } from '../../../../components/ui/Badge.tsx'
-import type { CheckboxPictureState } from '../../../../components/ui/Checkbox.tsx'
-import { CheckboxCardDraft as CheckboxCard, CheckboxCardDraftPicture as CheckboxCardPicture, type CheckboxCardType } from '../components/CheckboxCardDraft.tsx'
+import { hrefFor, onLinkClick } from '../route.ts'
+import { CodeBlock, DocsPageHeader, DocsSection, Guidance, Playground, PlaygroundSelect, PlaygroundSwitch, PlaygroundText, SpecTable, StateGrid, UsageLists } from '../docs-parts.tsx'
+import { jsxAttr, jsxText } from '../playground-code.ts'
+import { ContrastFlags } from '../field-docs/ContrastFlags.tsx'
+import { Badge } from '../../../components/ui/Badge.tsx'
+import type { CheckboxPictureState } from '../../../components/ui/Checkbox.tsx'
+import { CheckboxCard, CheckboxCardPicture, type CheckboxCardType } from '../../../components/ui/CheckboxCard.tsx'
 import { FIGMA, TYPES, typeOf, type SampleCard } from './samples.tsx'
 import './checkbox-card-page.css'
 
@@ -362,8 +362,15 @@ export function CheckboxCardPage() {
           </li>
           <li>
             <div>
-              <h3>Touch, less motion and forced colours</h3>
-              <p>Hover shows only where there is a mouse, so a tapped card never stays looking hovered. With reduced motion on, the fades go. Forced colours (Windows contrast themes) remove fills and shadows, so there the card gets an outline in the system's text colour, in its highlight colour when checked, and a thicker one on focus.</p>
+              <h3>Unchecking fades in 200 ms</h3>
+              <p>Figma's prototype fades into Active and out of it in 250 ms. Here checking takes 250 ms, and unchecking takes 200 ms, the same as leaving Hover. A fade in CSS takes its length from the state it ends in, so a 250 ms way out of Active would slow every way back to Default, leaving Hover too.</p>
+              <p className="cbc-added-how">Press a card with a mouse, then press it again.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Touch and forced colours</h3>
+              <p>Hover shows only where there is a mouse, so a tapped card never stays looking hovered. Forced colours (Windows contrast themes) remove fills and shadows, so there the card gets an outline in the system's text colour, in its highlight colour when checked, and a thicker one on focus.</p>
             </div>
           </li>
         </ul>

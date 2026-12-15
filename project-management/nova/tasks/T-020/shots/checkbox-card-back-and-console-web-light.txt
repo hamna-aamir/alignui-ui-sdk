@@ -1,0 +1,18 @@
+# Checkbox Card · Back, second visit, console · web · 2026-12-15, /design-system/checkbox-card in Orca's browser, 1440 × 900, light (Gray Blue)
+
+## Reach Checkbox Card by the rail link
+/design-system/checkbox-card · h1 Checkbox Card · history 11
+Type list open: true · options 6
+after Back: /design-system/checkbox-label · h1 Checkbox Label · Type list open: false · visible options 0 · Type Unchecked
+## Second visit without reload: rail to Checkbox Label, then back to Checkbox Card by the rail
+/design-system/checkbox-label
+/design-system/checkbox-card · h1 Checkbox Card · cards 48 · playground Type Basic checked false · unique control ids 15/15
+press on the description, second visit → true · Checked switch true · code has defaultChecked true
+
+Back with the Type list open closes the list together with the page it was over, landing on Checkbox Label: the shell's rule (route.ts useOnBack closes the layer on popstate; the Back lesson of T-011), the same as every docs page's PlaygroundSelect. The mock's 'keeps the page' was read in a one-entry tab, where Back does nothing.
+
+Second visit without reload (rail to Checkbox Label and back): opens with nothing chosen again, 48 cards (the earlier pick left none behind), 15 of 15 checkbox ids unique, a press on the description toggles and the Checked switch and code follow.
+
+## Console
+Every read in the job tab (light, dark, 390, 320 @200%, 6 setups, cumulative): 19 entries, 0 errors or warnings.
+Fresh tab (lesson T-019): dark load, the whole Type list walk with label, Checked, Badge and Disabled, then 320 @200% light: 9 entries, 0 errors or warnings (debug and info only: Vite connect, React DevTools).

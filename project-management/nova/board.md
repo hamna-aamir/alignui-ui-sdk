@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-14 12:06 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-15 08:30 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -10,11 +10,13 @@ _Nothing here._
 
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
-| T-020 | AlignUI Checkbox Card | Hamna Amir | feature | R-003 | 2026-12-14 | design paused; mock-up built, checks partly done |
+| T-021 | AlignUI Radio and Radio Label | Hamna Amir | feature | R-003 | 2026-12-15 | being designed |
 
 ## In review
 
-_Nothing here._
+| id | title | requested by | type | PRD | updated | note |
+|---|---|---|---|---|---|---|
+| T-020 | AlignUI Checkbox Card | Hamna Amir | feature | R-003 | 2026-12-15 | approved by the team; being committed |
 
 ## Client approval
 
@@ -50,5 +52,5 @@ _Nothing here._
 |---|---|---|---|---|---|---|
 | R-001 | AlignUI tokens and text styles in code | Approved (built) | Hamna Amir | foundations | 2026-12-04 | T-001, T-002, T-003, T-004 |
 | R-002 | AlignUI design system documentation site | Approved (building) | Hamna Amir | foundations | 2026-12-02 | T-005, T-001, T-004 |
-| R-003 | AlignUI components built on UI SDK | Approved (building) | Hamna Amir | components | 2026-12-04 | T-004, T-007, T-008, T-009, T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018, T-019, T-020 |
+| R-003 | AlignUI components built on UI SDK | Approved (building) | Hamna Amir | components | 2026-12-04 | T-004, T-007, T-008, T-009, T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018, T-019, T-020, T-021 |
 

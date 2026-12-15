@@ -33,6 +33,7 @@ import { KeyIconPage } from './key-icon/KeyIconPage.tsx'
 import { PaymentIconPage } from './payment-icon/PaymentIconPage.tsx'
 import { CheckboxPage } from './checkbox/CheckboxPage.tsx'
 import { CheckboxLabelPage } from './checkbox-label/CheckboxLabelPage.tsx'
+import { CheckboxCardPage } from './checkbox-card/CheckboxCardPage.tsx'
 import { SwitchPage } from './switch/SwitchPage.tsx'
 import { DropdownItemsPage } from './dropdown-items/DropdownItemsPage.tsx'
 import { InlineSelectPage } from './inline-select/InlineSelectPage.tsx'
@@ -74,6 +75,7 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
   'payment-icon': PaymentIconPage,
   checkbox: CheckboxPage,
   'checkbox-label': CheckboxLabelPage,
+  'checkbox-card': CheckboxCardPage,
   switch: SwitchPage,
   'dropdown-items': DropdownItemsPage,
   'inline-select': InlineSelectPage,

@@ -4,12 +4,12 @@
  * Docs samples only, never part of the component; icons and logos arrive with R-001.
  */
 import type { ReactNode } from 'react'
-import type { CheckboxCardType } from '../components/CheckboxCardDraft.tsx'
-import { GlobeIcon, SynergyLogo, AuroraLogo, PulseLogo, AmexLogo } from '../../../design-system/dropdown-items/sample-pictures.tsx'
-import { UserLineIcon } from '../../../design-system/key-icon/sample-icons.tsx'
-import { MondayLogo } from '../../../design-system/tag/sample-pictures.tsx'
-import { Mastercard } from '../../../design-system/text-input/sample-pictures.tsx'
-import { photo } from '../../../design-system/dropdown-items/samples.tsx'
+import type { CheckboxCardType } from '../../../components/ui/CheckboxCard.tsx'
+import { GlobeIcon, SynergyLogo, AuroraLogo, PulseLogo, AmexLogo } from '../dropdown-items/sample-pictures.tsx'
+import { UserLineIcon } from '../key-icon/sample-icons.tsx'
+import { MondayLogo } from '../tag/sample-pictures.tsx'
+import { Mastercard } from '../text-input/sample-pictures.tsx'
+import { photo } from '../dropdown-items/samples.tsx'
 import { SpotifyLogo } from './sample-pictures.tsx'
 
 export const FIGMA = { label: 'Label', sublabel: '(Sublabel)', badge: 'New', description: 'Insert the checkbox description here.' }

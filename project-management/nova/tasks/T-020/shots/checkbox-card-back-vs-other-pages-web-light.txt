@@ -1,0 +1,13 @@
+T-020 · Back with an open Playground list, real routes, Orca's browser at 843 px, 2026-12-15 (job 3)
+Each case: fresh goto to the start page, a rail link click to the target (shell push), the first Playground select in main opened with a real click (aria-expanded true), then history.back().
+
+checkbox-label -> checkbox-card, Type list (Basic) open, history.length 5 -> Back -> /design-system/checkbox-label, h1 "Checkbox Label", 0 listboxes, 0 aria-expanded=true
+checkbox -> checkbox-label, its list (Unchecked) open, history.length 6 -> Back -> /design-system/checkbox, h1 "Checkbox", 0 listboxes, 0 aria-expanded=true
+checkbox-label -> dropdown-items, its list (Europe) open, history.length 7 -> Back -> /design-system/checkbox-label, h1 "Checkbox Label", 0 listboxes, 0 aria-expanded=true
+
+Result: on the real route Back closes the Type list together with the page it was over and lands on the previous page. Checkbox Label and Dropdown Items do the same: the shell's useOnBack rule (route.ts:59, PlaygroundSelect in docs-parts.tsx:89). The mock's note ("closes the list, keeps the page") held only on the single-page mock route, which had no page to go back to. Shell unchanged.
+
+Hostile input in the Playground Label (1440, then 390 --mobile):
+"<b>x</b><img src=x onerror=alert(1)>" -> shown as text in the card's name, 0 img[src=x] in the document, no alert
+"a\tb\nc" (spreadsheet paste) -> name "a bc", one line
+"https://synergy.alignui.com/workspaces/" + 200 x -> wraps inside the card; sw = cw (843/843, 390/390), 0 cards past their parent

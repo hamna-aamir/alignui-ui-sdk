@@ -1,0 +1,7 @@
+# Checkbox Card · the built page against the approved mock · 2026-12-15, /design-system/checkbox-card in Orca's browser, 1440 × 900, light (Gray Blue)
+
+The approved mock (spikes/T-020/build1/mock-ref.tar, D-Y1 included) unpacked into src/screens/design-preview/T-020/ for the read, then deleted (git status shows only the task's files). Both routes in iframes at the same width; every element under main compared on 17 computed properties (colour, background, box-shadow, font size, line height, weight, letter spacing, padding, gap, radius, width, height, display, flex, grid columns, margin, transition) and main's innerText.
+
+1440 light Gray Blue: real h1 Checkbox Card · mock h1 Checkbox Card · elements real 1482 mock 1482 · computed-style differences 0 · main innerText identical (13723 chars)
+390 dark Slate Purple: elements 1482 / 1482 · computed-style differences 0 · main innerText identical (13687 chars)
+320 @200% light: elements 1482 / 1482 · computed-style differences 0 · main innerText identical (13685 chars)
