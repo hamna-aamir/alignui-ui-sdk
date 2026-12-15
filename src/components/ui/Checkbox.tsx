@@ -1,5 +1,5 @@
 import { Checkbox as UiCheckbox, CheckboxIndicator } from '@ui-sdk/react/checkbox'
-import type { ComponentProps } from 'react'
+import { useState, type ComponentProps } from 'react'
 import './checkbox.css'
 
 /** Figma: Size, Medium (20) and Small (16). */
@@ -27,6 +27,16 @@ function Mark({ size, indeterminate }: { size: CheckboxSize; indeterminate: bool
   )
 }
 
+/**
+ * The live mark. While it fades out after an uncheck its state already reads unchecked, so it keeps the shape it had (a
+ * dash fading out stays a dash).
+ */
+function LiveMark({ size, checked, indeterminate }: { size: CheckboxSize; checked: boolean; indeterminate: boolean }) {
+  const [dash, setDash] = useState(indeterminate)
+  if ((checked || indeterminate) && dash !== indeterminate) setDash(indeterminate)
+  return <Mark size={size} indeterminate={dash} />
+}
+
 /** Figma's box: the 16 (or 14) px fill, and, while unchecked, the white face inside it with its shadow. */
 function Box() {
   return (
@@ -47,7 +57,7 @@ export function Checkbox({ size = 'medium', className, ...props }: CheckboxProps
   return (
     <UiCheckbox {...props} className={['al-checkbox', className].filter(Boolean).join(' ')} data-size={size}>
       <Box />
-      <CheckboxIndicator className="al-checkbox-indicator">{(state) => <Mark size={size} indeterminate={state.indeterminate} />}</CheckboxIndicator>
+      <CheckboxIndicator className="al-checkbox-indicator">{(state) => <LiveMark size={size} checked={state.checked === true} indeterminate={state.indeterminate} />}</CheckboxIndicator>
     </UiCheckbox>
   )
 }

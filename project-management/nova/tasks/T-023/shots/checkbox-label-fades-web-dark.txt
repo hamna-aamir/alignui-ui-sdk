@@ -1,0 +1,8 @@
+T-023 · /design-system/checkbox-label · web · dark · 2026-12-15 · Orca tab, dev server :3400
+real mouse click on the label text "Email me product news (Optional)" (second Checkbox Label), unchecked -> checked:
+  0ms box=rgb(43, 48, 59) face=1.00 mark=gone
+  41ms box=rgb(58, 47, 105) face=1.00 mark=0.00(check)
+  75ms box=rgb(69, 46, 137) face=0.73 mark=0.16(check)
+  159ms box=rgb(88, 44, 192) face=0.22 mark=0.71(check)
+  325ms box=rgb(91, 44, 201) face=0.00 mark=1.00(check)   (ends on Hover, checked: the pointer is on the label)
+  after: aria-checked true, :focus-visible false

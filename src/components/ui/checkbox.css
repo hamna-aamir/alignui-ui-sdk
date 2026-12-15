@@ -9,7 +9,7 @@
 .al-checkbox {
   --_box: var(--bg-soft-200);
   --_mark: var(--static-static-white);
-  --_face: block;
+  --_face: 1;
 
   position: relative;
   display: inline-block;
@@ -55,10 +55,11 @@
 .al-checkbox .al-checkbox-face {
   position: absolute;
   inset: 0.09375rem;
-  display: var(--_face);
+  display: block;
   border-radius: 0.1625rem;
   background: var(--bg-white-0);
   box-shadow: 0 2px 2px 0 rgb(27 28 29 / 0.12);
+  opacity: var(--_face);
 }
 
 .al-checkbox .al-checkbox-indicator {
@@ -78,7 +79,7 @@
 
 .al-checkbox:is([data-checked], [data-indeterminate]) {
   --_box: var(--primary-base);
-  --_face: none;
+  --_face: 0;
 }
 
 /* Hover only where there is a mouse, so a tapped box never stays looking hovered on a phone (as the Button). */
@@ -111,10 +112,33 @@
 
 .al-checkbox[data-disabled] {
   --_box: var(--bg-soft-200);
-  --_face: none;
+  --_face: 0;
 
   opacity: 1;
   cursor: not-allowed;
+}
+
+/*
+ * Figma's prototype (227:2002, read 2026-12-15) dissolves between every state in 200 ms, ease-out, hover included. The
+ * mark fades in and out with UI SDK's data-starting-style and data-ending-style (it stays mounted until its fade ends).
+ * Colour and opacity only: nothing moves, so reduced motion keeps them (as the Switch keeps its colour fades). Focus
+ * shows at once: it answers a key (as the Checkbox Card).
+ */
+.al-checkbox .al-checkbox-box {
+  transition: background-color 200ms ease-out;
+}
+
+.al-checkbox .al-checkbox-face,
+.al-checkbox .al-checkbox-indicator {
+  transition: opacity 200ms ease-out;
+}
+
+.al-checkbox .al-checkbox-indicator:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+.al-checkbox:focus-visible :is(.al-checkbox-box, .al-checkbox-face, .al-checkbox-indicator) {
+  transition-duration: 0s;
 }
 
 /*
