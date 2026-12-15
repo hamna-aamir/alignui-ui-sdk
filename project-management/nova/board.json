@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-15T11:53:14.855Z",
+  "generatedAt": "2026-12-15T11:54:38.137Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -2065,14 +2065,14 @@
       "title": "AlignUI Radio Card",
       "type": "feature",
       "lane": "FULL",
-      "status": "COMMIT",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-003",
       "opened": "2026-12-15",
       "updated": "2026-12-15",
-      "note": "approved; being committed",
+      "note": "Radio Card is live in the docs (7ee3d7b)",
       "summary": "Component list no. 26: Radio Card (Figma `515:4347`, on UI SDK Radio), every type and state the list names: Basic, Left Icon, Avatar, Card Provider, Brand, Company; default, hover, active, disabled. It holds the built Radio (24), Badge (19), Key Icon (20) and Avatar (7). Next in the approved build order. Built on the choice-card frame the Checkbox Card (T-020) made for the Radio and Switch Cards (src/components/ui/choice-card.tsx and .css): reuse it, and follow the Checkbox Card's page and API where Figma agrees. The Radio's fades (T-021) apply.",
       "brief": "Component list no. 26: Radio Card (Figma `515:4347`, on UI SDK Radio), every type and state the list names: Basic, Left Icon, Avatar, Card Provider, Brand, Company; default, hover, active, disabled. It holds the built Radio (24), Badge (19), Key Icon (20) and Avatar (7). Next in the approved build order. Built on the choice-card frame the Checkbox Card (T-020) made for the Radio and Switch Cards (src/components/ui/choice-card.tsx and .css): reuse it, and follow the Checkbox Card's page and API where Figma agrees. The Radio's fades (T-021) apply.\n\nFor the team and anyone building AlignUI screens. Each component gets its page in the /design-system docs from the component page template, as the buttons did: Playground, every variant, size and state live, light and dark, built on, added beyond Figma, colour pairs below AA and focus rings under 3:1 flagged on the page (answered 2026-12-04). Desktop 1440 and phone 390, 100–200% text, no sideways scroll. Colours are Figma's exactly; plain Figma values with no variable stay plain (2026-12-02, 2026-12-07); a focus look Figma lacks takes the Button's matching focus ring and is listed under Added beyond Figma (T-009). Nothing beyond Figma and UI SDK unless needed to work. Page CSS prefixes unique (a test guards it). The Figma file: https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK; each component's node ids, variants and states are in project-management/requirements/modules/components/component-list.md under its number.",
       "acceptance": [
@@ -2123,7 +2123,7 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-026.md",
+      "file": "project-management/nova/tasks/done/T-026.md",
       "shots": [],
       "prdTitle": "AlignUI components built on UI SDK",
       "moves": [
@@ -2138,9 +2138,13 @@
         {
           "date": "2026-12-15",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-15"
     }
   ],
   "prds": [
