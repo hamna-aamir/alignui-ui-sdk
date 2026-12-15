@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-15T09:23:33.443Z",
+  "generatedAt": "2026-12-15T09:26:15.737Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -1788,14 +1788,14 @@
       "title": "Playground controls on AlignUI components",
       "type": "chore",
       "lane": "FAST",
-      "status": "COMMIT",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "R-002",
       "opened": "2026-12-15",
       "updated": "2026-12-15",
-      "note": "approved by the team, ready to commit",
+      "note": "every Playground uses the AlignUI Switch, Text Input and Label (a23976e)",
       "summary": "Hamna, 2026-12-15: \"update the playground doc template accoridng to new components as well\" · \"i mean that now we have align ui switch so you can use that etc\".",
       "brief": "Hamna, 2026-12-15: \"update the playground doc template accoridng to new components as well\" · \"i mean that now we have align ui switch so you can use that etc\".\n\nThe Playground's controls (src/screens/design-system/docs-parts.tsx: PlaygroundSwitch, PlaygroundText, PlaygroundSelect) were built before the AlignUI components existed and use plain UI SDK parts. Every component page and the component page template use them. Now:\n- PlaygroundSwitch uses the AlignUI Switch (src/components/ui/Switch.tsx), its label beside it as today.\n- PlaygroundText uses the AlignUI Text Input with the AlignUI Label (src/components/ui/TextInput.tsx, Label.tsx).\n- PlaygroundSelect keeps UI SDK's Select (Hamna, 2026-12-15: \"Keep UI SDK Select\" until the AlignUI Select, no. 32, is built).\nWhat each control does stays as it is: same labels, values, keyboard, the agent bridge's names and actions, Back closing an open list. No new component, token or layout; the controls take the components as they are.",
       "acceptance": [
@@ -1835,7 +1835,7 @@
         }
       ],
       "history": [],
-      "file": "project-management/nova/tasks/T-022.md",
+      "file": "project-management/nova/tasks/done/T-022.md",
       "shots": [],
       "prdTitle": "AlignUI design system documentation site",
       "moves": [
@@ -1850,9 +1850,13 @@
         {
           "date": "2026-12-15",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-15"
     },
     {
       "id": "T-023",
@@ -1909,9 +1913,9 @@
       "prd": "",
       "opened": "2026-12-15",
       "updated": "2026-12-15",
-      "note": "being designed",
+      "note": "designed, waiting on design QA",
       "summary": "Hamna Amir, 2026-12-15: \"if you have the components to create this https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK?node-id=3969-30780 then pleazse create it and add switch to switch betwwen dark and light mode\". Her answers the same day: no PRD (\"no prd\"); it lives in the docs; the form is look only; the switch sits in the top bar, on the right.",
-      "brief": "Hamna Amir, 2026-12-15: \"if you have the components to create this https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK?node-id=3969-30780 then pleazse create it and add switch to switch betwwen dark and light mode\". Her answers the same day: no PRD (\"no prd\"); it lives in the docs; the form is look only; the switch sits in the top bar, on the right.\n\nThe Figma frame `3969:30780` \"Login Page [Finance & Banking]\", 1440×900: a top bar (Apex logo; \"Don't have an account?\" + Link Button), the Login card 440 wide (Key Icon 2X-Large stroke gray in a custom icon frame, title \"Login to your account\" and \"Enter your details to login.\", Content Divider line, Email and Password Text Inputs Medium with Label and Hint Text, Password Strength under the password, Checkbox Label + gray Link Button, Fancy Button Primary Medium full width), a background pattern, and a footer (\"© 2024 Apex Financial\" + Inline Select with the globe icon). Every one of those components is built in src/components/ui; use them as they are. The Apex logo and the pattern are Figma vectors with no component: take them from Figma as SVG.\n\nLook only: the fields, password strength, checkbox, links and the switch work; Login checks the fields (as the Text Input's own error state shows) and signs in to nothing. The light/dark switch is the AlignUI Switch in the top bar, at the right, and changes the same mode the docs' own mode control does. Desktop 1440 and phone 390, 100–200% text, no sideways scroll; Figma's colours exactly; tokens only. In the docs: a page in the /design-system rail (a new Examples group, as an entry in docs-pages.ts), how it sits in the shell is the design's call.",
+      "brief": "Hamna Amir, 2026-12-15: \"if you have the components to create this https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK?node-id=3969-30780 then pleazse create it and add switch to switch betwwen dark and light mode\". Her answers the same day: no PRD (\"no prd\"); it lives in the docs; the form is look only; the switch sits in the top bar, on the right.\n\nThe Figma frame `3969:30780` \"Login Page [Finance & Banking]\", 1440×900: a top bar (Apex logo; \"Don't have an account?\" + Link Button), the Login card 440 wide (Key Icon 2X-Large stroke gray in a custom icon frame, title \"Login to your account\" and \"Enter your details to login.\", Content Divider line, Email and Password Text Inputs Medium with Label and Hint Text, Password Strength under the password, Checkbox Label + gray Link Button, Fancy Button Primary Medium full width), a background pattern, and a footer (\"© 2024 Apex Financial\" + Inline Select with the globe icon). Every one of those components is built in src/components/ui; use them as they are. The Apex logo and the pattern are Figma vectors with no component: take them from Figma as SVG.\n\nLook only: the fields, checkbox, links and the switch work; Login checks the fields (as the Text Input's own error state shows) and signs in to nothing. The light/dark switch is the AlignUI Switch in the top bar, at the right, and changes the same mode the docs' own mode control does. Desktop 1440 and phone 390, 100–200% text, no sideways scroll; Figma's colours exactly; tokens only. In the docs: a page in the /design-system rail (a new Examples group, as an entry in docs-pages.ts), how it sits in the shell is the design's call.",
       "acceptance": [
         {
           "text": "The page matches the Figma frame at 1440 in light and dark, built only from the AlignUI components and tokens.",
@@ -1922,7 +1926,7 @@
           "done": false
         },
         {
-          "text": "Fields, password strength, checkbox, links, currency picker and switch work by mouse, keyboard and screen reader; Login checks the fields and goes nowhere.",
+          "text": "Fields, checkbox, links, language picker and switch work by mouse, keyboard and screen reader; Login checks the fields and goes nowhere.",
           "done": false
         },
         {

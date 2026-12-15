@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-15 09:23 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-15 09:26 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -11,13 +11,11 @@ _Nothing here._
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
 | T-021 | AlignUI Radio and Radio Label | Hamna Amir | feature | R-003 | 2026-12-15 | being built |
-| T-024 | Finance & Banking login page, with a light/dark switch | Hamna Amir | feature | - | 2026-12-15 | being designed |
+| T-024 | Finance & Banking login page, with a light/dark switch | Hamna Amir | feature | - | 2026-12-15 | designed, waiting on design QA |
 
 ## In review
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-022 | Playground controls on AlignUI components | Hamna Amir | chore | R-002 | 2026-12-15 | approved by the team, ready to commit |
+_Nothing here._
 
 ## Client approval
 
@@ -28,6 +26,7 @@ _Nothing here._
 | id | title | requested by | type | PRD | updated | note |
 |---|---|---|---|---|---|---|
 | T-020 | AlignUI Checkbox Card | Hamna Amir | feature | R-003 | 2026-12-15 | approved by the team; being committed |
+| T-022 | Playground controls on AlignUI components | Hamna Amir | chore | R-002 | 2026-12-15 | every Playground uses the AlignUI Switch, Text Input and Label (a23976e) |
 | T-023 | Checkbox fades between states | Hamna Amir | chore | - | 2026-12-15 | the Checkbox fades between states as in Figma (16d7720) |
 | T-025 | Checkbox page: what names a group | Hamna Amir | bug | - | 2026-12-15 | the Checkbox page says what names a group (0600a34) |
 | T-019 | AlignUI Dropdown Items and Inline Select | Hamna Amir | feature | R-003 | 2026-12-14 | Dropdown Items and Inline Select are live in the docs |
