@@ -5,6 +5,7 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 
 ## Open
 
+- 2026-12-15 · T-024 · Hamna: "i should be able to preview it separately" → "leave it for now" · a full-screen page of its own at /examples/finance-banking-login, linked from the docs page, when she says
 
 <!-- - <YYYY-MM-DD> · <id> · <question> · options: <a> / <b> -->
 
@@ -12,6 +13,8 @@ Nova asks them and moves each one to Answered with the words of whoever answered
 
 ## Answered
 
+- 2026-12-15 · T-024 · login page → Hamna Amir: required * kept; a valid Login stays silent; the footer picks a language (ENG); Password Strength hidden as Figma
+- 2026-12-15 · T-024 · Finance & Banking login page → Hamna Amir: no PRD ("no prd"); in the docs; Login is look only; the light/dark switch in the top bar, right
 - 2026-12-15 · T-021 · Radio and Radio Label design → Hamna Amir: "Approve"; fades → "Fade both": the Radio keeps Figma's 200 ms fades and the Checkbox gets them too
 - 2026-12-15 · T-020 · Design gate · Hamna Amir approved the Checkbox Card design, 200 ms unchecking to be listed on the page
 - 2026-12-14 · T-019 · Team review · Hamna: "Approve, done".

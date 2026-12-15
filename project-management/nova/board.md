@@ -1,6 +1,6 @@
 # Board
 
-Written by `board.mjs build` from the task files and PRDs at 2026-12-15 11:43 UTC. Don't edit it by hand.
+Written by `board.mjs build` from the task files and PRDs at 2026-12-15 11:46 UTC. Don't edit it by hand.
 
 ## Backlog
 
@@ -14,9 +14,7 @@ _Nothing here._
 
 ## In review
 
-| id | title | requested by | type | PRD | updated | note |
-|---|---|---|---|---|---|---|
-| T-024 | Finance & Banking login page, with a light/dark switch | Hamna Amir | feature | - | 2026-12-15 | approved; being committed |
+_Nothing here._
 
 ## Client approval
 
@@ -30,6 +28,7 @@ _Nothing here._
 | T-021 | AlignUI Radio and Radio Label | Hamna Amir | feature | R-003 | 2026-12-15 | Radio and Radio Label are live in the docs (96e0008) |
 | T-022 | Playground controls on AlignUI components | Hamna Amir | chore | R-002 | 2026-12-15 | every Playground uses the AlignUI Switch, Text Input and Label (a23976e) |
 | T-023 | Checkbox fades between states | Hamna Amir | chore | - | 2026-12-15 | the Checkbox fades between states as in Figma (16d7720) |
+| T-024 | Finance & Banking login page, with a light/dark switch | Hamna Amir | feature | - | 2026-12-15 | the Finance & Banking login example is live in the docs (d7c2b69) |
 | T-025 | Checkbox page: what names a group | Hamna Amir | bug | - | 2026-12-15 | the Checkbox page says what names a group (0600a34) |
 | T-019 | AlignUI Dropdown Items and Inline Select | Hamna Amir | feature | R-003 | 2026-12-14 | Dropdown Items and Inline Select are live in the docs |
 | T-015 | AlignUI Tag Input and Counter Input | Hamna Amir | feature | R-003 | 2026-12-10 | Tag Input and Counter Input are live in the docs |

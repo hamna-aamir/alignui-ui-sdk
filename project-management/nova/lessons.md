@@ -19,6 +19,7 @@ work to them.
 
 ## Lessons
 
+- 2026-12-15 · T-021, T-026 · a keys table's nowrap kbd ("Arrow keys") widened its column so the table ran sideways at 320/390 with 200% text, twice, caught only at build → the page mock lets kbd in a dp-table wrap, and the 320 @200% walk reads the Accessibility tables too
 - 2026-12-15 · T-020 · a keyboard test copied from Checkbox passed on the click alone, so Space was never proven → a key test sends only the key (no click) and is broken on purpose once to see it go red
 - 2026-12-14 · T-019 · the approved mock logged two React nesting errors (an inline select's list is a div inside a p), lost names at 320 with 200% text and hid the placeholder; design QA passed it and build found all three → at design QA read the browser console on every page, and open each component with nothing chosen
 - 2026-12-10 · T-019 · a one-line edit script opened the task file for writing before reading it and emptied it (rebuilt from the job's transcript) → read the file first, write it in a separate step, and commit task files at each station change

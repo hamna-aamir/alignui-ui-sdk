@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nova": "2.2.0",
-  "generatedAt": "2026-12-15T11:43:48.240Z",
+  "generatedAt": "2026-12-15T11:46:23.407Z",
   "project": {
     "name": "alignui-ui-sdk",
     "noRequester": "Alignui-ui-sdk",
@@ -1934,14 +1934,14 @@
       "title": "Finance & Banking login page, with a light/dark switch",
       "type": "feature",
       "lane": "FULL",
-      "status": "COMMIT",
-      "column": "in-review",
+      "status": "DONE",
+      "column": "done",
       "badge": "",
       "requestedBy": "Hamna Amir",
       "prd": "",
       "opened": "2026-12-15",
       "updated": "2026-12-15",
-      "note": "approved; being committed",
+      "note": "the Finance & Banking login example is live in the docs (d7c2b69)",
       "summary": "Hamna Amir, 2026-12-15: \"if you have the components to create this https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK?node-id=3969-30780 then pleazse create it and add switch to switch betwwen dark and light mode\". Her answers the same day: no PRD (\"no prd\"); it lives in the docs; the form is look only; the switch sits in the top bar, on the right.",
       "brief": "Hamna Amir, 2026-12-15: \"if you have the components to create this https://www.figma.com/design/HyNXdNXNr25ozQi9fV4oGu/Align-UI-%E2%9C%A6-Design-System--2.0---Copy--UISDK?node-id=3969-30780 then pleazse create it and add switch to switch betwwen dark and light mode\". Her answers the same day: no PRD (\"no prd\"); it lives in the docs; the form is look only; the switch sits in the top bar, on the right.\n\nThe Figma frame `3969:30780` \"Login Page [Finance & Banking]\", 1440×900: a top bar (Apex logo; \"Don't have an account?\" + Link Button), the Login card 440 wide (Key Icon 2X-Large stroke gray in a custom icon frame, title \"Login to your account\" and \"Enter your details to login.\", Content Divider line, Email and Password Text Inputs Medium with Label and Hint Text, Password Strength under the password, Checkbox Label + gray Link Button, Fancy Button Primary Medium full width), a background pattern, and a footer (\"© 2024 Apex Financial\" + Inline Select with the globe icon). Every one of those components is built in src/components/ui; use them as they are. The Apex logo and the pattern are Figma vectors with no component: take them from Figma as SVG.\n\nLook only: the fields, checkbox, links and the switch work; Login checks the fields (as the Text Input's own error state shows) and signs in to nothing. The light/dark switch is the AlignUI Switch in the top bar, at the right, and changes the same mode the docs' own mode control does. Desktop 1440 and phone 390, 100–200% text, no sideways scroll; Figma's colours exactly; tokens only. In the docs: a page in the /design-system rail (a new Examples group, as an entry in docs-pages.ts), how it sits in the shell is the design's call.",
       "acceptance": [
@@ -1994,7 +1994,7 @@
           "text": "Hamna Amir asked for changes: \"can we use icons intead of text for dark light mode\" → \"One icon that swaps\" (one icon before the switch: a sun in light, a moon in dark; the switch keeps \"Dark mode\" as its accessible name)"
         }
       ],
-      "file": "project-management/nova/tasks/T-024.md",
+      "file": "project-management/nova/tasks/done/T-024.md",
       "shots": [],
       "prdTitle": "",
       "moves": [
@@ -2009,9 +2009,13 @@
         {
           "date": "2026-12-15",
           "to": "in-review"
+        },
+        {
+          "date": "2026-12-15",
+          "to": "done"
         }
       ],
-      "doneAt": ""
+      "doneAt": "2026-12-15"
     },
     {
       "id": "T-025",
